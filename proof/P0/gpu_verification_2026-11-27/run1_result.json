@@ -1,0 +1,28 @@
+{
+  "cycle": 1,
+  "started": "2026-11-27T14:48:24.690068+05:30",
+  "service_command": "wsl.exe -d Ubuntu-24.04 -- bash apps/parse_service/start.sh serve",
+  "hosted_nim_calls": 0,
+  "image": "NVIDIA public synthetic assets/parse-demo.png",
+  "windows_wsl_pid": 30680,
+  "readiness_exit_code": 0,
+  "readiness_seconds": 719.359,
+  "request_exit_code": 0,
+  "request_seconds": 6.078,
+  "model": "nemotron-parse",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1760,
+    "total_tokens": 2710,
+    "completion_tokens": 950,
+    "prompt_tokens_details": null
+  },
+  "raw_chars": 4750,
+  "raw_sha256": "ebe277389fe1370323939d8883d7c15fc11a8a5a8315efb1171d62ddab7ad00d",
+  "response_file": "run1_response.json",
+  "stop_exit_code": 0,
+  "service_exit_code": 0,
+  "final_memory": "0 MiB, 12227 MiB",
+  "status": "passed",
+  "finished": "2026-11-27T15:00:35.543187+05:30"
+}

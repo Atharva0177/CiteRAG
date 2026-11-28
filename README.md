@@ -18,6 +18,35 @@ If the `cv` environment already exists, start at `nvm install`. The bootstrap co
 
 `scripts/check.py` removes hosted-provider credentials from child processes, disables package/model network access, scans source for credentials, checks browser sources for server-secret names, and runs Ruff, pytest, and Git whitespace checks. Pytest also blocks socket connections through `tests/conftest.py`.
 
+## Local parser GPU environment
+
+P0-T02 uses a separate WSL2 environment; Conda `cv` remains the routine application/test environment. Native Windows vLLM is unsupported. The selected reference stack is Ubuntu 24.04, Python 3.12, Torch 2.11.0+cu130, Transformers 5.14.1, and vLLM 0.26.0. Model source is `nvidia/Nemotron-3.5-Parse` pinned to commit `ea2e1fe486bea3e7d0d505df9bafa4ad562407a0`.
+
+From the repository root, install Ubuntu's venv and Triton host-build prerequisites once, then create the isolated environment and download the public model:
+
+```bash
+wsl.exe -d Ubuntu-24.04 -u root -- bash -lc 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3.12-venv python3.12-dev build-essential'
+wsl.exe -d Ubuntu-24.04 -- bash apps/parse_service/start.sh setup
+```
+
+Start the loopback-only service with normal decoding (the P0 smoke configuration):
+
+```bash
+wsl.exe -d Ubuntu-24.04 -- bash apps/parse_service/start.sh serve
+```
+
+The launcher sets Hub/Transformers offline mode after setup. It does not read or use hosted NIM credentials. `NP_VLLM_MTP=0` is the default for this smoke; speculative decoding is not part of P0-T02 acceptance. `GPU_MEMORY_UTILIZATION=0.85` accounts for memory reserved outside WSL on the 12 GB RTX 5070; the reference default of 0.92 requested more memory than was free. `VLLM_WSL2_ENABLE_PIN_MEMORY=1` enables vLLM's documented pinned-memory path on compatible WSL2 kernels; the V2 runner requires UVA. FlashInfer JIT uses the existing WSL CUDA 13.1 toolkit at `/usr/local/cuda` and the lockfile-pinned Ninja binary; Torch's runtime remains CUDA 13.0. Do not install a Linux display driver inside WSL. Stop with Ctrl+C and rerun the same command to verify a clean restart.
+
+In another terminal, run explicit local smokes with the WSL venv Python:
+
+```bash
+wsl.exe -d Ubuntu-24.04 -- storage/parse-service/venv/bin/python apps/parse_service/smoke_gpu.py tensor
+wsl.exe -d Ubuntu-24.04 -- storage/parse-service/venv/bin/python apps/parse_service/smoke_gpu.py model-load
+wsl.exe -d Ubuntu-24.04 -- storage/parse-service/venv/bin/python apps/parse_service/smoke_gpu.py request storage/models/Nemotron-3.5-Parse/assets/parse-demo.png
+```
+
+These are separately authorized local model procedures, not routine pytest tests. The request uses NVIDIA's public synthetic model-card image; confidential documents and P0-T03 evaluation samples are not used here.
+
 ## Configuration and hosted calls
 
 `config/settings.yaml` contains non-secret defaults. Provider credentials belong only in environment variables, never in YAML, committed fixtures, logs, or browser code. `.env.example` documents the variable names; it is a template, not an auto-loaded file.

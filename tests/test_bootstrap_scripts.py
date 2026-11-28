@@ -1,9 +1,11 @@
 import subprocess
 import sys
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
+import scripts.check as check_module
 from scripts.check import CheckError, offline_environment, scan_for_secrets, scan_for_whitespace
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +85,17 @@ def test_whitespace_scan_checks_untracked_source_without_leaking_content(tmp_pat
         (source, 2, "trailing whitespace")
     ]
     assert "invalid line" not in str(findings[0])
+
+
+def test_source_scan_excludes_storage_before_stat(monkeypatch, tmp_path):
+    inaccessible = Mock(spec=Path)
+    inaccessible.is_file.side_effect = OSError("inaccessible WSL symlink")
+    inaccessible.relative_to.return_value = Path("storage/parse-service/venv/lib64")
+    monkeypatch.setattr(check_module, "ROOT", tmp_path)
+    monkeypatch.setattr(Path, "rglob", lambda self, pattern: iter([inaccessible]))
+
+    assert check_module._source_files() == []
+    inaccessible.is_file.assert_not_called()
 
 
 def test_check_rejects_live_nim_opt_in(monkeypatch):
