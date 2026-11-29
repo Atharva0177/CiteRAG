@@ -38,7 +38,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t02"></a>
 ### P0-T02 — Validate RTX 5070, CUDA, PyTorch, and vLLM
 
-- **Status:** `in_review` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §6, §12 Platform, §14 P0, §16 risk 1, §17 | **Depends:** P0-T01
 - **Decisions:** [D-F01](DECISION.md#d-f01), [D-F03](DECISION.md#d-f03), [D-P0-01](DECISION.md#d-p0-01)
 - **Files:** `apps/parse_service/start.sh`, `apps/parse_service/requirements*.txt`, `apps/parse_service/smoke_gpu.py`
@@ -49,7 +49,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
   - [x] Exercise vLLM inference and a clean restart; if blocked, test Docling and check hosted parse availability without claiming either works.
 - **Verify:** record exact setup/smoke commands, console results, and `nvidia-smi` output; restart reproduces a successful inference or documented fallback.
 - **Acceptance:** supported Linux/WSL2 path and compatible versions are evidenced; VRAM is recorded; D-P0-01 has sufficient evidence for resolution.
-- **Proof:** [`proof/P0/gpu_stack.md`](proof/P0/gpu_stack.md), [`proof/P0/gpu_smoke.log`](proof/P0/gpu_smoke.log), [`proof/P0/gpu_verification_2026-11-27/README.md`](proof/P0/gpu_verification_2026-11-27/README.md). Replacement inventory and two isolated inference/restart cycles passed; `in_review` pending committed proof. D-P0-01 remains open.
+- **Proof:** [`proof/P0/gpu_stack.md`](proof/P0/gpu_stack.md), [`proof/P0/gpu_smoke.log`](proof/P0/gpu_smoke.log), [`proof/P0/gpu_verification_2026-11-27/README.md`](proof/P0/gpu_verification_2026-11-27/README.md). Replacement inventory and two isolated inference/restart cycles passed; proof committed in `3923c0f`. D-P0-01 remains open.
 
 <a id="p0-t03"></a>
 ### P0-T03 — Run local parser on three representative pages
