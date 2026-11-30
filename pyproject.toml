@@ -7,7 +7,7 @@ name = "citerag"
 version = "0.1.0"
 description = "Verifiable document question answering"
 requires-python = "==3.12.15"
-dependencies = ["PyYAML==6.0.3"]
+dependencies = ["PyMuPDF==2.1", "Pillow==13.0.0", "PyYAML==6.0.3"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.1.1", "ruff==0.17.1"]

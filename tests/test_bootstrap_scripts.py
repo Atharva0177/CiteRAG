@@ -33,6 +33,13 @@ def test_lockfile_pins_all_python_dependencies():
     assert pins
     assert all("==" in line for line in pins)
     assert "pytest==9.1.1" in pins
+    assert "PyMuPDF==2.1" in pins
+    assert "Pillow==13.0.0" in pins
+    assert "networkx==3.6.1" in pins
+    assert "numpy==2.5.2" in pins
+    assert "onnxruntime==1.31.1" in pins
+    assert "pymupdf-layout==2.1" in pins
+    assert "pymupdf4llm==2.1" in pins
     assert "PyYAML==6.0.3" in pins
     assert "ruff==0.17.1" in pins
 

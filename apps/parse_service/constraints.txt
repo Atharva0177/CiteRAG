@@ -43,6 +43,7 @@ fastapi==0.136.3
 fastar==0.12.0
 fastsafetensors==0.4.0
 filelock==4.0.12
+flatbuffers==25.12.19
 flashinfer-python==0.6.14
 frozenlist==1.8.0
 fsspec==2026.9.0
@@ -114,6 +115,7 @@ nvidia-nvshmem-cu13==3.4.5
 nvidia-nvtx==13.0.85
 nvidia-nvvm==13.4.92
 nvtx==0.2.15
+onnxruntime==1.32.0
 openai-harmony==0.0.8
 openai==2.30.0
 opencv-python-headless==5.0.0.93
@@ -149,6 +151,9 @@ pydantic_core==2.46.5
 pyelftools==0.33
 Pygments==2.21.0
 PyJWT==2.15.1
+PyMuPDF==2.1
+pymupdf-layout==2.1
+pymupdf4llm==2.1
 pynvvideocodec==2.0.4
 python-dotenv==1.2.4
 python-json-logger==4.2.0

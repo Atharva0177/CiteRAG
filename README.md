@@ -47,6 +47,8 @@ wsl.exe -d Ubuntu-24.04 -- storage/parse-service/venv/bin/python apps/parse_serv
 
 These are separately authorized local model procedures, not routine pytest tests. The request uses NVIDIA's public synthetic model-card image; confidential documents and P0-T03 evaluation samples are not used here.
 
+The P0-T03 digital/scanned-like/table sample procedure, exact live command, and proof contract are documented in [`apps/parse_service/README.md`](apps/parse_service/README.md). Its fixtures and reproducibility rules are in [`tests/fixtures/parse/README.md`](tests/fixtures/parse/README.md).
+
 ## Configuration and hosted calls
 
 `config/settings.yaml` contains non-secret defaults. Provider credentials belong only in environment variables, never in YAML, committed fixtures, logs, or browser code. `.env.example` documents the variable names; it is a template, not an auto-loaded file.

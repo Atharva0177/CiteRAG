@@ -52,13 +52,13 @@ def test_start_script_reproduces_pinned_model_and_binds_loopback_only():
     assert 'VLLM_WSL2_ENABLE_PIN_MEMORY:-1' in script
     assert 'PIP_TIMEOUT:-120' in script
     assert 'PIP_RETRIES:-10' in script
-    assert "--max-num-seqs 4" in script
     assert 'GPU_MEMORY_UTILIZATION:-0.85' in script
-    assert '--gpu-memory-utilization "$GPU_MEMORY_UTILIZATION"' in script
     assert 'CUDA_HOME:-/usr/local/cuda' in script
     assert 'export PATH="$PARSE_VENV/bin:$CUDA_HOME/bin:$PATH"' in script
-    assert "--dtype bfloat16" in script
-    assert "--trust-remote-code" in script
+    assert 'exec "$PARSE_VENV/bin/python" "$SERVICE_DIR/server.py"' in script
+    assert '--vllm "$PARSE_VENV/bin/vllm"' in script
+    assert '--model-repo "$MODEL_REPO"' in script
+    assert '--gpu-memory-utilization "$GPU_MEMORY_UTILIZATION"' in script
     assert 'export HF_HUB_OFFLINE=1' in script
     assert 'export TRANSFORMERS_OFFLINE=1' in script
     assert "NVIDIA_API_KEY" not in script

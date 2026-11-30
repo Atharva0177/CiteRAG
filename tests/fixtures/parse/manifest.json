@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "generator": "tests/fixtures/parse/generate.py",
+  "provenance": "Deterministic synthetic non-confidential documents; no external source material.",
+  "limitations": "The scanned sample is rasterized synthetic content, not real-scanner diversity evidence.",
+  "samples": [
+    {
+      "id": "digital",
+      "kind": "digital",
+      "file": "digital.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Digital Fixture",
+      "paragraphs": [
+        "CiteRAG local parsing uses synthetic documents only.",
+        "This digital page has an extractable born-digital text layer.",
+        "Rendering targets RGB at 150 dpi with preserved page coordinates.",
+        "No confidential text or hosted model calls are used."
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false
+      },
+      "source_regions": [
+        {
+          "kind": "heading",
+          "bbox_pdf": [
+            72,
+            54,
+            540,
+            96
+          ]
+        },
+        {
+          "kind": "body",
+          "bbox_pdf": [
+            72,
+            120,
+            540,
+            330
+          ]
+        }
+      ],
+      "expected_text": [
+        "CiteRAG Parser Digital Fixture",
+        "CiteRAG local parsing uses synthetic documents only.",
+        "This digital page has an extractable born-digital text layer.",
+        "Rendering targets RGB at 150 dpi with preserved page coordinates.",
+        "No confidential text or hosted model calls are used."
+      ],
+      "sha256": "3249643918a08644ac6f0e4c94f892de31b1b79212cd9adf531de993fc035162"
+    },
+    {
+      "id": "scanned",
+      "kind": "scanned-like",
+      "file": "scanned.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Scanned Fixture",
+      "paragraphs": [
+        "Scanned-like page: raster image only, with no text layer.",
+        "Local parser must recover this heading and body text from pixels.",
+        "Synthetic evidence only; real scanner diversity is not measured."
+      ],
+      "source_facts": {
+        "text_layer": false,
+        "image_only": true,
+        "raster_dpi": 150
+      },
+      "source_regions": [
+        {
+          "kind": "heading",
+          "bbox_pdf": [
+            72,
+            54,
+            540,
+            96
+          ]
+        },
+        {
+          "kind": "body",
+          "bbox_pdf": [
+            72,
+            120,
+            540,
+            330
+          ]
+        }
+      ],
+      "expected_text": [
+        "CiteRAG Parser Scanned Fixture",
+        "Scanned-like page: raster image only, with no text layer.",
+        "Local parser must recover this heading and body text from pixels.",
+        "Synthetic evidence only; real scanner diversity is not measured."
+      ],
+      "sha256": "b3b096e3c30e8fb29387f5a9602b002cb2e9ee31678b153af6374ca8825f30e3"
+    },
+    {
+      "id": "table",
+      "kind": "table-heavy",
+      "file": "table.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Table Fixture",
+      "paragraphs": [],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "table_rows": [
+          [
+            "Sample",
+            "Modality",
+            "Pages",
+            "Status"
+          ],
+          [
+            "alpha",
+            "digital",
+            "12",
+            "parsed"
+          ],
+          [
+            "beta",
+            "scanned",
+            "8",
+            "parsed"
+          ],
+          [
+            "gamma",
+            "table",
+            "5",
+            "reviewed"
+          ],
+          [
+            "delta",
+            "mixed",
+            "17",
+            "queued"
+          ]
+        ]
+      },
+      "source_regions": [
+        {
+          "kind": "heading",
+          "bbox_pdf": [
+            72,
+            54,
+            540,
+            96
+          ]
+        },
+        {
+          "kind": "table",
+          "bbox_pdf": [
+            72,
+            150,
+            540,
+            390
+          ]
+        }
+      ],
+      "expected_text": [
+        "CiteRAG Parser Table Fixture",
+        "Sample",
+        "Modality",
+        "Pages",
+        "Status",
+        "alpha",
+        "digital",
+        "12",
+        "parsed",
+        "beta",
+        "scanned",
+        "8",
+        "parsed",
+        "gamma",
+        "table",
+        "5",
+        "reviewed",
+        "delta",
+        "mixed",
+        "17",
+        "queued"
+      ],
+      "sha256": "23bf45dc1e751dea087591922f65a7df5047f3d6e0fb55d276de35a5a3c2b639"
+    }
+  ]
+}

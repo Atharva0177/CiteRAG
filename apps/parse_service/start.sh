@@ -61,23 +61,12 @@ serve() {
     export CUDA_HOME
     export PATH="$PARSE_VENV/bin:$CUDA_HOME/bin:$PATH"
 
-    exec "$PARSE_VENV/bin/vllm" serve "$MODEL_REPO" \
-        --served-model-name nemotron-parse \
-        --trust-remote-code \
-        --dtype bfloat16 \
-        --distributed-executor-backend uni \
-        --tensor-parallel-size 1 \
-        --data-parallel-size 1 \
-        --max-model-len 16384 \
-        --max-num-seqs 4 \
-        --max-num-batched-tokens 16384 \
-        --gpu-memory-utilization "$GPU_MEMORY_UTILIZATION" \
-        --no-enable-prefix-caching \
-        --limit-mm-per-prompt '{"image":1}' \
-        --attention-config '{"flash_attn_version":3}' \
-        --chat-template "$MODEL_REPO/chat_template.jinja" \
+    exec "$PARSE_VENV/bin/python" "$SERVICE_DIR/server.py" \
+        --vllm "$PARSE_VENV/bin/vllm" \
+        --model-repo "$MODEL_REPO" \
         --host "$PARSE_HOST" \
-        --port "$PARSE_PORT"
+        --port "$PARSE_PORT" \
+        --gpu-memory-utilization "$GPU_MEMORY_UTILIZATION"
 }
 
 case ${1:-serve} in

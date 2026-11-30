@@ -54,18 +54,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t03"></a>
 ### P0-T03 — Run local parser on three representative pages
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_review` | **Owner:** Atharva
 - **PRD:** §6, §7.1 FR-ING-2–4, §14 P0, §16 risks 1/4 | **Depends:** P0-T02
 - **Decisions:** [D-F01](DECISION.md#d-f01), [D-F04](DECISION.md#d-f04), [D-P0-01](DECISION.md#d-p0-01)
 - **Files:** `apps/parse_service/server.py`, `apps/parse_service/client.py`, `apps/parse_service/render.py`, `apps/parse_service/README.md`, `tests/fixtures/parse/`
 - **Steps:**
-  - [ ] Serve the parser locally and render digital, scanned, and table-heavy sample pages to RGB at 150 dpi; downscale proportionally to fit 1664 × 2048 when needed.
-  - [ ] Use exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>`, `max_new_tokens=8744`, temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`.
-  - [ ] Preserve raw control tokens; run `postprocess_document` with actual render dimensions and retain markdown, class, normalized bbox, pixel bbox, and text.
-  - [ ] Produce one overlay PNG per sample, inspect text/regions, and record double-pass behavior and any Docling fallback result.
+  - [x] Serve the parser locally and render digital, scanned, and table-heavy sample pages to RGB at 150 dpi; downscale proportionally to fit 1664 × 2048 when needed.
+  - [x] Use exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>`, `max_new_tokens=8744`, temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`.
+  - [x] Preserve raw control tokens; run `postprocess_document` with actual render dimensions and retain markdown, class, normalized bbox, pixel bbox, and text.
+  - [x] Produce one overlay PNG per sample, inspect text/regions, and record double-pass behavior and any Docling fallback result.
 - **Verify:** run the documented parse smoke command; compare all three raw outputs and overlays against source pages.
 - **Acceptance:** three end-to-end samples have raw output, postprocessed JSON, actual dimensions, and overlays; failures/fallbacks are explicit.
-- **Proof (planned):** [`proof/P0/parse_digital.json`](proof/P0/parse_digital.json), [`proof/P0/parse_scanned.json`](proof/P0/parse_scanned.json), [`proof/P0/parse_table.json`](proof/P0/parse_table.json), [`proof/P0/overlay_digital.png`](proof/P0/overlay_digital.png), [`proof/P0/overlay_scanned.png`](proof/P0/overlay_scanned.png), [`proof/P0/overlay_table.png`](proof/P0/overlay_table.png)
+- **Proof (planned):** [`proof/P0/parse_digital.json`](proof/P0/parse_digital.json), [`proof/P0/parse_scanned.json`](proof/P0/parse_scanned.json), [`proof/P0/parse_table.json`](proof/P0/parse_table.json), [`proof/P0/overlay_digital.png`](proof/P0/overlay_digital.png), [`proof/P0/overlay_scanned.png`](proof/P0/overlay_scanned.png), [`proof/P0/overlay_table.png`](proof/P0/overlay_table.png). All samples and artifact/manual reviews passed; evidence and observations are recorded in [`proof/P0/parse_review.md`](proof/P0/parse_review.md). Status remains `in_review` until proof is committed.
 
 <a id="p0-t04"></a>
 ### P0-T04 — Smoke five hosted model roles through one gateway
