@@ -1,0 +1,93 @@
+{
+  "documented_version": "NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "error": {
+    "kind": "schema_mismatch",
+    "message": "verifier root must be an object"
+  },
+  "fallback": {
+    "executed": false,
+    "fallback_model": null,
+    "reason": null,
+    "triggered": false
+  },
+  "finish_reason": null,
+  "latency_ms": 3901.868,
+  "observed_model": null,
+  "outcome": "failed",
+  "reason": "P0-T04 provider availability and contract validation",
+  "reasoning": {},
+  "request": {
+    "body": {
+      "max_tokens": 2048,
+      "messages": [
+        {
+          "content": "Evaluate the two claims against the supplied context. Return raw JSON only with root results. Each result requires claim_index, verdict (supported, partial, unsupported), and a one-line reason.",
+          "role": "system"
+        },
+        {
+          "content": "Context: A GPU accelerates parallel math. The context says nothing about document storage.\nClaims:\n0. A GPU accelerates parallel math.\n1. A GPU stores every document.",
+          "role": "user"
+        }
+      ],
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "reasoning_effort": "high",
+      "stream": false
+    },
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions"
+  },
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "response_body": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "[\n  {\n    \"claim_index\": 0,\n    \"verdict\": \"supported\",\n    \"reason\": \"Context explicitly states GPUs accelerate parallel math.\"\n  },\n  {\n    \"claim_index\": 1,\n    \"verdict\": \"unsupported\",\n    \"reason\": \"Context explicitly states it says nothing about document storage.\"\n  }\n]",
+          "reasoning_content": "The user wants me to evaluate two claims against the provided context and return raw JSON only with specific structure.\n\nContext: \"A GPU accelerates parallel math. The context says nothing about document storage.\"\n\nClaims:\n0. \"A GPU accelerates parallel math.\"\n1. \"A GPU stores every document.\"\n\nFor claim 0: The context explicitly states \"A GPU accelerates parallel math.\" This is directly supported.\n\nFor claim 1: The context explicitly states \"The context says nothing about document storage.\" So the claim that a GPU stores every document is unsupported by the context.\n\nI need to return raw JSON with root results array, each having claim_index, verdict (supported, partial, unsupported), and a one-line reason.\n\nLet me structure this:\n\n[\n  {\n    \"claim_index\": 0,\n    \"verdict\": \"supported\",\n    \"reason\": \"Context explicitly states GPUs accelerate parallel math.\"\n  },\n  {\n    \"claim_index\": 1,\n    \"verdict\": \"unsupported\",\n    \"reason\": \"Context explicitly states it says nothing about document storage.\"\n  }\n]\n\nI must return only raw JSON, no extra text.",
+          "refusal": null,
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796274255,
+    "id": "chatcmpl-728e3202-6abd-4838-82e9-76395f913b8f",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 309,
+      "completion_tokens_details": {
+        "reasoning_tokens": 235
+      },
+      "prompt_tokens": 91,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 400
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-request-id": "a5986a49-03bd-464b-9b31-31c490df2512"
+  },
+  "role": "verify",
+  "schema_version": 1,
+  "sources": {
+    "accessed_on": "2026-12-01",
+    "api_reference_updated_at": "2026-11-24T11:13:40.560Z",
+    "api_reference_url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/apireference",
+    "overview_updated_at": "2026-06-04T11:22:41.002Z",
+    "overview_url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "started_at": "2026-12-03T05:04:15.961Z",
+  "status_code": 200,
+  "task": "P0-T04",
+  "usage": null,
+  "validation": {
+    "model_match": null,
+    "observed_model": null,
+    "status": "failed",
+    "warnings": []
+  }
+}

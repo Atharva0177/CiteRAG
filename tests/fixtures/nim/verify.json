@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "verify",
+  "request": {
+    "model": "mistralai/mistral-large-4-1t-a52b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "body": {
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Evaluate the two claims against the supplied context. Return raw JSON only as one object with exactly this structure: {\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"one-line reason\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"one-line reason\"}]}. Do not return a top-level array. Each result requires claim_index, verdict (supported, partial, unsupported), and a one-line reason."
+        },
+        {
+          "role": "user",
+          "content": "Context: A GPU accelerates parallel math. The context says nothing about document storage.\nClaims:\n0. A GPU accelerates parallel math.\n1. A GPU stores every document."
+        }
+      ],
+      "max_tokens": 2048,
+      "reasoning_effort": "high",
+      "stream": false
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-verify"
+    },
+    "body": {
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"The context states this directly.\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"The context makes no storage claim.\"}]}",
+            "reasoning_content": "Synthetic verifier reasoning; not an instruction."
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 20,
+        "completion_tokens": 8,
+        "total_tokens": 28,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4
+        }
+      }
+    }
+  }
+}

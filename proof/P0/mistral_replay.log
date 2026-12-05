@@ -1,0 +1,7 @@
+embed: passed
+rerank: passed
+rewrite: passed
+answer: passed
+verify: passed
+Offline replay passed; five roles; zero hosted calls.
+

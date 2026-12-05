@@ -76,7 +76,7 @@ Qdrant is chosen over pgvector because the embed-8B output dimension is unknown 
 | Rerank | nemotron-3.5-rerank-8b | NIM hosted |
 | Query rewrite | nemotron-3.5-lightning-30b-a3b | NIM hosted |
 | Answer | nemotron-3.5-super-vl-120b-a12b | NIM hosted |
-| Verify | nemotron-3-ultra-550b-a55b | NIM hosted |
+| Verify | mistralai/mistral-large-4-1t-a52b | NIM hosted |
 
 **Settings**
 
@@ -145,7 +145,7 @@ Exact model ID strings, request parameters (for example any input type flag on e
 
 - FR-VER-1. Structural check: JSON valid, every cited chunk ID was in the provided context.
 - FR-VER-2. Quote check: normalize both sides (Unicode NFKC, whitespace, case) and require a fuzzy match at or above a configured threshold (default 92 partial ratio) against the cited chunk text. Failing quotes mark the claim unsupported.
-- FR-VER-3. Entailment check: one batched Ultra call returns `supported`, `partial`, or `unsupported` per claim with a one-line reason.
+- FR-VER-3. Entailment check: one batched Mistral Large 4 call returns `supported`, `partial`, or `unsupported` per claim with a one-line reason.
 - FR-VER-4. Policy: unsupported claims are removed from the displayed answer. Partial claims stay with a visible badge. If every factual claim is removed, return a refusal. If more than 30% were removed, regenerate once with a stricter prompt, then apply the same checks.
 - FR-VER-5. Citation resolution: for each surviving claim, find the block inside the cited chunk that best matches the quote and return its page and bbox. If no single block matches, return all blocks of the chunk.
 - FR-VER-6. Persist the verifier output with the answer for audit and evaluation.
@@ -352,7 +352,7 @@ Proof: clean-machine setup log, load test at 8 questions per minute, final eval 
 - Free endpoints for all five hosted models remain available and not gated behind credits that run out.
 - Embedding dimension, maximum input tokens, and any query versus passage input flag.
 - Rerank request route, candidate limit, and score scale.
-- Whether reasoning can be disabled or budgeted per request on Super VL and Ultra.
+- Whether reasoning can be disabled or budgeted per request on Super VL and Mistral Large 4.
 - Embed and rerank multilingual quality on Hindi and Marathi.
 - Blackwell compatibility of the vLLM and CUDA stack under WSL2.
 

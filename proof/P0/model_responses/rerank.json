@@ -1,0 +1,97 @@
+{
+  "documented_version": "Nemotron-3.5-Rerank-8B-BF16",
+  "error": null,
+  "fallback": {
+    "executed": false,
+    "fallback_model": null,
+    "reason": null,
+    "triggered": false
+  },
+  "finish_reason": null,
+  "latency_ms": 866.612,
+  "observed_model": null,
+  "outcome": "passed",
+  "reason": "P0-T04 provider availability and contract validation",
+  "reasoning": {},
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "A GPU accelerates parallel math."
+        },
+        {
+          "text": "Rerankers score query-passage pairs."
+        }
+      ],
+      "query": {
+        "text": "What does a GPU accelerate?"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "requested_model": "nvidia/nemotron-3.5-rerank-8b",
+  "response_body": {
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -1.5807113647460938
+      },
+      {
+        "index": 1,
+        "logit": -3.43809175491333
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 39,
+      "total_tokens": 39
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "role": "rerank",
+  "schema_version": 1,
+  "sources": {
+    "accessed_on": "2026-12-01",
+    "api_reference_updated_at": "2026-11-18T15:18:52.303Z",
+    "api_reference_url": "https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b/apireference",
+    "overview_updated_at": "2026-10-20T23:06:40.172Z",
+    "overview_url": "https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b"
+  },
+  "started_at": "2026-12-03T05:04:13.166Z",
+  "status_code": 200,
+  "task": "P0-T04",
+  "usage": {
+    "prompt_tokens": 39,
+    "total_tokens": 39
+  },
+  "validation": {
+    "data": {
+      "rankings": [
+        {
+          "index": 0,
+          "logit": -1.5807113647460938
+        },
+        {
+          "index": 1,
+          "logit": -3.43809175491333
+        }
+      ]
+    },
+    "finish_reason": null,
+    "model_match": null,
+    "observed_model": null,
+    "reasoning": {},
+    "status": "passed",
+    "usage": {
+      "prompt_tokens": 39,
+      "total_tokens": 39
+    },
+    "warnings": [
+      "response model not supplied"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "role": "answer",
+  "request": {
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "body": {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one answer JSON object using only the supplied context. Follow response_format. Do not add Markdown."
+        },
+        {
+          "role": "user",
+          "content": "Question: What does a GPU accelerate?\nContext C1: A GPU accelerates parallel math."
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 512,
+      "reasoning_effort": "none",
+      "stream": false,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "p0_t04_answer",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "abstain",
+              "abstain_reason",
+              "summary",
+              "paragraphs"
+            ],
+            "properties": {
+              "abstain": {
+                "type": "boolean"
+              },
+              "abstain_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "type",
+                      "chunk_ids",
+                      "quote"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "claim",
+                          "connective"
+                        ]
+                      },
+                      "chunk_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "quote": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-answer"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"abstain\":false,\"abstain_reason\":null,\"summary\":\"A GPU accelerates parallel math.\",\"paragraphs\":[[{\"text\":\"A GPU accelerates parallel math.\",\"type\":\"claim\",\"chunk_ids\":[\"C1\"],\"quote\":\"A GPU accelerates parallel math.\"}]]}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 20,
+        "completion_tokens": 8,
+        "total_tokens": 28
+      }
+    }
+  }
+}

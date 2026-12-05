@@ -1,0 +1,21 @@
+warning: in the working copy of 'TASKS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'requirements-dev.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_bootstrap_scripts.py', LF will be replaced by CRLF the next time Git touches it
+
++ 'C:\Users\manda\miniconda3\envs\cv\python.exe' -m ruff check .
+All checks passed!
++ 'C:\Users\manda\miniconda3\envs\cv\python.exe' -m pytest -q
+........................................................................ [ 72%]
+...........................                                              [100%]
+99 passed in 3.05s
++ git diff --check
+Offline checks passed; no hosted model procedure was invoked.
+
+
+Supplemental Conda pip check; known unrelated framequery-api conflicts preserved:
+ERROR conda.cli.main_run:execute(127): `conda run python -m pip check` failed. (See above for error)
+framequery-api 0.1.0 has requirement fastapi==0.143.5, but you have fastapi 0.115.14.
+framequery-api 0.1.0 has requirement uvicorn[standard]==0.54.0, but you have uvicorn 0.27.1.
+
+Supplemental pip check exit code: 1; no HTTPX/AnyIO conflict reported.

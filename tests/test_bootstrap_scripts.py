@@ -42,6 +42,16 @@ def test_lockfile_pins_all_python_dependencies():
     assert "pymupdf4llm==2.1" in pins
     assert "PyYAML==6.0.3" in pins
     assert "ruff==0.17.1" in pins
+    for pin in [
+        "anyio==4.15.1",
+        "certifi==2026.10.23",
+        "h11==0.16.0",
+        "httpcore==1.0.9",
+        "httpx==0.28.1",
+        "idna==3.20",
+        "typing_extensions==4.16.0",
+    ]:
+        assert pin in pins
 
 
 def test_check_environment_removes_credentials_and_disables_network_installs():

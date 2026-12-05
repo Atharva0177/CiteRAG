@@ -1,0 +1,77 @@
+schema_version: 1
+roles:
+  embed:
+    model: nvidia/nemotron-3.5-embed-8b
+    method: POST
+    url: https://integrate.api.nvidia.com/v1/embeddings
+    documented_version: Nemotron-3.5-Embed-8B-BF16
+    sources:
+      overview_url: https://build.nvidia.com/nvidia/nemotron-3_5-embed-8b
+      api_reference_url: https://build.nvidia.com/nvidia/nemotron-3_5-embed-8b/apireference
+      accessed_on: "2026-12-01"
+      overview_updated_at: null
+      api_reference_updated_at: "2026-11-24T21:49:39.466Z"
+    request: {input_type: query, modality: text, encoding_format: float, truncate: NONE}
+    controls: {}
+  rerank:
+    model: nvidia/nemotron-3.5-rerank-8b
+    method: POST
+    url: https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking
+    documented_version: Nemotron-3.5-Rerank-8B-BF16
+    sources:
+      overview_url: https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b
+      api_reference_url: https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b/apireference
+      accessed_on: "2026-12-01"
+      overview_updated_at: "2026-10-20T23:06:40.172Z"
+      api_reference_updated_at: "2026-11-18T15:18:52.303Z"
+    request: {truncate: NONE}
+    controls: {}
+  rewrite:
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
+    method: POST
+    url: https://integrate.api.nvidia.com/v1/chat/completions
+    documented_version: NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
+    sources:
+      overview_url: https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b
+      api_reference_url: https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/apireference
+      accessed_on: "2026-12-01"
+      overview_updated_at: null
+      api_reference_updated_at: "2026-11-19T19:39:24.245Z"
+    request: {temperature: 0.1, max_tokens: 128, enable_thinking: false}
+    controls:
+      reasoning_field: chat_template_kwargs.enable_thinking
+      reasoning_values: [false, true]
+      reasoning_budget: {default: 16384, min: -1, max: 32768}
+      structured_output: overview_only_no_api_reference_field
+  answer:
+    model: nvidia/nemotron-3.5-super-vl-120b-a12b
+    method: POST
+    url: https://integrate.api.nvidia.com/v1/chat/completions
+    documented_version: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 (GA)
+    sources:
+      overview_url: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b
+      api_reference_url: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/apireference
+      accessed_on: "2026-12-01"
+      overview_updated_at: "2026-10-15T14:13:52.977Z"
+      api_reference_updated_at: "2026-11-30T17:44:12.401Z"
+    request: {temperature: 0, max_tokens: 512, reasoning_effort: none}
+    controls:
+      reasoning_field: reasoning_effort
+      reasoning_values: [none, low, high]
+      structured_output: json_schema
+  verify:
+    model: mistralai/mistral-large-4-1t-a52b
+    method: POST
+    url: https://integrate.api.nvidia.com/v1/chat/completions
+    documented_version: Mistral Large 4 (NVFP4)
+    sources:
+      overview_url: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b
+      api_reference_url: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/apireference
+      accessed_on: "2026-12-03"
+      overview_updated_at: null
+      api_reference_updated_at: "2026-11-30T17:44:10.879Z"
+    request: {max_tokens: 2048, reasoning_effort: high}
+    controls:
+      reasoning_field: reasoning_effort
+      reasoning_values: [none, high]
+      structured_output: overview_only_no_api_reference_field

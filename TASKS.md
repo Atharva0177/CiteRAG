@@ -70,18 +70,20 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t04"></a>
 ### P0-T04 — Smoke five hosted model roles through one gateway
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_review` | **Owner:** Atharva
 - **PRD:** §5, §6, §17 | **Depends:** P0-T01
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-P0-02](DECISION.md#d-p0-02)
 - **Files:** `apps/api/nim_gateway/`, `apps/api/smoke_models.py`, `tests/fixtures/nim/`, `tests/test_nim_gateway.py`
 - **Steps:**
-  - [ ] Read current build.nvidia.com model pages; configure exact IDs and request shapes for embed, rerank, rewrite, answer, and verify without hardcoding remembered values.
-  - [ ] Route every hosted request through a Python gateway using environment credentials, safe serialization, timeouts, redaction, and response metadata capture.
-  - [ ] After explicit authorization, make one minimal live request per role; record status, request/response shape, latency, model/version, and reasoning controls.
-  - [ ] Test Super VL answer and Ultra verify roles; activate `llama-3.3-nemotron-super-49b-v1.5` only if Super VL changes/is withdrawn, and Lightning with lower claim batch size only if verify is too slow/rate limited.
-- **Verify:** offline replay passes without NIM; separate live smoke report contains five role outcomes and zero exposed secrets.
-- **Acceptance:** each hosted role responds or has an evidenced fallback; request shapes, answer JSON support, and available reasoning controls are documented.
-- **Proof (planned):** [`proof/P0/hosted_smoke.md`](proof/P0/hosted_smoke.md), [`proof/P0/model_responses/`](proof/P0/model_responses/)
+  - [x] Read current build.nvidia.com model pages; configure exact IDs and request shapes for embed, rerank, rewrite, answer, and verify without hardcoding remembered values.
+  - [x] Route every hosted request through a Python gateway using environment credentials, safe serialization, timeouts, redaction, and response metadata capture.
+  - [x] After explicit authorization, make one minimal live request per role; record status, request/response shape, latency, model/version, and reasoning controls.
+  - [x] Test Super VL answer and Mistral Large 4 verify roles; activate `llama-3.3-nemotron-super-49b-v1.5` only if Super VL changes/is withdrawn, and Lightning with lower claim batch size only if verify is too slow/rate limited.
+- **Verify:** fresh offline gate passed 108 tests plus Ruff/diff/secret checks; fixture replay passed all five roles without NIM. The separately authorized 2026-12-05 live procedure attempted five serial primaries with zero retries/fallbacks; all returned HTTP 200 and passed strict validation. Independent verification passed for current and original evidence, including hashes, links, headers, and secret scans.
+- **Acceptance:** all five current hosted roles responded without fallback; request shapes, answer JSON support, and available reasoning controls are documented. Rewrite reached its smoke-only 128-token cap (`finish_reason=length`); answer returned valid strict JSON with an observed private model alias; Mistral verify returned the required object root, two verdicts, `finish_reason=stop`, and 942 reasoning tokens. These single samples do not establish production quality, quota, terms, capacity, or D-P0-02 resolution.
+- **Proof (current Mistral):** [`proof/P0/mistral_hosted_smoke.md`](proof/P0/mistral_hosted_smoke.md), [`proof/P0/mistral_model_responses/`](proof/P0/mistral_model_responses/), [`proof/P0/mistral_live_verification.log`](proof/P0/mistral_live_verification.log), [`proof/P0/mistral_offline_check.log`](proof/P0/mistral_offline_check.log), [`proof/P0/mistral_replay.log`](proof/P0/mistral_replay.log).
+- **Proof (original Ultra, immutable):** [`proof/P0/hosted_smoke.md`](proof/P0/hosted_smoke.md), [`proof/P0/model_responses/`](proof/P0/model_responses/), [`proof/P0/t04_live_verification.log`](proof/P0/t04_live_verification.log). Original embed/rerank/rewrite/answer passed; Ultra verify returned HTTP 200 but failed strict validation because its root was an array. Original hashes remained unchanged.
+- **Review boundary:** proof is not yet committed, so status is `in_review`, not `done`. D-P0-02 remains open pending P0-T07 terms/status verification and P0-T08 final configuration choices.
 
 <a id="p0-t05"></a>
 ### P0-T05 — Measure embedding/rerank contracts and multilingual quality
@@ -641,14 +643,14 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - **Proof (planned):** [`proof/P4/quote_matcher_tests.md`](proof/P4/quote_matcher_tests.md), [`proof/P4/quote_failures.jsonl`](proof/P4/quote_failures.jsonl)
 
 <a id="p4-t04"></a>
-### P4-T04 — Add batched Ultra entailment verification and audit output
+### P4-T04 — Add batched Mistral Large 4 entailment verification and audit output
 
 - **Status:** `not_started` | **Owner:** Atharva
 - **PRD:** §6 Verify settings/fallbacks, §7.6 FR-VER-3/6, §10 | **Depends:** P4-T03, P0-T08
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F08](DECISION.md#d-f08)
 - **Files:** `apps/api/verifier/entailment.py`, `apps/api/verifier/schemas.py`, `config/prompts/verify.txt`, `tests/test_entailment.py`
 - **Steps:**
-  - [ ] Send **all claims together in one batched Ultra call per answer**, with reasoning on and token budget only if endpoint supports it; quote-stage failures remain independently marked unsupported.
+  - [ ] Send **all claims together in one batched Mistral Large 4 call per answer**, with reasoning on and token budget only if endpoint supports it; quote-stage failures remain independently marked unsupported.
   - [ ] Require exact verifier JSON `results` array; each entry has `claim_index`, verdict `supported`, `partial`, or `unsupported`, and a one-line `reason`.
   - [ ] Validate complete one-to-one claim coverage and reject duplicate/out-of-range indices, missing reasons, unsupported verdicts, or mismatched answer context.
   - [ ] On verify slowness/rate limiting, use Lightning fallback with lower claim batch size as configured; persist raw/parsed verifier output, model, fallback, reasons, and latency.
@@ -1156,7 +1158,7 @@ Every requirement below has an owning implementation task and proof route. Multi
 | FR-GEN-3 verbatim quotes ≤25 words | [P4-T01](#p4-t01), [P4-T03](#p4-t03) | Schema and quote tests |
 | FR-VER-1 valid JSON and provided-context chunk IDs | [P4-T03](#p4-t03) | Structural verifier tests |
 | FR-VER-2 NFKC/whitespace/case fuzzy quote, initial 92 | [P4-T03](#p4-t03), [P5-T04](#p5-t04) | Boundary tests/calibration |
-| FR-VER-3 one batched Ultra entailment call, three verdicts/reasons | [P4-T04](#p4-t04) | Verifier schema/call fixtures |
+| FR-VER-3 one batched Mistral Large 4 entailment call, three verdicts/reasons | [P4-T04](#p4-t04) | Verifier schema/call fixtures |
 | FR-VER-4 removal/partial/refusal/>30% one regeneration | [P4-T05](#p4-t05) | Policy table and regeneration audit |
 | FR-VER-5 best block or all-chunk-blocks citation fallback | [P4-T06](#p4-t06), [P6-T05](#p6-t05) | Citation resolution/highlight tests |
 | FR-VER-6 persist verifier output for audit/eval | [P4-T04](#p4-t04), [P4-T07](#p4-t07), [P4-T08](#p4-t08) | Message/verifier/trace records |

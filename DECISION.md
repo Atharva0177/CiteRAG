@@ -58,7 +58,7 @@ The following model-role table is copied exactly from [PRD §6](PRD.md#6-model-s
 | Rerank | nemotron-3.5-rerank-8b | NIM hosted |
 | Query rewrite | nemotron-3.5-lightning-30b-a3b | NIM hosted |
 | Answer | nemotron-3.5-super-vl-120b-a12b | NIM hosted |
-| Verify | nemotron-3-ultra-550b-a55b | NIM hosted |
+| Verify | mistralai/mistral-large-4-1t-a52b | NIM hosted |
 
 The fallback wording below is also copied exactly from PRD §6.
 
@@ -127,7 +127,7 @@ CiteRAG v1 accepts PDF, PNG, and JPG up to a configurable size cap, computes SHA
 
 **Affected tasks:** `P0-T04`, `P0-T08`, `P1-T04`, `P2-T05`, `P2-T06`, `P3-T01`, `P3-T03`, `P4-T01`, `P4-T04`, `P5-T05`, `P5-T06`, `P7-T05`.
 
-**Decision:** Keep the six role assignments exactly as shown in §3: Nemotron-3.5-Parse for parse, nemotron-3.5-embed-8b for embed, nemotron-3.5-rerank-8b for rerank, nemotron-3.5-lightning-30b-a3b for rewrite, nemotron-3.5-super-vl-120b-a12b for answer, and nemotron-3-ultra-550b-a55b for verify.
+**Decision:** Keep the six role assignments exactly as shown in §3: Nemotron-3.5-Parse for parse, nemotron-3.5-embed-8b for embed, nemotron-3.5-rerank-8b for rerank, nemotron-3.5-lightning-30b-a3b for rewrite, nemotron-3.5-super-vl-120b-a12b for answer, and mistralai/mistral-large-4-1t-a52b for verify.
 
 Apply the PRD settings without inventing numeric values where it is qualitative:
 
@@ -295,7 +295,7 @@ Every `claim` needs at least one chunk ID and a quote. `connective` sentences ma
 
 1. **Structural:** JSON is valid and every cited chunk ID was in the provided context.
 2. **Quote:** Normalize both sides with Unicode NFKC, whitespace, and case normalization; require fuzzy match at or above the configured threshold, initially **92 partial ratio**, against the cited chunk text. Failing quotes mark the claim unsupported.
-3. **Entailment:** One batched Ultra call returns `supported`, `partial`, or `unsupported` per claim with a one-line reason.
+3. **Entailment:** One batched Mistral Large 4 call returns `supported`, `partial`, or `unsupported` per claim with a one-line reason.
 
 Remove unsupported claims from the displayed answer. Keep partial claims with a visible badge. If every factual claim is removed, return a refusal. If more than **30%** are removed, regenerate once with a stricter prompt, then apply the same checks again. Compose the summary only from surviving claims. Persist verifier output with the answer for audit and evaluation.
 
@@ -483,7 +483,7 @@ Enforce these proof gates in order:
 
 **Affected tasks:** `P0-T04`, `P0-T07`, `P0-T08`, `P2-T05`, `P3-T01`, `P3-T03`, `P4-T01`, `P4-T04`, `P7-T05`.
 
-**Open question:** What are the current exact provider model ID strings, endpoint/free availability, minimal request shapes, request parameters, and reasoning controls for the hosted roles? Can reasoning be disabled on Super VL and enabled/budgeted on Ultra per request as required? Which, if any, fallbacks must activate? Embed-specific flags/limits and rerank route/score details are resolved in D-P0-04 and D-P0-05.
+**Open question:** What are the current exact provider model ID strings, endpoint/free availability, minimal request shapes, request parameters, and reasoning controls for the hosted roles? Can reasoning be disabled on Super VL and enabled/budgeted on Mistral Large 4 per request as required? Which, if any, fallbacks must activate? Embed-specific flags/limits and rerank route/score details are resolved in D-P0-04 and D-P0-05.
 
 **Rationale:** PRD §6 explicitly requires these values to be read from each model's build.nvidia.com page during P0, not hardcoded from memory. Super VL is early access, and endpoint behavior can differ from role-level names.
 
@@ -495,7 +495,7 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P0-T04` performs role calls, `P0-T07` verifies current endpoint terms/status sources, and `P0-T08` resolves and records model/fallback choices at the **P0 gate**.
 
-**Evidence / proof / config:** No observed provider evidence yet. Planned: [P0 smoke report/model table](proof/P0/smoke_report.md), [recorded calls and raw responses](proof/P0/), [`config/models.yaml`](config/models.yaml), and [P5 model-change evaluation baseline](proof/P5/baseline.md).
+**Evidence / proof / config:** The separately authorized 2026-12-05 P0-T04 procedure made five serial primary calls with zero retries or fallbacks. Embed, rerank, rewrite, Super VL answer, and Mistral Large 4 verify each returned HTTP 200 and passed strict validation; see the [current smoke report](proof/P0/mistral_hosted_smoke.md), [sanitized responses](proof/P0/mistral_model_responses/), and [independent verification](proof/P0/mistral_live_verification.log). Mistral returned the required object-root verdicts with exact model match, `finish_reason=stop`, and 942 reasoning tokens. Super VL returned valid strict JSON under observed alias `private/nvidia/nemotron-3.5-super-120b-a12b`; rewrite stopped at its smoke-only 128-token cap. The [original Ultra report](proof/P0/hosted_smoke.md) and [responses](proof/P0/model_responses/) remain immutable: four roles passed and Ultra verify failed strict root-object validation. These are single availability/request-shape samples, not production quality, capacity, quota, privacy, or endpoint-terms evidence. D-P0-02 remains open for P0-T07 current terms/status verification and P0-T08 explicit model/fallback configuration choices. Planned: [`config/models.yaml`](config/models.yaml) and the [P5 model-change evaluation baseline](proof/P5/baseline.md) when a later change requires it.
 
 <a id="d-p0-03"></a>
 ### D-P0-03 — Measured vector dimension and Qdrant/pgvector selection
@@ -793,6 +793,7 @@ No resolved or superseded implementation history exists at initialization. The a
 
 | Date | Record | Resolution / supersession and rationale | Resolving task / gate | Observed proof and config | Eval run / config hash / git SHA |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | D-F03, D-F08; D-P0-02 evidence only | Atharva approved a verifier-only PRD amendment from Ultra to `mistralai/mistral-large-4-1t-a52b`; Ultra remains the P5 judge and Lightning remains the slow/rate-limited verifier fallback. The authorized live procedure ran on 2026-12-05: all five current primaries passed strict validation with zero retries/fallbacks. D-P0-02 remains open; no P5 evaluation or terms resolution is claimed. | P0-T04, `in_review`; P0 gate unresolved | [Approved design](docs/superpowers/specs/2026-12-03-p0-t04-mistral-verifier-design.md), [current Mistral proof](proof/P0/mistral_hosted_smoke.md), [independent verification](proof/P0/mistral_live_verification.log), and [immutable original Ultra proof](proof/P0/hosted_smoke.md). Final `config/models.yaml` remains planned. | Initial P0 selection, not a subsequent post-freeze model change; no P5 eval run. Config hash not yet frozen. Runtime git SHA `df3a87b529abc78e2c7dc8918dda7f4421357531`, working tree dirty. |
 
 ### Superseding a decision
 
