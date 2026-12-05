@@ -70,7 +70,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t04"></a>
 ### P0-T04 — Smoke five hosted model roles through one gateway
 
-- **Status:** `in_review` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §5, §6, §17 | **Depends:** P0-T01
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-P0-02](DECISION.md#d-p0-02)
 - **Files:** `apps/api/nim_gateway/`, `apps/api/smoke_models.py`, `tests/fixtures/nim/`, `tests/test_nim_gateway.py`
@@ -83,7 +83,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - **Acceptance:** all five current hosted roles responded without fallback; request shapes, answer JSON support, and available reasoning controls are documented. Rewrite reached its smoke-only 128-token cap (`finish_reason=length`); answer returned valid strict JSON with an observed private model alias; Mistral verify returned the required object root, two verdicts, `finish_reason=stop`, and 942 reasoning tokens. These single samples do not establish production quality, quota, terms, capacity, or D-P0-02 resolution.
 - **Proof (current Mistral):** [`proof/P0/mistral_hosted_smoke.md`](proof/P0/mistral_hosted_smoke.md), [`proof/P0/mistral_model_responses/`](proof/P0/mistral_model_responses/), [`proof/P0/mistral_live_verification.log`](proof/P0/mistral_live_verification.log), [`proof/P0/mistral_offline_check.log`](proof/P0/mistral_offline_check.log), [`proof/P0/mistral_replay.log`](proof/P0/mistral_replay.log).
 - **Proof (original Ultra, immutable):** [`proof/P0/hosted_smoke.md`](proof/P0/hosted_smoke.md), [`proof/P0/model_responses/`](proof/P0/model_responses/), [`proof/P0/t04_live_verification.log`](proof/P0/t04_live_verification.log). Original embed/rerank/rewrite/answer passed; Ultra verify returned HTTP 200 but failed strict validation because its root was an array. Original hashes remained unchanged.
-- **Review boundary:** proof is not yet committed, so status is `in_review`, not `done`. D-P0-02 remains open pending P0-T07 terms/status verification and P0-T08 final configuration choices.
+- **Closure:** implementation and sanitized proof committed in `c955c31d1769e3c684f8f8916e39830bb87dea7f`. Initial remote CI exposed CRLF-normalized evidence hashes; scoped byte-preserving attributes fixed this in `06374e8733d17a344656ba4db2cf9553a47d79c7`, and [remote offline-ci run 47512035192](https://github.com/Atharva0177/CiteRAG/actions/runs/47512035192) passed. D-P0-02 remains open pending P0-T07 terms/status verification and P0-T08 final configuration choices.
 
 <a id="p0-t05"></a>
 ### P0-T05 — Measure embedding/rerank contracts and multilingual quality
