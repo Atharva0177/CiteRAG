@@ -1,2 +1,6 @@
-# Preserve captured command output byte-for-byte, including trailing blank lines.
-proof/P0/*.log whitespace=-blank-at-eof
+# Preserve proof byte-for-byte across OS line-ending settings; hashes cover exact bytes.
+proof/P0/hosted_smoke.md -text whitespace=cr-at-eol
+proof/P0/mistral_hosted_smoke.md -text whitespace=cr-at-eol
+proof/P0/model_responses/*.json -text whitespace=cr-at-eol
+proof/P0/mistral_model_responses/*.json -text whitespace=cr-at-eol
+proof/P0/*.log -text whitespace=cr-at-eol,-blank-at-eof
