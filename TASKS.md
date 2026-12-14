@@ -120,18 +120,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t07"></a>
 ### P0-T07 — Verify endpoint status, free-tier terms, and privacy
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §6, §11, §12 Privacy, §16 risks 1–3/8, §17 | **Depends:** P0-T04
 - **Decisions:** [D-F10](DECISION.md#d-f10), [D-P0-02](DECISION.md#d-p0-02), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `config/privacy.yaml`, `docs/provider_terms.md`
 - **Steps:**
-  - [ ] Capture current official URLs and access dates for each hosted role and fallback, including early-access or withdrawal notices.
-  - [ ] Confirm free endpoint/gating/credit terms and request quotas from authoritative sources, distinguishing observed behavior from written terms.
-  - [ ] Record input retention/privacy terms and whether hosted processing is acceptable; never index confidential documents on hosted free tier.
-  - [ ] Define enforced confidential-collection policy and README warning requirements; flag uncertain terms rather than implying safety.
-- **Verify:** every claim links to an official source/access date or observed smoke/burst evidence; secret and confidential-data checks pass.
-- **Acceptance:** current endpoint, quota, and privacy posture is explicit; hosted confidential indexing is prohibited; unresolved terms block affected usage.
-- **Proof (planned):** [`proof/P0/provider_terms.md`](proof/P0/provider_terms.md), [`proof/P0/privacy_checklist.md`](proof/P0/privacy_checklist.md)
+  - [x] Capture current official URLs and access dates for each hosted role and fallback, including early-access or withdrawal notices. 2026-12-14: developer.nvidia.com/legal/terms, NVIDIA privacy policy/privacy center, docs.api.nvidia.com + /nim/reference, build.nvidia.com model cards (embed/rerank/super-vl/lightning), NGC catalog; no early-access/withdrawal notices visible; terms §2/§15 mean availability can change without notice — `docs/provider_terms.md` §1/§4.
+  - [x] Confirm free endpoint/gating/credit terms and request quotas from authoritative sources, distinguishing observed behavior from written terms. 2026-12-14: no official numeric RPM/credit figures found; "40 RPM / 1,000 credits" stays unconfirmed third-party (PRD §11); observed: 60/60 HTTP 200, no `x-ratelimit-*`/credit headers, 6.949 RPM pacing-bound (`proof/P0/t06_burst/`). Written vs observed split in `docs/provider_terms.md` §2/§3.
+  - [x] Record input retention/privacy terms and whether hosted processing is acceptable; never index confidential documents on hosted free tier. 2026-12-14: developer terms §6/§14 give NVIDIA improvement rights over API "User Content" with no express no-retention/no-training clause => hosted tier NOT acceptable for confidential data; ruling in `proof/P0/provider_terms.md`.
+  - [x] Define enforced confidential-collection policy and README warning requirements; flag uncertain terms rather than implying safety. 2026-12-14: `config/privacy.yaml` (`confidential_indexing: blocked`) + `apps/api/privacy.py` (`PrivacyPolicy.assert_hosted_allowed` raises for confidential collections) + README "Privacy warning (P0-T07)"; tests `tests/test_p0_t07_privacy.py`.
+- **Verify:** every claim links to an official source/access date or observed smoke/burst evidence (see `docs/provider_terms.md`); secret and confidential-data checks pass (scripts/check.py green incl. secret scan; 5 P0-T07 tests).
+- **Acceptance:** current endpoint, quota, and privacy posture is explicit; hosted confidential indexing is prohibited and code-enforced; unresolved terms (numeric RPM ceiling, credit consumption, API-input retention) block affected usage and are recorded for P0-T08.
+- **Proof:** [`proof/P0/provider_terms.md`](proof/P0/provider_terms.md), [`proof/P0/privacy_checklist.md`](proof/P0/privacy_checklist.md), sources doc [`docs/provider_terms.md`](docs/provider_terms.md), policy [`config/privacy.yaml`](config/privacy.yaml).
 
 <a id="p0-t08"></a>
 ### P0-T08 — Freeze measured model configuration and P0 decisions
