@@ -136,7 +136,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t08"></a>
 ### P0-T08 — Freeze measured model configuration and P0 decisions
 
-- **Status:** `done` (closed 2026-12-14; config frozen, D-P0-01…06 resolved, GLM verify re-smoked live) | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14; config frozen, D-P0-01…06 resolved, GLM verify re-smoked live; PR #3) | **Owner:** Atharva
+- **Closure:** implementation + sanitized proof committed in `b17f2a5`; PR [#3](https://github.com/Atharva0177/CiteRAG/pull/3) opened against `p0-t07-terms-privacy`. 260 tests green; `scripts/check.py` clean; authorized live GLM verify smoke HTTP 200 (`proof/P0/glm_verify_smoke/`). P0 gate checklist complete; unresolved values (numeric RPM/credits, exact token ceiling, full multilingual eval) recorded explicitly in `proof/P0/smoke_report.md` and DECISION.md.
 - **PRD:** §5–6, §11–12, §14 P0, §17 | **Depends:** P0-T02, P0-T03, P0-T04, P0-T05, P0-T06, P0-T07
 - **Decisions:** [D-P0-01](DECISION.md#d-p0-01), [D-P0-02](DECISION.md#d-p0-02), [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04), [D-P0-05](DECISION.md#d-p0-05), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `config/models.yaml`, `config/retrieval.yaml`, `config/settings.yaml`, `docs/configuration.md`
