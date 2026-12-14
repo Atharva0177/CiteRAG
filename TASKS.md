@@ -165,7 +165,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t01"></a>
 ### P1-T01 — Create metadata schema and processing-state migrations
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §7.1 FR-ING-6–7, §8, §12 | **Depends:** P0 gate
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
 - **Files:** `apps/api/db/`, `apps/api/migrations/`, `tests/test_migrations.py`

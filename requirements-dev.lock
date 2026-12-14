@@ -15,6 +15,8 @@ packaging==26.3
 Pillow==13.0.0
 pluggy==1.7.0
 protobuf==7.36.2
+psycopg==3.2.12
+psycopg-binary==3.2.12
 psutil==7.2.2
 Pygments==2.21.0
 PyMuPDF==2.1
