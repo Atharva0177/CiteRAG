@@ -104,7 +104,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t06"></a>
 ### P0-T06 — Measure quota/credits and exercise gateway resilience
 
-- **Status:** `in_progress` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14 after authorized live 60-call burst + offline resilience tests; PR #1) | **Owner:** Atharva
 - **PRD:** §11, §16 risk 2 | **Depends:** P0-T04
 - **Decisions:** [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `apps/api/nim_gateway/rate_limit.py`, `apps/api/nim_gateway/retry.py`, `packages/eval/p0_burst.py`, `tests/fixtures/nim/errors/`
@@ -115,7 +115,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
   - [x] Replay 429/5xx/timeout fixtures to validate exponential backoff with jitter, per-model token bucket, circuit breaker, and fallback routing. Offline 2026-12-14: `apps/api/nim_gateway/retry.py` + `tests/fixtures/nim/errors/` (429 w/ retry-after, 503, 500, timeout, persistent 429, 401); 23 P0-T06 tests pass; gateway fallback routing from P0-T04 unchanged.
 - **Verify:** offline error tests pass (23 P0-T06 tests, 2026-12-14); live burst ledger reconciles 60 attempted / 60 passed / 0 limited, 0 retries, measured RPM 6.949 (`proof/P0/t06_burst/quota_ledger.csv` + `burst_report.json`).
 - **Acceptance:** measured limits and test boundaries are reported; retry/circuit behavior is deterministic under fixtures (verified offline); no routine test consumes quota (offline replay only, zero hosted calls).
-- **Proof:** live burst [`proof/P0/t06_burst/quota_ledger.csv`](proof/P0/t06_burst/quota_ledger.csv), [`proof/P0/t06_burst/burst_report.md`](proof/P0/t06_burst/burst_report.md), [`proof/P0/t06_burst/burst_report.json`](proof/P0/t06_burst/burst_report.json), log [`proof/P0/t06_live_burst.log`](proof/P0/t06_live_burst.log); offline replay covered by `tests/test_p0_t06_*.py` + `tests/fixtures/nim/errors/` (backoff/circuit determinism); backoff_tests evidence = `tests/test_p0_t06_retry.py`.
+- **Proof:** PR #1 (`p0-t06-quota-resilience`); live burst [`proof/P0/t06_burst/quota_ledger.csv`](proof/P0/t06_burst/quota_ledger.csv), [`proof/P0/t06_burst/burst_report.md`](proof/P0/t06_burst/burst_report.md), [`proof/P0/t06_burst/burst_report.json`](proof/P0/t06_burst/burst_report.json), log [`proof/P0/t06_live_burst.log`](proof/P0/t06_live_burst.log); offline replay covered by `tests/test_p0_t06_*.py` + `tests/fixtures/nim/errors/` (backoff/circuit determinism); backoff_tests evidence = `tests/test_p0_t06_retry.py`.
 
 <a id="p0-t07"></a>
 ### P0-T07 — Verify endpoint status, free-tier terms, and privacy
