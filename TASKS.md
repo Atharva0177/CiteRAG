@@ -136,26 +136,26 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t08"></a>
 ### P0-T08 — Freeze measured model configuration and P0 decisions
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14; config frozen, D-P0-01…06 resolved, GLM verify re-smoked live) | **Owner:** Atharva
 - **PRD:** §5–6, §11–12, §14 P0, §17 | **Depends:** P0-T02, P0-T03, P0-T04, P0-T05, P0-T06, P0-T07
 - **Decisions:** [D-P0-01](DECISION.md#d-p0-01), [D-P0-02](DECISION.md#d-p0-02), [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04), [D-P0-05](DECISION.md#d-p0-05), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `config/models.yaml`, `config/retrieval.yaml`, `config/settings.yaml`, `docs/configuration.md`
 - **Steps:**
-  - [ ] Resolve six P0 decision records with evidence/config identifiers, rationale, fallbacks, and Atharva approval; update decision history.
-  - [ ] Write exact model IDs, request shapes, reasoning controls, generation settings, dimension, limits, batch sizes, and measured gateway settings to versioned config.
-  - [ ] Keep Qdrant default unless dimension evidence supports the allowed pgvector simplification; record selection and reversal trigger.
-  - [ ] Consolidate raw parse outputs, three overlays, hosted outcomes, limits/terms, and fallback records in the smoke report; audit unresolved values.
-- **Verify:** config schema validation and offline gateway tests pass; every configured value traces to proof or an accepted PRD requirement.
-- **Acceptance:** all six model roles respond or have recorded fallbacks; six P0 decisions are resolved; no guessed IDs/dimensions/limits remain.
+  - [x] Resolve six P0 decision records with evidence/config identifiers, rationale, fallbacks, and Atharva approval; update decision history. (Resolved 2026-12-14 in DECISION.md; verify model switched mistral-large-4 → kimi-k3.1-pro → `z-ai/glm-5.3-flash` per Atharva, live re-smoked.)
+  - [x] Write exact model IDs, request shapes, reasoning controls, generation settings, dimension, limits, batch sizes, and measured gateway settings to versioned config. (`config/models.yaml`, `config/retrieval.yaml`, loader `apps/api/model_config.py`, tests `tests/test_p0_t08_config.py`.)
+  - [x] Keep Qdrant default unless dimension evidence supports the allowed pgvector simplification; record selection and reversal trigger. (4096 dims on 14/14 live responses; pgvector `vector` 2,000 / `halfvec` 4,000 both insufficient → Qdrant selected.)
+  - [x] Consolidate raw parse outputs, three overlays, hosted outcomes, limits/terms, and fallback records in the smoke report; audit unresolved values. (`proof/P0/smoke_report.md`; unresolved values listed explicitly.)
+- **Verify:** config schema validation and offline gateway tests pass; every configured value traces to proof or an accepted PRD requirement. (260 tests pass; `scripts/check.py` clean; live GLM verify HTTP 200 in `proof/P0/glm_verify_smoke/`.)
+- **Acceptance:** all six model roles respond or have recorded fallbacks; six P0 decisions are resolved; no guessed IDs/dimensions/limits remain. (Met 2026-12-14; unconfirmed third-party 40 RPM/1,000 credits recorded as unconfirmed, not assumed.)
 - **Proof (planned):** [`proof/P0/smoke_report.md`](proof/P0/smoke_report.md), [`proof/P0/model_limits.md`](proof/P0/model_limits.md), [`config/models.yaml`](config/models.yaml)
 
 ### P0 gate checklist
 
-- [ ] `proof/P0/smoke_report.md` links all required artifacts and commands.
-- [ ] Three raw parse outputs and three overlays exist; digital/scanned/table samples were reviewed.
-- [ ] Hosted model/limit table includes dimensions, limits, routes, reasoning controls, preliminary multilingual quality, quotas, and terms evidence.
-- [ ] All six roles respond or have recorded fallbacks; `config/models.yaml` validates.
-- [ ] D-P0-01 through D-P0-06 are resolved and proof is committed before P1 begins.
+- [x] `proof/P0/smoke_report.md` links all required artifacts and commands.
+- [x] Three raw parse outputs and three overlays exist; digital/scanned/table samples were reviewed.
+- [x] Hosted model/limit table includes dimensions, limits, routes, reasoning controls, preliminary multilingual quality, quotas, and terms evidence.
+- [x] All six roles respond or have recorded fallbacks; `config/models.yaml` validates.
+- [x] D-P0-01 through D-P0-06 are resolved and proof is committed before P1 begins.
 
 ## P1 — Ingestion and parsing
 

@@ -171,13 +171,15 @@ def write_live_report(
             ),
             "",
             (
-                "Mistral Large 4 overview labels structured output supported, but its API reference declares neither "
-                "`response_format` nor `json_schema`. Verifier JSON was prompted and manually validated without "
-                "Markdown-fence stripping, array-to-object conversion, or repair. The schema declares "
-                "`reasoning_effort` default `high` while descriptive text says omission is served as `none`; this "
-                "procedure explicitly sent `high`. The documented context window is 262,144 tokens. "
-                "`max_tokens=2048` includes reasoning and final answer tokens and is a smoke-only overall cap, not "
-                "a dedicated reasoning budget."
+                "GLM-5.3-Flash (verify) API reference schema `ChatCompletionRequest` declares "
+                "`additionalProperties: false`; its properties include `temperature` (0..1, default `0.5`), "
+                "`max_tokens` (default `1024`), `stream`, `top_p`, `stop`, penalties, and `seed`, and declares "
+                "neither `response_format` nor `json_schema`, so verifier JSON was prompted and manually validated "
+                "without Markdown-fence stripping, array-to-object conversion, or repair. The overview documents "
+                "`reasoning_effort` enum `[low, high, max]` with default `max` and a 1,048,576-token context "
+                "window; this procedure explicitly sent `reasoning_effort: high`. `max_tokens=2048` includes "
+                "reasoning and final answer tokens and is a smoke-only overall cap, not a dedicated reasoning "
+                "budget."
             ),
             "",
             "## Offline check output",

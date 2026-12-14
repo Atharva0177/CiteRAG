@@ -49,13 +49,13 @@ def test_original_ultra_evidence_remains_verifiable():
     assert results["verify"]["requested_model"] == "nvidia/nemotron-3-ultra-550b-a55b"
 
 
-def test_current_mistral_evidence_verifies_from_explicit_paths(tmp_path):
+def test_current_glm_evidence_verifies_from_explicit_paths(tmp_path):
     report, responses = write_current_proof(tmp_path)
 
     results = verify_hosted_smoke.verify(report, responses)
 
     assert [results[role]["outcome"] for role in ROLE_NAMES] == ["passed"] * 5
-    assert results["verify"]["requested_model"] == "mistralai/mistral-large-4-1t-a52b"
+    assert results["verify"]["requested_model"] == "z-ai/glm-5.3-flash"
 
 
 def test_cli_accepts_explicit_current_paths(tmp_path):

@@ -450,7 +450,7 @@ Enforce these proof gates in order:
 <a id="d-p0-01"></a>
 ### D-P0-01 — GPU software stack and WSL2/native-Linux selection
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -472,10 +472,12 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No observed implementation evidence yet. Planned: [`proof/P0/smoke_report.md`](proof/P0/smoke_report.md), [raw outputs and three overlays](proof/P0/), [`config/models.yaml`](config/models.yaml), and later [P1 benchmarks](proof/P1/).
 
+**Resolution 2026-12-14 (P0-T08):** Pinned RTX 5070 / WSL2 / vLLM stack serves Nemotron-3.5-Parse and restarts cleanly; digital, scanned, and table-heavy one-page samples parsed end to end in double-pass mode with preserved raw stage output and one reviewed overlay per sample ([`proof/P0/gpu_stack.md`](proof/P0/gpu_stack.md), `parse_digital.json` + `overlay_digital.png`, `parse_scanned.json` + `overlay_scanned.png`, `parse_table.json` + `overlay_table.png`, human review in `parse_review.md`; consolidated in [`proof/P0/smoke_report.md`](proof/P0/smoke_report.md)). WSL2 selected over native Linux; Docling remains the recorded fallback under D-F01, not activated. Frozen into `config/models.yaml` and the smoke report.
+
 <a id="d-p0-02"></a>
 ### D-P0-02 — Exact provider contracts, endpoint availability, and fallback activation
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -497,10 +499,12 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** The separately authorized 2026-12-05 P0-T04 procedure made five serial primary calls with zero retries or fallbacks. Embed, rerank, rewrite, Super VL answer, and Mistral Large 4 verify each returned HTTP 200 and passed strict validation; see the [current smoke report](proof/P0/mistral_hosted_smoke.md), [sanitized responses](proof/P0/mistral_model_responses/), and [independent verification](proof/P0/mistral_live_verification.log). Mistral returned the required object-root verdicts with exact model match, `finish_reason=stop`, and 942 reasoning tokens. Super VL returned valid strict JSON under observed alias `private/nvidia/nemotron-3.5-super-120b-a12b`; rewrite stopped at its smoke-only 128-token cap. The [original Ultra report](proof/P0/hosted_smoke.md) and [responses](proof/P0/model_responses/) remain immutable: four roles passed and Ultra verify failed strict root-object validation. These are single availability/request-shape samples, not production quality, capacity, quota, privacy, or endpoint-terms evidence. D-P0-02 remains open for P0-T07 current terms/status verification and P0-T08 explicit model/fallback configuration choices. Planned: [`config/models.yaml`](config/models.yaml) and the [P5 model-change evaluation baseline](proof/P5/baseline.md) when a later change requires it.
 
+**Resolution 2026-12-14 (P0-T08):** All five roles have recorded live HTTP 200 evidence (P0-T04 2026-12-05; `proof/P0/mistral_hosted_smoke.md` + sanitized responses + `mistral_live_verification.log`). Exact IDs, routes, request shapes, and reasoning controls are frozen in `apps/api/nim_gateway/contracts.yaml` and `config/models.yaml` with build.nvidia.com sources and 2026-12-01/2026-12-14 access dates. Verify model: Mistral Large 4 (`mistralai/mistral-large-4-1t-a52b`) was deprecating per Atharva 2026-12-14; `moonshotai/kimi-k3.1-pro` returned one 503 Overloaded; final choice `z-ai/glm-5.3-flash` (hosted catalog id confirmed via `GET integrate.api.nvidia.com/v1/models` 2026-12-14; build slug `glm-5-3-flash`) passed a separately authorized live re-smoke 2026-12-14: HTTP 200, exact observed-model match, `finish_reason=stop`, 2 attempts under the frozen retry policy, fallback not triggered ([`proof/P0/glm_verify_smoke/`](proof/P0/glm_verify_smoke/)). Reasoning controls: Super VL `reasoning_effort=none` works; verify sends `reasoning_effort=high` (GLM enum low/high/max, overview default max; API reference lists no `response_format`/`json_schema`, so verify JSON stays prompt-based with manual validation). Fallbacks recorded, none activated: answer 404/410 → `llama-3.3-nemotron-super-49b-v1.5`; verify timeout/429 → Lightning with lower claim batch size. Any later model/contract change requires re-smoke, eval, config hash/git SHA, and a superseding record.
+
 <a id="d-p0-03"></a>
 ### D-P0-03 — Measured vector dimension and Qdrant/pgvector selection
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -526,10 +530,12 @@ Enforce these proof gates in order:
 
 **Evidence 2026-12-13 (P0-T05 run 2, partial):** run 2 ([`proof/P0/t05_run2/`](proof/P0/t05_run2)) re-ran the bounded procedure with a char-efficient boundary unit; all 8 attempted live embed responses (slots 1–8) again returned exactly 4096 dimensions, including the 10,240- and 10,241-token boundary inputs. Verified by [`proof/P0/verify_p0_t05.py --proof proof/P0/t05_run2`](proof/P0/verify_p0_t05.py) (`t05_live_verification_run2.log`: 8 attempted, complete=false). Dimension evidence is now consistent across 14 live responses; store selection remains with P0-T08.
 
+**Resolution 2026-12-14 (P0-T08):** Measured dimension is exactly **4096** on 14/14 live embed responses (runs 1–2, verified). 4096-wide full-precision vectors fit neither pgvector `vector` (2,000) nor `halfvec` (4,000), so the allowed pgvector simplification is not supported by evidence; **Qdrant remains selected** and is frozen in `config/models.yaml` (`vector_store: qdrant`, `vector_dimension: 4096`), enforced by `apps/api/model_config.py`. Reversal trigger unchanged: a later store change requires migration, dimension/provenance/filter tests, retrieval evaluation, and a superseding record.
+
 <a id="d-p0-04"></a>
 ### D-P0-04 — Embed limit, tokenizer, input flags, and safe chunk maximum
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -559,10 +565,12 @@ Enforce these proof gates in order:
 
 **Evidence 2026-12-14 (P0-T05 complete measurement set, for P0-T08):** across runs 1–4 (40 hosted calls, four authorized procedures, each ≤31, ≥1.6 s pacing, zero retries; 7+8+3+22 artifacts, each root independently verified): safe chunk maximum is char-bounded — enforce per-input ≤ 65,536 characters (observed hard cap, HTTP 400 above it) counted with the pinned tokenizer, keeping a margin below the cap; at ~9 chars/token for realistic text the char cap binds around ~7,281 tokens, so the unmeasured token ceiling (≥10,241) and `truncate=END` behavior are non-blocking unknowns. P0-T05 recommends closing on combined partial evidence (single-root complete=true is unreachable because slot 8 success is a terminal contradiction by design). P0-T08 records the final safe maximum in versioned config. Decision remains open.
 
+**Resolution 2026-12-14 (P0-T08):** Binding observed limit is **65,536 characters per input** (HTTP 400 `input[0] length ... exceeds maximum of 65536 characters` above it); the 10,240-token hypothesis is contradicted (10,241 tokens accepted, HTTP 200, hosted delta 0), so the exact token ceiling is an unmeasured, non-blocking unknown. Tokenizer: pinned `nvidia/Nemotron-3.5-Embed-8B-BF16@bb53a521a740a113625b1d24794af5aefd2dfea7`, local-only, hashed assets, boundary preflight (`proof/P0/tokenizer_preflight.json`). Input flags: `input_type: query|passage`, `truncate: NONE`, `modality: text`, `encoding_format: float`; batch ladder passed through **32**. Safe chunk maximum frozen in `config/retrieval.yaml`: `safe_max_chars_per_input: 60000` (margin below the 65,536 hard cap), counted with the pinned tokenizer; enforced by `apps/api/model_config.py` validation. Unknowns recorded, not guessed: exact token ceiling, `truncate=END` behavior.
+
 <a id="d-p0-05"></a>
 ### D-P0-05 — Rerank route, candidate capacity, and score scale
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -590,10 +598,12 @@ Enforce these proof gates in order:
 
 **Evidence 2026-12-14 (P0-T05 run 4, partial):** continuation run [`proof/P0/t05_run4/`](proof/P0/t05_run4) (slots 10–31, 22 calls, all passed): rerank accepts both 30 and 31 candidates (capacity ≥31, above the required 30); observed logit range **−4.1254 through −0.6472**; rankings cover unique original indices with non-increasing logits (verifier-enforced). Bounded EN/HI/MR quality probe: all 12 queries passed; per-language dense Recall@6/MRR and end-to-end Recall@1/MRR are 1.0 for en/hi/mr (n=4 each) — a tiny frozen 18-passage/12-query probe, preliminary evidence only, not a quality guarantee; full evaluation remains P5 under D-F11. Details: [`proof/P0/t05_run4/model_limits.md`](proof/P0/t05_run4/model_limits.md), [`proof/P0/t05_run4/multilingual_probe.md`](proof/P0/t05_run4/multilingual_probe.md), [`proof/P0/t05_run4/multilingual_samples.jsonl`](proof/P0/t05_run4/multilingual_samples.jsonl), [`proof/P0/t05_live_run4.log`](proof/P0/t05_live_run4.log), [`proof/P0/t05_live_verification_run4.log`](proof/P0/t05_live_verification_run4.log). Decision remains open; P0-T08 retains final choices.
 
+**Resolution 2026-12-14 (P0-T08):** Route frozen: `POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking`, `truncate: NONE`. Candidate capacity **≥31** (both 30 and 31 accepted), covering the required top-30 input; fixed **30 → 8** pipeline semantics kept and frozen in `config/retrieval.yaml` (`candidates_top_k: 30`, `rerank_output_top_k: 8`). Observed logit range **−4.1254…−0.6472**, non-increasing, unique original indices (verifier-enforced); recorded as documentation, not an abstention threshold. Preliminary EN/HI/MR probe: Recall@1/MRR = 1.0 per language (n=4 each, frozen 18-passage/12-query set) — preliminary only; full multilingual evaluation remains P5 under D-F11. No fallback needed.
+
 <a id="d-p0-06"></a>
 ### D-P0-06 — Measured quota/credits, batching, gateway controls, and terms
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -618,6 +628,8 @@ Enforce these proof gates in order:
 **P0-T06 evidence (2026-12-14, PR #1):** authorized serial 60-call burst, 60/60 HTTP 200 (12 per role), 0 retries, circuit breaker stayed closed; measured 6.949 RPM over 518 s — pacing-bound, so the third-party 40 RPM figure is still unconfirmed (never stressed); provider returned no `x-ratelimit-*`/`retry-after` headers and no credit field, so credit-per-call consumption remains unmeasured; usage 14,261 total tokens, latency avg 8.2 s / max 134.8 s (verify). Offline: backoff+jitter, retry-after, per-model token bucket, and circuit breaker verified deterministically against `tests/fixtures/nim/errors/` (429/503/500/timeout/persistent-429/401); ledger in [`proof/P0/t06_burst/quota_ledger.csv`](proof/P0/t06_burst/quota_ledger.csv), report in [`burst_report.md`](proof/P0/t06_burst/burst_report.md). Gateway controls (token bucket + backoff + breaker) implemented in `apps/api/nim_gateway/rate_limit.py`/`retry.py`.
 
 **P0-T07 terms/privacy evidence (2026-12-14):** official sources captured with access dates in [`docs/provider_terms.md`](docs/provider_terms.md); developer terms (`developer.nvidia.com/legal/terms` §6/§14) grant NVIDIA improvement rights over API "User Content" with **no express no-retention/no-training clause** => confidential hosted indexing prohibited and code-enforced (`config/privacy.yaml` + `apps/api/privacy.py`); no official numeric RPM/credit figures exist, so 40 RPM/1,000 credits remain unconfirmed; all five endpoints observed HTTP 200. Terms/availability recorded; final gateway settings recorded at P0-T08.
+
+**Resolution 2026-12-14 (P0-T08):** Gateway settings frozen in `config/models.yaml` from measured observations: per-model token bucket 40 capacity / 0.6667 refill-per-second (nominal 40 RPM; the P0-T06 burst measured 6.949 RPM pacing-bound over 518 s with 60/60 HTTP 200, 0 retries, breaker closed — the limit was never stressed, so 40 RPM and 1,000 credits stay **unconfirmed third-party figures**, recorded as such, not assumed); retry 4 attempts, 0.5→8 s backoff, jitter 0.25, retry-after wins; circuit breaker 10 failures / 30 s recovery; minimum live start interval 1.6 s; embed batch 32 (largest observed); provider returned no `x-ratelimit-*`/credit headers and no credit field, so credit-per-call consumption is unmeasured and recorded as an open unknown. Terms: confidential hosted indexing prohibited and code-enforced. Offline resilience verified deterministically against `tests/fixtures/nim/errors/`; implementations in `apps/api/nim_gateway/rate_limit.py`/`retry.py`; ledger/report in [`proof/P0/t06_burst/`](proof/P0/t06_burst/).
 
 ### P1 gate records
 

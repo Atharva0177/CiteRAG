@@ -2,11 +2,11 @@
   "schema_version": 1,
   "role": "verify",
   "request": {
-    "model": "mistralai/mistral-large-4-1t-a52b",
+    "model": "z-ai/glm-5.3-flash",
     "method": "POST",
     "url": "https://integrate.api.nvidia.com/v1/chat/completions",
     "body": {
-      "model": "mistralai/mistral-large-4-1t-a52b",
+      "model": "z-ai/glm-5.3-flash",
       "messages": [
         {
           "role": "system",
@@ -29,7 +29,7 @@
       "x-request-id": "fixture-verify"
     },
     "body": {
-      "model": "mistralai/mistral-large-4-1t-a52b",
+      "model": "z-ai/glm-5.3-flash",
       "choices": [
         {
           "finish_reason": "stop",

@@ -60,18 +60,18 @@ roles:
       reasoning_values: [none, low, high]
       structured_output: json_schema
   verify:
-    model: mistralai/mistral-large-4-1t-a52b
+    model: z-ai/glm-5.3-flash  # hosted catalog id; build page slug is glm-5-3-flash
     method: POST
     url: https://integrate.api.nvidia.com/v1/chat/completions
-    documented_version: Mistral Large 4 (NVFP4)
+    documented_version: GLM-5.3-Flash (replaces deprecating Mistral Large 4 per Atharva 2026-12-14)
     sources:
-      overview_url: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b
-      api_reference_url: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/apireference
-      accessed_on: "2026-12-03"
+      overview_url: https://build.nvidia.com/z-ai/glm-5-3-flash
+      api_reference_url: https://build.nvidia.com/z-ai/glm-5-3-flash/apireference
+      accessed_on: "2026-12-14"
       overview_updated_at: null
-      api_reference_updated_at: "2026-11-30T17:44:10.879Z"
+      api_reference_updated_at: "2026-12-14T00:00:00.000Z"
     request: {max_tokens: 2048, reasoning_effort: high}
     controls:
       reasoning_field: reasoning_effort
-      reasoning_values: [none, high]
+      reasoning_values: [low, high, max]
       structured_output: overview_only_no_api_reference_field

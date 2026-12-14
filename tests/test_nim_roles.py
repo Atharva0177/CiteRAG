@@ -174,7 +174,7 @@ def test_mistral_verify_batches_two_claims_with_reasoning_and_no_structured_outp
 
     assert "0. A GPU accelerates parallel math." in request.body["messages"][1]["content"]
     assert "1. A GPU stores every document." in request.body["messages"][1]["content"]
-    assert request.model == "mistralai/mistral-large-4-1t-a52b"
+    assert request.model == "z-ai/glm-5.3-flash"
     assert request.body["reasoning_effort"] == "high"
     assert request.body["max_tokens"] == 2048
     assert request.body["stream"] is False

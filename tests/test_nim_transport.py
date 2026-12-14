@@ -115,7 +115,7 @@ def test_live_sender_accepts_exact_mistral_verifier_contract():
 
     def verify_handler(http_request):
         assert http_request.url == httpx.URL(request.url)
-        assert json.loads(http_request.content)["model"] == "mistralai/mistral-large-4-1t-a52b"
+        assert json.loads(http_request.content)["model"] == "z-ai/glm-5.3-flash"
         return httpx.Response(
             200,
             json={
@@ -129,7 +129,7 @@ def test_live_sender_accepts_exact_mistral_verifier_contract():
     result = sender.send(request)
 
     assert result.status_code == 200
-    assert result.body["model"] == "mistralai/mistral-large-4-1t-a52b"
+    assert result.body["model"] == "z-ai/glm-5.3-flash"
     sender.close()
 
 

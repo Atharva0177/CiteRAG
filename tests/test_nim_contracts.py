@@ -18,7 +18,7 @@ def test_exact_current_provider_contracts():
         "rerank": "nvidia/nemotron-3.5-rerank-8b",
         "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
         "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "verify": "mistralai/mistral-large-4-1t-a52b",
+        "verify": "z-ai/glm-5.3-flash",
     }
     assert catalog.for_role("rerank").url == (
         "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
@@ -27,18 +27,18 @@ def test_exact_current_provider_contracts():
         catalog.for_role(role).source.accessed_on == "2026-12-01" for role in ROLE_NAMES if role != "verify"
     )
     verify = catalog.for_role("verify")
-    assert verify.documented_version == "Mistral Large 4 (NVFP4)"
-    assert verify.source.overview_url == "https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b"
+    assert verify.documented_version.startswith("GLM-5.3-Flash")
+    assert verify.source.overview_url == "https://build.nvidia.com/z-ai/glm-5-3-flash"
     assert verify.source.api_reference_url == (
-        "https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/apireference"
+        "https://build.nvidia.com/z-ai/glm-5-3-flash/apireference"
     )
-    assert verify.source.accessed_on == "2026-12-03"
+    assert verify.source.accessed_on == "2026-12-14"
     assert verify.source.overview_updated_at is None
-    assert verify.source.api_reference_updated_at == "2026-11-30T17:44:10.879Z"
+    assert verify.source.api_reference_updated_at == "2026-12-14T00:00:00.000Z"
     assert dict(verify.request) == {"max_tokens": 2048, "reasoning_effort": "high"}
     assert dict(verify.controls) == {
         "reasoning_field": "reasoning_effort",
-        "reasoning_values": ["none", "high"],
+        "reasoning_values": ["low", "high", "max"],
         "structured_output": "overview_only_no_api_reference_field",
     }
 
