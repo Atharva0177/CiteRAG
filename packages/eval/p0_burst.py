@@ -161,11 +161,32 @@ def _render_report(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _load_live_settings(path: Path) -> Settings:
+    from apps.api.hosted_calls import HostedCallError
+
+    root = Path("storage").resolve()
+    resolved = path.resolve()
+    if root not in resolved.parents:
+        raise HostedCallError("Live settings must be an ignored file beneath storage/")
+    settings = load_settings(resolved)
+    if settings.fixtures_only:
+        raise HostedCallError("Live procedure requires fixtures_only: false")
+    if settings.live_call_reason != LIVE_REASON:
+        raise HostedCallError(f"CITERAG_LIVE_CALL_REASON must equal {LIVE_REASON!r}")
+    return settings
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="P0-T06 burst: offline replay by default, --live for hosted burst")
     parser.add_argument("--proof", type=Path, default=DEFAULT_PROOF, help="proof output root (default proof/P0)")
     parser.add_argument("--calls", type=int, default=BURST_CALLS, help=f"live burst size, 1..{BURST_CALLS}")
     parser.add_argument("--live", action="store_true", help="run the authorized hosted burst (requires env gate)")
+    parser.add_argument(
+        "--settings",
+        type=Path,
+        default=Path("storage/p0-t06-live.yaml"),
+        help="ignored live settings file beneath storage/",
+    )
     parser.add_argument("--fixtures", type=Path, default=ERROR_FIXTURES, help="error fixture dir for offline replay")
     return parser
 
@@ -173,7 +194,7 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.live:
-        settings = load_settings()
+        settings = _load_live_settings(args.settings)
         report = run_live_burst(settings, args.proof, calls=args.calls)
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0

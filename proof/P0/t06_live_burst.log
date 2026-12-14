@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "task": "P0-T06",
+  "reason": "P0-T06 quota/credit measurement and gateway resilience burst",
+  "started_at": "2026-12-14T08:33:31.308Z",
+  "calls_requested": 60,
+  "breaker_state": "closed",
+  "summary": {
+    "attempted": 60,
+    "by_outcome": {
+      "passed": 60
+    },
+    "total_retries": 0,
+    "usage_tokens_total": 28522,
+    "window_seconds": 518.035,
+    "measured_rpm": 6.949
+  },
+  "ledger": "E:\\RAG\\proof\\P0\\t06_burst\\quota_ledger.csv",
+  "limits": {
+    "max_calls": 60,
+    "min_start_interval_seconds": 1.6,
+    "bucket_capacity": 40,
+    "bucket_refill_per_second": 0.6666666666666666
+  }
+}
+

@@ -199,9 +199,13 @@ def reconcile(entries: Sequence[LedgerEntry]) -> dict[str, Any]:
         by_outcome[entry.outcome] = by_outcome.get(entry.outcome, 0) + 1
         total_retries += entry.retry_count
         if entry.usage:
-            for value in entry.usage.values():
-                if isinstance(value, int):
-                    total_tokens += value
+            total = entry.usage.get("total_tokens")
+            if isinstance(total, int):
+                total_tokens += total
+            else:
+                for value in entry.usage.values():
+                    if isinstance(value, int):
+                        total_tokens += value
     timestamps = sorted(entry.timestamp for entry in entries)
     measured_rpm = None
     if len(timestamps) >= 2:
