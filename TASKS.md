@@ -120,7 +120,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t07"></a>
 ### P0-T07 — Verify endpoint status, free-tier terms, and privacy
 
-- **Status:** `in_progress` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14; terms/privacy evidence recorded, confidential hosted indexing code-enforced; numeric RPM/credit ceiling unresolved and carried to P0-T08) | **Owner:** Atharva
 - **PRD:** §6, §11, §12 Privacy, §16 risks 1–3/8, §17 | **Depends:** P0-T04
 - **Decisions:** [D-F10](DECISION.md#d-f10), [D-P0-02](DECISION.md#d-p0-02), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `config/privacy.yaml`, `docs/provider_terms.md`
