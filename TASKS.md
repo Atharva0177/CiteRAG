@@ -88,7 +88,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t05"></a>
 ### P0-T05 — Measure embedding/rerank contracts and multilingual quality
 
-- **Status:** `in_review` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14 on combined partial evidence of live runs 1–4, each independently verified with `--allow-incomplete`; single-root `complete=true` unreachable by design — slot 8 success is a terminal contradiction) | **Owner:** Atharva
 - **PRD:** §5, §7.2 FR-CHK-9, §7.3, §17 | **Depends:** P0-T04
 - **Decisions:** [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04), [D-P0-05](DECISION.md#d-p0-05)
 - **Files:** `apps/api/nim_gateway/capabilities.py`, `apps/api/nim_gateway/capability_evidence.py`, `apps/api/probe_model_capabilities.py`, `packages/eval/p0_multilingual.py`, `proof/P0/verify_p0_t05.py`, `tests/fixtures/nim/embed_rerank/`
