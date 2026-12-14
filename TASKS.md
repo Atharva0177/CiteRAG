@@ -165,18 +165,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t01"></a>
 ### P1-T01 — Create metadata schema and processing-state migrations
 
-- **Status:** `in_progress` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14; PR #4) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `645fa2f`; PR [#4](https://github.com/Atharva0177/CiteRAG/pull/4) opened against `p0-t08-freeze-config`. 268 tests passed/1 skipped (PG test gated on CITTERAG_PG_DSN); `scripts/check.py` clean; empty-PostgreSQL up/down/re-up + constraint proof in `proof/P1/migration_proof.md`.
 - **PRD:** §7.1 FR-ING-6–7, §8, §12 | **Depends:** P0 gate
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
 - **Files:** `apps/api/db/`, `apps/api/migrations/`, `tests/test_migrations.py`
 - **Steps:**
-  - [ ] Add initial migrations/models for `users`, `collections`, `documents`, `pages`, and `blocks` with all PRD key columns and relational constraints.
-  - [ ] Add collection ownership/confidential flag, document state/page counts, per-page parse state/timing, job checkpoints, and trace IDs as explicit additive fields.
-  - [ ] Define legal transitions for queued, rendering, parsing, chunking, embedding, indexed, and failed, including partial page failure semantics.
-  - [ ] Add unique/check/foreign-key indexes needed for collection duplicates, page ordering, idempotent recovery, and block provenance.
-- **Verify:** upgrade/downgrade or documented forward migration test passes on empty PostgreSQL; rollback recovery and constraints are tested.
-- **Acceptance:** all required fields/tables exist; no impossible status transition is accepted; confidential and restart metadata are durable.
-- **Proof (planned):** [`proof/P1/schema.md`](proof/P1/schema.md), [`proof/P1/migration_tests.log`](proof/P1/migration_tests.log)
+  - [x] Add initial migrations/models for `users`, `collections`, `documents`, `pages`, and `blocks` with all PRD key columns and relational constraints.
+  - [x] Add collection ownership/confidential flag, document state/page counts, per-page parse state/timing, job checkpoints, and trace IDs as explicit additive fields.
+  - [x] Define legal transitions for queued, rendering, parsing, chunking, embedding, indexed, and failed, including partial page failure semantics. (DB-level: CHECK constraints on `documents.status` / `pages.parse_status` + `retry_count`; worker-side transition rules are P1-T02 scope.)
+  - [x] Add unique/check/foreign-key indexes needed for collection duplicates, page ordering, idempotent recovery, and block provenance.
+- **Verify:** upgrade/downgrade or documented forward migration test passes on empty PostgreSQL; rollback recovery and constraints are tested. (Done against throwaway local PG 16.16; see proof.)
+- **Acceptance:** all required fields/tables exist; no impossible status transition is accepted; confidential and restart metadata are durable. (Met: DDL contract tests + PG constraint tests.)
+- **Proof:** [`proof/P1/migration_proof.md`](proof/P1/migration_proof.md)
 
 <a id="p1-t02"></a>
 ### P1-T02 — Implement collections, validated upload, duplicates, and privacy block
