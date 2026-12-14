@@ -104,7 +104,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t06"></a>
 ### P0-T06 — Measure quota/credits and exercise gateway resilience
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §11, §16 risk 2 | **Depends:** P0-T04
 - **Decisions:** [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `apps/api/nim_gateway/rate_limit.py`, `apps/api/nim_gateway/retry.py`, `packages/eval/p0_burst.py`, `tests/fixtures/nim/errors/`
