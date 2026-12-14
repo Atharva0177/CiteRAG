@@ -1,0 +1,55 @@
+{
+  "add_special_tokens": false,
+  "asset_sha256": {
+    "chat_template.jinja": "7fb10981445a4370aa951758f066ddbd1846fe26da85110f940b1433440d6c55",
+    "config.json": "03b3e791b5c4e1f2d880394ad82d617c0406ff6b84fe134c33b0dd63efb4ab1d",
+    "processor_config.json": "a06f54b1cdc97ba9f114b9fa304c554ebfd2385ddbc3ffe5247d8e3782642c34",
+    "source.json": "74f76797d76df21e9104b9b8cb17b3611561daddfa90eb5bd4e7af9f26e25be8",
+    "tokenizer.json": "b78fc125e4896d169ab6683914ba1e9515eed36a65faffa2421d4cdb3061de02",
+    "tokenizer_config.json": "384291712b80958e8c039a8c8afc318a11b0a7d7231f082381050f9a0ea6cad0"
+  },
+  "boundary_preflight_hosted_delta_zero": [
+    {
+      "raw_count": 10237,
+      "sha256": "d3a3d785daa9c79609cd051c23eedebcc95fc0947cae2bfa0e8e764ef7b7d4a9",
+      "target_local": 10240,
+      "templated_count": 10240
+    },
+    {
+      "raw_count": 10238,
+      "sha256": "fbd78d294478fa21b2862529126e77bd407e8026ae9ddf933e28bfaec82f07b2",
+      "target_local": 10241,
+      "templated_count": 10241
+    }
+  ],
+  "conversation": {
+    "system_content": "query: or passage:",
+    "user_content": [
+      {
+        "text": "input text",
+        "type": "text"
+      }
+    ]
+  },
+  "dependencies": {
+    "huggingface_hub": "2.3.0",
+    "tokenizers": "0.23.3",
+    "transformers": "5.22.1"
+  },
+  "local_files_only": true,
+  "repeat_unit": "document",
+  "repeat_unit_raw_count": 1,
+  "repo_id": "nvidia/Nemotron-3.5-Embed-8B-BF16",
+  "revision": "bb53a521a740a113625b1d24794af5aefd2dfea7",
+  "template_counts": {
+    "passage": {
+      "empty": 4,
+      "one_unit": 4
+    },
+    "query": {
+      "empty": 3,
+      "one_unit": 3
+    }
+  },
+  "trust_remote_code": false
+}

@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "rerank-capacity-31",
+  "budget_slot": 11,
+  "request": {
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "method": "POST",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "query": {
+        "text": "contract capacity query"
+      },
+      "passages": [
+        {
+          "text": "capacity candidate 00 unique text"
+        },
+        {
+          "text": "capacity candidate 01 unique text"
+        },
+        {
+          "text": "capacity candidate 02 unique text"
+        },
+        {
+          "text": "capacity candidate 03 unique text"
+        },
+        {
+          "text": "capacity candidate 04 unique text"
+        },
+        {
+          "text": "capacity candidate 05 unique text"
+        },
+        {
+          "text": "capacity candidate 06 unique text"
+        },
+        {
+          "text": "capacity candidate 07 unique text"
+        },
+        {
+          "text": "capacity candidate 08 unique text"
+        },
+        {
+          "text": "capacity candidate 09 unique text"
+        },
+        {
+          "text": "capacity candidate 10 unique text"
+        },
+        {
+          "text": "capacity candidate 11 unique text"
+        },
+        {
+          "text": "capacity candidate 12 unique text"
+        },
+        {
+          "text": "capacity candidate 13 unique text"
+        },
+        {
+          "text": "capacity candidate 14 unique text"
+        },
+        {
+          "text": "capacity candidate 15 unique text"
+        },
+        {
+          "text": "capacity candidate 16 unique text"
+        },
+        {
+          "text": "capacity candidate 17 unique text"
+        },
+        {
+          "text": "capacity candidate 18 unique text"
+        },
+        {
+          "text": "capacity candidate 19 unique text"
+        },
+        {
+          "text": "capacity candidate 20 unique text"
+        },
+        {
+          "text": "capacity candidate 21 unique text"
+        },
+        {
+          "text": "capacity candidate 22 unique text"
+        },
+        {
+          "text": "capacity candidate 23 unique text"
+        },
+        {
+          "text": "capacity candidate 24 unique text"
+        },
+        {
+          "text": "capacity candidate 25 unique text"
+        },
+        {
+          "text": "capacity candidate 26 unique text"
+        },
+        {
+          "text": "capacity candidate 27 unique text"
+        },
+        {
+          "text": "capacity candidate 28 unique text"
+        },
+        {
+          "text": "capacity candidate 29 unique text"
+        },
+        {
+          "text": "capacity candidate 30 unique text"
+        }
+      ],
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-rerank-capacity-31"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "rankings": [
+        {
+          "index": 30,
+          "logit": 31.0
+        },
+        {
+          "index": 29,
+          "logit": 30.0
+        },
+        {
+          "index": 28,
+          "logit": 29.0
+        },
+        {
+          "index": 27,
+          "logit": 28.0
+        },
+        {
+          "index": 26,
+          "logit": 27.0
+        },
+        {
+          "index": 25,
+          "logit": 26.0
+        },
+        {
+          "index": 24,
+          "logit": 25.0
+        },
+        {
+          "index": 23,
+          "logit": 24.0
+        },
+        {
+          "index": 22,
+          "logit": 23.0
+        },
+        {
+          "index": 21,
+          "logit": 22.0
+        },
+        {
+          "index": 20,
+          "logit": 21.0
+        },
+        {
+          "index": 19,
+          "logit": 20.0
+        },
+        {
+          "index": 18,
+          "logit": 19.0
+        },
+        {
+          "index": 17,
+          "logit": 18.0
+        },
+        {
+          "index": 16,
+          "logit": 17.0
+        },
+        {
+          "index": 15,
+          "logit": 16.0
+        },
+        {
+          "index": 14,
+          "logit": 15.0
+        },
+        {
+          "index": 13,
+          "logit": 14.0
+        },
+        {
+          "index": 12,
+          "logit": 13.0
+        },
+        {
+          "index": 11,
+          "logit": 12.0
+        },
+        {
+          "index": 10,
+          "logit": 11.0
+        },
+        {
+          "index": 9,
+          "logit": 10.0
+        },
+        {
+          "index": 8,
+          "logit": 9.0
+        },
+        {
+          "index": 7,
+          "logit": 8.0
+        },
+        {
+          "index": 6,
+          "logit": 7.0
+        },
+        {
+          "index": 5,
+          "logit": 6.0
+        },
+        {
+          "index": 4,
+          "logit": 5.0
+        },
+        {
+          "index": 3,
+          "logit": 4.0
+        },
+        {
+          "index": 2,
+          "logit": 3.0
+        },
+        {
+          "index": 1,
+          "logit": 2.0
+        },
+        {
+          "index": 0,
+          "logit": 1.0
+        }
+      ]
+    }
+  }
+}

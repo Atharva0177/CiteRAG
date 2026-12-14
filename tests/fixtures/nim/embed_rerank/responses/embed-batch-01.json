@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "embed-batch-01",
+  "budget_slot": 1,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "contract passage 00 unique"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "passage",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-embed-batch-01"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 7,
+        "total_tokens": 7
+      }
+    }
+  }
+}

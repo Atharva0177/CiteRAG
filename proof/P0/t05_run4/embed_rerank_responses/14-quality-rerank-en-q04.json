@@ -1,0 +1,117 @@
+{
+  "budget_slot": 23,
+  "error": null,
+  "fallback_executed": false,
+  "latency_ms": 366.1148000001049,
+  "outcome": "passed",
+  "probe_id": "quality-rerank-en-q04",
+  "reason": "P0-T05 embedding/rerank contract and multilingual quality measurement",
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "The Alder Museum allows free entry for students on Wednesdays after 15:00 when a valid student card is shown."
+        },
+        {
+          "text": "बस सेवा B-12 सोमवार से शुक्रवार तक स्टेशन चौक से शाम 6:20 बजे चलती है और विद्यार्थियों को किराए में 25 प्रतिशत की छूट देती है।"
+        },
+        {
+          "text": "The Blue Line ferry departs from North Pier at 14:15 on Saturdays and accepts bicycles without a reservation."
+        },
+        {
+          "text": "बस सेवा C-08 सोमवार से शुक्रवार तक बाजार चौक से शाम 7:05 बजे चलती है और वरिष्ठ नागरिकों को किराए में 50 प्रतिशत की छूट देती है।"
+        },
+        {
+          "text": "सारंगपुर ग्रंथालयात महिन्याच्या दुसऱ्या गुरुवारी संध्याकाळी 5 वाजता मुलांच्या कथावाचनाचा कार्यक्रम होतो आणि नोंदणी मोफत असते."
+        },
+        {
+          "text": "The Green Line ferry departs from East Pier at 16:45 on Saturdays and requires a bicycle reservation."
+        }
+      ],
+      "query": {
+        "text": "On which day can students enter the Alder Museum free after 15:00?"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "response_body": {
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.6472457647323608
+      },
+      {
+        "index": 1,
+        "logit": -3.767957925796509
+      },
+      {
+        "index": 2,
+        "logit": -3.8699772357940674
+      },
+      {
+        "index": 5,
+        "logit": -3.8720531463623047
+      },
+      {
+        "index": 3,
+        "logit": -3.9634227752685547
+      },
+      {
+        "index": 4,
+        "logit": -3.987504243850708
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 392,
+      "total_tokens": 392
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "retry_count": 0,
+  "schema_version": 1,
+  "sequence": 14,
+  "started_at": "2026-12-14T06:16:33.058Z",
+  "status_code": 200,
+  "stop_after": false,
+  "task": "P0-T05",
+  "validation": {
+    "observed_model": null,
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.6472457647323608
+      },
+      {
+        "index": 1,
+        "logit": -3.767957925796509
+      },
+      {
+        "index": 2,
+        "logit": -3.8699772357940674
+      },
+      {
+        "index": 5,
+        "logit": -3.8720531463623047
+      },
+      {
+        "index": 3,
+        "logit": -3.9634227752685547
+      },
+      {
+        "index": 4,
+        "logit": -3.987504243850708
+      }
+    ],
+    "tied_index_pairs": [],
+    "usage": {
+      "prompt_tokens": 392,
+      "total_tokens": 392
+    }
+  }
+}

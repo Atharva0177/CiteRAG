@@ -78,6 +78,12 @@ def _usage(body: Mapping[str, Any], *, required: bool = False) -> dict[str, Any]
     return dict(value)
 
 
+def _expected_count(value: Any) -> int:
+    if type(value) is not int or value < 1:
+        raise ValueError("expected_count must be a positive integer")
+    return value
+
+
 def _request(contract: ModelContract, role: Role, body: dict[str, Any]) -> RequestSpec:
     if contract.role != role:
         raise ValueError(f"Expected {role} contract, got {contract.role}")
@@ -100,25 +106,42 @@ def build_embed_request(contract: ModelContract, text: str, *, input_type: str =
     return _request(contract, "embed", body)
 
 
-def validate_embed_response(body: Mapping[str, Any]) -> ValidatedResponse:
+def validate_embed_response(
+    body: Mapping[str, Any], *, expected_count: int = 1
+) -> ValidatedResponse:
+    expected_count = _expected_count(expected_count)
     body = _object(body, "embed response")
     entries = _list(body.get("data"), "data")
-    if len(entries) != 1:
-        raise ResponseValidationError("data must contain exactly one embedding")
-    entry = _object(entries[0], "data[0]")
-    if type(entry.get("index")) is not int or entry["index"] != 0:
-        raise ResponseValidationError("embedding index must be 0")
-    vector = _list(entry.get("embedding"), "embedding")
-    if not vector:
-        raise ResponseValidationError("embedding must not be empty")
-    for index, value in enumerate(vector):
-        _number(value, f"embedding[{index}]")
+    if len(entries) != expected_count:
+        raise ResponseValidationError(f"data must contain exactly {expected_count} embeddings")
+
+    indices = []
+    dimensions = None
+    for position, value in enumerate(entries):
+        entry = _object(value, f"data[{position}]")
+        index = entry.get("index")
+        if type(index) is not int or not 0 <= index < expected_count:
+            raise ResponseValidationError("embedding index must be an original input index")
+        indices.append(index)
+        vector = _list(entry.get("embedding"), f"data[{position}].embedding")
+        if not vector:
+            raise ResponseValidationError("embedding must not be empty")
+        if dimensions is None:
+            dimensions = len(vector)
+        elif len(vector) != dimensions:
+            raise ResponseValidationError("embeddings must have a consistent dimension")
+        for component, item in enumerate(vector):
+            _number(item, f"data[{position}].embedding[{component}]")
+
+    if len(set(indices)) != expected_count or set(indices) != set(range(expected_count)):
+        raise ResponseValidationError("embedding indices must be unique and cover every original input index")
+    assert dimensions is not None
     return ValidatedResponse(
         observed_model=_observed_model(body),
         usage=_usage(body),
         finish_reason=None,
         reasoning={},
-        data={"indices": [0], "dimensions": len(vector)},
+        data={"indices": indices, "dimensions": dimensions},
     )
 
 
@@ -139,28 +162,39 @@ def build_rerank_request(contract: ModelContract, query: str, passages: Sequence
     )
 
 
-def validate_rerank_response(body: Mapping[str, Any]) -> ValidatedResponse:
+def validate_rerank_response(
+    body: Mapping[str, Any], *, expected_count: int = 2
+) -> ValidatedResponse:
+    expected_count = _expected_count(expected_count)
     body = _object(body, "rerank response")
     entries = _list(body.get("rankings"), "rankings")
-    if len(entries) != 2:
-        raise ResponseValidationError("rankings must contain exactly two results")
+    if len(entries) != expected_count:
+        raise ResponseValidationError(f"rankings must contain exactly {expected_count} results")
+
     rankings = []
     for position, value in enumerate(entries):
         entry = _object(value, f"rankings[{position}]")
         index = entry.get("index")
-        if type(index) is not int or index not in {0, 1}:
-            raise ResponseValidationError("ranking index must be original input index 0 or 1")
+        if type(index) is not int or not 0 <= index < expected_count:
+            raise ResponseValidationError("ranking index must be an original input index")
         rankings.append({"index": index, "logit": _number(entry.get("logit"), f"rankings[{position}].logit")})
-    if len({entry["index"] for entry in rankings}) != 2:
-        raise ResponseValidationError("ranking indices must be unique and cover both inputs")
-    if rankings[0]["logit"] < rankings[1]["logit"]:
+
+    indices = {entry["index"] for entry in rankings}
+    if len(indices) != expected_count or indices != set(range(expected_count)):
+        raise ResponseValidationError("ranking indices must be unique and cover every original input index")
+    if any(left["logit"] < right["logit"] for left, right in zip(rankings, rankings[1:])):
         raise ResponseValidationError("rankings must use descending logit order")
+    tied_index_pairs = [
+        [left["index"], right["index"]]
+        for left, right in zip(rankings, rankings[1:])
+        if left["logit"] == right["logit"]
+    ]
     return ValidatedResponse(
         observed_model=_observed_model(body),
         usage=_usage(body),
         finish_reason=None,
         reasoning={},
-        data={"rankings": rankings},
+        data={"rankings": rankings, "tied_index_pairs": tied_index_pairs},
     )
 
 

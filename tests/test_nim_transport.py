@@ -15,9 +15,12 @@ from apps.api.nim_gateway.transport import (
     FixtureSender,
     HttpxSender,
     TransportFailure,
+    assert_live_reason,
+    assert_p0_t04_live_allowed,
 )
 
 SECRET = "unit-test-secret-value"
+P0_T05_REASON = "P0-T05 embedding/rerank contract and multilingual quality measurement"
 FIXTURES = Path(__file__).resolve().parent / "fixtures/nim"
 
 
@@ -36,6 +39,51 @@ def settings(**changes):
 
 def embed_request():
     return build_smoke_requests(load_contracts())["embed"]
+
+
+def test_expected_reason_gate_preserves_default_and_accepts_explicit_procedure():
+    assert_p0_t04_live_allowed(settings())
+    assert_live_reason(settings())
+
+    p0_t05 = settings(live_call_reason=P0_T05_REASON)
+    assert_live_reason(p0_t05, expected_reason=P0_T05_REASON)
+
+    with pytest.raises(HostedCallError, match="CITERAG_LIVE_CALL_REASON"):
+        assert_p0_t04_live_allowed(p0_t05)
+    with pytest.raises(HostedCallError, match="CITERAG_LIVE_CALL_REASON"):
+        assert_live_reason(settings(), expected_reason=P0_T05_REASON)
+
+
+def test_sender_uses_explicit_reason_and_denies_mismatch_before_handler():
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return success_handler(request)
+
+    with HttpxSender(
+        settings(live_call_reason=P0_T05_REASON),
+        expected_reason=P0_T05_REASON,
+        transport=httpx.MockTransport(handler),
+    ) as sender:
+        assert sender.send(embed_request()).status_code == 200
+    assert len(calls) == 1
+
+    with HttpxSender(
+        settings(),
+        expected_reason=P0_T05_REASON,
+        transport=httpx.MockTransport(handler),
+    ) as sender:
+        with pytest.raises(HostedCallError, match="CITERAG_LIVE_CALL_REASON"):
+            sender.send(embed_request())
+
+    with HttpxSender(
+        settings(live_call_reason=P0_T05_REASON),
+        transport=httpx.MockTransport(handler),
+    ) as sender:
+        with pytest.raises(HostedCallError, match="CITERAG_LIVE_CALL_REASON"):
+            sender.send(embed_request())
+    assert len(calls) == 1
 
 
 def success_handler(request):

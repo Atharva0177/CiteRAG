@@ -59,10 +59,14 @@ class Sender(Protocol):
         """Send one already-built role request or return its matching fixture."""
 
 
-def assert_p0_t04_live_allowed(settings: Settings) -> None:
+def assert_live_reason(settings: Settings, *, expected_reason: str = LIVE_REASON) -> None:
     assert_hosted_call_allowed(settings)
-    if settings.live_call_reason != LIVE_REASON:
-        raise HostedCallError(f"CITERAG_LIVE_CALL_REASON must equal {LIVE_REASON!r}")
+    if settings.live_call_reason != expected_reason:
+        raise HostedCallError(f"CITERAG_LIVE_CALL_REASON must equal {expected_reason!r}")
+
+
+def assert_p0_t04_live_allowed(settings: Settings) -> None:
+    assert_live_reason(settings)
 
 
 def _json_bytes(value: dict[str, Any]) -> bytes:
@@ -81,8 +85,15 @@ def _reject_constant(value: str) -> None:
 
 
 class HttpxSender:
-    def __init__(self, settings: Settings, *, transport: httpx.BaseTransport | None = None) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        expected_reason: str = LIVE_REASON,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
         self._settings = settings
+        self._expected_reason = expected_reason
         self._secrets = (settings.nim_api_key,) if settings.nim_api_key else ()
         self._timeout = httpx.Timeout(180.0, connect=10.0, write=30.0, pool=10.0)
         self._client = httpx.Client(
@@ -93,7 +104,7 @@ class HttpxSender:
         )
 
     def send(self, request: RequestSpec) -> TransportResponse:
-        assert_p0_t04_live_allowed(self._settings)
+        assert_live_reason(self._settings, expected_reason=self._expected_reason)
         if (
             request.role not in ROLE_NAMES
             or request.model != EXPECTED_MODELS[request.role]

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "quality-passages-02",
+  "budget_slot": 13,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "At Surya Clinic, Tuesday asthma appointments begin at 08:00, and patients should bring their previous prescription.",
+        "The Alder Museum allows free entry for students on Wednesdays after 15:00 when a valid student card is shown.",
+        "जयपुर का सार्वजनिक जल केंद्र रविवार को सुबह 7:45 बजे खुलता है और वहां नि:शुल्क पेयजल की बोतलें भरने की सुविधा है।",
+        "उदयपुर का सार्वजनिक जल केंद्र रविवार को सुबह 9:15 बजे खुलता है और वहां केवल बीस लीटर तक पानी भरा जा सकता है।"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "passage",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-quality-passages-02"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 3,
+          "embedding": [
+            -0.766,
+            0.643
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 2,
+          "embedding": [
+            -0.5,
+            0.866
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 1,
+          "embedding": [
+            -0.174,
+            0.985
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            0.174,
+            0.985
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 92,
+        "total_tokens": 92
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "budget_slot": 21,
+  "error": null,
+  "fallback_executed": false,
+  "latency_ms": 332.7212999997755,
+  "outcome": "passed",
+  "probe_id": "quality-rerank-en-q02",
+  "reason": "P0-T05 embedding/rerank contract and multilingual quality measurement",
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "The Blue Line ferry departs from North Pier at 14:15 on Saturdays and accepts bicycles without a reservation."
+        },
+        {
+          "text": "The Green Line ferry departs from East Pier at 16:45 on Saturdays and requires a bicycle reservation."
+        },
+        {
+          "text": "गोदा नदीकाठीच्या सफाई मोहिमेसाठी शनिवारी दुपारी 2 वाजता पुलाजवळील नोंदणी केंद्रावर नोंदणी करावी लागते; दस्ताने संस्थेकडून दिले जातात."
+        },
+        {
+          "text": "बस सेवा C-08 सोमवार से शुक्रवार तक बाजार चौक से शाम 7:05 बजे चलती है और वरिष्ठ नागरिकों को किराए में 50 प्रतिशत की छूट देती है।"
+        },
+        {
+          "text": "साताऱ्याच्या समुदाय क्रीडा केंद्रात मंगळवारी सकाळी 7:45 वाजता कराटे वर्ग सुरू होतो आणि सहभागींनी पांढरा खेळाचा पोशाख घालायचा असतो."
+        },
+        {
+          "text": "गिरिणार वनस्पती उद्यानात रविवारी सकाळी 10 वाजता मार्गदर्शित सहल सुरू होते आणि प्रवेशासाठी आधार कार्ड आवश्यक असते."
+        }
+      ],
+      "query": {
+        "text": "When does the Blue Line ferry leave North Pier on Saturdays?"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "response_body": {
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.9968945980072021
+      },
+      {
+        "index": 1,
+        "logit": -2.6180176734924316
+      },
+      {
+        "index": 2,
+        "logit": -3.6980061531066895
+      },
+      {
+        "index": 3,
+        "logit": -3.8369531631469727
+      },
+      {
+        "index": 5,
+        "logit": -3.9678421020507812
+      },
+      {
+        "index": 4,
+        "logit": -4.040335178375244
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 396,
+      "total_tokens": 396
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "retry_count": 0,
+  "schema_version": 1,
+  "sequence": 12,
+  "started_at": "2026-12-14T06:16:29.518Z",
+  "status_code": 200,
+  "stop_after": false,
+  "task": "P0-T05",
+  "validation": {
+    "observed_model": null,
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.9968945980072021
+      },
+      {
+        "index": 1,
+        "logit": -2.6180176734924316
+      },
+      {
+        "index": 2,
+        "logit": -3.6980061531066895
+      },
+      {
+        "index": 3,
+        "logit": -3.8369531631469727
+      },
+      {
+        "index": 5,
+        "logit": -3.9678421020507812
+      },
+      {
+        "index": 4,
+        "logit": -4.040335178375244
+      }
+    ],
+    "tied_index_pairs": [],
+    "usage": {
+      "prompt_tokens": 396,
+      "total_tokens": 396
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "budget_slot": 22,
+  "error": null,
+  "fallback_executed": false,
+  "latency_ms": 1895.8133999999518,
+  "outcome": "passed",
+  "probe_id": "quality-rerank-en-q03",
+  "reason": "P0-T05 embedding/rerank contract and multilingual quality measurement",
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "At Surya Clinic, Tuesday asthma appointments begin at 08:00, and patients should bring their previous prescription."
+        },
+        {
+          "text": "कोल्हापूरच्या समुदाय क्रीडा केंद्रात मंगळवारी सकाळी 6:30 वाजता योग वर्ग सुरू होतो आणि सहभागींनी स्वतःची योगपेटी आणायची असते."
+        },
+        {
+          "text": "मेहर पौधशाला में तुलसी के पौधे मंगलवार और शुक्रवार को दोपहर 3 बजे तक उपलब्ध रहते हैं और प्रति ग्राहक अधिकतम चार पौधे दिए जाते हैं।"
+        },
+        {
+          "text": "सारंगपुर ग्रंथालयात महिन्याच्या दुसऱ्या गुरुवारी संध्याकाळी 5 वाजता मुलांच्या कथावाचनाचा कार्यक्रम होतो आणि नोंदणी मोफत असते."
+        },
+        {
+          "text": "साताऱ्याच्या समुदाय क्रीडा केंद्रात मंगळवारी सकाळी 7:45 वाजता कराटे वर्ग सुरू होतो आणि सहभागींनी पांढरा खेळाचा पोशाख घालायचा असतो."
+        },
+        {
+          "text": "श्रीराम अन्नछत्रात दर बुधवारी रात्री 8:30 वाजपर्यंत जेवण वाटप होते आणि प्रत्येक कुटुंबाला दोन पुनर्वापर डबे आणता येतात."
+        }
+      ],
+      "query": {
+        "text": "What should patients bring to Tuesday asthma appointments at Surya Clinic?"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "response_body": {
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.7754836082458496
+      },
+      {
+        "index": 1,
+        "logit": -3.827967882156372
+      },
+      {
+        "index": 2,
+        "logit": -3.991394519805908
+      },
+      {
+        "index": 5,
+        "logit": -4.002749919891357
+      },
+      {
+        "index": 4,
+        "logit": -4.015782356262207
+      },
+      {
+        "index": 3,
+        "logit": -4.125360012054443
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 416,
+      "total_tokens": 416
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "retry_count": 0,
+  "schema_version": 1,
+  "sequence": 13,
+  "started_at": "2026-12-14T06:16:31.118Z",
+  "status_code": 200,
+  "stop_after": false,
+  "task": "P0-T05",
+  "validation": {
+    "observed_model": null,
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.7754836082458496
+      },
+      {
+        "index": 1,
+        "logit": -3.827967882156372
+      },
+      {
+        "index": 2,
+        "logit": -3.991394519805908
+      },
+      {
+        "index": 5,
+        "logit": -4.002749919891357
+      },
+      {
+        "index": 4,
+        "logit": -4.015782356262207
+      },
+      {
+        "index": 3,
+        "logit": -4.125360012054443
+      }
+    ],
+    "tied_index_pairs": [],
+    "usage": {
+      "prompt_tokens": 416,
+      "total_tokens": 416
+    }
+  }
+}

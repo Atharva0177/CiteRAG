@@ -1,0 +1,392 @@
+{
+  "budget_slot": 11,
+  "error": null,
+  "fallback_executed": false,
+  "latency_ms": 314.39419999969687,
+  "outcome": "passed",
+  "probe_id": "rerank-capacity-31",
+  "reason": "P0-T05 embedding/rerank contract and multilingual quality measurement",
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "capacity candidate 00 unique text"
+        },
+        {
+          "text": "capacity candidate 01 unique text"
+        },
+        {
+          "text": "capacity candidate 02 unique text"
+        },
+        {
+          "text": "capacity candidate 03 unique text"
+        },
+        {
+          "text": "capacity candidate 04 unique text"
+        },
+        {
+          "text": "capacity candidate 05 unique text"
+        },
+        {
+          "text": "capacity candidate 06 unique text"
+        },
+        {
+          "text": "capacity candidate 07 unique text"
+        },
+        {
+          "text": "capacity candidate 08 unique text"
+        },
+        {
+          "text": "capacity candidate 09 unique text"
+        },
+        {
+          "text": "capacity candidate 10 unique text"
+        },
+        {
+          "text": "capacity candidate 11 unique text"
+        },
+        {
+          "text": "capacity candidate 12 unique text"
+        },
+        {
+          "text": "capacity candidate 13 unique text"
+        },
+        {
+          "text": "capacity candidate 14 unique text"
+        },
+        {
+          "text": "capacity candidate 15 unique text"
+        },
+        {
+          "text": "capacity candidate 16 unique text"
+        },
+        {
+          "text": "capacity candidate 17 unique text"
+        },
+        {
+          "text": "capacity candidate 18 unique text"
+        },
+        {
+          "text": "capacity candidate 19 unique text"
+        },
+        {
+          "text": "capacity candidate 20 unique text"
+        },
+        {
+          "text": "capacity candidate 21 unique text"
+        },
+        {
+          "text": "capacity candidate 22 unique text"
+        },
+        {
+          "text": "capacity candidate 23 unique text"
+        },
+        {
+          "text": "capacity candidate 24 unique text"
+        },
+        {
+          "text": "capacity candidate 25 unique text"
+        },
+        {
+          "text": "capacity candidate 26 unique text"
+        },
+        {
+          "text": "capacity candidate 27 unique text"
+        },
+        {
+          "text": "capacity candidate 28 unique text"
+        },
+        {
+          "text": "capacity candidate 29 unique text"
+        },
+        {
+          "text": "capacity candidate 30 unique text"
+        }
+      ],
+      "query": {
+        "text": "contract capacity query"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "response_body": {
+    "rankings": [
+      {
+        "index": 30,
+        "logit": -3.1927669048309326
+      },
+      {
+        "index": 1,
+        "logit": -3.193329334259033
+      },
+      {
+        "index": 26,
+        "logit": -3.2003211975097656
+      },
+      {
+        "index": 29,
+        "logit": -3.201960802078247
+      },
+      {
+        "index": 15,
+        "logit": -3.20245361328125
+      },
+      {
+        "index": 17,
+        "logit": -3.20287823677063
+      },
+      {
+        "index": 13,
+        "logit": -3.2033910751342773
+      },
+      {
+        "index": 16,
+        "logit": -3.203538656234741
+      },
+      {
+        "index": 27,
+        "logit": -3.2046680450439453
+      },
+      {
+        "index": 12,
+        "logit": -3.2047994136810303
+      },
+      {
+        "index": 25,
+        "logit": -3.205319404602051
+      },
+      {
+        "index": 3,
+        "logit": -3.2054648399353027
+      },
+      {
+        "index": 19,
+        "logit": -3.2054858207702637
+      },
+      {
+        "index": 24,
+        "logit": -3.206235408782959
+      },
+      {
+        "index": 18,
+        "logit": -3.207045316696167
+      },
+      {
+        "index": 28,
+        "logit": -3.2071549892425537
+      },
+      {
+        "index": 14,
+        "logit": -3.2071714401245117
+      },
+      {
+        "index": 10,
+        "logit": -3.208143949508667
+      },
+      {
+        "index": 21,
+        "logit": -3.208678960800171
+      },
+      {
+        "index": 2,
+        "logit": -3.2090978622436523
+      },
+      {
+        "index": 23,
+        "logit": -3.2095000743865967
+      },
+      {
+        "index": 0,
+        "logit": -3.211270332336426
+      },
+      {
+        "index": 11,
+        "logit": -3.2117583751678467
+      },
+      {
+        "index": 22,
+        "logit": -3.2120556831359863
+      },
+      {
+        "index": 20,
+        "logit": -3.214454174041748
+      },
+      {
+        "index": 4,
+        "logit": -3.2186429500579834
+      },
+      {
+        "index": 5,
+        "logit": -3.224557876586914
+      },
+      {
+        "index": 8,
+        "logit": -3.2274649143218994
+      },
+      {
+        "index": 9,
+        "logit": -3.23038649559021
+      },
+      {
+        "index": 6,
+        "logit": -3.232459545135498
+      },
+      {
+        "index": 7,
+        "logit": -3.2336196899414062
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 496,
+      "total_tokens": 496
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "retry_count": 0,
+  "schema_version": 1,
+  "sequence": 2,
+  "started_at": "2026-12-14T06:16:12.369Z",
+  "status_code": 200,
+  "stop_after": false,
+  "task": "P0-T05",
+  "validation": {
+    "observed_model": null,
+    "rankings": [
+      {
+        "index": 30,
+        "logit": -3.1927669048309326
+      },
+      {
+        "index": 1,
+        "logit": -3.193329334259033
+      },
+      {
+        "index": 26,
+        "logit": -3.2003211975097656
+      },
+      {
+        "index": 29,
+        "logit": -3.201960802078247
+      },
+      {
+        "index": 15,
+        "logit": -3.20245361328125
+      },
+      {
+        "index": 17,
+        "logit": -3.20287823677063
+      },
+      {
+        "index": 13,
+        "logit": -3.2033910751342773
+      },
+      {
+        "index": 16,
+        "logit": -3.203538656234741
+      },
+      {
+        "index": 27,
+        "logit": -3.2046680450439453
+      },
+      {
+        "index": 12,
+        "logit": -3.2047994136810303
+      },
+      {
+        "index": 25,
+        "logit": -3.205319404602051
+      },
+      {
+        "index": 3,
+        "logit": -3.2054648399353027
+      },
+      {
+        "index": 19,
+        "logit": -3.2054858207702637
+      },
+      {
+        "index": 24,
+        "logit": -3.206235408782959
+      },
+      {
+        "index": 18,
+        "logit": -3.207045316696167
+      },
+      {
+        "index": 28,
+        "logit": -3.2071549892425537
+      },
+      {
+        "index": 14,
+        "logit": -3.2071714401245117
+      },
+      {
+        "index": 10,
+        "logit": -3.208143949508667
+      },
+      {
+        "index": 21,
+        "logit": -3.208678960800171
+      },
+      {
+        "index": 2,
+        "logit": -3.2090978622436523
+      },
+      {
+        "index": 23,
+        "logit": -3.2095000743865967
+      },
+      {
+        "index": 0,
+        "logit": -3.211270332336426
+      },
+      {
+        "index": 11,
+        "logit": -3.2117583751678467
+      },
+      {
+        "index": 22,
+        "logit": -3.2120556831359863
+      },
+      {
+        "index": 20,
+        "logit": -3.214454174041748
+      },
+      {
+        "index": 4,
+        "logit": -3.2186429500579834
+      },
+      {
+        "index": 5,
+        "logit": -3.224557876586914
+      },
+      {
+        "index": 8,
+        "logit": -3.2274649143218994
+      },
+      {
+        "index": 9,
+        "logit": -3.23038649559021
+      },
+      {
+        "index": 6,
+        "logit": -3.232459545135498
+      },
+      {
+        "index": 7,
+        "logit": -3.2336196899414062
+      }
+    ],
+    "tied_index_pairs": [],
+    "usage": {
+      "prompt_tokens": 496,
+      "total_tokens": 496
+    }
+  }
+}

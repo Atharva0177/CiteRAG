@@ -1,0 +1,19 @@
+warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'DECISION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'TASKS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/api/nim_gateway/roles.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/api/nim_gateway/transport.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_nim_transport.py', LF will be replaced by CRLF the next time Git touches it
+
++ 'C:\Users\manda\miniconda3\envs\cv\python.exe' -m ruff check .
+All checks passed!
++ 'C:\Users\manda\miniconda3\envs\cv\python.exe' -m pytest -q
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 97%]
+.....                                                                    [100%]
+221 passed in 27.06s
++ git diff --check
+Offline checks passed; no hosted model procedure was invoked.
+
+Offline P0-T05 checks passed; zero hosted calls.

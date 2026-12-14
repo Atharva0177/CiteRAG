@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "quality-queries-02",
+  "budget_slot": 18,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "जयपुर का सार्वजनिक जल केंद्र रविवार को कितने बजे खुलता है?",
+        "बस सेवा B-12 में विद्यार्थियों को किराए में कितनी छूट मिलती है?",
+        "मेहर पौधशाला में एक ग्राहक अधिकतम कितने तुलसी के पौधे ले सकता है?",
+        "नगर निगम का ई-कचरा केंद्र कौन सी वस्तुएँ स्वीकार करता है और कौन सी नहीं?"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "query",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-quality-queries-02"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 3,
+          "embedding": [
+            0.766,
+            0.643
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 2,
+          "embedding": [
+            0.94,
+            -0.342
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 1,
+          "embedding": [
+            -0.94,
+            -0.342
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            -0.5,
+            0.866
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 63,
+        "total_tokens": 63
+      }
+    }
+  }
+}

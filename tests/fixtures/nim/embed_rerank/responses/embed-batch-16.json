@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "embed-batch-16",
+  "budget_slot": 5,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "contract passage 15 unique",
+        "contract passage 16 unique",
+        "contract passage 17 unique",
+        "contract passage 18 unique",
+        "contract passage 19 unique",
+        "contract passage 20 unique",
+        "contract passage 21 unique",
+        "contract passage 22 unique",
+        "contract passage 23 unique",
+        "contract passage 24 unique",
+        "contract passage 25 unique",
+        "contract passage 26 unique",
+        "contract passage 27 unique",
+        "contract passage 28 unique",
+        "contract passage 29 unique",
+        "contract passage 30 unique"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "passage",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-embed-batch-16"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 15,
+          "embedding": [
+            31.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 14,
+          "embedding": [
+            30.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 13,
+          "embedding": [
+            29.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 12,
+          "embedding": [
+            28.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 11,
+          "embedding": [
+            27.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 10,
+          "embedding": [
+            26.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 9,
+          "embedding": [
+            25.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 8,
+          "embedding": [
+            24.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 7,
+          "embedding": [
+            23.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 6,
+          "embedding": [
+            22.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 5,
+          "embedding": [
+            21.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 4,
+          "embedding": [
+            20.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 3,
+          "embedding": [
+            19.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 2,
+          "embedding": [
+            18.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 1,
+          "embedding": [
+            17.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            16.0,
+            1.0
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 112,
+        "total_tokens": 112
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "quality-queries-01",
+  "budget_slot": 17,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "What time does the Riverton library open on Mondays?",
+        "When does the Blue Line ferry leave North Pier on Saturdays?",
+        "What should patients bring to Tuesday asthma appointments at Surya Clinic?",
+        "On which day can students enter the Alder Museum free after 15:00?"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "query",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-quality-queries-01"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 3,
+          "embedding": [
+            0.174,
+            -0.985
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 2,
+          "embedding": [
+            -0.766,
+            -0.643
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 1,
+          "embedding": [
+            0.174,
+            0.985
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 55,
+        "total_tokens": 55
+      }
+    }
+  }
+}
