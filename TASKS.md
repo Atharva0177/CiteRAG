@@ -109,12 +109,12 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - **Decisions:** [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `apps/api/nim_gateway/rate_limit.py`, `apps/api/nim_gateway/retry.py`, `packages/eval/p0_burst.py`, `tests/fixtures/nim/errors/`
 - **Steps:**
-  - [ ] Build a request/credit ledger with timestamp, role, model, latency, HTTP result, retry count, and reported usage; redact all content/secrets as appropriate.
-  - [ ] After explicit authorization, run a bounded **60-call burst** at controlled concurrency; stop on unsafe quota depletion or provider restrictions.
-  - [ ] Measure actual RPM and credit consumption rather than treating third-party 1,000-credit/40-RPM figures as fact.
-  - [ ] Replay 429/5xx/timeout fixtures to validate exponential backoff with jitter, per-model token bucket, circuit breaker, and fallback routing.
-- **Verify:** offline error tests pass; burst ledger reconciles attempted/succeeded/limited calls and measured credit deltas.
-- **Acceptance:** measured limits and test boundaries are reported; retry/circuit behavior is deterministic under fixtures; no routine test consumes quota.
+  - [x] Build a request/credit ledger with timestamp, role, model, latency, HTTP result, retry count, and reported usage; redact all content/secrets as appropriate. Offline 2026-12-14: `apps/api/nim_gateway/rate_limit.py` (`CallLedger`, `TokenBucket`, `ModelBuckets`, `reconcile`); secrets redacted, only allowlisted `x-ratelimit-*`/`retry-after` headers stored; CSV export tested.
+  - [ ] After explicit authorization, run a bounded **60-call burst** at controlled concurrency; stop on unsafe quota depletion or provider restrictions. Offline harness ready 2026-12-14: `packages/eval/p0_burst.py` (`run_live_burst`, serial, ≥1.6 s start pacing, ≤60 calls, live-gated by `CITERAG_ALLOW_LIVE_NIM` + reason `P0-T06 quota/credit measurement and gateway resilience burst`); hosted burst NOT yet authorized/run.
+  - [ ] Measure actual RPM and credit consumption rather than treating third-party 1,000-credit/40-RPM figures as fact. `reconcile()` measures RPM from ledger timestamps; credit mapping awaits live `x-ratelimit-*`/usage headers.
+  - [x] Replay 429/5xx/timeout fixtures to validate exponential backoff with jitter, per-model token bucket, circuit breaker, and fallback routing. Offline 2026-12-14: `apps/api/nim_gateway/retry.py` + `tests/fixtures/nim/errors/` (429 w/ retry-after, 503, 500, timeout, persistent 429, 401); 23 P0-T06 tests pass; gateway fallback routing from P0-T04 unchanged.
+- **Verify:** offline error tests pass (23 P0-T06 tests, 2026-12-14); burst ledger reconciles attempted/succeeded/limited calls and measured credit deltas — live reconciliation pending authorized burst.
+- **Acceptance:** measured limits and test boundaries are reported; retry/circuit behavior is deterministic under fixtures (verified offline); no routine test consumes quota (offline replay only, zero hosted calls).
 - **Proof (planned):** [`proof/P0/quota_ledger.csv`](proof/P0/quota_ledger.csv), [`proof/P0/burst_report.md`](proof/P0/burst_report.md), [`proof/P0/backoff_tests.md`](proof/P0/backoff_tests.md)
 
 <a id="p0-t07"></a>
