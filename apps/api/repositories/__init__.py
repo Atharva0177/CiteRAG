@@ -1,0 +1,1 @@
+"""Persistence repositories (P2-T06+): chunk provenance and embedding cache."""

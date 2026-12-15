@@ -1,0 +1,3 @@
+run,timestamp,role,model,outcome,status_code,latency_ms,retry_count,usage,error_kind
+first_ingestion,2026-12-15T12:00:00.000Z,embed,nvidia/nemotron-3.5-embed-8b,passed,200,0.0,0,"{""total_tokens"": 32}",
+first_ingestion,2026-12-15T12:00:00.000Z,embed,nvidia/nemotron-3.5-embed-8b,passed,200,0.0,0,"{""total_tokens"": 8}",
