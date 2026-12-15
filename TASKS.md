@@ -382,6 +382,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 ### P2-T05 — Complete resilient NIM gateway controls
 
 - **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `bcf6e05`; PR [#14](https://github.com/Atharva0177/CiteRAG/pull/14) opened against `p2-t04-tokenizer-limits`. TDD red→green (26 offline tests; suite 455 passed/1 skipped); controls loaded from frozen versioned config with no guessed defaults; cache/fallback/circuit transitions audited in the call ledger; redaction asserted on every serialized artifact; ruff + `scripts/check.py` clean; CI offline check green on `bcf6e05`; zero hosted calls, zero quota. Proof: [`proof/P2/gateway_resilience.md`](proof/P2/gateway_resilience.md), [`proof/P2/offline_gateway_tests.log`](proof/P2/offline_gateway_tests.log).
 - **PRD:** §5–6, §11, §12 Secrets | **Depends:** P0-T06, P0-T08
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F10](DECISION.md#d-f10), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `apps/api/nim_gateway/resilience.py`, `tests/test_nim_resilience.py`, `config/models.yaml`
