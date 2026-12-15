@@ -233,16 +233,16 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t05"></a>
 ### P1-T05 — Make Celery ingestion idempotent, resumable, and failure-safe
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §5, §7.1 FR-ING-6, §12 Reliability | **Depends:** P1-T04
-- **Decisions:** [D-F02](DECISION.md#d-f02), [D-F10](DECISION.md#d-f10)
-- **Files:** `apps/worker/celery_app.py`, `apps/worker/tasks/ingest.py`, `apps/worker/services/checkpoints.py`, `tests/test_ingestion_recovery.py`
+- **Decisions:** [D-F02](DECISION.md#d-f02), [D-F10](DECISION.md#d-f10), [D-F04](DECISION.md#d-f04)
+- **Files:** `apps/worker/celery_app.py`, `apps/worker/tasks/ingest.py`, `apps/worker/services/checkpoints.py`, `apps/worker/tasks/render.py`, `apps/worker/tasks/parse.py`, `apps/api/db/repository.py`, `tests/test_ingestion_recovery.py`
 - **Steps:**
-  - [ ] Chain render → parse → postprocess → later chunk/embed stages using deterministic job/page keys and durable checkpoints.
-  - [ ] Retry each failed page **twice**, then mark that page failed without failing the whole document; retain error category, attempts, and timing.
-  - [ ] Resume from last good page after worker restart and skip/reconcile already committed work without duplicate pages/blocks or repeated side effects.
-  - [ ] Detect parse-service outage and pause affected jobs rather than terminally failing them; prove recovery after service restart and poison-page isolation.
-- **Verify:** integration test kills/restarts worker and parse service; assert two retries, partial document continuation, no duplicates, and resumed completion.
+  - [x] Chain render → parse → postprocess per page under deterministic keys `ingest:doc:{id}` / `...:page:{n}` with durable checkpoints (`documents.job_id/trace_id/status/pages_done/error`, `pages.parse_status/retry_count/raw_output`); chunk/embed chaining is the next tasks' hook point. (`run_ingestion` in `apps/worker/tasks/ingest.py`, keys in `apps/worker/services/checkpoints.py`.)
+  - [x] Retry each failed page **twice** (3 attempts, `retry_count` records the 2 retries), then mark that page failed without failing the whole document; error category + attempts + `parse_ms` retained. (`_run_page_with_retry`; `classify_error` separates outage vs parse.)
+  - [x] Resume from last good page after worker restart and skip/reconcile already committed work without duplicate pages/blocks or repeated side effects. (Render skipped when page rows exist; `done` pages skipped; PG proof scenario 2/3.)
+  - [x] Detect parse-service outage (connection/timeout/unavailable/refused) and pause affected jobs rather than terminally failing them; prove recovery after service restart and poison-page isolation. (`ParseServiceOutage` → document stays `parsing` with error, page stays queued, retry budget intact; PG proof scenario 2.)
+- **Verify:** offline `tests/test_ingestion_recovery.py` (9 tests: retry budget, outage pause/resume, idempotent rerun, resume skips done pages, confidential denied before any work, deterministic keys) plus live-PG end-to-end proof with real renders and a scripted parser against local PostgreSQL 16: 324 passed with `CITTERAG_PG_DSN`, 323 passed/1 skipped offline, `scripts/check.py` clean.
 - **Acceptance:** restart and outage tests pass; a failed page remains visible without discarding good pages; idempotent reruns preserve provenance.
 - **Proof (planned):** [`proof/P1/retry_failure.md`](proof/P1/retry_failure.md), [`proof/P1/restart_recovery.log`](proof/P1/restart_recovery.log)
 

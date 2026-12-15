@@ -68,6 +68,9 @@ class FakePageRepo:
         self.pages.append(p)
         return p
 
+    def set_page_count(self, *, document_id, page_count) -> None:
+        self.page_count = (document_id, page_count)
+
 
 def expected_px(pt: float, dpi: int) -> int:
     return math.ceil(pt * dpi / 72)
@@ -184,6 +187,7 @@ def test_render_document_dispatch_and_persist(tmp_path):
     records = render_task.render_document(pdf, document_id=7, renders_root=tmp_path / "renders")
     pages = render_task.persist_pages(repo, document_id=7, records=records)
     assert [p.page_no for p in pages] == [1, 2]
+    assert repo.page_count == (7, 2)  # page_count must track rows (pages_done CHECK)
     for p in pages:
         assert p.document_id == 7
         assert p.parse_status == "queued"
