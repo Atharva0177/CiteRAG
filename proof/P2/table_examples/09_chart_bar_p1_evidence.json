@@ -1,0 +1,28 @@
+{
+  "kind": "chart",
+  "name": "09_chart_bar_p1_evidence",
+  "input": {
+    "class": "Chart",
+    "text": "<chart type=\"bar\">\nbind: value ;  ; y\n\n| category | value |\n| --- | --- |\n| digital | 70 |\n| scanned | 45 |\n| table | 25 |\n| mixed | 95 |\n</chart>"
+  },
+  "output": {
+    "chart_type": "bar",
+    "caption": null,
+    "bind": "value ;  ; y",
+    "labels": [
+      "digital",
+      "scanned",
+      "table",
+      "mixed"
+    ],
+    "values": [
+      "70",
+      "45",
+      "25",
+      "95"
+    ],
+    "empty": false,
+    "token_count": 20,
+    "text_preview": "bind: value ;  ; y\n\ncategory | value\ndigital | 70\nscanned | 45\ntable | 25\nmixed | 95"
+  }
+}
