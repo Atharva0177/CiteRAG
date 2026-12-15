@@ -1,0 +1,11 @@
+$ conda run -n cv python -m pytest tests/test_bbox.py tests/test_parse_postprocess.py -q
+17 passed in 0.41s
+
+$ conda run -n cv python -m pytest tests/ -q
+314 passed, 1 skipped, 1 warning in 37.94s
+
+$ CITTERAG_PG_DSN=postgresql://postgres@127.0.0.1:55432/citerag_p1_test conda run -n cv python -m pytest tests/ -q
+315 passed, 1 warning in 41.53s
+
+$ conda run -n cv python scripts/check.py
+Offline checks passed; no hosted model procedure was invoked.
