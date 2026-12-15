@@ -284,7 +284,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t08"></a>
 ### P1-T08 — Benchmark concurrency and select parse operating mode
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §6, §7.1 FR-ING-8, §14 P1, §16 risk 4 | **Depends:** P1-T05, P1-T07
 - **Decisions:** [D-F04](DECISION.md#d-f04), [D-P1-02](DECISION.md#d-p1-02)
 - **Files:** `packages/eval/benchmark_parse.py`, `config/parser.yaml`, `apps/parse_service/start.sh`
