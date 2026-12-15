@@ -416,6 +416,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 ### P2-T07 — Index dense vectors and PostgreSQL lexical search
 
 - **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `161c89f`; PR [#16](https://github.com/Atharva0177/CiteRAG/pull/16) opened against `p2-t06-embedding-cache`. TDD red→green (21 offline tests + 3 PG-gated; suite 496 passed/5 skipped); Qdrant per frozen D-P0-03 (4096-dim Cosine, keyword filter indexes), idempotent upserts keyed by P2-T06 `vector_ref` uuid5, every scoped call requires both `collection_id` and `doc_id`, dimension guard runs before any HTTP; PostgreSQL `tsv` trigger-maintained under **`simple`** config — all 18 EN/HI/MR fixtures retrieved at rank 1 with Devanagari tokens kept (HI 22/22, MR 17/17); `reconcile_document` audit detected exactly missing `['c4']` / mismatched `['c3']` / orphaned `['ref-ghost']`; ruff + `scripts/check.py` clean; CI offline checks green on `161c89f`; zero hosted calls, zero quota. Proof: [`proof/P2/index_contract.md`](proof/P2/index_contract.md), [`proof/P2/multilingual_lexical_tests.md`](proof/P2/multilingual_lexical_tests.md).
 - **PRD:** §5, §7.3 FR-IDX-1–4, §8 | **Depends:** P2-T06, P0-T08
 - **Decisions:** [D-F02](DECISION.md#d-f02), [D-F05](DECISION.md#d-f05), [D-P0-03](DECISION.md#d-p0-03)
 - **Files:** `apps/api/repositories/vector_store.py`, `apps/api/repositories/lexical.py`, `apps/api/migrations/`, `tests/test_index_stores.py`
