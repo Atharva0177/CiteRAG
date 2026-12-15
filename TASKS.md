@@ -250,7 +250,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t06"></a>
 ### P1-T06 — Expose document progress and ingestion traces
 
-- **Status:** `in_progress` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `b39e74a`; PR [#9](https://github.com/Atharva0177/CiteRAG/pull/9) opened against `p1-t05-ingest-recovery`. 340 passed/1 skipped offline, 341 passed with CITTERAG_PG_DSN; `scripts/check.py` clean; zero hosted calls; live-PG proof walks all 7 states via API with page-level errors + trace JSON (`proof/P1/status_transitions.{md,log}`, `proof/P1/ingestion_trace.json`).
 - **PRD:** §7.1 FR-ING-7, §8–9, §12 Observability | **Depends:** P1-T05
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
 - **Files:** `apps/api/routers/documents.py`, `apps/api/schemas/documents.py`, `apps/worker/observability.py`, `apps/api/migrations/0003_pages_error.sql`, `apps/api/db/repository.py`, `apps/worker/tasks/ingest.py`, `tests/test_document_status.py`
