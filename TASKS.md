@@ -365,6 +365,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 ### P2-T04 — Enforce tokenizer counts and measured embed limits
 
 - **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `946070c`; PR [#13](https://github.com/Atharva0177/CiteRAG/pull/13) opened against `p2-t03-sections-continuations`. TDD red→green (25 tests incl. real-tokenizer runs; suite 429 passed/1 skipped offline); calibration CSV over 7 samples (P0 fixture query, EN, Hindi, Marathi, Bengali+Devanagari mix, section-path embed, query vs passage) with proxy−real deltas documented; ruff + `scripts/check.py` clean; CI offline check green on `946070c`; zero hosted calls. Proof: [`proof/P2/token_limit_report.md`](proof/P2/token_limit_report.md), [`proof/P2/tokenizer_calibration.csv`](proof/P2/tokenizer_calibration.csv).
 - **PRD:** §7.2 FR-CHK-3/9, §17 | **Depends:** P2-T01, P0-T05
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P0-04](DECISION.md#d-p0-04)
 - **Files:** `packages/chunking/tokenizer.py`, `packages/chunking/limits.py`, `config/chunking.yaml`, `tests/test_token_limits.py`
