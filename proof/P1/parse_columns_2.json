@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "columns_2",
+    "kind": "columns",
+    "file": "columns_2.pdf",
+    "page_number": 1,
+    "title": "CiteRAG Parser Columns Fixture (2-Column)",
+    "description": "Two-column text layout, common in academic papers.",
+    "paragraphs_left": [
+      "This is the left column of a two-column layout.",
+      "Two-column layouts challenge parsers to detect column boundaries.",
+      "Each column contains related but separate content."
+    ],
+    "paragraphs_right": [
+      "This is the right column of a two-column layout.",
+      "Column detection is important for proper text extraction.",
+      "The parser must preserve reading order across columns."
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "column_count": 2
+    },
+    "expected_text": [
+      "CiteRAG Parser Columns Fixture (2-Column)",
+      "This is the left column of a two-column layout.",
+      "Two-column layouts challenge parsers to detect column boundaries.",
+      "Each column contains related but separate content.",
+      "This is the right column of a two-column layout.",
+      "Column detection is important for proper text extraction.",
+      "The parser must preserve reading order across columns."
+    ],
+    "sha256": "5c56a7870ef1b968fa7395f178ea2444559596f786b31f526937d784bbc57747"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/columns_2.pdf",
+    "sha256": "5c56a7870ef1b968fa7395f178ea2444559596f786b31f526937d784bbc57747",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "7ec30019a5c5553db4c0064096ce6ce3865db4837fa8e794753f15c38422372c",
+    "pixels_sha256": "4c8f0d7c01ad827656abf9c9e0b39dec0473962822ec113e19405fa2ddf047b4"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-15T10:07:04.557518+00:00",
+    "git_sha": "2cb6160bbc096fa25b9818d95de64e8378ebf7e9",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "0.26.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.14.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "12.2.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1133><y_0.0711>**CiteRAG Parser Columns Fixture (2-Column)**<x_0.7441><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1531>This is the left column of a two-column layout.<x_0.4277><y_0.1922><class_Text>\n\n<x_0.1113><y_0.2141>Two-column layouts challenge parsers to detect column boundaries.<x_0.4482><y_0.2531><class_Text>\n\n<x_0.1123><y_0.2758>Each column contains related but separate content.<x_0.4609><y_0.3148><class_Text>\n\n<x_0.5186><y_0.1523>This is the right column of a two-column layout.<x_0.8428><y_0.1914><class_Text>\n\n<x_0.5195><y_0.2133>Column detection is important for proper text extraction.<x_0.8818><y_0.2539><class_Text>\n\n<x_0.5176><y_0.275>The parser must preserve reading order across columns.<x_0.8438><y_0.3156><class_Text>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1133><y_0.0711>**CiteRAG Parser Columns Fixture (2-Column)**<x_0.7441><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1531>This is the left column of a two-column layout.<x_0.4277><y_0.1922><class_Text>\n\n<x_0.1113><y_0.2141>Two-column layouts challenge parsers to detect column boundaries.<x_0.4482><y_0.2531><class_Text>\n\n<x_0.1123><y_0.2758>Each column contains related but separate content.<x_0.4609><y_0.3148><class_Text>\n\n<x_0.5186><y_0.1523>This is the right column of a two-column layout.<x_0.8428><y_0.1914><class_Text>\n\n<x_0.5195><y_0.2133>Column detection is important for proper text extraction.<x_0.8818><y_0.2539><class_Text>\n\n<x_0.5176><y_0.275>The parser must preserve reading order across columns.<x_0.8438><y_0.3156><class_Text>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2207,
+        "completion_tokens": 119,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": []
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1133><y_0.0711>**CiteRAG Parser Columns Fixture (2-Column)**<x_0.7441><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1531>This is the left column of a two-column layout.<x_0.4277><y_0.1922><class_Text>\n\n<x_0.1113><y_0.2141>Two-column layouts challenge parsers to detect column boundaries.<x_0.4482><y_0.2531><class_Text>\n\n<x_0.1123><y_0.2758>Each column contains related but separate content.<x_0.4609><y_0.3148><class_Text>\n\n<x_0.5186><y_0.1523>This is the right column of a two-column layout.<x_0.8428><y_0.1914><class_Text>\n\n<x_0.5195><y_0.2133>Column detection is important for proper text extraction.<x_0.8818><y_0.2539><class_Text>\n\n<x_0.5176><y_0.275>The parser must preserve reading order across columns.<x_0.8438><y_0.3156><class_Text>",
+    "markdown": "## **CiteRAG Parser Columns Fixture (2-Column)**\n\nThis is the left column of a two-column layout.\n\nTwo-column layouts challenge parsers to detect column boundaries.\n\nEach column contains related but separate content.\n\nThis is the right column of a two-column layout.\n\nColumn detection is important for proper text extraction.\n\nThe parser must preserve reading order across columns.",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1133,
+          0.0711,
+          0.7441,
+          0.0984
+        ],
+        "text": "**CiteRAG Parser Columns Fixture (2-Column)**",
+        "content": "**CiteRAG Parser Columns Fixture (2-Column)**",
+        "bbox_pixels": [
+          144.4575,
+          117.315,
+          948.7275,
+          162.36
+        ],
+        "bbox_pdf": [
+          69.3396,
+          56.3112,
+          455.38919999999996,
+          77.9328
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.1531,
+          0.4277,
+          0.1922
+        ],
+        "text": "This is the left column of a two-column layout.",
+        "content": "This is the left column of a two-column layout.",
+        "bbox_pixels": [
+          143.1825,
+          252.615,
+          545.3175,
+          317.13
+        ],
+        "bbox_pdf": [
+          68.7276,
+          121.2552,
+          261.75239999999997,
+          152.2224
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1113,
+          0.2141,
+          0.4482,
+          0.2531
+        ],
+        "text": "Two-column layouts challenge parsers to detect column boundaries.",
+        "content": "Two-column layouts challenge parsers to detect column boundaries.",
+        "bbox_pixels": [
+          141.9075,
+          353.26500000000004,
+          571.4549999999999,
+          417.615
+        ],
+        "bbox_pdf": [
+          68.1156,
+          169.5672,
+          274.29839999999996,
+          200.4552
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.2758,
+          0.4609,
+          0.3148
+        ],
+        "text": "Each column contains related but separate content.",
+        "content": "Each column contains related but separate content.",
+        "bbox_pixels": [
+          143.1825,
+          455.07,
+          587.6474999999999,
+          519.4200000000001
+        ],
+        "bbox_pdf": [
+          68.7276,
+          218.43359999999998,
+          282.07079999999996,
+          249.32160000000002
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.5186,
+          0.1523,
+          0.8428,
+          0.1914
+        ],
+        "text": "This is the right column of a two-column layout.",
+        "content": "This is the right column of a two-column layout.",
+        "bbox_pixels": [
+          661.2149999999999,
+          251.295,
+          1074.57,
+          315.81
+        ],
+        "bbox_pdf": [
+          317.38319999999993,
+          120.62159999999999,
+          515.7936,
+          151.5888
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.5195,
+          0.2133,
+          0.8818,
+          0.2539
+        ],
+        "text": "Column detection is important for proper text extraction.",
+        "content": "Column detection is important for proper text extraction.",
+        "bbox_pixels": [
+          662.3625,
+          351.945,
+          1124.295,
+          418.935
+        ],
+        "bbox_pdf": [
+          317.93399999999997,
+          168.93359999999998,
+          539.6616,
+          201.0888
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.5176,
+          0.275,
+          0.8438,
+          0.3156
+        ],
+        "text": "The parser must preserve reading order across columns.",
+        "content": "The parser must preserve reading order across columns.",
+        "bbox_pixels": [
+          659.9399999999999,
+          453.75000000000006,
+          1075.845,
+          520.74
+        ],
+        "bbox_pdf": [
+          316.77119999999996,
+          217.8,
+          516.4056,
+          249.9552
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [],
+    "requests": 1,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 1,
+    "region_count": 0,
+    "crop_count": 0,
+    "overlap_hypotheses": []
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

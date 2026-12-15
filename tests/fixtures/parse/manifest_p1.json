@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "generator": "tests/fixtures/parse/generate_p1.py",
+  "provenance": "Deterministic synthetic non-confidential documents for P1-T07 ten-page review; no external source material.",
+  "limitations": "P1 fixtures extend P0 coverage with charts, columns, headers/footers, and multilingual content. Hindi text may not render correctly without Devanagari font embedding.",
+  "samples": [
+    {
+      "id": "chart_bar",
+      "kind": "chart",
+      "file": "chart_bar.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Chart Fixture (Bar)",
+      "description": "Page with a bar chart showing sample counts by modality.",
+      "paragraphs": [
+        "This page contains a bar chart as visual content.",
+        "The parser should detect the chart region and classify it appropriately."
+      ],
+      "chart_type": "bar",
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_chart": true
+      },
+      "expected_text": [
+        "CiteRAG Parser Chart Fixture (Bar)",
+        "This page contains a bar chart as visual content.",
+        "The parser should detect the chart region and classify it appropriately.",
+        "digital",
+        "scanned",
+        "table",
+        "mixed"
+      ],
+      "sha256": "97ef5e6dc03ae3190932a412675a14d628294d909126e154e101011f49e34ee8"
+    },
+    {
+      "id": "chart_line",
+      "kind": "chart",
+      "file": "chart_line.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Chart Fixture (Line)",
+      "description": "Page with a line chart showing trend over time.",
+      "paragraphs": [
+        "This page contains a line chart as visual content.",
+        "Line charts present different parsing challenges than bar charts."
+      ],
+      "chart_type": "line",
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_chart": true
+      },
+      "expected_text": [
+        "CiteRAG Parser Chart Fixture (Line)",
+        "This page contains a line chart as visual content.",
+        "Line charts present different parsing challenges than bar charts."
+      ],
+      "sha256": "26e36f3278ce053b7fb4abce3cca9a3622ba5e7a6b28f7ee9bace9c8d88e2329"
+    },
+    {
+      "id": "columns_2",
+      "kind": "columns",
+      "file": "columns_2.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Columns Fixture (2-Column)",
+      "description": "Two-column text layout, common in academic papers.",
+      "paragraphs_left": [
+        "This is the left column of a two-column layout.",
+        "Two-column layouts challenge parsers to detect column boundaries.",
+        "Each column contains related but separate content."
+      ],
+      "paragraphs_right": [
+        "This is the right column of a two-column layout.",
+        "Column detection is important for proper text extraction.",
+        "The parser must preserve reading order across columns."
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "column_count": 2
+      },
+      "expected_text": [
+        "CiteRAG Parser Columns Fixture (2-Column)",
+        "This is the left column of a two-column layout.",
+        "Two-column layouts challenge parsers to detect column boundaries.",
+        "Each column contains related but separate content.",
+        "This is the right column of a two-column layout.",
+        "Column detection is important for proper text extraction.",
+        "The parser must preserve reading order across columns."
+      ],
+      "sha256": "5c56a7870ef1b968fa7395f178ea2444559596f786b31f526937d784bbc57747"
+    },
+    {
+      "id": "columns_3",
+      "kind": "columns",
+      "file": "columns_3.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Columns Fixture (3-Column)",
+      "description": "Three-column text layout, common in newsletters.",
+      "paragraphs": [
+        "Column 1: Newsletters often use three-column layouts.",
+        "Column 2: This presents unique parsing challenges.",
+        "Column 3: Each column is a distinct text flow."
+      ],
+      "column_count": 3,
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "column_count": 3
+      },
+      "expected_text": [
+        "CiteRAG Parser Columns Fixture (3-Column)",
+        "Column 1: Newsletters often use three-column layouts.",
+        "Column 2: This presents unique parsing challenges.",
+        "Column 3: Each column is a distinct text flow."
+      ],
+      "sha256": "19e45ad6261cf3ef38790d53493954a682af888baeae677994d6a00d1c50c66d"
+    },
+    {
+      "id": "headers_footers",
+      "kind": "headers_footers",
+      "file": "headers_footers.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Headers/Footers Fixture",
+      "description": "Page with distinct header and footer regions.",
+      "header_text": "CiteRAG Technical Report - Q4 2026",
+      "footer_text": "Page 1 of 1 - Confidential - Internal Use Only",
+      "paragraphs": [
+        "This page has a distinct header and footer region.",
+        "Headers and footers should be retained in blocks but excluded from index.",
+        "The parser should identify these as structural elements."
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_header": true,
+        "has_footer": true
+      },
+      "expected_text": [
+        "CiteRAG Parser Headers/Footers Fixture",
+        "CiteRAG Technical Report - Q4 2026",
+        "Page 1 of 1 - Confidential - Internal Use Only",
+        "This page has a distinct header and footer region.",
+        "Headers and footers should be retained in blocks but excluded from index.",
+        "The parser should identify these as structural elements."
+      ],
+      "sha256": "0ccc99ff745ef6ec4a6cb66743e11f2223c4b006b1bb3823efd31eba9c91cbfc"
+    },
+    {
+      "id": "multilingual_en_hi",
+      "kind": "multilingual",
+      "file": "multilingual_en_hi.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Multilingual Fixture (EN/HI)",
+      "description": "Page with English and Hindi (Devanagari) text.",
+      "paragraphs_en": [
+        "This page contains English text as the primary language.",
+        "Multilingual content requires proper font and encoding handling."
+      ],
+      "paragraphs_hi": [
+        "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+        "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।"
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "languages": ["en", "hi"]
+      },
+      "expected_text": [
+        "CiteRAG Parser Multilingual Fixture (EN/HI)",
+        "This page contains English text as the primary language.",
+        "Multilingual content requires proper font and encoding handling.",
+        "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+        "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।"
+      ],
+      "sha256": "cbc94a80939650654d15ccb1c67efb7adce53a8cb43cfdd037e20739c0d4b8ed"
+    },
+    {
+      "id": "mixed_dense",
+      "kind": "mixed",
+      "file": "mixed_dense.pdf",
+      "page_number": 1,
+      "title": "CiteRAG Parser Mixed Dense Fixture",
+      "description": "Dense text page with embedded table and mixed content.",
+      "paragraphs": [
+        "This page combines dense text with an embedded table.",
+        "Mixed content pages test the parser's ability to segment regions.",
+        "The parser must handle text, tables, and potentially other elements.",
+        "Dense layouts challenge the model's ability to preserve structure.",
+        "Each paragraph adds complexity to the parsing task.",
+        "The combination of text and table requires careful segmentation."
+      ],
+      "table_rows": [
+        ["Metric", "Value", "Status"],
+        ["Throughput", "150 pages/min", "OK"],
+        ["Accuracy", "98.5%", "OK"]
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_table": true,
+        "dense": true
+      },
+      "expected_text": [
+        "CiteRAG Parser Mixed Dense Fixture",
+        "This page combines dense text with an embedded table.",
+        "Mixed content pages test the parser's ability to segment regions.",
+        "The parser must handle text, tables, and potentially other elements.",
+        "Dense layouts challenge the model's ability to preserve structure.",
+        "Each paragraph adds complexity to the parsing task.",
+        "The combination of text and table requires careful segmentation.",
+        "Metric",
+        "Value",
+        "Status",
+        "Throughput",
+        "150 pages/min",
+        "OK",
+        "Accuracy",
+        "98.5%",
+        "OK"
+      ],
+      "sha256": "d3709db57ea797dc90d17b935f52a28da4f09c0f621319f6cc376dbe394c7059"
+    }
+  ]
+}

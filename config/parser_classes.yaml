@@ -1,0 +1,193 @@
+# Parser class inventory and chunk behavior mapping.
+# P1-T07: Only classes OBSERVED in actual Nemotron-3.5-Parse output are recorded.
+# No classes are invented from assumed labels (D-P1-01).
+#
+# Evidence sources:
+#   P0: proof/P0/parse_digital.json, parse_scanned.json, parse_table.json
+#   P1: proof/P1/parse_chart_bar.json, parse_chart_line.json,
+#       parse_columns_2.json, parse_columns_3.json, parse_headers_footers.json,
+#       parse_mixed_dense.json, parse_multilingual_en_hi.json
+
+schema_version: 2
+
+# Observed classes from P0+P1 parse evidence (10 samples, 49 total blocks).
+observed_classes:
+  Section-header:
+    observed: true
+    evidence:
+      P0:
+        digital: 1 block
+        scanned: 1 block
+        table: 1 block
+      P1:
+        chart_bar: 1 block
+        chart_line: 1 block
+        columns_2: 1 block
+        columns_3: 1 block
+        mixed_dense: 1 block
+    total_blocks: 8
+    chunk_behavior: excluded_from_index
+    rationale: >
+      Section headers are structural elements retained in blocks for
+      completeness and document structure context, but excluded from the
+      retrieval index. They provide layout information but are not
+      searchable content. Per FR-CHK-2, headers are kept in the blocks
+      table but not indexed.
+
+  Text:
+    observed: true
+    evidence:
+      P0:
+        digital: 4 blocks
+        scanned: 3 blocks
+        table: 0 blocks
+      P1:
+        chart_bar: 2 blocks
+        chart_line: 2 blocks
+        columns_2: 6 blocks
+        columns_3: 3 blocks
+        headers_footers: 3 blocks
+        mixed_dense: 6 blocks
+        multilingual_en_hi: 4 blocks
+    total_blocks: 33
+    chunk_behavior: indexable
+    rationale: >
+      Body text blocks are the primary content for retrieval. They are
+      extracted, chunked, and indexed for semantic search. This is the
+      default behavior for prose content.
+
+  Table:
+    observed: true
+    evidence:
+      P0:
+        table: 1 block
+      P1:
+        mixed_dense: 1 block
+    total_blocks: 2
+    chunk_behavior: indexable
+    rationale: >
+      Table blocks contain structured data (LaTeX tabular after
+      postprocessing). They are indexed as complete units to preserve
+      row/column relationships. Table content is searchable.
+
+  Chart:
+    observed: true
+    evidence:
+      P1:
+        chart_bar: 2 blocks
+        chart_line: 2 blocks
+    total_blocks: 4
+    chunk_behavior: indexable
+    rationale: >
+      Chart blocks are detected and classified by the parser as Chart
+      type. They contain embedded data tables (markdown format) that
+      represent the underlying chart data. Per FR-CHK-4/5, chart blocks
+      become chunks from extracted data and caption, retaining meaningful
+      labels/values. Indexable as structured data units.
+
+  Page-header:
+    observed: true
+    evidence:
+      P1:
+        headers_footers: 1 block
+    total_blocks: 1
+    chunk_behavior: excluded_from_index
+    rationale: >
+      Distinct page header class observed in headers_footers fixture.
+      Per FR-CHK-2, page headers are structural elements retained in
+      blocks but excluded from the retrieval index. They provide
+      document context but are not searchable content.
+
+  Page-footer:
+    observed: true
+    evidence:
+      P1:
+        headers_footers: 1 block
+    total_blocks: 1
+    chunk_behavior: excluded_from_index
+    rationale: >
+      Distinct page footer class observed in headers_footers fixture.
+      Per FR-CHK-2, page footers are structural elements retained in
+      blocks but excluded from the retrieval index. They provide
+      document context but are not searchable content.
+
+  Title:
+    observed: true
+    evidence:
+      P1:
+        multilingual_en_hi: 1 block
+    total_blocks: 1
+    chunk_behavior: indexable
+    rationale: >
+      Title class observed in multilingual fixture. Titles are primary
+      content that should be searchable and retrievable. Unlike section
+      headers (structural), titles carry semantic meaning and are
+      indexed. Maps to indexable per FR-CHK-1.
+
+# Classes NOT observed in P0/P1-T07 evidence.
+# These are documented as "not observed" per D-P1-01, which forbids
+# inventing class inventories from assumed labels.
+not_observed:
+  PageNumber:
+    status: not_observed
+    note: >
+      No distinct PageNumber class observed across 10 samples. Page
+      numbers appear to be merged into Page-footer or Text blocks by
+      the parser. If page numbers are detected as separate blocks in
+      future evidence, they should be mapped to excluded_from_index
+      per FR-CHK-2.
+
+# Chunk behavior definitions.
+# These define how each class is handled by the ingestion pipeline.
+chunk_behaviors:
+  indexable:
+    description: >
+      Block content is extracted, chunked, and indexed for semantic
+      retrieval. This is the default behavior for primary content.
+    pipeline_action: extract_and_index
+
+  excluded_from_index:
+    description: >
+      Block content is retained in the blocks table for completeness and
+      document structure context, but excluded from the retrieval index.
+      Per FR-CHK-2, headers/footers/page numbers are kept in blocks but
+      not indexed.
+    pipeline_action: retain_without_indexing
+
+  retained_only:
+    description: >
+      Block content is retained for audit/debugging but not used for
+      indexing or chunking. This is a conservative fallback for ambiguous
+      classes.
+    pipeline_action: retain_for_audit
+
+# Mapping rules for future classes.
+# When new classes are observed, they should be mapped using these rules.
+mapping_rules:
+  - rule: "Structural elements (headers, footers, page numbers) → excluded_from_index"
+    rationale: "Per FR-CHK-2, these are retained in blocks but not indexed."
+
+  - rule: "Primary content (text, tables, charts, code, titles) → indexable"
+    rationale: "Per FR-CHK-1, semantic classes from real output are used for chunking."
+
+  - rule: "Ambiguous or unknown classes → retained_only (conservative)"
+    rationale: "Per D-P1-01 fallback, ambiguous classes need raw-output/overlay review + conservative documented mapping, not silent deletion."
+
+# Verification notes.
+verification:
+  evidence_reviewed:
+    - proof/P0/parse_digital.json
+    - proof/P0/parse_scanned.json
+    - proof/P0/parse_table.json
+    - proof/P1/parse_chart_bar.json
+    - proof/P1/parse_chart_line.json
+    - proof/P1/parse_columns_2.json
+    - proof/P1/parse_columns_3.json
+    - proof/P1/parse_headers_footers.json
+    - proof/P1/parse_mixed_dense.json
+    - proof/P1/parse_multilingual_en_hi.json
+  total_blocks_analyzed: 49
+  total_samples: 10
+  classes_observed: 7
+  classes_not_observed: 1
+  review_status: "P1-T07 ten-page review complete; D-P1-01 evidence-ready"

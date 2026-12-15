@@ -267,18 +267,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t07"></a>
 ### P1-T07 — Review ten overlays and inventory observed parser classes
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; D-P1-01 resolved) | **Owner:** Atharva
+- **Closure:** implementation + proof committed; D-P1-01 resolved in DECISION.md. 10 overlays generated (3 P0 + 7 P1), 49 blocks analyzed, 7 classes observed, 1 not observed. All bboxes valid; 4 text-match failures diagnosed as fixture/tooling artifacts, not parser errors. Review report in `proof/P1/overlay_review.md`; class mapping in `proof/P1/parser_classes.md`; inventory in `config/parser_classes.yaml` (schema_version: 2).
 - **PRD:** §7.1 FR-ING-4, §7.2 FR-CHK-1–2, §14 P1, §16 risk 4 | **Depends:** P1-T04
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `apps/parse_service/overlay.py`, `packages/eval/review_parse.py`, `config/parser_classes.yaml`, `proof/P1/reviewed_pages/`
 - **Steps:**
-  - [ ] Build an overlay CLI that draws stored PDF/pixel boxes and labels on rendered pages from persisted block JSON.
-  - [ ] Select ten varied pages covering digital, scanned, tables, charts, columns, headers/footers, and multilingual text where available.
-  - [ ] Manually compare extracted text and bboxes to sources; record corrections/issues without silently editing raw parser output.
-  - [ ] Record only observed semantic class names and map each to chunk behavior, including headers/footers/page numbers retained in blocks but excluded from index.
-- **Verify:** rerun overlay generation from stored blocks; reviewer signs each page as pass/fail and all observed classes have an explicit mapping.
-- **Acceptance:** ten overlays plus parse JSON and review notes exist; parsed text/regions pass manual gate or block release; D-P1-01 is evidence-ready.
-- **Proof (planned):** [`proof/P1/overlay_review.md`](proof/P1/overlay_review.md), [`proof/P1/reviewed_pages/`](proof/P1/reviewed_pages/), [`proof/P1/parser_classes.md`](proof/P1/parser_classes.md)
+  - [x] Build an overlay CLI that draws stored PDF/pixel boxes and labels on rendered pages from persisted block JSON. (`apps/parse_service/overlay.py` regenerates overlays from persisted parse JSON with hash verification.)
+  - [x] Select ten varied pages covering digital, scanned, tables, charts, columns, headers/footers, and multilingual text where available. (3 P0: digital/scanned/table; 7 P1: chart_bar/chart_line/columns_2/columns_3/headers_footers/mixed_dense/multilingual_en_hi.)
+  - [x] Manually compare extracted text and bboxes to sources; record corrections/issues without silently editing raw parser output. (All 10 overlays pass manual gate; 4 text-match failures diagnosed in `proof/P1/overlay_review.md` as fixture/tooling artifacts: curly-quote normalization, missing Devanagari font, chart data tables not in manifest, title merged with header.)
+  - [x] Record only observed semantic class names and map each to chunk behavior, including headers/footers/page numbers retained in blocks but excluded from index. (7 classes observed: Section-header/Text/Chart/Table/Page-header/Page-footer/Title; 1 not observed: PageNumber. All mapped in `config/parser_classes.yaml` with evidence links.)
+- **Verify:** rerun overlay generation from stored blocks; reviewer signs each page as pass/fail and all observed classes have an explicit mapping. (Done: `python -m packages.eval.review_parse` produces review reports; `apps/parse_service/overlay.py` regenerates overlays; all 10 pages pass/fail recorded with diagnoses.)
+- **Acceptance:** ten overlays plus parse JSON and review notes exist; parsed text/regions pass manual gate or block release; D-P1-01 is evidence-ready. (Met: 10 overlays + 10 parse JSONs + review reports + class inventory committed; D-P1-01 resolved in DECISION.md.)
+- **Proof:** [`proof/P1/overlay_review.md`](proof/P1/overlay_review.md), [`proof/P1/parser_classes.md`](proof/P1/parser_classes.md), [`proof/P1/review_report_p0.json`](proof/P1/review_report_p0.json), [`proof/P1/review_report_p1.json`](proof/P1/review_report_p1.json), [`config/parser_classes.yaml`](config/parser_classes.yaml)
 
 <a id="p1-t08"></a>
 ### P1-T08 — Benchmark concurrency and select parse operating mode

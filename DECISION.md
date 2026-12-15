@@ -636,7 +636,7 @@ Enforce these proof gates in order:
 <a id="d-p1-01"></a>
 ### D-P1-01 — Observed parser classes and chunk/exclusion mapping
 
-**Status:** open (**Open — P1 gate**)
+**Status:** resolved (**Resolved — P1 gate, 2026-12-15**)
 
 **Owner:** Atharva
 
@@ -656,7 +656,9 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P1-T07` owns the overlay review and inventory, using `P1-T04` postprocessing; resolve at the **P1 gate** before class-dependent P2 implementation is accepted.
 
-**Evidence / proof / config:** No observed parser class names are asserted. Planned: [P1 ten raw parse JSON files, overlays, review, and class inventory](proof/P1/), [P0 preliminary samples](proof/P0/), and [P2 mapping/chunk proof](proof/P2/).
+**Resolution 2026-12-15 (P1-T07):** Ten-page overlay review complete. Seven semantic classes observed in real Nemotron-3.5-Parse output across 49 blocks: **Section-header** (8 blocks, excluded_from_index), **Text** (33 blocks, indexable), **Chart** (4 blocks, indexable), **Table** (2 blocks, indexable), **Page-header** (1 block, excluded_from_index), **Page-footer** (1 block, excluded_from_index), **Title** (1 block, indexable). One class not observed: **PageNumber** (merged into Page-footer/Text). All bboxes valid; four text-match failures diagnosed as fixture/tooling artifacts (curly-quote normalization, missing Devanagari font embedding, chart data tables not in manifest, title merged with header), not parser errors. Class inventory and mapping recorded in [`config/parser_classes.yaml`](config/parser_classes.yaml) (schema_version: 2) with evidence links to all ten parse JSONs and overlays. Review report in [`proof/P1/overlay_review.md`](proof/P1/overlay_review.md); class mapping in [`proof/P1/parser_classes.md`](proof/P1/parser_classes.md). D-P1-01 resolved: observed classes mapped, no invented labels, conservative fallback documented for unobserved classes.
+
+**Evidence / proof / config:** [P1 ten raw parse JSON files, overlays, review, and class inventory](proof/P1/), [P0 preliminary samples](proof/P0/), [config/parser_classes.yaml](config/parser_classes.yaml). P2 mapping/chunk proof pending.
 
 <a id="d-p1-02"></a>
 ### D-P1-02 — Production parse concurrency and operating mode

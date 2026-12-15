@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "multilingual_en_hi",
+    "kind": "multilingual",
+    "file": "multilingual_en_hi.pdf",
+    "page_number": 1,
+    "title": "CiteRAG Parser Multilingual Fixture (EN/HI)",
+    "description": "Page with English and Hindi (Devanagari) text.",
+    "paragraphs_en": [
+      "This page contains English text as the primary language.",
+      "Multilingual content requires proper font and encoding handling."
+    ],
+    "paragraphs_hi": [
+      "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+      "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।"
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "languages": [
+        "en",
+        "hi"
+      ]
+    },
+    "expected_text": [
+      "CiteRAG Parser Multilingual Fixture (EN/HI)",
+      "This page contains English text as the primary language.",
+      "Multilingual content requires proper font and encoding handling.",
+      "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+      "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।"
+    ],
+    "sha256": "cbc94a80939650654d15ccb1c67efb7adce53a8cb43cfdd037e20739c0d4b8ed"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/multilingual_en_hi.pdf",
+    "sha256": "cbc94a80939650654d15ccb1c67efb7adce53a8cb43cfdd037e20739c0d4b8ed",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "b30225991a1be9d1bb57eff924d7f62881607961e8bd7bd07fe8f4b23ba31431",
+    "pixels_sha256": "14f6333d813015bd6914923a4148d6acd54679a2a6a2160ee17df48eed967089"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-15T10:07:04.557518+00:00",
+    "git_sha": "2cb6160bbc096fa25b9818d95de64e8378ebf7e9",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "0.26.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.14.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "12.2.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1182><y_0.0742>**CiteRAG Parser Multilingual Fixture (EN/HI)**<x_0.6533><y_0.0938><class_Title>\n\n<x_0.1172><y_0.1562>This page contains English text as the primary language.<x_0.6084><y_0.1711><class_Text>\n\n<x_0.1172><y_0.2008>Multilingual content requires proper font and encoding handling.<x_0.6689><y_0.2164><class_Text>\n\n<x_0.1191><y_0.4086>?? ????? ????? ??? ?? ????? ???<x_0.4707><y_0.4211><class_Text>\n\n<x_0.1201><y_0.4531>??????? ??????? ?? ??? ???? ????? ?? ???????? ??????? ?????? ???<x_0.793><y_0.4656><class_Text>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1182><y_0.0742>**CiteRAG Parser Multilingual Fixture (EN/HI)**<x_0.6533><y_0.0938><class_Title>\n\n<x_0.1172><y_0.1562>This page contains English text as the primary language.<x_0.6084><y_0.1711><class_Text>\n\n<x_0.1172><y_0.2008>Multilingual content requires proper font and encoding handling.<x_0.6689><y_0.2164><class_Text>\n\n<x_0.1191><y_0.4086>?? ????? ????? ??? ?? ????? ???<x_0.4707><y_0.4211><class_Text>\n\n<x_0.1201><y_0.4531>??????? ??????? ?? ??? ???? ????? ?? ???????? ??????? ?????? ???<x_0.793><y_0.4656><class_Text>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2215,
+        "completion_tokens": 127,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": []
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1182><y_0.0742>**CiteRAG Parser Multilingual Fixture (EN/HI)**<x_0.6533><y_0.0938><class_Title>\n\n<x_0.1172><y_0.1562>This page contains English text as the primary language.<x_0.6084><y_0.1711><class_Text>\n\n<x_0.1172><y_0.2008>Multilingual content requires proper font and encoding handling.<x_0.6689><y_0.2164><class_Text>\n\n<x_0.1191><y_0.4086>?? ????? ????? ??? ?? ????? ???<x_0.4707><y_0.4211><class_Text>\n\n<x_0.1201><y_0.4531>??????? ??????? ?? ??? ???? ????? ?? ???????? ??????? ?????? ???<x_0.793><y_0.4656><class_Text>",
+    "markdown": "# **CiteRAG Parser Multilingual Fixture (EN/HI)**\n\nThis page contains English text as the primary language.\n\nMultilingual content requires proper font and encoding handling.\n\n?? ????? ????? ??? ?? ????? ???\n\n??????? ??????? ?? ??? ???? ????? ?? ???????? ??????? ?????? ???",
+    "blocks": [
+      {
+        "class": "Title",
+        "bbox": [
+          0.1182,
+          0.0742,
+          0.6533,
+          0.0938
+        ],
+        "text": "**CiteRAG Parser Multilingual Fixture (EN/HI)**",
+        "content": "**CiteRAG Parser Multilingual Fixture (EN/HI)**",
+        "bbox_pixels": [
+          150.705,
+          122.43,
+          832.9575,
+          154.76999999999998
+        ],
+        "bbox_pdf": [
+          72.33840000000001,
+          58.766400000000004,
+          399.8196,
+          74.2896
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1172,
+          0.1562,
+          0.6084,
+          0.1711
+        ],
+        "text": "This page contains English text as the primary language.",
+        "content": "This page contains English text as the primary language.",
+        "bbox_pixels": [
+          149.43,
+          257.73,
+          775.71,
+          282.315
+        ],
+        "bbox_pdf": [
+          71.7264,
+          123.7104,
+          372.3408,
+          135.5112
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1172,
+          0.2008,
+          0.6689,
+          0.2164
+        ],
+        "text": "Multilingual content requires proper font and encoding handling.",
+        "content": "Multilingual content requires proper font and encoding handling.",
+        "bbox_pixels": [
+          149.43,
+          331.32,
+          852.8475000000001,
+          357.06
+        ],
+        "bbox_pdf": [
+          71.7264,
+          159.03359999999998,
+          409.3668,
+          171.3888
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1191,
+          0.4086,
+          0.4707,
+          0.4211
+        ],
+        "text": "?? ????? ????? ??? ?? ????? ???",
+        "content": "?? ????? ????? ??? ?? ????? ???",
+        "bbox_pixels": [
+          151.8525,
+          674.19,
+          600.1425,
+          694.8149999999999
+        ],
+        "bbox_pdf": [
+          72.88919999999999,
+          323.6112,
+          288.0684,
+          333.5112
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1201,
+          0.4531,
+          0.793,
+          0.4656
+        ],
+        "text": "??????? ??????? ?? ??? ???? ????? ?? ???????? ??????? ?????? ???",
+        "content": "??????? ??????? ?? ??? ???? ????? ?? ???????? ??????? ?????? ???",
+        "bbox_pixels": [
+          153.1275,
+          747.615,
+          1011.075,
+          768.24
+        ],
+        "bbox_pdf": [
+          73.5012,
+          358.85519999999997,
+          485.31600000000003,
+          368.7552
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [],
+    "requests": 1,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 1,
+    "region_count": 0,
+    "crop_count": 0,
+    "overlap_hypotheses": []
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}
