@@ -16,8 +16,12 @@ from apps.api.db import migrate
 from apps.api.db.models import DOCUMENT_STATES, PAGE_PARSE_STATES, REQUIRED_COLUMNS
 
 MIGRATIONS = Path(migrate.MIGRATIONS_DIR)
-UP_SQL = (MIGRATIONS / "0001_initial.sql").read_text(encoding="utf-8")
+# Aggregate every up migration so additive ALTER TABLE columns count too.
+UP_SQL = "\n".join(
+    path.read_text(encoding="utf-8") for _, path, _ in migrate.list_migrations() if path.is_file()
+)
 DOWN_SQL = (MIGRATIONS / "0001_initial_down.sql").read_text(encoding="utf-8")
+ALL_VERSIONS = [v for v, _, _ in migrate.list_migrations()]
 PG_DSN = os.environ.get("CITTERAG_PG_DSN", "")
 
 
@@ -31,7 +35,11 @@ def test_every_prd_table_and_key_column_is_in_ddl():
     for table, columns in REQUIRED_COLUMNS.items():
         block = _table_block(UP_SQL, table)
         for column, _additive in columns:
-            assert re.search(rf"^\s*{column}\s+", block, re.MULTILINE), f"{table}.{column} missing from DDL"
+            # additive columns may arrive via later ALTER TABLE migrations
+            found = re.search(rf"^\s*{column}\s+", block, re.MULTILINE) or re.search(
+                rf"ALTER TABLE {table} ADD COLUMN {column} ", UP_SQL
+            )
+            assert found, f"{table}.{column} missing from DDL"
 
 
 def test_additive_p1_t01_fields_are_in_ddl():
@@ -42,6 +50,8 @@ def test_additive_p1_t01_fields_are_in_ddl():
     assert re.search(r"^\s*confidential\s+BOOLEAN", collections, re.MULTILINE)
     pages = _table_block(UP_SQL, "pages")
     assert re.search(r"^\s*retry_count\s+", pages, re.MULTILINE)
+    # P1-T03 additive: rendered artifact reference (migration 0002)
+    assert re.search(r"ALTER TABLE pages ADD COLUMN artifact_path TEXT", UP_SQL)
 
 
 def test_legal_state_transitions_are_check_constrained():
@@ -101,8 +111,8 @@ def test_migration_runner_requires_dsn(monkeypatch):
 def test_upgrade_downgrade_on_empty_postgres():
     migrate.down(PG_DSN, all=True)
     try:
-        assert migrate.up(PG_DSN) == ["0001_initial"]
-        assert [s for _, s in migrate.status(PG_DSN)] == ["applied"]
+        assert migrate.up(PG_DSN) == ALL_VERSIONS
+        assert [s for _, s in migrate.status(PG_DSN)] == ["applied"] * len(ALL_VERSIONS)
         import psycopg
 
         with psycopg.connect(PG_DSN) as conn:
@@ -142,8 +152,8 @@ def test_upgrade_downgrade_on_empty_postgres():
                         (collection_id, "ab" * 32),
                     )
                 conn.rollback()
-        assert migrate.down(PG_DSN) == ["0001_initial"]
-        assert [s for _, s in migrate.status(PG_DSN)] == ["pending"]
-        assert migrate.up(PG_DSN) == ["0001_initial"]  # rollback recovery: re-apply works
+        assert migrate.down(PG_DSN) == [ALL_VERSIONS[-1]]
+        assert [s for _, s in migrate.status(PG_DSN)] == ["applied"] * (len(ALL_VERSIONS) - 1) + ["pending"]
+        assert migrate.up(PG_DSN) == [ALL_VERSIONS[-1]]  # rollback recovery: re-apply works
     finally:
         migrate.down(PG_DSN, all=True)

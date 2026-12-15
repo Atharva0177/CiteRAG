@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
-from apps.api.db.models import Collection, Document
+from apps.api.db.models import Collection, Document, Page
 
 
 class Repository(Protocol):
@@ -24,6 +24,18 @@ class Repository(Protocol):
 
     def create_document(self, *, collection_id: int, filename: str, sha256: str) -> Document: ...
 
+    def add_page(
+        self,
+        *,
+        document_id: int,
+        page_no: int,
+        render_dpi: int,
+        render_w: int,
+        render_h: int,
+        scale_to_pdf: float,
+        artifact_path: str,
+    ) -> Page: ...
+
 
 def _row_to_collection(row: Any) -> Collection:
     return Collection(id=row[0], user_id=row[1], name=row[2], confidential=row[3], created_at=row[4])
@@ -31,6 +43,19 @@ def _row_to_collection(row: Any) -> Collection:
 
 def _row_to_document(row: Any) -> Document:
     return Document(id=row[0], collection_id=row[1], filename=row[2], sha256=row[3], status=row[4])
+
+
+def _row_to_page(row: Any) -> Page:
+    return Page(
+        id=row[0],
+        document_id=row[1],
+        page_no=row[2],
+        render_dpi=row[3],
+        render_w=row[4],
+        render_h=row[5],
+        scale_to_pdf=row[6],
+        artifact_path=row[7],
+    )
 
 
 class PsycopgRepository:
@@ -101,3 +126,24 @@ class PsycopgRepository:
             ).fetchone()
             conn.commit()
             return _row_to_document(row)
+
+    def add_page(
+        self,
+        *,
+        document_id: int,
+        page_no: int,
+        render_dpi: int,
+        render_w: int,
+        render_h: int,
+        scale_to_pdf: float,
+        artifact_path: str,
+    ) -> Page:
+        with self._connect() as conn:
+            row = conn.execute(
+                "INSERT INTO pages (document_id, page_no, render_dpi, render_w, render_h, scale_to_pdf, artifact_path) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s) "
+                "RETURNING id, document_id, page_no, render_dpi, render_w, render_h, scale_to_pdf, artifact_path",
+                (document_id, page_no, render_dpi, render_w, render_h, scale_to_pdf, artifact_path),
+            ).fetchone()
+            conn.commit()
+            return _row_to_page(row)

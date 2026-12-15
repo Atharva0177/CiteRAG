@@ -199,7 +199,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t03"></a>
 ### P1-T03 — Render pages and persist exact geometry
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §7.1 FR-ING-2, §8, §14 P1 | **Depends:** P1-T02
 - **Decisions:** [D-F04](DECISION.md#d-f04)
 - **Files:** `apps/worker/tasks/render.py`, `apps/parse_service/render.py`, `tests/test_render.py`
