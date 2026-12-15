@@ -182,7 +182,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t02"></a>
 ### P1-T02 — Implement collections, validated upload, duplicates, and privacy block
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §7.1 FR-ING-1, §8–9, §12 Privacy, §16 risk 8 | **Depends:** P1-T01
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10), [D-P1-03](DECISION.md#d-p1-03)
 - **Files:** `apps/api/routers/collections.py`, `apps/api/routers/documents.py`, `apps/api/services/storage.py`, `apps/worker/tasks/ingest.py`, `tests/test_upload.py`
