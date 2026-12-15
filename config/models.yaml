@@ -60,6 +60,7 @@ gateway:
   token_bucket: {capacity: 40, refill_per_second: 0.6667}  # nominal 40 RPM; unstressed by P0-T06 burst
   retry: {max_attempts: 4, base_delay_seconds: 0.5, max_delay_seconds: 8.0, jitter_ratio: 0.25, retry_after_wins: true}
   circuit_breaker: {failure_threshold: 10, recovery_seconds: 30.0}
+  concurrency: {max_in_flight: 4}  # added P2-T05 (D-F10 hosted-call control); conservative cap, not a measured provider limit
   quota_posture: >-
     40 RPM / 1,000 credits remain unconfirmed third-party figures; P0-T06 burst
     measured 6.949 RPM pacing-bound with zero 429s and no provider ratelimit
