@@ -399,6 +399,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 ### P2-T06 — Implement cached embeddings and chunk provenance persistence
 
 - **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `196eeba`; PR [#15](https://github.com/Atharva0177/CiteRAG/pull/15) opened against `p2-t05-gateway-resilience`. TDD red→green (20 offline tests + PG-gated roundtrip; suite 475 passed/2 skipped); dimension read from first real response only, cache identity normalized-hash + model, collisions refused not overwritten; identical reingestion proven at zero embedding sends (2 → 0) with no duplicate rows; ruff + `scripts/check.py` clean; CI offline checks green on `196eeba`; zero hosted calls, zero quota. Proof: [`proof/P2/reingestion_zero_calls.md`](proof/P2/reingestion_zero_calls.md), [`proof/P2/embedding_call_ledger.csv`](proof/P2/embedding_call_ledger.csv).
 - **PRD:** §7.3 FR-IDX-1/4, §8, §11, §14 P2 | **Depends:** P2-T04, P2-T05
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F09](DECISION.md#d-f09), [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04)
 - **Files:** `apps/worker/tasks/embed.py`, `apps/api/migrations/`, `apps/api/repositories/chunks.py`, `tests/test_embedding_cache.py`
