@@ -348,6 +348,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 ### P2-T03 — Add section paths and cross-page continuation links
 
 - **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `5595ada`; PR [#12](https://github.com/Atharva0177/CiteRAG/pull/12) opened against `p2-t02-table-chart-chunks`. TDD red→green (23 tests; duplicate-prefix defect caught by proof spot-check, fixed via a new failing test first), suite 404 passed/1 skipped offline; continuation eval over 10 labeled fixtures P=1.00 R=1.00 F1=1.00; ruff + `scripts/check.py` clean; CI offline check green on `5595ada`; zero hosted calls. Proof: [`proof/P2/continuation_eval.md`](proof/P2/continuation_eval.md), [`proof/P2/section_path_examples.jsonl`](proof/P2/section_path_examples.jsonl).
 - **PRD:** §7.2 FR-CHK-6–7, §8 | **Depends:** P2-T01, P2-T02
 - **Decisions:** [D-F05](DECISION.md#d-f05)
 - **Files:** `packages/chunking/sections.py`, `packages/chunking/continuations.py`, `tests/test_continuations.py`
