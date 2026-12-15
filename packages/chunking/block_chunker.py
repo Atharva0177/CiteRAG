@@ -15,9 +15,10 @@ class mapping deterministically (config/parser_classes.yaml, D-P1-01):
   (block-granular; measured in tests).
 - Table/Chart blocks are deferred to P2-T02 (returned in ``structured``).
 
-Token counting uses a documented whitespace proxy (``len(text.split())``)
-until P2-T04 supplies the embedding-model tokenizer. Chunking is deterministic:
-same input and config produce identical output. Zero hosted calls.
+Token counting uses an injected counter (``ChunkingConfig.counter``): the
+pinned embedding tokenizer when its assets validate, else the documented
+versioned whitespace proxy ``whitespace-proxy-v1`` (P2-T04). Chunking is
+deterministic: same input and config produce identical output. Zero hosted calls.
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from typing import Any
 import yaml
 
 from packages.chunking.models import Chunk, ChunkingConfig, ChunkingResult, ParsedBlock
+from packages.chunking.tokenizer import WhitespaceProxyCounter
 
 # Observed P1-T07 mapping fallback (mirrors config/parser_classes.yaml).
 DEFAULT_EXCLUDED_CLASSES = frozenset({"Section-header", "Page-header", "Page-footer"})
@@ -35,9 +37,16 @@ DEFAULT_STRUCTURED_CLASSES = frozenset({"Table", "Chart"})
 DEFAULT_INDEXABLE_CLASSES = frozenset({"Text", "Title"})
 
 
-def _token_count(text: str) -> int:
-    """Whitespace token proxy (P2-T04 replaces with the real tokenizer)."""
-    return len(text.split())
+def _resolve_counter(config: ChunkingConfig) -> Any:
+    """Injected counter when present; otherwise the versioned whitespace proxy."""
+    if config.counter is not None:
+        return config.counter
+    return WhitespaceProxyCounter()
+
+
+def _token_count(text: str, counter: Any) -> int:
+    """Token count via the injected counter (P2-T04: real tokenizer or proxy)."""
+    return counter.raw_count(text)
 
 
 def _load_class_mapping(config_path: Path | None) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
@@ -63,7 +72,12 @@ def _load_class_mapping(config_path: Path | None) -> tuple[frozenset[str], froze
     return frozenset(excluded), frozenset(structured), frozenset(indexable)
 
 
-def _carry_blocks(chunk_block_ids: list[int], blocks_by_id: dict[int, ParsedBlock], ratio: float) -> list[int]:
+def _carry_blocks(
+    chunk_block_ids: list[int],
+    blocks_by_id: dict[int, ParsedBlock],
+    ratio: float,
+    counter: Any,
+) -> list[int]:
     """Trailing block ids of a closed chunk worth carrying into the next chunk.
 
     Carries trailing blocks while their cumulative tokens stay within
@@ -72,12 +86,12 @@ def _carry_blocks(chunk_block_ids: list[int], blocks_by_id: dict[int, ParsedBloc
     """
     if len(chunk_block_ids) < 2:
         return []
-    total = sum(_token_count(blocks_by_id[bid].text) for bid in chunk_block_ids)
+    total = sum(_token_count(blocks_by_id[bid].text, counter) for bid in chunk_block_ids)
     budget = ratio * total
     carry: list[int] = []
     cumulative = 0
     for bid in reversed(chunk_block_ids):
-        tokens = _token_count(blocks_by_id[bid].text)
+        tokens = _token_count(blocks_by_id[bid].text, counter)
         if cumulative + tokens > budget:
             break
         carry.append(bid)
@@ -91,6 +105,7 @@ def _carry_blocks(chunk_block_ids: list[int], blocks_by_id: dict[int, ParsedBloc
 def chunk_blocks(blocks: list[ParsedBlock], config: ChunkingConfig) -> ChunkingResult:
     """Chunk ordered parsed blocks deterministically (D-F05 text-chunk rules)."""
     excluded_classes, structured_classes, indexable_classes = _load_class_mapping(config.config_path)
+    counter = _resolve_counter(config)
 
     excluded: list[ParsedBlock] = []
     structured: list[ParsedBlock] = []
@@ -131,12 +146,14 @@ def chunk_blocks(blocks: list[ParsedBlock], config: ChunkingConfig) -> ChunkingR
                 source_blocks=list(current),
             )
         )
-        pending_carry = _carry_blocks([b.block_id for b in current], blocks_by_id, config.overlap_ratio)
+        pending_carry = _carry_blocks(
+            [b.block_id for b in current], blocks_by_id, config.overlap_ratio, counter
+        )
         current = []
         current_tokens = 0
 
     for block in stream:
-        tokens = _token_count(block.text)
+        tokens = _token_count(block.text, counter)
         if tokens > config.max_tokens:
             # Oversized: never cut inside a block. Close any open chunk, emit
             # whole, flag for P2-T04 safe splitting.
@@ -160,7 +177,7 @@ def chunk_blocks(blocks: list[ParsedBlock], config: ChunkingConfig) -> ChunkingR
             for carry_id in pending_carry:
                 carry_block = blocks_by_id[carry_id]
                 current.append(carry_block)
-                current_tokens += _token_count(carry_block.text)
+                current_tokens += _token_count(carry_block.text, counter)
             pending_carry = []
 
         if current and current_tokens + tokens > config.max_tokens:
@@ -169,7 +186,7 @@ def chunk_blocks(blocks: list[ParsedBlock], config: ChunkingConfig) -> ChunkingR
                 for carry_id in pending_carry:
                     carry_block = blocks_by_id[carry_id]
                     current.append(carry_block)
-                    current_tokens += _token_count(carry_block.text)
+                    current_tokens += _token_count(carry_block.text, counter)
                 pending_carry = []
 
         current.append(block)

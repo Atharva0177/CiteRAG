@@ -364,18 +364,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p2-t04"></a>
 ### P2-T04 — Enforce tokenizer counts and measured embed limits
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.2 FR-CHK-3/9, §17 | **Depends:** P2-T01, P0-T05
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P0-04](DECISION.md#d-p0-04)
 - **Files:** `packages/chunking/tokenizer.py`, `packages/chunking/limits.py`, `config/chunking.yaml`, `tests/test_token_limits.py`
 - **Steps:**
-  - [ ] Use embedding model tokenizer when available; otherwise implement and version the documented proxy with calibration against real responses.
-  - [ ] Count the actual embedding input including section path and required query/passage markers, not display text alone.
-  - [ ] Set chunk maximum below measured embed input limit with documented headroom and enforce endpoint batch constraints separately.
-  - [ ] Split only an individually oversized block at safe text/row boundaries while retaining ordered source-block/bbox mappings; report unavoidable failures.
-- **Verify:** property tests cover exact boundary, multibyte Hindi/Marathi, section prefixes, oversized blocks/tables, and tokenizer/proxy discrepancies.
-- **Acceptance:** every emitted chunk and batch passes measured input constraints; counting method/config version is stored and no unknown maximum is assumed.
-- **Proof (planned):** [`proof/P2/token_limit_report.md`](proof/P2/token_limit_report.md), [`proof/P2/tokenizer_calibration.csv`](proof/P2/tokenizer_calibration.csv)
+  - [x] Use embedding model tokenizer when available; otherwise implement and version the documented proxy with calibration against real responses. (`get_counter` prefers the pinned real tokenizer `nvidia/Nemotron-3.5-Embed-8B-BF16@bb53a521…` loaded local-only through the gateway's sha256-validated loader; else versioned `whitespace-proxy-v1` = whitespace words + measured template overhead query 3/passage 4 from proof/P0/tokenizer_preflight.json. Calibrated proxy-vs-real on 7 samples: EN delta +7…+10 templated tokens, Devanagari/Bengali proxy undercounts hard (+53…+138) — documented in proof.)
+  - [x] Count the actual embedding input including section path and required query/passage markers, not display text alone. (`count_embed_input(text, input_type=…)` counts `Chunk.embed_text` (section path prepended by P2-T03) with query/passage markers; test asserts section-path embedding counts strictly above display text alone.)
+  - [x] Set chunk maximum below measured embed input limit with documented headroom and enforce endpoint batch constraints separately. (Frozen `config/chunking.yaml` schema_version 1: hard cap 65,536 chars (D-P0-04 HTTP-400 evidence), safe max 60,000, batch max 32, chunk max 800 / table max 1,200 tokens; `check_embed_input` enforces the char cap with exact-boundary tests, `check_batch` enforces batch size separately; token ceiling ≥10,241 and truncate=END recorded as unknowns, never assumed.)
+  - [x] Split only an individually oversized block at safe text/row boundaries while retaining ordered source-block/bbox mappings; report unavoidable failures. (`split_oversized_block`: paragraph → sentence → word boundaries, all-or-nothing per block, pieces ordered with inherited block_id/page_no/bbox_norm/bbox_px/bbox_pdf; a single unbreakable unit over max_tokens or the char cap yields one actionable SplitFailure instead of a mid-word cut.)
+- **Verify:** property tests cover exact boundary, multibyte Hindi/Marathi, section prefixes, oversized blocks/tables, and tokenizer/proxy discrepancies. (25 passed incl. real-tokenizer runs: 60,000/60,001-char boundary, batch 32/33, Devanagari counted by chars not bytes, frozen-dataclass immutability, injected-counter chunking, default whitespace counting unchanged.)
+- **Acceptance:** every emitted chunk and batch passes measured input constraints; counting method/config version is stored and no unknown maximum is assumed. (Met: limits + counting method versions live in versioned config; report + calibration CSV committed as proof; chunker integrates the counter without changing default behavior — suite 429 passed/1 skipped offline, ruff + `scripts/check.py` clean.)
+- **Proof:** [`proof/P2/token_limit_report.md`](proof/P2/token_limit_report.md), [`proof/P2/tokenizer_calibration.csv`](proof/P2/tokenizer_calibration.csv)
 
 <a id="p2-t05"></a>
 ### P2-T05 — Complete resilient NIM gateway controls

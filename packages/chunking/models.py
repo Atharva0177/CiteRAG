@@ -62,3 +62,6 @@ class ChunkingConfig:
     max_tokens: int = 800
     overlap_ratio: float = 0.12
     config_path: Path | None = None
+    # P2-T04 (D-F05): injected token counter (real tokenizer or documented
+    # proxy). None keeps the versioned whitespace proxy default unchanged.
+    counter: Any | None = None
