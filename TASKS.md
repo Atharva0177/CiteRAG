@@ -216,7 +216,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t04"></a>
 ### P1-T04 — Implement exact parse client and coordinate postprocessing
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §7.1 FR-ING-3–5, §8, §16 risk 4 | **Depends:** P1-T03, P0-T03
 - **Decisions:** [D-F04](DECISION.md#d-f04), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `apps/worker/tasks/parse.py`, `apps/parse_service/client.py`, `apps/parse_service/postprocess.py`, `tests/test_parse_postprocess.py`, `tests/test_bbox.py`

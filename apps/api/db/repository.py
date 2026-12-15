@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
-from apps.api.db.models import Collection, Document, Page
+from apps.api.db.models import Block, Collection, Document, Page
 
 
 class Repository(Protocol):
@@ -36,6 +36,25 @@ class Repository(Protocol):
         artifact_path: str,
     ) -> Page: ...
 
+    def get_page(self, *, page_id: int) -> Page | None: ...
+
+    def set_page_parse_result(
+        self, *, page_id: int, status: str, raw_output: str | None, parse_ms: int | None
+    ) -> None: ...
+
+    def add_block(
+        self,
+        *,
+        page_id: int,
+        order_idx: int,
+        class_: str,
+        bbox_norm: Any,
+        bbox_px: Any,
+        bbox_pdf: Any,
+        text: str,
+        html: str | None,
+    ) -> Block: ...
+
 
 def _row_to_collection(row: Any) -> Collection:
     return Collection(id=row[0], user_id=row[1], name=row[2], confidential=row[3], created_at=row[4])
@@ -55,6 +74,13 @@ def _row_to_page(row: Any) -> Page:
         render_h=row[5],
         scale_to_pdf=row[6],
         artifact_path=row[7],
+    )
+
+
+def _row_to_block(row: Any) -> Block:
+    return Block(
+        id=row[0], page_id=row[1], order_idx=row[2], class_=row[3],
+        bbox_norm=row[4], bbox_px=row[5], bbox_pdf=row[6], text=row[7], html=row[8],
     )
 
 
@@ -147,3 +173,56 @@ class PsycopgRepository:
             ).fetchone()
             conn.commit()
             return _row_to_page(row)
+
+    def get_page(self, *, page_id: int) -> Page | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT id, document_id, page_no, parse_status, render_dpi, render_w, render_h, "
+                "scale_to_pdf, artifact_path, raw_output, parse_ms FROM pages WHERE id = %s",
+                (page_id,),
+            ).fetchone()
+            if not row:
+                return None
+            return Page(
+                id=row[0], document_id=row[1], page_no=row[2], parse_status=row[3],
+                render_dpi=row[4], render_w=row[5], render_h=row[6], scale_to_pdf=row[7],
+                artifact_path=row[8], raw_output=row[9], parse_ms=row[10],
+            )
+
+    def set_page_parse_result(
+        self, *, page_id: int, status: str, raw_output: str | None, parse_ms: int | None
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE pages SET parse_status = %s, raw_output = %s, parse_ms = %s WHERE id = %s",
+                (status, raw_output, parse_ms, page_id),
+            )
+            conn.commit()
+
+    def add_block(
+        self,
+        *,
+        page_id: int,
+        order_idx: int,
+        class_: str,
+        bbox_norm: Any,
+        bbox_px: Any,
+        bbox_pdf: Any,
+        text: str,
+        html: str | None,
+    ) -> Block:
+        import json
+
+        with self._connect() as conn:
+            row = conn.execute(
+                "INSERT INTO blocks (page_id, order_idx, class, bbox_norm, bbox_px, bbox_pdf, text, html) "
+                "VALUES (%s, %s, %s, %s::jsonb, %s::jsonb, %s::jsonb, %s, %s) "
+                "RETURNING id, page_id, order_idx, class, bbox_norm, bbox_px, bbox_pdf, text, html",
+                (
+                    page_id, order_idx, class_,
+                    json.dumps(bbox_norm), json.dumps(bbox_px), json.dumps(bbox_pdf),
+                    text, html,
+                ),
+            ).fetchone()
+            conn.commit()
+            return _row_to_block(row)
