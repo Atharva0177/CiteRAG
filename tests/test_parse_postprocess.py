@@ -65,7 +65,7 @@ class FakeRepo:
     def get_page(self, *, page_id: int):
         return self.page if page_id == self.page.id else None
 
-    def set_page_parse_result(self, *, page_id, status, raw_output, parse_ms):
+    def set_page_parse_result(self, *, page_id, status, raw_output, parse_ms, error=None):
         self.updates.append((page_id, status, raw_output, parse_ms))
 
     def add_block(self, *, page_id, order_idx, class_, bbox_norm, bbox_px, bbox_pdf, text, html):

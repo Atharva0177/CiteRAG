@@ -22,6 +22,10 @@ class Repository(Protocol):
 
     def find_document_by_sha(self, *, collection_id: int, sha256: str) -> Document | None: ...
 
+    def get_document(self, *, document_id: int, user_id: int) -> Document | None: ...
+
+    def get_document_by_id(self, *, document_id: int) -> Document | None: ...
+
     def create_document(self, *, collection_id: int, filename: str, sha256: str) -> Document: ...
 
     def add_page(
@@ -39,8 +43,10 @@ class Repository(Protocol):
     def get_page(self, *, page_id: int) -> Page | None: ...
 
     def set_page_parse_result(
-        self, *, page_id: int, status: str, raw_output: str | None, parse_ms: int | None
+        self, *, page_id: int, status: str, raw_output: str | None, parse_ms: int | None, error: str | None = None
     ) -> None: ...
+
+    def set_page_error(self, *, page_id: int, error: str | None) -> None: ...
 
     def add_block(
         self,
@@ -74,6 +80,14 @@ def _row_to_collection(row: Any) -> Collection:
 
 def _row_to_document(row: Any) -> Document:
     return Document(id=row[0], collection_id=row[1], filename=row[2], sha256=row[3], status=row[4])
+
+
+def _row_to_document_full(row: Any) -> Document:
+    return Document(
+        id=row[0], collection_id=row[1], filename=row[2], sha256=row[3], status=row[4],
+        page_count=row[5], pages_done=row[6], lang_hint=row[7], job_id=row[8],
+        trace_id=row[9], error=row[10], created_at=row[11], updated_at=row[12],
+    )
 
 
 def _row_to_page(row: Any) -> Page:
@@ -155,6 +169,31 @@ class PsycopgRepository:
             ).fetchone()
             return _row_to_document(row) if row else None
 
+    def get_document(self, *, document_id: int, user_id: int) -> Document | None:
+        """Fetch a document only if its collection belongs to user_id (ownership)."""
+
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT d.id, d.collection_id, d.filename, d.sha256, d.status, d.page_count, d.pages_done, "
+                "d.lang_hint, d.job_id, d.trace_id, d.error, d.created_at, d.updated_at "
+                "FROM documents d JOIN collections c ON c.id = d.collection_id "
+                "WHERE d.id = %s AND c.user_id = %s",
+                (document_id, user_id),
+            ).fetchone()
+            return _row_to_document_full(row) if row else None
+
+    def get_document_by_id(self, *, document_id: int) -> Document | None:
+        """Worker-side fetch without ownership check (job runs on the doc directly)."""
+
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT id, collection_id, filename, sha256, status, page_count, pages_done, "
+                "lang_hint, job_id, trace_id, error, created_at, updated_at "
+                "FROM documents WHERE id = %s",
+                (document_id,),
+            ).fetchone()
+            return _row_to_document_full(row) if row else None
+
     def create_document(self, *, collection_id: int, filename: str, sha256: str) -> Document:
         with self._connect() as conn:
             row = conn.execute(
@@ -190,7 +229,7 @@ class PsycopgRepository:
         with self._connect() as conn:
             row = conn.execute(
                 "SELECT id, document_id, page_no, parse_status, render_dpi, render_w, render_h, "
-                "scale_to_pdf, artifact_path, raw_output, parse_ms FROM pages WHERE id = %s",
+                "scale_to_pdf, artifact_path, raw_output, parse_ms, retry_count, error FROM pages WHERE id = %s",
                 (page_id,),
             ).fetchone()
             if not row:
@@ -199,16 +238,22 @@ class PsycopgRepository:
                 id=row[0], document_id=row[1], page_no=row[2], parse_status=row[3],
                 render_dpi=row[4], render_w=row[5], render_h=row[6], scale_to_pdf=row[7],
                 artifact_path=row[8], raw_output=row[9], parse_ms=row[10],
+                retry_count=row[11], error=row[12],
             )
 
     def set_page_parse_result(
-        self, *, page_id: int, status: str, raw_output: str | None, parse_ms: int | None
+        self, *, page_id: int, status: str, raw_output: str | None, parse_ms: int | None, error: str | None = None
     ) -> None:
         with self._connect() as conn:
             conn.execute(
-                "UPDATE pages SET parse_status = %s, raw_output = %s, parse_ms = %s WHERE id = %s",
-                (status, raw_output, parse_ms, page_id),
+                "UPDATE pages SET parse_status = %s, raw_output = %s, parse_ms = %s, error = %s WHERE id = %s",
+                (status, raw_output, parse_ms, error, page_id),
             )
+            conn.commit()
+
+    def set_page_error(self, *, page_id: int, error: str | None) -> None:
+        with self._connect() as conn:
+            conn.execute("UPDATE pages SET error = %s WHERE id = %s", (error, page_id))
             conn.commit()
 
     def add_block(
@@ -243,7 +288,7 @@ class PsycopgRepository:
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT id, document_id, page_no, parse_status, render_dpi, render_w, render_h, "
-                "scale_to_pdf, artifact_path, raw_output, parse_ms, retry_count "
+                "scale_to_pdf, artifact_path, raw_output, parse_ms, retry_count, error "
                 "FROM pages WHERE document_id = %s ORDER BY page_no",
                 (document_id,),
             ).fetchall()
@@ -251,7 +296,7 @@ class PsycopgRepository:
                 Page(
                     id=r[0], document_id=r[1], page_no=r[2], parse_status=r[3], render_dpi=r[4],
                     render_w=r[5], render_h=r[6], scale_to_pdf=r[7], artifact_path=r[8],
-                    raw_output=r[9], parse_ms=r[10], retry_count=r[11],
+                    raw_output=r[9], parse_ms=r[10], retry_count=r[11], error=r[12],
                 )
                 for r in rows
             ]

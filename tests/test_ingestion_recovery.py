@@ -68,10 +68,17 @@ class FakeRepo:
         self.blocks.append(b)
         return b
 
-    def set_page_parse_result(self, *, page_id, status, raw_output, parse_ms):
+    def set_page_parse_result(self, *, page_id, status, raw_output, parse_ms, error=None):
         p = self.pages[page_id]
-        fields = {**p.__dict__, "parse_status": status, "raw_output": raw_output, "parse_ms": parse_ms}
+        fields = {**p.__dict__, "parse_status": status, "raw_output": raw_output, "parse_ms": parse_ms, "error": error}
         self.pages[page_id] = Page(**fields)
+
+    def set_page_error(self, *, page_id, error):
+        p = self.pages[page_id]
+        self.pages[page_id] = Page(**{**p.__dict__, "error": error})
+
+    def get_document_by_id(self, *, document_id):
+        return self.doc
 
     # P1-T05 surface
     def list_pages(self, *, document_id):

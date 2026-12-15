@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from apps.api.privacy import PrivacyPolicy, PrivacyPolicyError, load_privacy_policy
+from apps.worker.observability import JobTrace, new_trace_id
 from apps.worker.services.checkpoints import (
     MAX_PAGE_ATTEMPTS,
     ParseServiceOutage,
@@ -36,7 +37,7 @@ def plan_ingestion(*, confidential: bool, policy_path: str | Path | None = None)
     return policy
 
 
-def _run_page_with_retry(*, repo, page, image_path: Path, parser: Any) -> str:
+def _run_page_with_retry(*, repo, page, image_path: Path, parser: Any, trace: JobTrace | None = None) -> str:
     """Parse one page; retry up to MAX_PAGE_ATTEMPTS; outage pauses without consuming attempts."""
 
     for attempt in range(MAX_PAGE_ATTEMPTS):  # initial try + two retries
@@ -48,11 +49,22 @@ def _run_page_with_retry(*, repo, page, image_path: Path, parser: Any) -> str:
         except ParseError as exc:
             if classify_error(exc.__cause__ or exc) == "outage":
                 # pause: page stays non-failed, retry budget not consumed
+                repo.set_page_error(page_id=page.id, error=str(exc))
+                if trace:
+                    trace.event(stage="parse", event="outage", page_id=page.id, page_no=page.page_no, error=str(exc))
                 raise ParseServiceOutage(str(exc)) from exc
             if attempt < MAX_PAGE_ATTEMPTS - 1:
                 repo.increment_page_retry(page_id=page.id)  # retry_count = retries done
+                if trace:
+                    trace.event(stage="parse", event="retry", page_id=page.id, page_no=page.page_no,
+                                attempt=attempt + 1, error=str(exc))
                 continue
-            repo.set_page_parse_result(page_id=page.id, status="failed", raw_output=None, parse_ms=None)
+            repo.set_page_parse_result(
+                page_id=page.id, status="failed", raw_output=None, parse_ms=None, error=str(exc)
+            )
+            if trace:
+                trace.event(stage="parse", event="failed", page_id=page.id, page_no=page.page_no,
+                            attempts=MAX_PAGE_ATTEMPTS, error=str(exc))
             return "failed"
     return "failed"  # unreachable: last attempt always returns above
 
@@ -71,19 +83,31 @@ def run_ingestion(
     """Run (or resume) ingestion for one document. Returns a job summary."""
 
     plan_ingestion(confidential=confidential)  # D-F10: deny before any hosted-bound work
-    repo.set_document_job(document_id=document_id, job_id=job_id or job_key(document_id), trace_id=trace_id)
+    # P1-T06: one trace ID per job — keep the API-stamped trace if present, else mint one
+    existing = repo.get_document_by_id(document_id=document_id)
+    trace_id = trace_id or (existing.trace_id if existing else None) or new_trace_id()
+    trace = JobTrace(trace_id=trace_id)
+    job = job_id or job_key(document_id)
+    repo.set_document_job(document_id=document_id, job_id=job, trace_id=trace_id)
+    trace.event(stage="job", event="start", job_id=job, document_id=document_id)
     repo.set_document_status(document_id=document_id, status="rendering")
 
     # Render is idempotent: page rows already present => skip rendering entirely.
     pages = repo.list_pages(document_id=document_id)
     if not pages:
-        records = render_task.render_document(source_path, document_id=document_id, renders_root=renders_root)
-        render_task.persist_pages(repo, document_id=document_id, records=records)
+        with trace.stage("render"):
+            records = render_task.render_document(source_path, document_id=document_id, renders_root=renders_root)
+            render_task.persist_pages(repo, document_id=document_id, records=records)
+        trace.event(stage="render", event="persisted", page_count=len(records))
         pages = repo.list_pages(document_id=document_id)
+    else:
+        trace.event(stage="render", event="skipped", reason="page rows already present", page_count=len(pages))
 
     repo.set_document_status(document_id=document_id, status="parsing")
     parser = parser_factory()
-    summary = {"job": job_key(document_id), "pages": [], "paused": False, "completed": False}
+    summary: dict[str, Any] = {
+        "job": job, "trace_id": trace_id, "pages": [], "paused": False, "completed": False,
+    }
     try:
         for page in pages:
             if page.parse_status == "done":
@@ -92,7 +116,13 @@ def run_ingestion(
                 )
                 continue
             image_path = renders_root / str(document_id) / (page.artifact_path or f"page_{page.page_no:04d}.png")
-            status = _run_page_with_retry(repo=repo, page=page, image_path=image_path, parser=parser)
+            with trace.stage("parse"):
+                status = _run_page_with_retry(
+                    repo=repo, page=page, image_path=image_path, parser=parser, trace=trace
+                )
+            refreshed = repo.get_page(page_id=page.id)
+            trace.event(stage="parse", event="page", page_no=page.page_no, status=status,
+                        parse_ms=refreshed.parse_ms if refreshed else None)
             summary["pages"].append(
                 {"page": page.page_no, "status": status, "key": page_key(document_id, page.page_no)}
             )
@@ -104,6 +134,8 @@ def run_ingestion(
         repo.set_pages_done(
             document_id=document_id, pages_done=pages_done_count(repo.list_pages(document_id=document_id))
         )
+        trace.event(stage="job", event="paused", error=str(exc))
+        summary["trace"] = trace.summary()
         return summary
 
     done = pages_done_count(repo.list_pages(document_id=document_id))
@@ -111,8 +143,11 @@ def run_ingestion(
     summary["completed"] = all(p.parse_status in {"done", "failed"} for p in repo.list_pages(document_id=document_id))
     summary["pages_done"] = done
     summary["page_count"] = len(pages)
+    trace.event(stage="job", event="done" if summary["completed"] else "partial",
+                pages_done=done, page_count=len(pages))
     # document is not failed when individual pages failed (D-F04); final stage
     # advancement (chunking+) belongs to later tasks, so status stays 'parsing'.
+    summary["trace"] = trace.summary()
     return summary
 
 
