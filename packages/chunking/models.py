@@ -39,6 +39,10 @@ class Chunk:
     token_count: int
     oversized: bool = False
     source_blocks: list[ParsedBlock] = field(default_factory=list)
+    # P2-T03 (D-F05): section path is prepended to embed_text only;
+    # displayed text/raw blocks/quotes are never modified. None until
+    # sections.apply_section_paths runs.
+    embed_text: str | None = None
 
 
 @dataclass(frozen=True)
