@@ -60,10 +60,13 @@ def _error_text(result) -> str:
     return str(err or "gateway call failed")
 
 
-def _vector_ref(model: str, text_sha256: str) -> str:
-    """Deterministic vector-store reference (future Qdrant point id, D-P0-03)."""
+def vector_ref_for(model: str, text_sha256: str) -> str:
+    """Deterministic vector-store reference (Qdrant point id, D-P0-03)."""
 
     return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{model}:{text_sha256}"))
+
+
+_vector_ref = vector_ref_for  # internal alias kept for the module history
 
 
 def _default_batch_limit() -> int:
@@ -80,12 +83,16 @@ def run_embedding(
     items: list[EmbedChunkInput],
     model: str = EXPECTED_MODELS["embed"],
     batch_limit: int | None = None,
+    continuation_links: Sequence[tuple[str, str]] = (),
 ) -> dict[str, Any]:
     """Persist chunks + provenance, embed misses in gateway batches, cache hits.
 
     ``repo`` implements the ChunkRepository protocol (apps/api/repositories/
     chunks.py); ``gateway`` is a HostedCallGateway (or an offline double with
-    the same ``call(role, body)`` shape). Returns an auditable summary.
+    the same ``call(role, body)`` shape). ``continuation_links`` are
+    ``(chunk_id, from_chunk_id)`` pairs applied after the upsert so table-part
+    chains reference persisted chunk primary keys (P2-T08). Returns an
+    auditable summary.
     """
 
     ids = [item.chunk_id for item in items]
@@ -96,6 +103,8 @@ def run_embedding(
 
     repo.set_document_status(document_id=document_id, status="embedding")
     stored = repo.upsert_chunks(document_id=document_id, items=list(items))
+    if continuation_links:
+        repo.link_continuations(document_id=document_id, links=list(continuation_links))
     by_chunk_id = {item.chunk_id: item for item in items}
 
     errors: list[dict[str, Any]] = []
@@ -212,16 +221,24 @@ def run_embedding(
     return summary
 
 
-def chunk_inputs_for_document(*, repo, document_id: int, config: Any = None) -> list[EmbedChunkInput]:
-    """Chunk a document's persisted blocks and map them to embed inputs.
+def plan_chunk_inputs(
+    *, repo, document_id: int, config: Any = None
+) -> tuple[list[EmbedChunkInput], list[tuple[str, str]]]:
+    """Chunk a document's persisted blocks into embed inputs (P2-T08).
 
-    Uses the deterministic P2 chunking pipeline (block_chunker + section
-    paths); table/chart structures remain deferred to P2-T08 tooling.
+    Text blocks go through the deterministic P2 chunker with section paths;
+    Table blocks through ``chunk_table`` (one chunk per part, rendered HTML,
+    header repeated in every split part) and Chart blocks through
+    ``chunk_chart``. Returns ``(items, continuation_links)`` where each link
+    is ``(chunk_id, from_chunk_id)`` for a table-part continuation that can
+    only be resolved to persisted primary keys after the upsert.
     """
 
     from packages.chunking.block_chunker import chunk_blocks
+    from packages.chunking.charts import chunk_chart
     from packages.chunking.models import ChunkingConfig, ParsedBlock
     from packages.chunking.sections import apply_section_paths, section_paths
+    from packages.chunking.tables import chunk_table
     from packages.chunking.tokenizer import get_counter
 
     rows = repo.list_document_blocks(document_id=document_id)
@@ -252,6 +269,60 @@ def chunk_inputs_for_document(*, repo, document_id: int, config: Any = None) -> 
                 section_path=paths.get(chunk.block_ids[0], "") or None,
             )
         )
+
+    def _prefixed(path: str, body: str) -> str:
+        # Same rule as sections.apply_section_paths: prefix embed_text only,
+        # never duplicate a path the body already starts with.
+        if path and not body.startswith(path):
+            return f"{path}\n\n{body}"
+        return body
+
+    links: list[tuple[str, str]] = []
+    for block in result.structured:
+        path = paths.get(block.block_id, "")
+        if block.class_ == "Table":
+            table = chunk_table(block)
+            previous_id: str | None = None
+            for part in table.parts:
+                items.append(
+                    EmbedChunkInput(
+                        chunk_id=part.part_id,
+                        text=part.flat_text,
+                        embed_text=_prefixed(path, part.flat_text),
+                        token_count=part.token_count,
+                        block_ids=[block.block_id],
+                        page_start=block.page_no,
+                        page_end=block.page_no,
+                        chunk_type="table",
+                        section_path=path or None,
+                        html=part.html,
+                    )
+                )
+                if previous_id is not None:
+                    links.append((part.part_id, previous_id))
+                previous_id = part.part_id
+        elif block.class_ == "Chart":
+            chart = chunk_chart(block)
+            items.append(
+                EmbedChunkInput(
+                    chunk_id=f"chart-{block.block_id}",
+                    text=chart.text,
+                    embed_text=_prefixed(path, chart.text),
+                    token_count=chart.token_count,
+                    block_ids=[block.block_id],
+                    page_start=block.page_no,
+                    page_end=block.page_no,
+                    chunk_type="chart",
+                    section_path=path or None,
+                )
+            )
+    return items, links
+
+
+def chunk_inputs_for_document(*, repo, document_id: int, config: Any = None) -> list[EmbedChunkInput]:
+    """Embed inputs for a document's blocks (text + table + chart chunks)."""
+
+    items, _links = plan_chunk_inputs(repo=repo, document_id=document_id, config=config)
     return items
 
 
@@ -297,7 +368,9 @@ __all__ = [
     "chunk_inputs_for_document",
     "normalize_embed_text",
     "plan_batches",
+    "plan_chunk_inputs",
     "register_tasks",
     "run_embedding",
     "sha256_text",
+    "vector_ref_for",
 ]

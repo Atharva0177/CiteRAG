@@ -78,6 +78,8 @@ class ChunkRepository(Protocol):
 
     def list_document_blocks(self, *, document_id: int) -> list[tuple]: ...
 
+    def link_continuations(self, *, document_id: int, links: list[tuple[str, str]]) -> None: ...
+
 
 _CHUNK_COLUMNS = (
     "id, document_id, chunk_id, chunk_type, text, embed_text, token_count, "
@@ -269,6 +271,26 @@ class PsycopgChunkRepository:
                 (document_id,),
             ).fetchall()
             return [tuple(row) for row in rows]
+
+    def link_continuations(self, *, document_id: int, links: list[tuple[str, str]]) -> None:
+        """Resolve (chunk_id, from_chunk_id) pairs to chunk primary keys.
+
+        Table-part continuation chains (P2-T08) can only be persisted after
+        every chunk row exists, so ``continues_from`` is a separate link pass
+        applied right after the upsert. Unknown chunk_ids are ignored; only
+        chunks of the given document are ever linked.
+        """
+
+        with self._connect() as conn:
+            with conn.transaction():
+                for chunk_id, from_chunk_id in links:
+                    conn.execute(
+                        "UPDATE chunks c SET continues_from = src.id "
+                        "FROM chunks src "
+                        "WHERE c.document_id = %s AND src.document_id = %s "
+                        "AND c.chunk_id = %s AND src.chunk_id = %s",
+                        (document_id, document_id, chunk_id, from_chunk_id),
+                    )
 
 
 __all__ = [

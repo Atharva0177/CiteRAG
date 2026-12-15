@@ -166,6 +166,16 @@ class InMemoryChunkRepo:
     def list_document_blocks(self, *, document_id: int) -> list[tuple]:
         return list(self.block_rows)
 
+    def link_continuations(self, *, document_id: int, links: list[tuple[str, str]]) -> None:
+        by_chunk_id = {
+            row.chunk_id: row for (doc, _), row in self.chunks.items() if doc == document_id
+        }
+        for chunk_id, from_chunk_id in links:
+            row = by_chunk_id.get(chunk_id)
+            source = by_chunk_id.get(from_chunk_id)
+            if row is not None and source is not None:
+                row.continues_from = source.id
+
     def set_chunk_embed_result(
         self,
         *,
