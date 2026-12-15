@@ -233,7 +233,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t05"></a>
 ### P1-T05 — Make Celery ingestion idempotent, resumable, and failure-safe
 
-- **Status:** `in_progress` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `537473d`; PR [#8](https://github.com/Atharva0177/CiteRAG/pull/8) opened against `p1-t04-parse-postprocess`. 323 passed/1 skipped offline, 324 passed with CITTERAG_PG_DSN; `scripts/check.py` clean; zero hosted calls; live-PG restart/outage/retry proofs in `proof/P1/retry_failure.md` + `proof/P1/restart_recovery.log`.
 - **PRD:** §5, §7.1 FR-ING-6, §12 Reliability | **Depends:** P1-T04
 - **Decisions:** [D-F02](DECISION.md#d-f02), [D-F10](DECISION.md#d-f10), [D-F04](DECISION.md#d-f04)
 - **Files:** `apps/worker/celery_app.py`, `apps/worker/tasks/ingest.py`, `apps/worker/services/checkpoints.py`, `apps/worker/tasks/render.py`, `apps/worker/tasks/parse.py`, `apps/api/db/repository.py`, `tests/test_ingestion_recovery.py`
