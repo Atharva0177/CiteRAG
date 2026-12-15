@@ -11,11 +11,18 @@ benchmark:
   repetitions: 3
   timeout_seconds: 1800
 
-# Production settings (to be selected from benchmark evidence)
+# Production settings (selected 2026-12-15 from P1-T08 benchmark evidence)
 production:
-  concurrency: null  # To be selected: 1, 2, 4, or 8
-  parse_mode: null   # To be selected: "double", "single", or "guarded"
-  rationale: null    # Evidence-based justification
+  concurrency: 4
+  parse_mode: double   # merge_policy=alternatives; guarded deferred (no duplicate pollution observed)
+  rationale: >
+    Concurrency 4 matches server --max-num-seqs 4 and captures 147.8 p/min
+    (89% of conc-8 throughput) at 1504 ms mean latency vs 2287 ms at conc 8;
+    VRAM peak 11418 MiB identical at conc 4/8 with ~809 MiB headroom.
+    Double-pass block counts match the P1-T07 reviewed inventory 10/10 with
+    comparable latency. Evidence: proof/P1/parse_mode_comparison.md,
+    proof/P1/benchmark_results.csv. Reversal: runtime/GPU/model/server-flag
+    changes require a new benchmark (D-P1-02).
 
 # Parse service settings (from P0-T02/P0-T03)
 parse_service:

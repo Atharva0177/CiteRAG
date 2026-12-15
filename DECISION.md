@@ -663,7 +663,7 @@ Enforce these proof gates in order:
 <a id="d-p1-02"></a>
 ### D-P1-02 — Production parse concurrency and operating mode
 
-**Status:** open (**Open — P1 gate**)
+**Status:** resolved (**Resolved — P1 gate, 2026-12-15**)
 
 **Owner:** Atharva
 
@@ -683,12 +683,16 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P1-T08` owns the benchmark and selection, supported by `P1-T07` quality proof, at the **P1 gate**. `P5-T05` supplies the later parse-mode ablation, not a substitute for P1 evidence.
 
-**Evidence / proof / config:** No production concurrency or mode is claimed as measured. Planned: [P1 timing/VRAM table, overlays, and selected-setting rationale](proof/P1/), [`config/models.yaml`](config/models.yaml), and [P5 single/double-parse ablation](proof/P5/baseline.md).
+**Resolution 2026-12-15 (P1-T08):** Live benchmark on RTX 5070 12 GB (WSL2, vLLM nemotron-parse, `--max-num-seqs 4`, gpu-memory-utilization 0.85) over 10 fixture pages × 3 reps at concurrency 1/2/4/8: **120/120 requests OK, zero failures, zero retries**. Throughput 107.4 → 139.2 → 147.8 → 168.1 pages/min; mean latency 554 → 850 → 1504 → 2287 ms; VRAM baseline 10768 MiB, peak 11418 MiB at conc 4/8 (~809 MiB headroom, no OOM). **Selected: concurrency 4** (matches server batch cap; 89% of conc-8 throughput at 66% of the latency; conc 8 only queues) **and double-pass mode** (`merge_policy=alternatives`; block counts match the P1-T07 reviewed inventory 10/10, latency comparable). **Guarded merge deferred** — zero duplicate table hypotheses observed; single-pass fast-fallback criteria recorded (double >2× single latency, VRAM peak >11.5 GB, or duplicate pollution). Values pinned in [`config/parser.yaml`](config/parser.yaml) → `production`. Limitation: small synthetic fixtures — absolute latencies not representative; relative scaling/VRAM valid.
+
+**Evidence / proof / config:** [`proof/P1/concurrency_vram.md`](proof/P1/concurrency_vram.md), [`proof/P1/parse_mode_comparison.md`](proof/P1/parse_mode_comparison.md), [`proof/P1/benchmark_results.csv`](proof/P1/benchmark_results.csv) (120 rows), harness [`packages/eval/benchmark_parse.py`](packages/eval/benchmark_parse.py), pinned config [`config/parser.yaml`](config/parser.yaml). P5 single/double-parse ablation remains scheduled separately.
 
 <a id="d-p1-03"></a>
 ### D-P1-03 — Collection-scoped duplicate reject-versus-link behavior
 
-**Status:** open (**Open — P1 gate**)
+**Status:** resolved (**Resolved — P1 gate, 2026-12-15**)
+
+**Resolution 2026-12-15 (P1-T02, confirmed at P1 gate):** Chosen behavior is **REJECT**. Identical SHA-256 within a collection returns HTTP 409 with `existing_document_id`; same bytes in different collections remain independent. Implemented in `apps/api/routers/documents.py` + tests in `tests/test_upload.py` (duplicate scope, contract, and collection-boundary cases), proven in `proof/P1/upload_tests.md` (PR #5). Contract frozen at P1 gate; switching to link later is a client-visible change requiring a superseding record.
 
 **Owner:** Atharva
 

@@ -284,26 +284,27 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t08"></a>
 ### P1-T08 — Benchmark concurrency and select parse operating mode
 
-- **Status:** `in_progress` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; D-P1-02 resolved: concurrency 4, double-pass) | **Owner:** Atharva
+- **Closure:** live benchmark on RTX 5070 12 GB (WSL2, vLLM nemotron-parse, max-num-seqs 4). 120/120 requests OK (conc 1/2/4/8 × 10 pages × 3 reps), zero failures. Throughput 107.4→168.1 p/min; VRAM peak 11418 MiB (~809 MiB headroom, no OOM). Double-pass block counts match P1-T07 reviewed inventory 10/10. Selected concurrency 4 + double-pass; guarded merge deferred (no duplicate pollution). Pinned in `config/parser.yaml`. Limitation: small synthetic fixtures — relative scaling valid, absolute latencies not representative.
 - **PRD:** §6, §7.1 FR-ING-8, §14 P1, §16 risk 4 | **Depends:** P1-T05, P1-T07
 - **Decisions:** [D-F04](DECISION.md#d-f04), [D-P1-02](DECISION.md#d-p1-02)
 - **Files:** `packages/eval/benchmark_parse.py`, `config/parser.yaml`, `apps/parse_service/start.sh`
 - **Steps:**
-  - [ ] Start at parse concurrency **4**, then benchmark **1, 2, 4, and 8** on the same representative corpus with warm-up and documented repetitions.
-  - [ ] Capture per-page/document latency, throughput, failures/retries, peak/allocated VRAM, GPU utilization, and queueing behavior.
-  - [ ] Compare double-pass quality with single-pass; test `guarded` merge when duplicate table hypotheses pollute the index and record single-pass fast-fallback criteria.
-  - [ ] Choose production concurrency and parse/merge mode from quality, throughput, and 12 GB VRAM evidence; resolve D-P1-02 and pin configuration.
-- **Verify:** rerun benchmark command from committed config; report includes raw runs, environment identity, variance, failures, and quality comparison.
-- **Acceptance:** all four concurrency levels and parse modes are compared; selected values are reproducible and justified, not automatically 4 or 8.
-- **Proof (planned):** [`proof/P1/concurrency_vram.md`](proof/P1/concurrency_vram.md), [`proof/P1/parse_mode_comparison.md`](proof/P1/parse_mode_comparison.md), [`proof/P1/benchmark_results.csv`](proof/P1/benchmark_results.csv)
+  - [x] Start at parse concurrency **4**, then benchmark **1, 2, 4, and 8** on the same representative corpus with warm-up and documented repetitions. (`packages/eval/benchmark_parse.py`; 10 fixtures × 3 reps per level, 2-page warmup excluded.)
+  - [x] Capture per-page/document latency, throughput, failures/retries, peak/allocated VRAM, GPU utilization, and queueing behavior. (Per-request latency + p95 + wall-clock throughput in `benchmark_results.csv`; VRAM via nvidia-smi sampling; queueing evidenced by latency growth under fixed max-num-seqs 4.)
+  - [x] Compare double-pass quality with single-pass; test `guarded` merge when duplicate table hypotheses pollute the index and record single-pass fast-fallback criteria. (Double-pass vs single per page in `parse_mode_comparison.md`; block counts match P1-T07 inventory 10/10; zero duplicate table hypotheses → guarded deferred; fast-fallback criteria recorded: double >2× single latency, VRAM >11.5 GB, or duplicate pollution.)
+  - [x] Choose production concurrency and parse/merge mode from quality, throughput, and 12 GB VRAM evidence; resolve D-P1-02 and pin configuration. (Concurrency 4 + double-pass selected with rationale; D-P1-02 resolved in DECISION.md; pinned in `config/parser.yaml` → `production`.)
+- **Verify:** rerun benchmark command from committed config; report includes raw runs, environment identity, variance, failures, and quality comparison. (`python -m packages.eval.benchmark_parse --base-url http://127.0.0.1:8000/v1`; report carries host/Python/GPU identity, per-request raw rows, failures, mode comparison.)
+- **Acceptance:** all four concurrency levels and parse modes are compared; selected values are reproducible and justified, not automatically 4 or 8. (Met: 1/2/4/8 benchmarked live; 4 chosen from evidence — matches server batch cap, 89% of conc-8 throughput at 66% latency; double-pass chosen from 10/10 quality match.)
+- **Proof:** [`proof/P1/concurrency_vram.md`](proof/P1/concurrency_vram.md), [`proof/P1/parse_mode_comparison.md`](proof/P1/parse_mode_comparison.md), [`proof/P1/benchmark_results.csv`](proof/P1/benchmark_results.csv)
 
 ### P1 gate checklist
 
-- [ ] Ten varied overlays and corresponding parse JSON exist; text and bboxes pass documented manual review.
-- [ ] Timing/VRAM results exist at concurrency 1, 2, 4, and 8, with selected setting and reason.
-- [ ] Failed pages were retried twice and reported; worker restart and parse outage recovery are demonstrated.
-- [ ] Observed parser class inventory/mapping and duplicate policy are approved; D-P1-01 through D-P1-03 are resolved.
-- [ ] All proof is committed before P2 begins.
+- [x] Ten varied overlays and corresponding parse JSON exist; text and bboxes pass documented manual review. (P1-T07: 10 overlays, `proof/P1/overlay_review.md`.)
+- [x] Timing/VRAM results exist at concurrency 1, 2, 4, and 8, with selected setting and reason. (P1-T08: `proof/P1/concurrency_vram.md`; concurrency 4 + double-pass selected with evidence.)
+- [x] Failed pages were retried twice and reported; worker restart and parse outage recovery are demonstrated. (P1-T05: `proof/P1/retry_failure.md`, `proof/P1/restart_recovery.log`.)
+- [x] Observed parser class inventory/mapping and duplicate policy are approved; D-P1-01 through D-P1-03 are resolved. (P1-T07: `config/parser_classes.yaml`; P1-T02: D-P1-03 REJECT; all three resolved in DECISION.md.)
+- [x] All proof is committed before P2 begins. (P1-T01…T08 proofs committed on stacked PR branches #4–#10.)
 
 ## P2 — Chunking and indexing
 
