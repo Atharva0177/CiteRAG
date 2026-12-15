@@ -331,6 +331,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 ### P2-T02 — Handle tables and charts without losing display or provenance
 
 - **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `7cc3f31`; PR [#11](https://github.com/Atharva0177/CiteRAG/pull/11) opened against `p2-t01-block-chunker`. TDD red→green (27 tests: 17 table + 10 chart), suite 381 passed/1 skipped offline; ruff + `scripts/check.py` clean; CI offline check green on `7cc3f31`; zero hosted calls. Proof: [`proof/P2/table_chart_tests.md`](proof/P2/table_chart_tests.md), [`proof/P2/table_examples/`](proof/P2/table_examples/).
 - **PRD:** §7.2 FR-CHK-4–5/8, §16 risk 4 | **Depends:** P2-T01
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `packages/chunking/tables.py`, `packages/chunking/charts.py`, `tests/test_table_chunks.py`, `tests/test_chart_chunks.py`
