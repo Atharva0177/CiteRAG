@@ -313,7 +313,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p2-t01"></a>
 ### P2-T01 — Build class-aware block text chunker
 
-- **Status:** `done` (closed 2026-12-15; TDD red→green, 14 tests) | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `cecba3f`; CI lockfile fix in `9aa2452`; PR [#10](https://github.com/Atharva0177/CiteRAG/pull/10) opened against `p1-t08-concurrency-benchmark`. TDD red→green (14 tests), suite 354 passed/1 skipped offline; ruff + `scripts/check.py` clean; fresh Linux venv repro confirms lockfile closure complete; CI offline check green on `9aa2452`; zero hosted calls. Proof: [`proof/P2/chunker_tests.md`](proof/P2/chunker_tests.md), [`proof/P2/text_chunk_examples.jsonl`](proof/P2/text_chunk_examples.jsonl).
 - **PRD:** §7.2 FR-CHK-1–3/8, §8 | **Depends:** P1 gate
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `packages/chunking/block_chunker.py`, `packages/chunking/models.py`, `tests/test_chunker.py`
