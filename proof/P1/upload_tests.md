@@ -1,6 +1,6 @@
 # P1-T02 proof — collections, validated upload, duplicates, privacy block
 
-Date: 2026-12-14. Branch: `p1-t02-upload-privacy` (from `p1-t01-db-migrations`).
+Date: 2026-12-15. Branch: `p1-t02-upload-privacy` (from `p1-t01-db-migrations`).
 Zero hosted calls: full suite runs with sockets blocked (tests/conftest.py);
 `tests/test_upload.py` restores socket attrs only for the in-process ASGI
 transport's event-loop self-pipe — no route performs outbound I/O, and the
