@@ -199,18 +199,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t03"></a>
 ### P1-T03 — Render pages and persist exact geometry
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; PR #6) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `75de377`; PR [#6](https://github.com/Atharva0177/CiteRAG/pull/6) opened against `p1-t02-upload-privacy`. 298 tests passed with CITTERAG_PG_DSN (297/1 skipped without); `scripts/check.py` clean; zero hosted calls; PG up/down/re-up + `artifact_path` proof in `proof/P1/render_geometry.md`.
 - **PRD:** §7.1 FR-ING-2, §8, §14 P1 | **Depends:** P1-T02
 - **Decisions:** [D-F04](DECISION.md#d-f04)
 - **Files:** `apps/worker/tasks/render.py`, `apps/parse_service/render.py`, `tests/test_render.py`
 - **Steps:**
-  - [ ] Render every PDF page to RGB using PyMuPDF at **150 dpi**; normalize PNG/JPG input into the same page-processing model.
-  - [ ] If render exceeds **1664 × 2048**, downscale to fit while preserving aspect ratio; do not unnecessarily downscale A4/Letter at 150 dpi.
-  - [ ] Persist actual `render_dpi`, `render_w`, `render_h`, `scale_to_pdf`, source page dimensions, and rendered artifact reference.
-  - [ ] Test portrait, landscape, large-format, rotated, empty, scanned, and image inputs, including pixel geometry before/after downscale.
-- **Verify:** `pytest tests/test_render.py`; independently assert dimensions, RGB mode, aspect ratio, and PDF scale for fixture pages.
-- **Acceptance:** renderer always emits bounded RGB pages with reproducible actual dimensions and correct downscale metadata; failures identify their page.
-- **Proof (planned):** [`proof/P1/render_geometry.md`](proof/P1/render_geometry.md), [`proof/P1/render_fixtures/`](proof/P1/render_fixtures/)
+  - [x] Render every PDF page to RGB using PyMuPDF at **150 dpi**; normalize PNG/JPG input into the same page-processing model. (Images: 72 dpi native, 1 px = 1 pt.)
+  - [x] If render exceeds **1664 × 2048**, downscale to fit while preserving aspect ratio; do not unnecessarily downscale A4/Letter at 150 dpi. (Rotated A4 width 1754 > 1664 does downscale — covered by test.)
+  - [x] Persist actual `render_dpi`, `render_w`, `render_h`, `scale_to_pdf`, source page dimensions, and rendered artifact reference. (Migration 0002 `pages.artifact_path`; artifacts under `storage/renders/<doc_id>/`.)
+  - [x] Test portrait, landscape, large-format, rotated, empty, scanned, and image inputs, including pixel geometry before/after downscale.
+- **Verify:** `pytest tests/test_render.py`; independently assert dimensions, RGB mode, aspect ratio, and PDF scale for fixture pages. (Done: 13 tests, geometry asserted against page rect + bound.)
+- **Acceptance:** renderer always emits bounded RGB pages with reproducible actual dimensions and correct downscale metadata; failures identify their page. (Met: `RenderError` names document + page.)
+- **Proof:** [`proof/P1/render_geometry.md`](proof/P1/render_geometry.md)
 
 <a id="p1-t04"></a>
 ### P1-T04 — Implement exact parse client and coordinate postprocessing

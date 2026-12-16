@@ -38,12 +38,13 @@ def build_render_metadata(
     actual_size: tuple[int, int],
     pdf_size: tuple[float, float],
     nominal_downscale: float,
+    dpi: int = RENDER_DPI,
 ) -> dict[str, Any]:
     initial_width, initial_height = initial_size
     actual_width, actual_height = actual_size
     pdf_width, pdf_height = pdf_size
     return {
-        "dpi": RENDER_DPI,
+        "dpi": dpi,
         "color_mode": "RGB",
         "bounds": [MAX_RENDER_WIDTH, MAX_RENDER_HEIGHT],
         "initial_size": list(initial_size),

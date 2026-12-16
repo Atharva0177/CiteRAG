@@ -52,6 +52,7 @@ REQUIRED_COLUMNS: dict[str, list[tuple[str, bool]]] = {
         ("raw_output", False),
         ("parse_ms", False),
         ("retry_count", True),
+        ("artifact_path", True),
     ],
     "blocks": [
         ("id", False),
@@ -114,6 +115,7 @@ class Page:
     scale_to_pdf: float | None = None
     raw_output: str | None = None
     parse_ms: int | None = None
+    artifact_path: str | None = None
 
 
 @dataclass(frozen=True)
