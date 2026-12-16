@@ -353,6 +353,11 @@ def test_chunking_assets_dir_reads_frozen_config_key():
     assets = _chunking_assets_dir()
     assert assets == "storage/p0-t05-tokenizer"
 
+    if not (REPO_ROOT / assets).is_dir():
+        # storage/ is local-only (gitignored); CI checkouts have no pinned
+        # assets and the documented proxy fallback is the correct behavior.
+        pytest.skip("pinned tokenizer assets not present in this checkout")
+
     from packages.chunking.tokenizer import get_counter
 
     counter = get_counter(assets)
