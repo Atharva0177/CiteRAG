@@ -250,18 +250,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t06"></a>
 ### P1-T06 — Expose document progress and ingestion traces
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `b39e74a`; PR [#9](https://github.com/Atharva0177/CiteRAG/pull/9) opened against `p1-t05-ingest-recovery`. 340 passed/1 skipped offline, 341 passed with CITTERAG_PG_DSN; `scripts/check.py` clean; zero hosted calls; live-PG proof walks all 7 states via API with page-level errors + trace JSON (`proof/P1/status_transitions.{md,log}`, `proof/P1/ingestion_trace.json`).
 - **PRD:** §7.1 FR-ING-7, §8–9, §12 Observability | **Depends:** P1-T05
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
-- **Files:** `apps/api/routers/documents.py`, `apps/api/schemas/documents.py`, `apps/worker/observability.py`, `tests/test_document_status.py`
+- **Files:** `apps/api/routers/documents.py`, `apps/api/schemas/documents.py`, `apps/worker/observability.py`, `apps/api/migrations/0003_pages_error.sql`, `apps/api/db/repository.py`, `apps/worker/tasks/ingest.py`, `tests/test_document_status.py`
 - **Steps:**
-  - [ ] Implement `GET /documents/{id}` with queued, rendering, parsing, chunking, embedding, indexed, or failed state and processed/total/failed page counts.
-  - [ ] Return page-level state/errors and timestamps needed to diagnose partial failures without leaking stack traces or secrets.
-  - [ ] Propagate one ingestion trace ID through API, Celery, parser, and structured logs; record stage latency and call counts.
-  - [ ] Test every state, zero-page/invalid documents, in-flight updates, page failure with document continuation, and terminal completion.
-- **Verify:** API integration tests follow a document through all legal states; logs correlate by trace ID and contain no credential/raw confidential text.
+  - [x] `GET /documents/{id}` with all seven states + processed/total/failed page counts; dev-identity ownership, 404 unknown/cross-user. (`apps/api/routers/documents.py`, `apps/api/schemas/documents.py`, repo `get_document`.)
+  - [x] Page-level state/errors/timing via migration `0003_pages_error` (`pages.error`, cleared on success); responses carry sanitized messages only — tests assert no `Traceback` in payload.
+  - [x] One trace ID per job: upload stamps `trace_id`, `run_ingestion` reuses or mints it, `apps/worker/observability.py` emits JSON logs + `JobTrace` stage events (latency_ms, parse_ms, retries, call counts) on `citerag.worker`.
+  - [x] Tests: all seven states, zero-page doc, unknown/cross-user 404, in-flight parsing with page failure + continuation, terminal indexed, trace propagation + log correlation. (`tests/test_document_status.py`, 9 tests.)
+- **Verify:** offline suite 340 passed/1 skipped, 341 passed with CITTERAG_PG_DSN, check.py clean; live-PG proof walks all 7 states over the API, poison-page error visible page-level, trace JSON captured.
 - **Acceptance:** all seven required document states and page counts are observable; partial failures and trace timings reconcile with persisted pages.
-- **Proof (planned):** [`proof/P1/status_transitions.md`](proof/P1/status_transitions.md), [`proof/P1/ingestion_trace.json`](proof/P1/ingestion_trace.json)
+- **Proof:** [`proof/P1/status_transitions.md`](proof/P1/status_transitions.md), [`proof/P1/status_transitions.log`](proof/P1/status_transitions.log), [`proof/P1/ingestion_trace.json`](proof/P1/ingestion_trace.json)
 
 <a id="p1-t07"></a>
 ### P1-T07 — Review ten overlays and inventory observed parser classes

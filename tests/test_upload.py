@@ -74,6 +74,23 @@ class FakeRepo:
         self._did += 1
         return d
 
+    def set_document_job(self, *, document_id: int, job_id, trace_id) -> None:
+        d = self.documents[document_id]
+        self.documents[document_id] = Document(**{**d.__dict__, "job_id": job_id, "trace_id": trace_id})
+
+    def get_document(self, *, document_id: int, user_id: int) -> Document | None:
+        d = self.documents.get(document_id)
+        if d is None:
+            return None
+        c = self.collections.get(d.collection_id)
+        return d if c is not None and c.user_id == user_id else None
+
+    def get_document_by_id(self, *, document_id: int) -> Document | None:
+        return self.documents.get(document_id)
+
+    def list_pages(self, *, document_id: int) -> list:
+        return getattr(self, "pages_list", {}).get(document_id, [])
+
 
 def make_client(tmp_path: Path, *, max_bytes: int = 1024) -> tuple[TestClient, FakeRepo]:
     settings = Settings(
