@@ -347,18 +347,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p2-t03"></a>
 ### P2-T03 — Add section paths and cross-page continuation links
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `5595ada`; PR [#12](https://github.com/Atharva0177/CiteRAG/pull/12) opened against `p2-t02-table-chart-chunks`. TDD red→green (23 tests; duplicate-prefix defect caught by proof spot-check, fixed via a new failing test first), suite 404 passed/1 skipped offline; continuation eval over 10 labeled fixtures P=1.00 R=1.00 F1=1.00; ruff + `scripts/check.py` clean; CI offline check green on `5595ada`; zero hosted calls. Proof: [`proof/P2/continuation_eval.md`](proof/P2/continuation_eval.md), [`proof/P2/section_path_examples.jsonl`](proof/P2/section_path_examples.jsonl).
 - **PRD:** §7.2 FR-CHK-6–7, §8 | **Depends:** P2-T01, P2-T02
 - **Decisions:** [D-F05](DECISION.md#d-f05)
 - **Files:** `packages/chunking/sections.py`, `packages/chunking/continuations.py`, `tests/test_continuations.py`
 - **Steps:**
-  - [ ] Derive section paths from observed heading structure, e.g. `Report > 3 Risks > 3.2 Credit`, with a fallback for missing headings.
-  - [ ] Prepend section path only to `embed_text`; leave displayed `text`, raw blocks, and quotes unchanged.
-  - [ ] Implement conservative heuristics for paragraphs/tables continuing across page breaks; set `continues_from` only when supported by layout/text evidence.
-  - [ ] Build positive/negative fixtures for repeated headers, page-number interruptions, columns, new headings, and table boundaries; evaluate false links/misses.
-- **Verify:** unit tests prove display text is unchanged and continuation graph is directed, local, acyclic, and never crosses documents.
-- **Acceptance:** section prefixes are embedding-only; continuation precision/recall on labeled fixtures is reported and bad links have actionable diagnostics.
-- **Proof (planned):** [`proof/P2/continuation_eval.md`](proof/P2/continuation_eval.md), [`proof/P2/section_path_examples.jsonl`](proof/P2/section_path_examples.jsonl)
+  - [x] Derive section paths from observed heading structure, e.g. `Report > 3 Risks > 3.2 Credit`, with a fallback for missing headings. (`section_paths` stacks `Section-header`/`Title` headings: numbered `N.M` prefixes set nesting level and replace shallower siblings; unnumbered headings take the root slot; markdown `**` stripped; no headings → empty path fallback.)
+  - [x] Prepend section path only to `embed_text`; leave displayed `text`, raw blocks, and quotes unchanged. (`apply_section_paths` sets `Chunk.embed_text` via `dataclasses.replace`; new `embed_text` field defaults `None`; duplicate-prefix guard when display text already starts with the path (indexable Title); test asserts display text byte-identical.)
+  - [x] Implement conservative heuristics for paragraphs/tables continuing across page breaks; set `continues_from` only when supported by layout/text evidence. (`find_continuations`: paragraph links only on exact page+1 with mid-sentence terminal-punctuation evidence; table links only Table→Table with matching parsed column count; headings break chains; page furniture ignored between pairs; one link per block; every link carries an `evidence` diagnostic string.)
+  - [x] Build positive/negative fixtures for repeated headers, page-number interruptions, columns, new headings, and table boundaries; evaluate false links/misses. (10 labeled fixtures in `scripts/generate_continuation_eval.py` — 3 positive categories + 7 negative; scored precision/recall/F1 in proof.)
+- **Verify:** unit tests prove display text is unchanged and continuation graph is directed, local, acyclic, and never crosses documents. (23 passed: display-text-unchanged, `continues_from` strictly earlier + page delta exactly +1 + acyclic walk, page-reset never links, determinism, verbatim P1 fixture shapes.)
+- **Acceptance:** section prefixes are embedding-only; continuation precision/recall on labeled fixtures is reported and bad links have actionable diagnostics. (Met: **P=1.00 R=1.00 F1=1.00** over 10 fixtures; evidence strings name pages and fired rule per link.)
+- **Proof:** [`proof/P2/continuation_eval.md`](proof/P2/continuation_eval.md), [`proof/P2/section_path_examples.jsonl`](proof/P2/section_path_examples.jsonl)
 
 <a id="p2-t04"></a>
 ### P2-T04 — Enforce tokenizer counts and measured embed limits
