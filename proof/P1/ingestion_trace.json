@@ -1,0 +1,109 @@
+{
+  "task": "P1-T06",
+  "trace": {
+    "trace_id": "5a978a80c01043ba91ff94efa1cb726c",
+    "events": [
+      {
+        "stage": "job",
+        "event": "start",
+        "job_id": "ingest:doc:1",
+        "document_id": 1
+      },
+      {
+        "stage": "render",
+        "event": "start"
+      },
+      {
+        "stage": "render",
+        "event": "done",
+        "latency_ms": 124,
+        "error": null
+      },
+      {
+        "stage": "render",
+        "event": "persisted",
+        "page_count": 2
+      },
+      {
+        "stage": "parse",
+        "event": "start"
+      },
+      {
+        "stage": "parse",
+        "event": "done",
+        "latency_ms": 69,
+        "error": null
+      },
+      {
+        "stage": "parse",
+        "event": "page",
+        "page_no": 1,
+        "status": "done",
+        "parse_ms": 0
+      },
+      {
+        "stage": "parse",
+        "event": "start"
+      },
+      {
+        "stage": "parse",
+        "event": "retry",
+        "page_id": 2,
+        "page_no": 2,
+        "attempt": 1,
+        "error": "page 2: poison page 2"
+      },
+      {
+        "stage": "parse",
+        "event": "retry",
+        "page_id": 2,
+        "page_no": 2,
+        "attempt": 2,
+        "error": "page 2: poison page 2"
+      },
+      {
+        "stage": "parse",
+        "event": "failed",
+        "page_id": 2,
+        "page_no": 2,
+        "attempts": 3,
+        "error": "page 2: poison page 2"
+      },
+      {
+        "stage": "parse",
+        "event": "done",
+        "latency_ms": 140,
+        "error": null
+      },
+      {
+        "stage": "parse",
+        "event": "page",
+        "page_no": 2,
+        "status": "failed",
+        "parse_ms": null
+      },
+      {
+        "stage": "job",
+        "event": "done",
+        "pages_done": 1,
+        "page_count": 2
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page_no": 1,
+      "parse_status": "done",
+      "retry_count": 0,
+      "parse_ms": 0,
+      "error": null
+    },
+    {
+      "page_no": 2,
+      "parse_status": "failed",
+      "retry_count": 2,
+      "parse_ms": null,
+      "error": "page 2: poison page 2"
+    }
+  ]
+}

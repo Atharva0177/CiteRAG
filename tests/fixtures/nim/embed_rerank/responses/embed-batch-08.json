@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "embed-batch-08",
+  "budget_slot": 4,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "contract passage 07 unique",
+        "contract passage 08 unique",
+        "contract passage 09 unique",
+        "contract passage 10 unique",
+        "contract passage 11 unique",
+        "contract passage 12 unique",
+        "contract passage 13 unique",
+        "contract passage 14 unique"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "passage",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-embed-batch-08"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 7,
+          "embedding": [
+            15.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 6,
+          "embedding": [
+            14.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 5,
+          "embedding": [
+            13.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 4,
+          "embedding": [
+            12.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 3,
+          "embedding": [
+            11.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 2,
+          "embedding": [
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 1,
+          "embedding": [
+            9.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            8.0,
+            1.0
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 56,
+        "total_tokens": 56
+      }
+    }
+  }
+}

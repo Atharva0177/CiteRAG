@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "role": "embed",
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "What makes a citation verifiable?"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "query",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-embed"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            0.25,
+            -0.5
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 4,
+        "total_tokens": 4
+      }
+    }
+  }
+}

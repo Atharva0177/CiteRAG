@@ -58,7 +58,7 @@ The following model-role table is copied exactly from [PRD §6](PRD.md#6-model-s
 | Rerank | nemotron-3.5-rerank-8b | NIM hosted |
 | Query rewrite | nemotron-3.5-lightning-30b-a3b | NIM hosted |
 | Answer | nemotron-3.5-super-vl-120b-a12b | NIM hosted |
-| Verify | nemotron-3-ultra-550b-a55b | NIM hosted |
+| Verify | mistralai/mistral-large-4-1t-a52b | NIM hosted |
 
 The fallback wording below is also copied exactly from PRD §6.
 
@@ -127,7 +127,7 @@ CiteRAG v1 accepts PDF, PNG, and JPG up to a configurable size cap, computes SHA
 
 **Affected tasks:** `P0-T04`, `P0-T08`, `P1-T04`, `P2-T05`, `P2-T06`, `P3-T01`, `P3-T03`, `P4-T01`, `P4-T04`, `P5-T05`, `P5-T06`, `P7-T05`.
 
-**Decision:** Keep the six role assignments exactly as shown in §3: Nemotron-3.5-Parse for parse, nemotron-3.5-embed-8b for embed, nemotron-3.5-rerank-8b for rerank, nemotron-3.5-lightning-30b-a3b for rewrite, nemotron-3.5-super-vl-120b-a12b for answer, and nemotron-3-ultra-550b-a55b for verify.
+**Decision:** Keep the six role assignments exactly as shown in §3: Nemotron-3.5-Parse for parse, nemotron-3.5-embed-8b for embed, nemotron-3.5-rerank-8b for rerank, nemotron-3.5-lightning-30b-a3b for rewrite, nemotron-3.5-super-vl-120b-a12b for answer, and mistralai/mistral-large-4-1t-a52b for verify.
 
 Apply the PRD settings without inventing numeric values where it is qualitative:
 
@@ -295,7 +295,7 @@ Every `claim` needs at least one chunk ID and a quote. `connective` sentences ma
 
 1. **Structural:** JSON is valid and every cited chunk ID was in the provided context.
 2. **Quote:** Normalize both sides with Unicode NFKC, whitespace, and case normalization; require fuzzy match at or above the configured threshold, initially **92 partial ratio**, against the cited chunk text. Failing quotes mark the claim unsupported.
-3. **Entailment:** One batched Ultra call returns `supported`, `partial`, or `unsupported` per claim with a one-line reason.
+3. **Entailment:** One batched Mistral Large 4 call returns `supported`, `partial`, or `unsupported` per claim with a one-line reason.
 
 Remove unsupported claims from the displayed answer. Keep partial claims with a visible badge. If every factual claim is removed, return a refusal. If more than **30%** are removed, regenerate once with a stricter prompt, then apply the same checks again. Compose the summary only from surviving claims. Persist verifier output with the answer for audit and evaluation.
 
@@ -450,7 +450,7 @@ Enforce these proof gates in order:
 <a id="d-p0-01"></a>
 ### D-P0-01 — GPU software stack and WSL2/native-Linux selection
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -472,10 +472,12 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No observed implementation evidence yet. Planned: [`proof/P0/smoke_report.md`](proof/P0/smoke_report.md), [raw outputs and three overlays](proof/P0/), [`config/models.yaml`](config/models.yaml), and later [P1 benchmarks](proof/P1/).
 
+**Resolution 2026-12-14 (P0-T08):** Pinned RTX 5070 / WSL2 / vLLM stack serves Nemotron-3.5-Parse and restarts cleanly; digital, scanned, and table-heavy one-page samples parsed end to end in double-pass mode with preserved raw stage output and one reviewed overlay per sample ([`proof/P0/gpu_stack.md`](proof/P0/gpu_stack.md), `parse_digital.json` + `overlay_digital.png`, `parse_scanned.json` + `overlay_scanned.png`, `parse_table.json` + `overlay_table.png`, human review in `parse_review.md`; consolidated in [`proof/P0/smoke_report.md`](proof/P0/smoke_report.md)). WSL2 selected over native Linux; Docling remains the recorded fallback under D-F01, not activated. Frozen into `config/models.yaml` and the smoke report.
+
 <a id="d-p0-02"></a>
 ### D-P0-02 — Exact provider contracts, endpoint availability, and fallback activation
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -483,7 +485,7 @@ Enforce these proof gates in order:
 
 **Affected tasks:** `P0-T04`, `P0-T07`, `P0-T08`, `P2-T05`, `P3-T01`, `P3-T03`, `P4-T01`, `P4-T04`, `P7-T05`.
 
-**Open question:** What are the current exact provider model ID strings, endpoint/free availability, minimal request shapes, request parameters, and reasoning controls for the hosted roles? Can reasoning be disabled on Super VL and enabled/budgeted on Ultra per request as required? Which, if any, fallbacks must activate? Embed-specific flags/limits and rerank route/score details are resolved in D-P0-04 and D-P0-05.
+**Open question:** What are the current exact provider model ID strings, endpoint/free availability, minimal request shapes, request parameters, and reasoning controls for the hosted roles? Can reasoning be disabled on Super VL and enabled/budgeted on Mistral Large 4 per request as required? Which, if any, fallbacks must activate? Embed-specific flags/limits and rerank route/score details are resolved in D-P0-04 and D-P0-05.
 
 **Rationale:** PRD §6 explicitly requires these values to be read from each model's build.nvidia.com page during P0, not hardcoded from memory. Super VL is early access, and endpoint behavior can differ from role-level names.
 
@@ -495,12 +497,14 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P0-T04` performs role calls, `P0-T07` verifies current endpoint terms/status sources, and `P0-T08` resolves and records model/fallback choices at the **P0 gate**.
 
-**Evidence / proof / config:** No observed provider evidence yet. Planned: [P0 smoke report/model table](proof/P0/smoke_report.md), [recorded calls and raw responses](proof/P0/), [`config/models.yaml`](config/models.yaml), and [P5 model-change evaluation baseline](proof/P5/baseline.md).
+**Evidence / proof / config:** The separately authorized 2026-12-05 P0-T04 procedure made five serial primary calls with zero retries or fallbacks. Embed, rerank, rewrite, Super VL answer, and Mistral Large 4 verify each returned HTTP 200 and passed strict validation; see the [current smoke report](proof/P0/mistral_hosted_smoke.md), [sanitized responses](proof/P0/mistral_model_responses/), and [independent verification](proof/P0/mistral_live_verification.log). Mistral returned the required object-root verdicts with exact model match, `finish_reason=stop`, and 942 reasoning tokens. Super VL returned valid strict JSON under observed alias `private/nvidia/nemotron-3.5-super-120b-a12b`; rewrite stopped at its smoke-only 128-token cap. The [original Ultra report](proof/P0/hosted_smoke.md) and [responses](proof/P0/model_responses/) remain immutable: four roles passed and Ultra verify failed strict root-object validation. These are single availability/request-shape samples, not production quality, capacity, quota, privacy, or endpoint-terms evidence. D-P0-02 remains open for P0-T07 current terms/status verification and P0-T08 explicit model/fallback configuration choices. Planned: [`config/models.yaml`](config/models.yaml) and the [P5 model-change evaluation baseline](proof/P5/baseline.md) when a later change requires it.
+
+**Resolution 2026-12-14 (P0-T08):** All five roles have recorded live HTTP 200 evidence (P0-T04 2026-12-05; `proof/P0/mistral_hosted_smoke.md` + sanitized responses + `mistral_live_verification.log`). Exact IDs, routes, request shapes, and reasoning controls are frozen in `apps/api/nim_gateway/contracts.yaml` and `config/models.yaml` with build.nvidia.com sources and 2026-12-01/2026-12-14 access dates. Verify model: Mistral Large 4 (`mistralai/mistral-large-4-1t-a52b`) was deprecating per Atharva 2026-12-14; `moonshotai/kimi-k3.1-pro` returned one 503 Overloaded; final choice `z-ai/glm-5.3-flash` (hosted catalog id confirmed via `GET integrate.api.nvidia.com/v1/models` 2026-12-14; build slug `glm-5-3-flash`) passed a separately authorized live re-smoke 2026-12-14: HTTP 200, exact observed-model match, `finish_reason=stop`, 2 attempts under the frozen retry policy, fallback not triggered ([`proof/P0/glm_verify_smoke/`](proof/P0/glm_verify_smoke/)). Reasoning controls: Super VL `reasoning_effort=none` works; verify sends `reasoning_effort=high` (GLM enum low/high/max, overview default max; API reference lists no `response_format`/`json_schema`, so verify JSON stays prompt-based with manual validation). Fallbacks recorded, none activated: answer 404/410 → `llama-3.3-nemotron-super-49b-v1.5`; verify timeout/429 → Lightning with lower claim batch size. Any later model/contract change requires re-smoke, eval, config hash/git SHA, and a superseding record.
 
 <a id="d-p0-03"></a>
 ### D-P0-03 — Measured vector dimension and Qdrant/pgvector selection
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -522,10 +526,16 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No measured dimension exists in this register. Planned: [P0 model/limit table and smoke report](proof/P0/smoke_report.md), [`config/models.yaml`](config/models.yaml), and [P2 indexing/provenance proof](proof/P2/).
 
+**Evidence 2026-12-13 (P0-T05, partial):** six live hosted embed responses (slots 1–6, batches 1/2/4/8/16/32) each returned exactly 4096 finite dimensions in input order; raw artifacts in [`proof/P0/embed_rerank_responses/`](proof/P0/embed_rerank_responses), summary in [`proof/P0/model_limits.md`](proof/P0/model_limits.md), independently checked by [`proof/P0/verify_p0_t05.py`](proof/P0/verify_p0_t05.py) (`t05_live_verification.log`: 7 attempted, complete=false). 4096-wide full-precision vectors still fit neither pgvector `vector` (2,000) nor `halfvec` (4,000). Store selection remains with P0-T08; this evidence does not resolve the decision.
+
+**Evidence 2026-12-13 (P0-T05 run 2, partial):** run 2 ([`proof/P0/t05_run2/`](proof/P0/t05_run2)) re-ran the bounded procedure with a char-efficient boundary unit; all 8 attempted live embed responses (slots 1–8) again returned exactly 4096 dimensions, including the 10,240- and 10,241-token boundary inputs. Verified by [`proof/P0/verify_p0_t05.py --proof proof/P0/t05_run2`](proof/P0/verify_p0_t05.py) (`t05_live_verification_run2.log`: 8 attempted, complete=false). Dimension evidence is now consistent across 14 live responses; store selection remains with P0-T08.
+
+**Resolution 2026-12-14 (P0-T08):** Measured dimension is exactly **4096** on 14/14 live embed responses (runs 1–2, verified). 4096-wide full-precision vectors fit neither pgvector `vector` (2,000) nor `halfvec` (4,000), so the allowed pgvector simplification is not supported by evidence; **Qdrant remains selected** and is frozen in `config/models.yaml` (`vector_store: qdrant`, `vector_dimension: 4096`), enforced by `apps/api/model_config.py`. Reversal trigger unchanged: a later store change requires migration, dimension/provenance/filter tests, retrieval evaluation, and a superseding record.
+
 <a id="d-p0-04"></a>
 ### D-P0-04 — Embed limit, tokenizer, input flags, and safe chunk maximum
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -547,10 +557,20 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No measured input limit or tokenizer result is asserted. Planned: [P0 smoke report/model-limit table](proof/P0/smoke_report.md), [raw recorded responses](proof/P0/), [`config/models.yaml`](config/models.yaml), and [P2 token histogram/no-over-limit proof](proof/P2/).
 
+**Evidence 2026-12-13 (P0-T05, partial):** pinned tokenizer `nvidia/Nemotron-3.5-Embed-8B-BF16@bb53a521a740a113625b1d24794af5aefd2dfea7` loaded local-only with hashed assets and boundary preflight 10240/10241 in [`proof/P0/tokenizer_preflight.json`](proof/P0/tokenizer_preflight.json). Live run: batches through 32 passed; slot 7 failed HTTP 400 `input[0] length 92132 exceeds maximum of 65536 characters`, so the hosted per-input limit observed so far is 65,536 characters, the 10,240-token hypothesis is untested, and hosted-delta calibration plus the safe chunk maximum remain unmeasured. Details: [`proof/P0/model_limits.md`](proof/P0/model_limits.md), `proof/P0/embed_rerank_responses/`, [`proof/P0/t05_live_verification.log`](proof/P0/t05_live_verification.log). Decision remains open.
+
+**Evidence 2026-12-13 (P0-T05 run 2, partial):** run 2 rebuilt the boundary with char-efficient unit `a` (~2 chars/token, under the 65,536-char cap): slot 7 (`embed-token-10240-none`, 20,473 chars) passed with `usage.total_tokens=10240`, with hosted delta calibrated at 0 against the pinned local tokenizer (verifier-recomputed); slot 8 (`embed-token-10241-none`, 20,475 chars, `truncate=NONE`) returned HTTP 200 with `usage.total_tokens=10241` — a terminal contract contradiction showing the endpoint accepts at least 10,241 tokens when the char cap is respected, so the hypothesized 10,240-token maximum is contradicted and the binding observed limit is 65,536 chars/input (run 1). Batch limit observed ≥32. Safe chunk maximum still requires the P0-T08 ruling on which cap binds. Details: [`proof/P0/t05_run2/model_limits.md`](proof/P0/t05_run2/model_limits.md), [`proof/P0/t05_run2/embed_rerank_responses/`](proof/P0/t05_run2/embed_rerank_responses), [`proof/P0/t05_live_run2.log`](proof/P0/t05_live_run2.log), [`proof/P0/t05_live_verification_run2.log`](proof/P0/t05_live_verification_run2.log). Decision remains open.
+
+**Evidence 2026-12-14 (P0-T05 run 4, partial):** continuation run (`--from-slot 10 --known-hosted-delta 0`, [`proof/P0/t05_run4/`](proof/P0/t05_run4)) completed all 22 remaining slots: 18 passage + 12 query embeds all passed at 4096 dims with hosted delta 0 consistent on every batch. Run 3 (`proof/P0/t05_run3/`) stopped after 3 calls on the calibration guard because it was seeded with delta 1 — the guard worked as designed. Verified by [`proof/P0/verify_p0_t05.py --proof proof/P0/t05_run4 --allow-incomplete --known-hosted-delta 0`](proof/P0/verify_p0_t05.py) (`t05_live_verification_run4.log`: 22 attempted, complete=false across the single root).
+
+**Evidence 2026-12-14 (P0-T05 complete measurement set, for P0-T08):** across runs 1–4 (40 hosted calls, four authorized procedures, each ≤31, ≥1.6 s pacing, zero retries; 7+8+3+22 artifacts, each root independently verified): safe chunk maximum is char-bounded — enforce per-input ≤ 65,536 characters (observed hard cap, HTTP 400 above it) counted with the pinned tokenizer, keeping a margin below the cap; at ~9 chars/token for realistic text the char cap binds around ~7,281 tokens, so the unmeasured token ceiling (≥10,241) and `truncate=END` behavior are non-blocking unknowns. P0-T05 recommends closing on combined partial evidence (single-root complete=true is unreachable because slot 8 success is a terminal contradiction by design). P0-T08 records the final safe maximum in versioned config. Decision remains open.
+
+**Resolution 2026-12-14 (P0-T08):** Binding observed limit is **65,536 characters per input** (HTTP 400 `input[0] length ... exceeds maximum of 65536 characters` above it); the 10,240-token hypothesis is contradicted (10,241 tokens accepted, HTTP 200, hosted delta 0), so the exact token ceiling is an unmeasured, non-blocking unknown. Tokenizer: pinned `nvidia/Nemotron-3.5-Embed-8B-BF16@bb53a521a740a113625b1d24794af5aefd2dfea7`, local-only, hashed assets, boundary preflight (`proof/P0/tokenizer_preflight.json`). Input flags: `input_type: query|passage`, `truncate: NONE`, `modality: text`, `encoding_format: float`; batch ladder passed through **32**. Safe chunk maximum frozen in `config/retrieval.yaml`: `safe_max_chars_per_input: 60000` (margin below the 65,536 hard cap), counted with the pinned tokenizer; enforced by `apps/api/model_config.py` validation. Unknowns recorded, not guessed: exact token ceiling, `truncate=END` behavior.
+
 <a id="d-p0-05"></a>
 ### D-P0-05 — Rerank route, candidate capacity, and score scale
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -572,10 +592,18 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No route or score range is asserted. Planned: [P0 smoke report/model-limit table](proof/P0/smoke_report.md), [P0 recorded responses](proof/P0/), [`config/models.yaml`](config/models.yaml), [P3 traces/retrieval report](proof/P3/), and [P5 calibration](proof/P5/baseline.md).
 
+**Evidence 2026-12-13 (P0-T05, partial):** rerank route `POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking` remains as previously smoke-tested in P0-T04; candidate capacity, observed logit range, and the bounded English/Hindi/Marathi quality probe were not reached because the live procedure stopped terminally at slot 7 (65,536-character per-input embed limit). No capacity, score-range, or quality claim is made; [`proof/P0/multilingual_probe.md`](proof/P0/multilingual_probe.md) records the incomplete state and [`proof/P0/t05_live_verification.log`](proof/P0/t05_live_verification.log) confirms 7 attempted calls, complete=false. Decision remains open; P0-T08 retains final choices.
+
+**Evidence 2026-12-13 (P0-T05 run 2, partial):** run 2 still stops before the rerank slots — by design, slot 8's successful 10,241-token NONE response is a terminal contract contradiction, so rerank capacity slots 10–11 and quality slots 12–31 never ran in either live root. No capacity, logit-range, or multilingual quality claim is made; [`proof/P0/t05_run2/multilingual_probe.md`](proof/P0/t05_run2/multilingual_probe.md) records the incomplete state and [`proof/P0/t05_live_verification_run2.log`](proof/P0/t05_live_verification_run2.log) confirms 8 attempted calls, complete=false. Decision remains open; P0-T08 retains final choices.
+
+**Evidence 2026-12-14 (P0-T05 run 4, partial):** continuation run [`proof/P0/t05_run4/`](proof/P0/t05_run4) (slots 10–31, 22 calls, all passed): rerank accepts both 30 and 31 candidates (capacity ≥31, above the required 30); observed logit range **−4.1254 through −0.6472**; rankings cover unique original indices with non-increasing logits (verifier-enforced). Bounded EN/HI/MR quality probe: all 12 queries passed; per-language dense Recall@6/MRR and end-to-end Recall@1/MRR are 1.0 for en/hi/mr (n=4 each) — a tiny frozen 18-passage/12-query probe, preliminary evidence only, not a quality guarantee; full evaluation remains P5 under D-F11. Details: [`proof/P0/t05_run4/model_limits.md`](proof/P0/t05_run4/model_limits.md), [`proof/P0/t05_run4/multilingual_probe.md`](proof/P0/t05_run4/multilingual_probe.md), [`proof/P0/t05_run4/multilingual_samples.jsonl`](proof/P0/t05_run4/multilingual_samples.jsonl), [`proof/P0/t05_live_run4.log`](proof/P0/t05_live_run4.log), [`proof/P0/t05_live_verification_run4.log`](proof/P0/t05_live_verification_run4.log). Decision remains open; P0-T08 retains final choices.
+
+**Resolution 2026-12-14 (P0-T08):** Route frozen: `POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking`, `truncate: NONE`. Candidate capacity **≥31** (both 30 and 31 accepted), covering the required top-30 input; fixed **30 → 8** pipeline semantics kept and frozen in `config/retrieval.yaml` (`candidates_top_k: 30`, `rerank_output_top_k: 8`). Observed logit range **−4.1254…−0.6472**, non-increasing, unique original indices (verifier-enforced); recorded as documentation, not an abstention threshold. Preliminary EN/HI/MR probe: Recall@1/MRR = 1.0 per language (n=4 each, frozen 18-passage/12-query set) — preliminary only; full multilingual evaluation remains P5 under D-F11. No fallback needed.
+
 <a id="d-p0-06"></a>
 ### D-P0-06 — Measured quota/credits, batching, gateway controls, and terms
 
-**Status:** open (**Open — P0 gate**)
+**Status:** resolved 2026-12-14 (**P0 gate — P0-T08**)
 
 **Owner:** Atharva
 
@@ -597,12 +625,18 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No quota measurement or terms confirmation is asserted. Planned: [P0 smoke report, measured-limit table, burst ledger, and terms sources](proof/P0/smoke_report.md), [P0 raw call evidence](proof/P0/), [`config/models.yaml`](config/models.yaml), [P2 quota proof](proof/P2/), [P7 load/release proof](proof/P7/), and [README privacy notes](README.md).
 
+**P0-T06 evidence (2026-12-14, PR #1):** authorized serial 60-call burst, 60/60 HTTP 200 (12 per role), 0 retries, circuit breaker stayed closed; measured 6.949 RPM over 518 s — pacing-bound, so the third-party 40 RPM figure is still unconfirmed (never stressed); provider returned no `x-ratelimit-*`/`retry-after` headers and no credit field, so credit-per-call consumption remains unmeasured; usage 14,261 total tokens, latency avg 8.2 s / max 134.8 s (verify). Offline: backoff+jitter, retry-after, per-model token bucket, and circuit breaker verified deterministically against `tests/fixtures/nim/errors/` (429/503/500/timeout/persistent-429/401); ledger in [`proof/P0/t06_burst/quota_ledger.csv`](proof/P0/t06_burst/quota_ledger.csv), report in [`burst_report.md`](proof/P0/t06_burst/burst_report.md). Gateway controls (token bucket + backoff + breaker) implemented in `apps/api/nim_gateway/rate_limit.py`/`retry.py`.
+
+**P0-T07 terms/privacy evidence (2026-12-14):** official sources captured with access dates in [`docs/provider_terms.md`](docs/provider_terms.md); developer terms (`developer.nvidia.com/legal/terms` §6/§14) grant NVIDIA improvement rights over API "User Content" with **no express no-retention/no-training clause** => confidential hosted indexing prohibited and code-enforced (`config/privacy.yaml` + `apps/api/privacy.py`); no official numeric RPM/credit figures exist, so 40 RPM/1,000 credits remain unconfirmed; all five endpoints observed HTTP 200. Terms/availability recorded; final gateway settings recorded at P0-T08.
+
+**Resolution 2026-12-14 (P0-T08):** Gateway settings frozen in `config/models.yaml` from measured observations: per-model token bucket 40 capacity / 0.6667 refill-per-second (nominal 40 RPM; the P0-T06 burst measured 6.949 RPM pacing-bound over 518 s with 60/60 HTTP 200, 0 retries, breaker closed — the limit was never stressed, so 40 RPM and 1,000 credits stay **unconfirmed third-party figures**, recorded as such, not assumed); retry 4 attempts, 0.5→8 s backoff, jitter 0.25, retry-after wins; circuit breaker 10 failures / 30 s recovery; minimum live start interval 1.6 s; embed batch 32 (largest observed); provider returned no `x-ratelimit-*`/credit headers and no credit field, so credit-per-call consumption is unmeasured and recorded as an open unknown. Terms: confidential hosted indexing prohibited and code-enforced. Offline resilience verified deterministically against `tests/fixtures/nim/errors/`; implementations in `apps/api/nim_gateway/rate_limit.py`/`retry.py`; ledger/report in [`proof/P0/t06_burst/`](proof/P0/t06_burst/).
+
 ### P1 gate records
 
 <a id="d-p1-01"></a>
 ### D-P1-01 — Observed parser classes and chunk/exclusion mapping
 
-**Status:** open (**Open — P1 gate**)
+**Status:** resolved (**Resolved — P1 gate, 2026-12-15**)
 
 **Owner:** Atharva
 
@@ -622,12 +656,14 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P1-T07` owns the overlay review and inventory, using `P1-T04` postprocessing; resolve at the **P1 gate** before class-dependent P2 implementation is accepted.
 
-**Evidence / proof / config:** No observed parser class names are asserted. Planned: [P1 ten raw parse JSON files, overlays, review, and class inventory](proof/P1/), [P0 preliminary samples](proof/P0/), and [P2 mapping/chunk proof](proof/P2/).
+**Resolution 2026-12-15 (P1-T07):** Ten-page overlay review complete. Seven semantic classes observed in real Nemotron-3.5-Parse output across 49 blocks: **Section-header** (8 blocks, excluded_from_index), **Text** (33 blocks, indexable), **Chart** (4 blocks, indexable), **Table** (2 blocks, indexable), **Page-header** (1 block, excluded_from_index), **Page-footer** (1 block, excluded_from_index), **Title** (1 block, indexable). One class not observed: **PageNumber** (merged into Page-footer/Text). All bboxes valid; four text-match failures diagnosed as fixture/tooling artifacts (curly-quote normalization, missing Devanagari font embedding, chart data tables not in manifest, title merged with header), not parser errors. Class inventory and mapping recorded in [`config/parser_classes.yaml`](config/parser_classes.yaml) (schema_version: 2) with evidence links to all ten parse JSONs and overlays. Review report in [`proof/P1/overlay_review.md`](proof/P1/overlay_review.md); class mapping in [`proof/P1/parser_classes.md`](proof/P1/parser_classes.md). D-P1-01 resolved: observed classes mapped, no invented labels, conservative fallback documented for unobserved classes.
+
+**Evidence / proof / config:** [P1 ten raw parse JSON files, overlays, review, and class inventory](proof/P1/), [P0 preliminary samples](proof/P0/), [config/parser_classes.yaml](config/parser_classes.yaml). P2 mapping/chunk proof pending.
 
 <a id="d-p1-02"></a>
 ### D-P1-02 — Production parse concurrency and operating mode
 
-**Status:** open (**Open — P1 gate**)
+**Status:** resolved (**Resolved — P1 gate, 2026-12-15**)
 
 **Owner:** Atharva
 
@@ -647,12 +683,16 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P1-T08` owns the benchmark and selection, supported by `P1-T07` quality proof, at the **P1 gate**. `P5-T05` supplies the later parse-mode ablation, not a substitute for P1 evidence.
 
-**Evidence / proof / config:** No production concurrency or mode is claimed as measured. Planned: [P1 timing/VRAM table, overlays, and selected-setting rationale](proof/P1/), [`config/models.yaml`](config/models.yaml), and [P5 single/double-parse ablation](proof/P5/baseline.md).
+**Resolution 2026-12-15 (P1-T08):** Live benchmark on RTX 5070 12 GB (WSL2, vLLM nemotron-parse, `--max-num-seqs 4`, gpu-memory-utilization 0.85) over 10 fixture pages × 3 reps at concurrency 1/2/4/8: **120/120 requests OK, zero failures, zero retries**. Throughput 107.4 → 139.2 → 147.8 → 168.1 pages/min; mean latency 554 → 850 → 1504 → 2287 ms; VRAM baseline 10768 MiB, peak 11418 MiB at conc 4/8 (~809 MiB headroom, no OOM). **Selected: concurrency 4** (matches server batch cap; 89% of conc-8 throughput at 66% of the latency; conc 8 only queues) **and double-pass mode** (`merge_policy=alternatives`; block counts match the P1-T07 reviewed inventory 10/10, latency comparable). **Guarded merge deferred** — zero duplicate table hypotheses observed; single-pass fast-fallback criteria recorded (double >2× single latency, VRAM peak >11.5 GB, or duplicate pollution). Values pinned in [`config/parser.yaml`](config/parser.yaml) → `production`. Limitation: small synthetic fixtures — absolute latencies not representative; relative scaling/VRAM valid.
+
+**Evidence / proof / config:** [`proof/P1/concurrency_vram.md`](proof/P1/concurrency_vram.md), [`proof/P1/parse_mode_comparison.md`](proof/P1/parse_mode_comparison.md), [`proof/P1/benchmark_results.csv`](proof/P1/benchmark_results.csv) (120 rows), harness [`packages/eval/benchmark_parse.py`](packages/eval/benchmark_parse.py), pinned config [`config/parser.yaml`](config/parser.yaml). P5 single/double-parse ablation remains scheduled separately.
 
 <a id="d-p1-03"></a>
 ### D-P1-03 — Collection-scoped duplicate reject-versus-link behavior
 
-**Status:** open (**Open — P1 gate**)
+**Status:** resolved (**Resolved — P1 gate, 2026-12-15**)
+
+**Resolution 2026-12-15 (P1-T02, confirmed at P1 gate):** Chosen behavior is **REJECT**. Identical SHA-256 within a collection returns HTTP 409 with `existing_document_id`; same bytes in different collections remain independent. Implemented in `apps/api/routers/documents.py` + tests in `tests/test_upload.py` (duplicate scope, contract, and collection-boundary cases), proven in `proof/P1/upload_tests.md` (PR #5). Contract frozen at P1 gate; switching to link later is a client-visible change requiring a superseding record.
 
 **Owner:** Atharva
 
@@ -673,6 +713,8 @@ Enforce these proof gates in order:
 **Resolution task / gate:** **`P1-T02` selects and records the behavior before API contract freeze**; this record's status becomes `resolved` only after its required proof and the **P1 gate** pass. `P6-T02` consumes the frozen behavior; `P7-T01` verifies authorization cannot bypass collection scope.
 
 **Evidence / proof / config:** No duplicate behavior is selected yet. Planned: [P1 upload/contract test proof and recorded choice](proof/P1/), [P2 zero-call identical-reingestion evidence](proof/P2/), and later [P6 library behavior proof](proof/P6/).
+
+**Selection recorded 2026-12-15 (P1-T02, pre-freeze):** **REJECT**. Same SHA-256 within one collection returns HTTP 409 with `{"detail": {"message": ..., "existing_document_id": <id>}}`; no second document row, no re-ingestion. Same bytes in a different collection upload independently (collection isolation preserved). Rationale: reject keeps document identity unambiguous and avoids inventing link/share semantics before P6 library work; PRD FR-ING-1 permits either. Tests: `tests/test_upload.py` (duplicate 409 with `existing_document_id`, cross-collection independence). Status stays open until the P1 gate per this record.
 
 ### P5 gate records
 
@@ -793,6 +835,7 @@ No resolved or superseded implementation history exists at initialization. The a
 
 | Date | Record | Resolution / supersession and rationale | Resolving task / gate | Observed proof and config | Eval run / config hash / git SHA |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | D-F03, D-F08; D-P0-02 evidence only | Atharva approved a verifier-only PRD amendment from Ultra to `mistralai/mistral-large-4-1t-a52b`; Ultra remains the P5 judge and Lightning remains the slow/rate-limited verifier fallback. The authorized live procedure ran on 2026-12-05: all five current primaries passed strict validation with zero retries/fallbacks. D-P0-02 remains open; no P5 evaluation or terms resolution is claimed. | P0-T04, `done`; P0 gate unresolved | [Approved design](docs/superpowers/specs/2026-12-03-p0-t04-mistral-verifier-design.md), [current Mistral proof](proof/P0/mistral_hosted_smoke.md), [independent verification](proof/P0/mistral_live_verification.log), and [immutable original Ultra proof](proof/P0/hosted_smoke.md). Proof commit `c955c31d1769e3c684f8f8916e39830bb87dea7f`; byte-preservation fix `06374e8733d17a344656ba4db2cf9553a47d79c7`; [remote CI passed](https://github.com/Atharva0177/CiteRAG/actions/runs/47512035192). Final `config/models.yaml` remains planned. | Initial P0 selection, not a subsequent post-freeze model change; no P5 eval run. Config hash not yet frozen. Runtime git SHA `df3a87b529abc78e2c7dc8918dda7f4421357531`, working tree dirty. |
 
 ### Superseding a decision
 

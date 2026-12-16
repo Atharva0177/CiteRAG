@@ -1,0 +1,117 @@
+{
+  "budget_slot": 28,
+  "error": null,
+  "fallback_executed": false,
+  "latency_ms": 1231.7686000001231,
+  "outcome": "passed",
+  "probe_id": "quality-rerank-mr-q01",
+  "reason": "P0-T05 embedding/rerank contract and multilingual quality measurement",
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "कोल्हापूरच्या समुदाय क्रीडा केंद्रात मंगळवारी सकाळी 6:30 वाजता योग वर्ग सुरू होतो आणि सहभागींनी स्वतःची योगपेटी आणायची असते."
+        },
+        {
+          "text": "साताऱ्याच्या समुदाय क्रीडा केंद्रात मंगळवारी सकाळी 7:45 वाजता कराटे वर्ग सुरू होतो आणि सहभागींनी पांढरा खेळाचा पोशाख घालायचा असतो."
+        },
+        {
+          "text": "गोदा नदीकाठीच्या सफाई मोहिमेसाठी शनिवारी दुपारी 2 वाजता पुलाजवळील नोंदणी केंद्रावर नोंदणी करावी लागते; दस्ताने संस्थेकडून दिले जातात."
+        },
+        {
+          "text": "गिरिणार वनस्पती उद्यानात रविवारी सकाळी 10 वाजता मार्गदर्शित सहल सुरू होते आणि प्रवेशासाठी आधार कार्ड आवश्यक असते."
+        },
+        {
+          "text": "सारंगपुर ग्रंथालयात महिन्याच्या दुसऱ्या गुरुवारी संध्याकाळी 5 वाजता मुलांच्या कथावाचनाचा कार्यक्रम होतो आणि नोंदणी मोफत असते."
+        },
+        {
+          "text": "At Surya Clinic, Tuesday asthma appointments begin at 08:00, and patients should bring their previous prescription."
+        }
+      ],
+      "query": {
+        "text": "कोल्हापूरच्या समुदाय क्रीडा केंद्रातील योग वर्गासाठी सहभागींनी काय आणायचे असते?"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "response_body": {
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -1.1687469482421875
+      },
+      {
+        "index": 1,
+        "logit": -3.0935897827148438
+      },
+      {
+        "index": 2,
+        "logit": -3.5976173877716064
+      },
+      {
+        "index": 3,
+        "logit": -3.617610454559326
+      },
+      {
+        "index": 5,
+        "logit": -3.6659884452819824
+      },
+      {
+        "index": 4,
+        "logit": -3.697155475616455
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 540,
+      "total_tokens": 540
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "retry_count": 0,
+  "schema_version": 1,
+  "sequence": 19,
+  "started_at": "2026-12-14T06:16:43.390Z",
+  "status_code": 200,
+  "stop_after": false,
+  "task": "P0-T05",
+  "validation": {
+    "observed_model": null,
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -1.1687469482421875
+      },
+      {
+        "index": 1,
+        "logit": -3.0935897827148438
+      },
+      {
+        "index": 2,
+        "logit": -3.5976173877716064
+      },
+      {
+        "index": 3,
+        "logit": -3.617610454559326
+      },
+      {
+        "index": 5,
+        "logit": -3.6659884452819824
+      },
+      {
+        "index": 4,
+        "logit": -3.697155475616455
+      }
+    ],
+    "tied_index_pairs": [],
+    "usage": {
+      "prompt_tokens": 540,
+      "total_tokens": 540
+    }
+  }
+}

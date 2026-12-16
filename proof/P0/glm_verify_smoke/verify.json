@@ -1,0 +1,137 @@
+{
+  "documented_version": "GLM-5.3-Flash (replaces deprecating Mistral Large 4 per Atharva 2026-12-14)",
+  "error": null,
+  "fallback": {
+    "executed": false,
+    "fallback_model": null,
+    "reason": null,
+    "triggered": false
+  },
+  "finish_reason": "stop",
+  "latency_ms": 291126.791,
+  "observed_model": "z-ai/glm-5.3-flash",
+  "outcome": "passed",
+  "reason": "P0-T04 provider availability and contract validation",
+  "reasoning": {
+    "message_fields_present": [
+      "reasoning_content"
+    ],
+    "usage_reasoning_tokens": 5
+  },
+  "request": {
+    "body": {
+      "max_tokens": 2048,
+      "messages": [
+        {
+          "content": "Evaluate the two claims against the supplied context. Return raw JSON only as one object with exactly this structure: {\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"one-line reason\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"one-line reason\"}]}. Do not return a top-level array. Each result requires claim_index, verdict (supported, partial, unsupported), and a one-line reason.",
+          "role": "system"
+        },
+        {
+          "content": "Context: A GPU accelerates parallel math. The context says nothing about document storage.\nClaims:\n0. A GPU accelerates parallel math.\n1. A GPU stores every document.",
+          "role": "user"
+        }
+      ],
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning_effort": "high",
+      "stream": false
+    },
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions"
+  },
+  "requested_model": "z-ai/glm-5.3-flash",
+  "response_body": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"The context explicitly states a GPU accelerates parallel math.\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"The context says nothing about document storage, so this claim cannot be verified.\"}]}",
+          "reasoning_content": "Simple evaluation.",
+          "refusal": null,
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1797251559,
+    "id": "chatcmpl-69f9ce20-24e4-4bf6-9d52-72befc5e657f",
+    "model": "z-ai/glm-5.3-flash",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 61,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5
+      },
+      "prompt_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 196
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-request-id": "5994c887-a08a-4d9d-940b-47ee96e46603"
+  },
+  "role": "verify",
+  "schema_version": 1,
+  "sources": {
+    "accessed_on": "2026-12-14",
+    "api_reference_updated_at": "2026-12-14T00:00:00.000Z",
+    "api_reference_url": "https://build.nvidia.com/z-ai/glm-5-3-flash/apireference",
+    "overview_updated_at": null,
+    "overview_url": "https://build.nvidia.com/z-ai/glm-5-3-flash"
+  },
+  "started_at": "2026-12-14T12:27:49.597Z",
+  "status_code": 200,
+  "task": "P0-T04",
+  "usage": {
+    "completion_tokens": 61,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5
+    },
+    "prompt_tokens": 135,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 196
+  },
+  "validation": {
+    "data": {
+      "results": [
+        {
+          "claim_index": 0,
+          "reason": "The context explicitly states a GPU accelerates parallel math.",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "reason": "The context says nothing about document storage, so this claim cannot be verified.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "finish_reason": "stop",
+    "model_match": true,
+    "observed_model": "z-ai/glm-5.3-flash",
+    "reasoning": {
+      "message_fields_present": [
+        "reasoning_content"
+      ],
+      "usage_reasoning_tokens": 5
+    },
+    "status": "passed",
+    "usage": {
+      "completion_tokens": 61,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5
+      },
+      "prompt_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 196
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,8 @@
+sample_id,label,input_type,chars,utf8_bytes,proxy_raw,proxy_templated,real_raw,real_templated,real_minus_proxy_templated
+p0_fixture_query,P0/NIM fixture query input,query,33,33,5,8,7,9,1
+en_paragraph,Synthetic English report paragraph,passage,352,352,49,53,57,60,7
+hi_devanagari,Hindi Devanagari paragraph,passage,286,764,47,51,101,104,53
+mr_devanagari,Marathi Devanagari paragraph,passage,281,769,35,39,115,118,79
+mixed_bn_hi,Bengali+Devanagari mixed sample,passage,300,780,41,45,180,183,138
+section_path_embed,Embed input with section path prefix,passage,370,370,53,57,64,67,10
+en_as_query,English sample counted as query,query,352,352,49,52,57,59,7

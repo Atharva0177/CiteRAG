@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "digital",
+    "kind": "digital",
+    "file": "digital.pdf",
+    "page_number": 1,
+    "title": "CiteRAG Parser Digital Fixture",
+    "paragraphs": [
+      "CiteRAG local parsing uses synthetic documents only.",
+      "This digital page has an extractable born-digital text layer.",
+      "Rendering targets RGB at 150 dpi with preserved page coordinates.",
+      "No confidential text or hosted model calls are used."
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false
+    },
+    "source_regions": [
+      {
+        "kind": "heading",
+        "bbox_pdf": [
+          72,
+          54,
+          540,
+          96
+        ]
+      },
+      {
+        "kind": "body",
+        "bbox_pdf": [
+          72,
+          120,
+          540,
+          330
+        ]
+      }
+    ],
+    "expected_text": [
+      "CiteRAG Parser Digital Fixture",
+      "CiteRAG local parsing uses synthetic documents only.",
+      "This digital page has an extractable born-digital text layer.",
+      "Rendering targets RGB at 150 dpi with preserved page coordinates.",
+      "No confidential text or hosted model calls are used."
+    ],
+    "sha256": "3249643918a08644ac6f0e4c94f892de31b1b79212cd9adf531de993fc035162"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/digital.pdf",
+    "sha256": "3249643918a08644ac6f0e4c94f892de31b1b79212cd9adf531de993fc035162",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "5352f96903db429d5e678caf308c61ccd37c2b31e7480d2be6bb1d89e8b407de",
+    "pixels_sha256": "123c49aaf740fb0d0ceb4a4923cfffd34adc741d414b3e615cfeadfa72bf1e0e"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-11-30T03:40:19.473479+00:00",
+    "git_sha": "74d3b1b4f18d476c9bd6ce620c456592d07ca7ac",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "0.26.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.14.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "12.2.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1182><y_0.0766>**CiteRAG Parser Digital Fixture**<x_0.6357><y_0.1039><class_Section-header>\n\n<x_0.1172><y_0.1562>CiteRAG local parsing uses synthetic documents only.<x_0.5859><y_0.1711><class_Text>\n\n<x_0.1172><y_0.1969>This digital page has an extractable born-digital text layer.<x_0.6172><y_0.2117><class_Text>\n\n<x_0.1191><y_0.2367>Rendering targets RGB at 150 dpi with preserved page coordinates.<x_0.7061><y_0.2523><class_Text>\n\n<x_0.1182><y_0.2773>No confidential text or hosted model calls are used.<x_0.5605><y_0.2898><class_Text>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1182><y_0.0766>**CiteRAG Parser Digital Fixture**<x_0.6357><y_0.1039><class_Section-header>\n\n<x_0.1172><y_0.1562>CiteRAG local parsing uses synthetic documents only.<x_0.5859><y_0.1711><class_Text>\n\n<x_0.1172><y_0.1969>This digital page has an extractable born-digital text layer.<x_0.6172><y_0.2117><class_Text>\n\n<x_0.1191><y_0.2367>Rendering targets RGB at 150 dpi with preserved page coordinates.<x_0.7061><y_0.2523><class_Text>\n\n<x_0.1182><y_0.2773>No confidential text or hosted model calls are used.<x_0.5605><y_0.2898><class_Text>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2179,
+        "completion_tokens": 91,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": []
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1182><y_0.0766>**CiteRAG Parser Digital Fixture**<x_0.6357><y_0.1039><class_Section-header>\n\n<x_0.1172><y_0.1562>CiteRAG local parsing uses synthetic documents only.<x_0.5859><y_0.1711><class_Text>\n\n<x_0.1172><y_0.1969>This digital page has an extractable born-digital text layer.<x_0.6172><y_0.2117><class_Text>\n\n<x_0.1191><y_0.2367>Rendering targets RGB at 150 dpi with preserved page coordinates.<x_0.7061><y_0.2523><class_Text>\n\n<x_0.1182><y_0.2773>No confidential text or hosted model calls are used.<x_0.5605><y_0.2898><class_Text>",
+    "markdown": "## **CiteRAG Parser Digital Fixture**\n\nCiteRAG local parsing uses synthetic documents only.\n\nThis digital page has an extractable born-digital text layer.\n\nRendering targets RGB at 150 dpi with preserved page coordinates.\n\nNo confidential text or hosted model calls are used.",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1182,
+          0.0766,
+          0.6357,
+          0.1039
+        ],
+        "text": "**CiteRAG Parser Digital Fixture**",
+        "content": "**CiteRAG Parser Digital Fixture**",
+        "bbox_pixels": [
+          150.705,
+          126.39,
+          810.5175,
+          171.435
+        ],
+        "bbox_pdf": [
+          72.33840000000001,
+          60.6672,
+          389.0484,
+          82.2888
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1172,
+          0.1562,
+          0.5859,
+          0.1711
+        ],
+        "text": "CiteRAG local parsing uses synthetic documents only.",
+        "content": "CiteRAG local parsing uses synthetic documents only.",
+        "bbox_pixels": [
+          149.43,
+          257.73,
+          747.0224999999999,
+          282.315
+        ],
+        "bbox_pdf": [
+          71.7264,
+          123.7104,
+          358.57079999999996,
+          135.5112
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1172,
+          0.1969,
+          0.6172,
+          0.2117
+        ],
+        "text": "This digital page has an extractable born-digital text layer.",
+        "content": "This digital page has an extractable born-digital text layer.",
+        "bbox_pixels": [
+          149.43,
+          324.885,
+          786.93,
+          349.305
+        ],
+        "bbox_pdf": [
+          71.7264,
+          155.9448,
+          377.72639999999996,
+          167.6664
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1191,
+          0.2367,
+          0.7061,
+          0.2523
+        ],
+        "text": "Rendering targets RGB at 150 dpi with preserved page coordinates.",
+        "content": "Rendering targets RGB at 150 dpi with preserved page coordinates.",
+        "bbox_pixels": [
+          151.8525,
+          390.555,
+          900.2774999999999,
+          416.295
+        ],
+        "bbox_pdf": [
+          72.88919999999999,
+          187.4664,
+          432.13319999999993,
+          199.8216
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1182,
+          0.2773,
+          0.5605,
+          0.2898
+        ],
+        "text": "No confidential text or hosted model calls are used.",
+        "content": "No confidential text or hosted model calls are used.",
+        "bbox_pixels": [
+          150.705,
+          457.54499999999996,
+          714.6375,
+          478.17
+        ],
+        "bbox_pdf": [
+          72.33840000000001,
+          219.62159999999997,
+          343.026,
+          229.5216
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [],
+    "requests": 1,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 1,
+    "region_count": 0,
+    "crop_count": 0,
+    "overlap_hypotheses": []
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

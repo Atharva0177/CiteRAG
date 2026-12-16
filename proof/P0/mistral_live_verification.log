@@ -1,0 +1,16 @@
+Verified 5 role outcomes; attempted primary calls: 5; retries/fallback calls: 0
+Request shapes, response validators, allowlisted headers, links, hashes, and secret scans passed
+embed: passed; HTTP 200; latency_ms 1097.055
+rerank: passed; HTTP 200; latency_ms 6944.788
+rewrite: passed; HTTP 200; latency_ms 1148.098
+answer: passed; HTTP 200; latency_ms 966.645
+verify: passed; HTTP 200; latency_ms 41965.384
+
+Verified 5 role outcomes; attempted primary calls: 5; retries/fallback calls: 0
+Request shapes, response validators, allowlisted headers, links, hashes, and secret scans passed
+embed: passed; HTTP 200; latency_ms 3961.123
+rerank: passed; HTTP 200; latency_ms 866.612
+rewrite: passed; HTTP 200; latency_ms 1230.204
+answer: passed; HTTP 200; latency_ms 674.554
+verify: failed; HTTP 200; latency_ms 3901.868
+

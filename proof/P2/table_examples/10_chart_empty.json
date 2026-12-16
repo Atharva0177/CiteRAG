@@ -1,0 +1,18 @@
+{
+  "kind": "chart",
+  "name": "10_chart_empty",
+  "input": {
+    "class": "Chart",
+    "text": "<chart type=\"line\">\nvisual only, no data table\n</chart>"
+  },
+  "output": {
+    "chart_type": "line",
+    "caption": null,
+    "bind": null,
+    "labels": [],
+    "values": [],
+    "empty": true,
+    "token_count": 0,
+    "text_preview": ""
+  }
+}

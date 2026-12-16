@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "chart_line",
+    "kind": "chart",
+    "file": "chart_line.pdf",
+    "page_number": 1,
+    "title": "CiteRAG Parser Chart Fixture (Line)",
+    "description": "Page with a line chart showing trend over time.",
+    "paragraphs": [
+      "This page contains a line chart as visual content.",
+      "Line charts present different parsing challenges than bar charts."
+    ],
+    "chart_type": "line",
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "has_chart": true
+    },
+    "expected_text": [
+      "CiteRAG Parser Chart Fixture (Line)",
+      "This page contains a line chart as visual content.",
+      "Line charts present different parsing challenges than bar charts."
+    ],
+    "sha256": "26e36f3278ce053b7fb4abce3cca9a3622ba5e7a6b28f7ee9bace9c8d88e2329"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/chart_line.pdf",
+    "sha256": "26e36f3278ce053b7fb4abce3cca9a3622ba5e7a6b28f7ee9bace9c8d88e2329",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "c40544b44912ac18db9a875a374a81f5b1f9503093ff42c316a7da268c27c2e1",
+    "pixels_sha256": "679d3b22b3d6cce4bf4e44c3cf8fb3586ac0dc5286ad4e5cd78d674e6e102009"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-15T10:07:04.557518+00:00",
+    "git_sha": "2cb6160bbc096fa25b9818d95de64e8378ebf7e9",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "0.26.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.14.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "12.2.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1133><y_0.0719>**CiteRAG Parser Chart Fixture (Line)**<x_0.6201><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1406>This page contains a line chart as visual content.<x_0.5078><y_0.1586><class_Text>\n\n<x_0.1143><y_0.182>Line charts present different parsing challenges than bar charts.<x_0.627><y_0.2><class_Text>\n\n<x_0.1465><y_0.2516><chart type=\"line\">\n\n|  | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 30 |\n| 3 | 65 |\n| 4 | 50 |\n| 5 | 80 |\n</chart><x_0.8203><y_0.6328><class_Chart>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1133><y_0.0719>**CiteRAG Parser Chart Fixture (Line)**<x_0.6201><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1406>This page contains a line chart as visual content.<x_0.5078><y_0.1586><class_Text>\n\n<x_0.1143><y_0.182>Line charts present different parsing challenges than bar charts.<x_0.627><y_0.2><class_Text>\n\n<x_0.1465><y_0.2516><chart type=\"line\">\n\n|  | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 30 |\n| 3 | 65 |\n| 4 | 50 |\n| 5 | 80 |\n</chart><x_0.8203><y_0.6328><class_Chart>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2193,
+        "completion_tokens": 105,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0><y_0.0><chart type=\"line\">\n\n| column_1 | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 35 |\n| 3 | 60 |\n| 4 | 35 |\n| 5 | 90 |\n</chart><x_0.998><y_0.9984><class_Chart>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 683,
+          "total_tokens": 739,
+          "completion_tokens": 56,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "chart",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1465,
+          0.2516,
+          0.8203,
+          0.6328
+        ],
+        "crop_bbox_pixels": [
+          140,
+          377,
+          1093,
+          1082
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1133><y_0.0719>**CiteRAG Parser Chart Fixture (Line)**<x_0.6201><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1406>This page contains a line chart as visual content.<x_0.5078><y_0.1586><class_Text>\n\n<x_0.1143><y_0.182>Line charts present different parsing challenges than bar charts.<x_0.627><y_0.2><class_Text>\n\n<x_0.109804><y_0.228485><chart type=\"line\">\n\n| column_1 | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 35 |\n| 3 | 60 |\n| 4 | 35 |\n| 5 | 90 |\n</chart><x_0.85576><y_0.655074><class_Chart>\n\n<x_0.1465><y_0.2516><chart type=\"line\">\n\n|  | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 30 |\n| 3 | 65 |\n| 4 | 50 |\n| 5 | 80 |\n</chart><x_0.8203><y_0.6328><class_Chart>",
+    "markdown": "## **CiteRAG Parser Chart Fixture (Line)**\n\nThis page contains a line chart as visual content.\n\nLine charts present different parsing challenges than bar charts.\n\n<chart type=\"line\">\n\n| column_1 | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 35 |\n| 3 | 60 |\n| 4 | 35 |\n| 5 | 90 |\n</chart>\n\n<chart type=\"line\">\n\n|  | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 30 |\n| 3 | 65 |\n| 4 | 50 |\n| 5 | 80 |\n</chart>",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1133,
+          0.0719,
+          0.6201,
+          0.0984
+        ],
+        "text": "**CiteRAG Parser Chart Fixture (Line)**",
+        "content": "**CiteRAG Parser Chart Fixture (Line)**",
+        "bbox_pixels": [
+          144.4575,
+          118.635,
+          790.6274999999999,
+          162.36
+        ],
+        "bbox_pdf": [
+          69.3396,
+          56.9448,
+          379.5012,
+          77.9328
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.1406,
+          0.5078,
+          0.1586
+        ],
+        "text": "This page contains a line chart as visual content.",
+        "content": "This page contains a line chart as visual content.",
+        "bbox_pixels": [
+          143.1825,
+          231.99,
+          647.445,
+          261.69
+        ],
+        "bbox_pdf": [
+          68.7276,
+          111.3552,
+          310.7736,
+          125.6112
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1143,
+          0.182,
+          0.627,
+          0.2
+        ],
+        "text": "Line charts present different parsing challenges than bar charts.",
+        "content": "Line charts present different parsing challenges than bar charts.",
+        "bbox_pixels": [
+          145.7325,
+          300.3,
+          799.425,
+          330.0
+        ],
+        "bbox_pdf": [
+          69.95159999999998,
+          144.144,
+          383.724,
+          158.4
+        ]
+      },
+      {
+        "class": "Chart",
+        "bbox": [
+          0.109804,
+          0.228485,
+          0.85576,
+          0.655074
+        ],
+        "text": "<chart type=\"line\">\n\n| column_1 | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 35 |\n| 3 | 60 |\n| 4 | 35 |\n| 5 | 90 |\n</chart>",
+        "content": "<chart type=\"line\">\n\n| column_1 | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 35 |\n| 3 | 60 |\n| 4 | 35 |\n| 5 | 90 |\n</chart>",
+        "bbox_pixels": [
+          140.0001,
+          377.00025,
+          1091.094,
+          1080.8721
+        ],
+        "bbox_pdf": [
+          67.200048,
+          180.96012,
+          523.7251200000001,
+          518.818608
+        ]
+      },
+      {
+        "class": "Chart",
+        "bbox": [
+          0.1465,
+          0.2516,
+          0.8203,
+          0.6328
+        ],
+        "text": "<chart type=\"line\">\n\n|  | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 30 |\n| 3 | 65 |\n| 4 | 50 |\n| 5 | 80 |\n</chart>",
+        "content": "<chart type=\"line\">\n\n|  | column_2 |\n| --- | --- |\n| 1 | 0 |\n| 2 | 30 |\n| 3 | 65 |\n| 4 | 50 |\n| 5 | 80 |\n</chart>",
+        "bbox_pixels": [
+          186.7875,
+          415.14,
+          1045.8825,
+          1044.1200000000001
+        ],
+        "bbox_pdf": [
+          89.65799999999999,
+          199.26719999999997,
+          502.02359999999993,
+          501.17760000000004
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "chart",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1465,
+          0.2516,
+          0.8203,
+          0.6328
+        ],
+        "model_class": "Chart",
+        "model_order": 3
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": [
+      {
+        "block_indices": [
+          3,
+          4
+        ],
+        "class": "Chart",
+        "intersection_over_union": 0.8071626073570511
+      }
+    ]
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

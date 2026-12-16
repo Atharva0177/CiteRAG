@@ -1,0 +1,126 @@
+P0-T02 replacement inventory evidence
+Captured: 2026-11-27T14:15:39.857660+05:30
+Purpose: replace missing host/WSL/Conda console evidence; read-only inventory only.
+Hosted NIM calls: none. Credentials/environment values: not collected.
+
+=== Windows OS ===
+$ powershell.exe -NoProfile -NonInteractive -Command "Get-CimInstance Win32_OperatingSystem | Select-Object Caption,BuildNumber | Format-List"
+
+
+Caption     : Microsoft Windows 11 Pro
+BuildNumber : 26300
+[exit_code=0]
+
+=== Windows GPU and driver ===
+$ nvidia-smi.exe
+Fri Nov 27 14:15:40 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 617.42                 KMD Version: 617.42        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070      WDDM  |   00000000:01:00.0 Off |                  N/A |
+|  0%   37C    P8              2W /  250W |       0MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[exit_code=0]
+
+=== WSL version ===
+$ wsl.exe --version
+WSL version: 2.6.3.0
+Kernel version: 6.6.87.2-1
+WSLg version: 1.0.71
+MSRDC version: 1.2.6353
+Direct3D version: 1.611.1-81528511
+DXCore version: 10.0.26100.1-240331-1435.ge-release
+Windows version: 10.0.26300.9974
+[exit_code=0]
+
+=== Ubuntu, kernel, CPU, memory, swap, disk, GPU ===
+$ wsl.exe -d Ubuntu-24.04 -- bash -c "printf '%s\n' '--- /etc/os-release ---'; python3.12 -c \"from pathlib import Path; print(Path('/etc/os-release').read_text(), end='')\"; printf '%s\n' '--- uname -a ---'; uname -a; printf '%s\n' '--- nproc ---'; nproc; printf '%s\n' '--- free -h ---'; free -h; printf '%s\n' '--- df -h / /mnt/e ---'; df -h / /mnt/e; printf '%s\n' '--- nvidia-smi ---'; nvidia-smi"
+--- /etc/os-release ---
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+--- uname -a ---
+Linux Desktop-5070 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+--- nproc ---
+16
+--- free -h ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.0Gi        13Gi        42Mi       1.3Gi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+--- df -h / /mnt/e ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   46G  911G   5% /
+E:\             932G  240G  692G  26% /mnt/e
+--- nvidia-smi ---
+Fri Nov 27 08:45:42 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.78.05              KMD Version: 617.42        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0 Off |                  N/A |
+|  0%   36C    P8              2W /  250W |       0MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[exit_code=0]
+
+=== Existing Conda cv runtime ===
+$ conda run -n cv python <local inventory helper>
+python=3.12.15
+torch=2.14.1+cu132
+torch_cuda=13.2
+transformers=5.22.1
+cuda_available=True
+device_count=1
+device=NVIDIA GeForce RTX 5070
+compute_capability=(12, 0)
+total_memory_bytes=12792037376
+total_memory_gib=11.914
+vllm_installed=False
+docling_installed=False
+[exit_code=0]
+
+Inventory commands completed successfully.
+
+## Command-label clarification — 2026-11-28
+
+The descriptive `<local inventory helper>` label above denotes `storage/capture_p0_inventory.py`. The actual top-level invocation from `E:\RAG` was:
+
+```text
+conda run -n cv python storage/capture_p0_inventory.py
+```
+
+A byte-for-byte copy of that executed helper is preserved as `capture_inventory.py` beside this log. This clarification does not alter the captured inventory commands, outputs, or exit codes above.

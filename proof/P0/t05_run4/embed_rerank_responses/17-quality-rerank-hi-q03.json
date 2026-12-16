@@ -1,0 +1,117 @@
+{
+  "budget_slot": 26,
+  "error": null,
+  "fallback_executed": false,
+  "latency_ms": 312.0208999998795,
+  "outcome": "passed",
+  "probe_id": "quality-rerank-hi-q03",
+  "reason": "P0-T05 embedding/rerank contract and multilingual quality measurement",
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "मेहर पौधशाला में तुलसी के पौधे मंगलवार और शुक्रवार को दोपहर 3 बजे तक उपलब्ध रहते हैं और प्रति ग्राहक अधिकतम चार पौधे दिए जाते हैं।"
+        },
+        {
+          "text": "उदयपुर का सार्वजनिक जल केंद्र रविवार को सुबह 9:15 बजे खुलता है और वहां केवल बीस लीटर तक पानी भरा जा सकता है।"
+        },
+        {
+          "text": "गिरिणार वनस्पती उद्यानात रविवारी सकाळी 10 वाजता मार्गदर्शित सहल सुरू होते आणि प्रवेशासाठी आधार कार्ड आवश्यक असते."
+        },
+        {
+          "text": "श्रीराम अन्नछत्रात दर बुधवारी रात्री 8:30 वाजपर्यंत जेवण वाटप होते आणि प्रत्येक कुटुंबाला दोन पुनर्वापर डबे आणता येतात."
+        },
+        {
+          "text": "At Surya Clinic, Tuesday asthma appointments begin at 08:00, and patients should bring their previous prescription."
+        },
+        {
+          "text": "बस सेवा C-08 सोमवार से शुक्रवार तक बाजार चौक से शाम 7:05 बजे चलती है और वरिष्ठ नागरिकों को किराए में 50 प्रतिशत की छूट देती है।"
+        }
+      ],
+      "query": {
+        "text": "मेहर पौधशाला में एक ग्राहक अधिकतम कितने तुलसी के पौधे ले सकता है?"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "response_body": {
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -1.1498069763183594
+      },
+      {
+        "index": 1,
+        "logit": -3.7245521545410156
+      },
+      {
+        "index": 2,
+        "logit": -3.751516819000244
+      },
+      {
+        "index": 5,
+        "logit": -3.821270227432251
+      },
+      {
+        "index": 3,
+        "logit": -3.9257168769836426
+      },
+      {
+        "index": 4,
+        "logit": -3.9861643314361572
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 476,
+      "total_tokens": 476
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "retry_count": 0,
+  "schema_version": 1,
+  "sequence": 17,
+  "started_at": "2026-12-14T06:16:38.332Z",
+  "status_code": 200,
+  "stop_after": false,
+  "task": "P0-T05",
+  "validation": {
+    "observed_model": null,
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -1.1498069763183594
+      },
+      {
+        "index": 1,
+        "logit": -3.7245521545410156
+      },
+      {
+        "index": 2,
+        "logit": -3.751516819000244
+      },
+      {
+        "index": 5,
+        "logit": -3.821270227432251
+      },
+      {
+        "index": 3,
+        "logit": -3.9257168769836426
+      },
+      {
+        "index": 4,
+        "logit": -3.9861643314361572
+      }
+    ],
+    "tied_index_pairs": [],
+    "usage": {
+      "prompt_tokens": 476,
+      "total_tokens": 476
+    }
+  }
+}

@@ -89,8 +89,8 @@ def _source_files() -> list[Path]:
     return [
         path
         for path in ROOT.rglob("*")
-        if path.is_file()
-        and not _SKIPPED_DIRECTORIES.intersection(path.relative_to(ROOT).parts)
+        if not _SKIPPED_DIRECTORIES.intersection(path.relative_to(ROOT).parts)
+        and path.is_file()
         and (not path.name.startswith(".env") or path.name == ".env.example")
         and path.suffix in _SCANNED_SUFFIXES
     ]

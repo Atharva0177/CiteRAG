@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "quality-rerank-en-q02",
+  "budget_slot": 21,
+  "request": {
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "method": "POST",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "query": {
+        "text": "When does the Blue Line ferry leave North Pier on Saturdays?"
+      },
+      "passages": [
+        {
+          "text": "At Surya Clinic, Tuesday asthma appointments begin at 08:00, and patients should bring their previous prescription."
+        },
+        {
+          "text": "The Green Line ferry departs from East Pier at 16:45 on Saturdays and requires a bicycle reservation."
+        },
+        {
+          "text": "The Alder Museum allows free entry for students on Wednesdays after 15:00 when a valid student card is shown."
+        },
+        {
+          "text": "The Blue Line ferry departs from North Pier at 14:15 on Saturdays and accepts bicycles without a reservation."
+        },
+        {
+          "text": "जयपुर का सार्वजनिक जल केंद्र रविवार को सुबह 7:45 बजे खुलता है और वहां नि:शुल्क पेयजल की बोतलें भरने की सुविधा है।"
+        },
+        {
+          "text": "The Hillcrest library opens at 11:00 on Mondays and hosts a chess club in the basement."
+        }
+      ],
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-quality-rerank-en-q02"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "rankings": [
+        {
+          "index": 2,
+          "logit": 4.5
+        },
+        {
+          "index": 0,
+          "logit": 3.5
+        },
+        {
+          "index": 4,
+          "logit": 2.5
+        },
+        {
+          "index": 1,
+          "logit": 1.5
+        },
+        {
+          "index": 5,
+          "logit": 0.5
+        },
+        {
+          "index": 3,
+          "logit": -0.5
+        }
+      ]
+    }
+  }
+}

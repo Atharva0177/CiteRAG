@@ -1,0 +1,15 @@
+warning: in the working copy of 'DECISION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'TASKS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'requirements-dev.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_bootstrap_scripts.py', LF will be replaced by CRLF the next time Git touches it
+
++ 'C:\Users\manda\miniconda3\envs\cv\python.exe' -m ruff check .
+All checks passed!
++ 'C:\Users\manda\miniconda3\envs\cv\python.exe' -m pytest -q
+........................................................................ [ 66%]
+....................................                                     [100%]
+108 passed in 5.22s
++ git diff --check
+Offline checks passed; no hosted model procedure was invoked.
+

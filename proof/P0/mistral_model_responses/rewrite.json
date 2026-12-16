@@ -1,0 +1,128 @@
+{
+  "documented_version": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+  "error": null,
+  "fallback": {
+    "executed": false,
+    "fallback_model": null,
+    "reason": null,
+    "triggered": false
+  },
+  "finish_reason": "length",
+  "latency_ms": 1148.098,
+  "observed_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "outcome": "passed",
+  "reason": "P0-T04 provider availability and contract validation",
+  "reasoning": {
+    "message_fields_present": [],
+    "usage_reasoning_tokens": 0
+  },
+  "request": {
+    "body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 128,
+      "messages": [
+        {
+          "content": "How do I speed up matrix work?",
+          "role": "user"
+        },
+        {
+          "content": "Use a GPU.",
+          "role": "assistant"
+        },
+        {
+          "content": "Why is it faster?",
+          "role": "user"
+        }
+      ],
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "stream": false,
+      "temperature": 0.1
+    },
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions"
+  },
+  "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "response_body": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The short answer is **parallelism**.\n\nA CPU (Central Processing Unit) is designed to be a \"generalist.\" It is incredibly good at complex logic, branching (if/else statements), and managing the operating system. However, it typically has a few powerful cores (usually 4 to 16) that handle tasks one after another or in small groups.\n\nA GPU (Graphics Processing Unit), on the other hand, is designed to be a \"specialist.\" It was built to handle millions of simple, repetitive calculations simultaneously (like calculating the color of every pixel on a screen).\n\nHere is the breakdown of why that matters for",
+          "refusal": null,
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796458642,
+    "id": "chatcmpl-3ea2a017-eabc-4e4d-b036-175bbd0a3b6a",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 128,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 46,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 174
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-request-id": "da61c785-efc6-43bb-9467-25d977fe70b5"
+  },
+  "role": "rewrite",
+  "schema_version": 1,
+  "sources": {
+    "accessed_on": "2026-12-01",
+    "api_reference_updated_at": "2026-11-19T19:39:24.245Z",
+    "api_reference_url": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/apireference",
+    "overview_updated_at": null,
+    "overview_url": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "started_at": "2026-12-05T08:17:21.999Z",
+  "status_code": 200,
+  "task": "P0-T04",
+  "usage": {
+    "completion_tokens": 128,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 46,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 174
+  },
+  "validation": {
+    "data": {
+      "text": "The short answer is **parallelism**.\n\nA CPU (Central Processing Unit) is designed to be a \"generalist.\" It is incredibly good at complex logic, branching (if/else statements), and managing the operating system. However, it typically has a few powerful cores (usually 4 to 16) that handle tasks one after another or in small groups.\n\nA GPU (Graphics Processing Unit), on the other hand, is designed to be a \"specialist.\" It was built to handle millions of simple, repetitive calculations simultaneously (like calculating the color of every pixel on a screen).\n\nHere is the breakdown of why that matters for"
+    },
+    "finish_reason": "length",
+    "model_match": true,
+    "observed_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "reasoning": {
+      "message_fields_present": [],
+      "usage_reasoning_tokens": 0
+    },
+    "status": "passed",
+    "usage": {
+      "completion_tokens": 128,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 46,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 174
+    },
+    "warnings": []
+  }
+}

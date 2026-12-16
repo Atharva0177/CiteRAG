@@ -1,0 +1,96 @@
+schema_version: 1
+scenarios:
+  rate_limited_then_ok:
+    - status_code: 429
+      headers:
+        retry-after: "2"
+        x-ratelimit-limit: "40"
+        x-ratelimit-remaining: "0"
+        x-ratelimit-reset: "2026-12-14T00:00:02Z"
+      body:
+        error:
+          message: "Rate limit exceeded"
+          type: "rate_limit_error"
+    - status_code: 200
+      headers:
+        x-ratelimit-limit: "40"
+        x-ratelimit-remaining: "39"
+        content-type: "application/json"
+      body:
+        model: "nvidia/nemotron-3.5-embed-8b-bf16"
+        data:
+          - object: "embedding"
+            index: 0
+            embedding: [0.01, 0.02]
+        usage:
+          prompt_tokens: 2
+          total_tokens: 2
+  server_error_twice_then_ok:
+    - status_code: 503
+      headers:
+        x-nvidia-status: "unavailable"
+      body:
+        error:
+          message: "Model is currently unavailable"
+    - status_code: 500
+      body:
+        error:
+          message: "Internal server error"
+    - status_code: 200
+      headers:
+        content-type: "application/json"
+      body:
+        model: "nvidia/nemotron-3.5-embed-8b-bf16"
+        data:
+          - object: "embedding"
+            index: 0
+            embedding: [0.03, 0.04]
+        usage:
+          prompt_tokens: 2
+          total_tokens: 2
+  timeout_then_ok:
+    - status_code: 0
+      fail_kind: "timeout"
+      message: "Hosted request timed out"
+    - status_code: 200
+      headers:
+        content-type: "application/json"
+      body:
+        model: "nvidia/nemotron-3.5-embed-8b-bf16"
+        data:
+          - object: "embedding"
+            index: 0
+            embedding: [0.05, 0.06]
+        usage:
+          prompt_tokens: 2
+          total_tokens: 2
+  persistent_rate_limit:
+    - status_code: 429
+      headers:
+        retry-after: "1"
+      body:
+        error:
+          message: "Rate limit exceeded"
+    - status_code: 429
+      headers:
+        retry-after: "1"
+      body:
+        error:
+          message: "Rate limit exceeded"
+    - status_code: 429
+      headers:
+        retry-after: "1"
+      body:
+        error:
+          message: "Rate limit exceeded"
+    - status_code: 429
+      headers:
+        retry-after: "1"
+      body:
+        error:
+          message: "Rate limit exceeded"
+  non_retryable_auth:
+    - status_code: 401
+      body:
+        error:
+          message: "Invalid API key"

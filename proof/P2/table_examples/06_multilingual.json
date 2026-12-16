@@ -1,0 +1,33 @@
+{
+  "kind": "table",
+  "name": "06_multilingual",
+  "input": {
+    "class": "Table",
+    "text": "| मापदंड | value |\n| --- | --- |\n| गति | 70 |\n| वेग | 45 |\n| गती | 30 |",
+    "html": null
+  },
+  "parsed": {
+    "format": "markdown",
+    "header": [
+      "मापदंड",
+      "value"
+    ],
+    "row_count": 3
+  },
+  "output": {
+    "token_count": 12,
+    "split": false,
+    "parts": [
+      {
+        "part_id": "table-part-6-0",
+        "part_index": 0,
+        "total_parts": 1,
+        "token_count": 12,
+        "continues_from": null,
+        "header_repeated": true,
+        "flat_text_preview": "मापदंड | value\nगति | 70\nवेग | 45\nगती | 30",
+        "html_preview": "<table>\n<thead><tr><th>मापदंड</th><th>value</th></tr></thead>\n<tbody>\n<tr><td>गति</td><td>70</td></tr>\n<tr><td>वेग</td><td>45</td></tr>\n<tr><td>गती</td><td>30</td></tr>\n</tbody>\n</table>"
+      }
+    ]
+  }
+}

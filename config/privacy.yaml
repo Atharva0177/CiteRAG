@@ -1,0 +1,22 @@
+schema_version: 1
+hosted_free_tier:
+  confidential_indexing: blocked
+  rationale: >-
+    NVIDIA API inputs are "User Content" under developer.nvidia.com/legal/terms, which grants
+    NVIDIA rights to collect data and improve its products/services and states no express
+    no-training/no-retention clause for API inputs. Because retention/training terms for hosted
+    NIM inputs are not explicitly excluded, confidential documents must not be indexed on the
+    hosted free tier. Uncertain terms are treated as unsafe, per PRD §12.
+  enforcement: >-
+    A collection flagged confidential is blocked from hosted indexing until a local model path
+    exists. The block is enforced in code (apps/api/privacy.py), not just documented.
+collections:
+  confidential_flag: confidential
+requirements:
+  - README privacy warning about hosted endpoints and confidential documents
+  - secrets from environment variables only; redaction in all logs and proof artifacts
+sources:
+  - url: https://developer.nvidia.com/legal/terms
+    accessed: "2026-12-14"
+  - url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
+    accessed: "2026-12-14"

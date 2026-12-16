@@ -1,0 +1,245 @@
+{
+  "total": 7,
+  "passed": 3,
+  "failed": 4,
+  "class_inventory": {
+    "Section-header": {
+      "observed": true,
+      "total_blocks": 5,
+      "samples": [
+        "chart_bar",
+        "chart_line",
+        "columns_2",
+        "columns_3",
+        "mixed_dense"
+      ]
+    },
+    "Text": {
+      "observed": true,
+      "total_blocks": 26,
+      "samples": [
+        "chart_bar",
+        "chart_line",
+        "columns_2",
+        "columns_3",
+        "headers_footers",
+        "mixed_dense",
+        "multilingual_en_hi"
+      ]
+    },
+    "Chart": {
+      "observed": true,
+      "total_blocks": 4,
+      "samples": [
+        "chart_bar",
+        "chart_line"
+      ]
+    },
+    "Page-header": {
+      "observed": true,
+      "total_blocks": 1,
+      "samples": [
+        "headers_footers"
+      ]
+    },
+    "Page-footer": {
+      "observed": true,
+      "total_blocks": 1,
+      "samples": [
+        "headers_footers"
+      ]
+    },
+    "Table": {
+      "observed": true,
+      "total_blocks": 1,
+      "samples": [
+        "mixed_dense"
+      ]
+    },
+    "Title": {
+      "observed": true,
+      "total_blocks": 1,
+      "samples": [
+        "multilingual_en_hi"
+      ]
+    }
+  },
+  "results": [
+    {
+      "sample_id": "chart_bar",
+      "parse_status": "passed",
+      "text_match": {
+        "match": true,
+        "missing": [],
+        "extra": [],
+        "expected_count": 7,
+        "extracted_count": 5
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 5
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Text": 2,
+        "Chart": 2
+      },
+      "block_count": 5,
+      "pass": true
+    },
+    {
+      "sample_id": "chart_line",
+      "parse_status": "passed",
+      "text_match": {
+        "match": false,
+        "missing": [],
+        "extra": [
+          "<chart type=\"line\"> | column1 | column2 | | --- | --- | | 1 | 0 | | 2 | 35 | | 3 | 60 | | 4 | 35 | | 5 | 90 | </chart>",
+          "<chart type=\"line\"> | | column2 | | --- | --- | | 1 | 0 | | 2 | 30 | | 3 | 65 | | 4 | 50 | | 5 | 80 | </chart>"
+        ],
+        "expected_count": 3,
+        "extracted_count": 5
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 5
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Text": 2,
+        "Chart": 2
+      },
+      "block_count": 5,
+      "pass": false
+    },
+    {
+      "sample_id": "columns_2",
+      "parse_status": "passed",
+      "text_match": {
+        "match": true,
+        "missing": [],
+        "extra": [],
+        "expected_count": 7,
+        "extracted_count": 7
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 7
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Text": 6
+      },
+      "block_count": 7,
+      "pass": true
+    },
+    {
+      "sample_id": "columns_3",
+      "parse_status": "passed",
+      "text_match": {
+        "match": true,
+        "missing": [],
+        "extra": [],
+        "expected_count": 4,
+        "extracted_count": 4
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 4
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Text": 3
+      },
+      "block_count": 4,
+      "pass": true
+    },
+    {
+      "sample_id": "headers_footers",
+      "parse_status": "passed",
+      "text_match": {
+        "match": false,
+        "missing": [
+          "citerag parser headers/footers fixture"
+        ],
+        "extra": [],
+        "expected_count": 6,
+        "extracted_count": 5
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 5
+      },
+      "classes_observed": {
+        "Page-header": 1,
+        "Text": 3,
+        "Page-footer": 1
+      },
+      "block_count": 5,
+      "pass": false
+    },
+    {
+      "sample_id": "mixed_dense",
+      "parse_status": "passed",
+      "text_match": {
+        "match": false,
+        "missing": [
+          "mixed content pages test the parser's ability to segment regions.",
+          "dense layouts challenge the model's ability to preserve structure.",
+          "98.5%"
+        ],
+        "extra": [
+          "mixed content pages test the parser\u2019s ability to segment regions.",
+          "dense layouts challenge the model\u2019s ability to preserve structure."
+        ],
+        "expected_count": 16,
+        "extracted_count": 8
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 8
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Text": 6,
+        "Table": 1
+      },
+      "block_count": 8,
+      "pass": false
+    },
+    {
+      "sample_id": "multilingual_en_hi",
+      "parse_status": "passed",
+      "text_match": {
+        "match": false,
+        "missing": [
+          "\u092f\u0939 \u092a\u0943\u0937\u094d\u0920 \u0939\u093f\u0902\u0926\u0940 \u092a\u093e\u0920 \u092d\u0940 \u0936\u093e\u092e\u093f\u0932 \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
+          "\u092c\u0939\u0941\u092d\u093e\u0937\u0940 \u0938\u093e\u092e\u0917\u094d\u0930\u0940 \u0915\u0947 \u0932\u093f\u090f \u0909\u091a\u093f\u0924 \u092b\u093c\u0949\u0928\u094d\u091f \u0914\u0930 \u090f\u0928\u094d\u0915\u094b\u0921\u093f\u0902\u0917 \u0939\u0948\u0902\u0921\u0932\u093f\u0902\u0917 \u0906\u0935\u0936\u094d\u092f\u0915 \u0939\u0948\u0964"
+        ],
+        "extra": [
+          "?? ????? ????? ??? ?? ????? ???",
+          "??????? ??????? ?? ??? ???? ????? ?? ???????? ??????? ?????? ???"
+        ],
+        "expected_count": 5,
+        "extracted_count": 5
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 5
+      },
+      "classes_observed": {
+        "Title": 1,
+        "Text": 4
+      },
+      "block_count": 5,
+      "pass": false
+    }
+  ]
+}

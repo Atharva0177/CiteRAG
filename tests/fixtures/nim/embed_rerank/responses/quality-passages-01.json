@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "quality-passages-01",
+  "budget_slot": 12,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "The Riverton library opens at 09:30 on Mondays and offers a quiet reading room on the second floor.",
+        "The Hillcrest library opens at 11:00 on Mondays and hosts a chess club in the basement.",
+        "The Blue Line ferry departs from North Pier at 14:15 on Saturdays and accepts bicycles without a reservation.",
+        "The Green Line ferry departs from East Pier at 16:45 on Saturdays and requires a bicycle reservation."
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "passage",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-quality-passages-01"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 3,
+          "embedding": [
+            0.5,
+            0.866
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 2,
+          "embedding": [
+            0.766,
+            0.643
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 1,
+          "embedding": [
+            0.94,
+            0.342
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 81,
+        "total_tokens": 81
+      }
+    }
+  }
+}

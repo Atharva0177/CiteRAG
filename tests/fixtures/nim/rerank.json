@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "role": "rerank",
+  "request": {
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "method": "POST",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "query": {
+        "text": "What does a GPU accelerate?"
+      },
+      "passages": [
+        {
+          "text": "A GPU accelerates parallel math."
+        },
+        {
+          "text": "Rerankers score query-passage pairs."
+        }
+      ],
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-rerank"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "rankings": [
+        {
+          "index": 0,
+          "logit": 3.25
+        },
+        {
+          "index": 1,
+          "logit": -0.75
+        }
+      ]
+    }
+  }
+}

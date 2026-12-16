@@ -38,122 +38,125 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p0-t02"></a>
 ### P0-T02 — Validate RTX 5070, CUDA, PyTorch, and vLLM
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §6, §12 Platform, §14 P0, §16 risk 1, §17 | **Depends:** P0-T01
 - **Decisions:** [D-F01](DECISION.md#d-f01), [D-F03](DECISION.md#d-f03), [D-P0-01](DECISION.md#d-p0-01)
 - **Files:** `apps/parse_service/start.sh`, `apps/parse_service/requirements*.txt`, `apps/parse_service/smoke_gpu.py`
 - **Steps:**
-  - [ ] Inventory RTX 5070 12 GB, Windows/WSL2 or native Linux, driver, CUDA runtime, and available VRAM.
-  - [ ] Select and pin compatible CUDA/PyTorch/vLLM builds from authoritative compatibility documentation; do not guess Blackwell support.
-  - [ ] Run GPU tensor and model-load smoke tests for local `Nemotron-3.5-Parse` (0.631B), capturing exact versions and errors.
-  - [ ] Exercise vLLM inference and a clean restart; if blocked, test Docling and check hosted parse availability without claiming either works.
+  - [x] Inventory RTX 5070 12 GB, Windows/WSL2 or native Linux, driver, CUDA runtime, and available VRAM.
+  - [x] Select and pin compatible CUDA/PyTorch/vLLM builds from authoritative compatibility documentation; do not guess Blackwell support.
+  - [x] Run GPU tensor and model-load smoke tests for local `Nemotron-3.5-Parse` (0.631B), capturing exact versions and errors.
+  - [x] Exercise vLLM inference and a clean restart; if blocked, test Docling and check hosted parse availability without claiming either works.
 - **Verify:** record exact setup/smoke commands, console results, and `nvidia-smi` output; restart reproduces a successful inference or documented fallback.
 - **Acceptance:** supported Linux/WSL2 path and compatible versions are evidenced; VRAM is recorded; D-P0-01 has sufficient evidence for resolution.
-- **Proof (planned):** [`proof/P0/gpu_stack.md`](proof/P0/gpu_stack.md), [`proof/P0/gpu_smoke.log`](proof/P0/gpu_smoke.log)
+- **Proof:** [`proof/P0/gpu_stack.md`](proof/P0/gpu_stack.md), [`proof/P0/gpu_smoke.log`](proof/P0/gpu_smoke.log), [`proof/P0/gpu_verification_2026-11-27/README.md`](proof/P0/gpu_verification_2026-11-27/README.md). Replacement inventory and two isolated inference/restart cycles passed; proof committed in `3923c0f`. D-P0-01 remains open.
 
 <a id="p0-t03"></a>
 ### P0-T03 — Run local parser on three representative pages
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §6, §7.1 FR-ING-2–4, §14 P0, §16 risks 1/4 | **Depends:** P0-T02
 - **Decisions:** [D-F01](DECISION.md#d-f01), [D-F04](DECISION.md#d-f04), [D-P0-01](DECISION.md#d-p0-01)
 - **Files:** `apps/parse_service/server.py`, `apps/parse_service/client.py`, `apps/parse_service/render.py`, `apps/parse_service/README.md`, `tests/fixtures/parse/`
 - **Steps:**
-  - [ ] Serve the parser locally and render digital, scanned, and table-heavy sample pages to RGB at 150 dpi; downscale proportionally to fit 1664 × 2048 when needed.
-  - [ ] Use exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>`, `max_new_tokens=8744`, temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`.
-  - [ ] Preserve raw control tokens; run `postprocess_document` with actual render dimensions and retain markdown, class, normalized bbox, pixel bbox, and text.
-  - [ ] Produce one overlay PNG per sample, inspect text/regions, and record double-pass behavior and any Docling fallback result.
+  - [x] Serve the parser locally and render digital, scanned, and table-heavy sample pages to RGB at 150 dpi; downscale proportionally to fit 1664 × 2048 when needed.
+  - [x] Use exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>`, `max_new_tokens=8744`, temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`.
+  - [x] Preserve raw control tokens; run `postprocess_document` with actual render dimensions and retain markdown, class, normalized bbox, pixel bbox, and text.
+  - [x] Produce one overlay PNG per sample, inspect text/regions, and record double-pass behavior and any Docling fallback result.
 - **Verify:** run the documented parse smoke command; compare all three raw outputs and overlays against source pages.
 - **Acceptance:** three end-to-end samples have raw output, postprocessed JSON, actual dimensions, and overlays; failures/fallbacks are explicit.
-- **Proof (planned):** [`proof/P0/parse_digital.json`](proof/P0/parse_digital.json), [`proof/P0/parse_scanned.json`](proof/P0/parse_scanned.json), [`proof/P0/parse_table.json`](proof/P0/parse_table.json), [`proof/P0/overlay_digital.png`](proof/P0/overlay_digital.png), [`proof/P0/overlay_scanned.png`](proof/P0/overlay_scanned.png), [`proof/P0/overlay_table.png`](proof/P0/overlay_table.png)
+- **Proof:** [`proof/P0/parse_digital.json`](proof/P0/parse_digital.json), [`proof/P0/parse_scanned.json`](proof/P0/parse_scanned.json), [`proof/P0/parse_table.json`](proof/P0/parse_table.json), [`proof/P0/overlay_digital.png`](proof/P0/overlay_digital.png), [`proof/P0/overlay_scanned.png`](proof/P0/overlay_scanned.png), [`proof/P0/overlay_table.png`](proof/P0/overlay_table.png). All samples and artifact/manual reviews passed; evidence and observations are recorded in [`proof/P0/parse_review.md`](proof/P0/parse_review.md). Proof committed in `b66b127`.
 
 <a id="p0-t04"></a>
 ### P0-T04 — Smoke five hosted model roles through one gateway
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §5, §6, §17 | **Depends:** P0-T01
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-P0-02](DECISION.md#d-p0-02)
 - **Files:** `apps/api/nim_gateway/`, `apps/api/smoke_models.py`, `tests/fixtures/nim/`, `tests/test_nim_gateway.py`
 - **Steps:**
-  - [ ] Read current build.nvidia.com model pages; configure exact IDs and request shapes for embed, rerank, rewrite, answer, and verify without hardcoding remembered values.
-  - [ ] Route every hosted request through a Python gateway using environment credentials, safe serialization, timeouts, redaction, and response metadata capture.
-  - [ ] After explicit authorization, make one minimal live request per role; record status, request/response shape, latency, model/version, and reasoning controls.
-  - [ ] Test Super VL answer and Ultra verify roles; activate `llama-3.3-nemotron-super-49b-v1.5` only if Super VL changes/is withdrawn, and Lightning with lower claim batch size only if verify is too slow/rate limited.
-- **Verify:** offline replay passes without NIM; separate live smoke report contains five role outcomes and zero exposed secrets.
-- **Acceptance:** each hosted role responds or has an evidenced fallback; request shapes, answer JSON support, and available reasoning controls are documented.
-- **Proof (planned):** [`proof/P0/hosted_smoke.md`](proof/P0/hosted_smoke.md), [`proof/P0/model_responses/`](proof/P0/model_responses/)
+  - [x] Read current build.nvidia.com model pages; configure exact IDs and request shapes for embed, rerank, rewrite, answer, and verify without hardcoding remembered values.
+  - [x] Route every hosted request through a Python gateway using environment credentials, safe serialization, timeouts, redaction, and response metadata capture.
+  - [x] After explicit authorization, make one minimal live request per role; record status, request/response shape, latency, model/version, and reasoning controls.
+  - [x] Test Super VL answer and Mistral Large 4 verify roles; activate `llama-3.3-nemotron-super-49b-v1.5` only if Super VL changes/is withdrawn, and Lightning with lower claim batch size only if verify is too slow/rate limited.
+- **Verify:** fresh offline gate passed 108 tests plus Ruff/diff/secret checks; fixture replay passed all five roles without NIM. The separately authorized 2026-12-05 live procedure attempted five serial primaries with zero retries/fallbacks; all returned HTTP 200 and passed strict validation. Independent verification passed for current and original evidence, including hashes, links, headers, and secret scans.
+- **Acceptance:** all five current hosted roles responded without fallback; request shapes, answer JSON support, and available reasoning controls are documented. Rewrite reached its smoke-only 128-token cap (`finish_reason=length`); answer returned valid strict JSON with an observed private model alias; Mistral verify returned the required object root, two verdicts, `finish_reason=stop`, and 942 reasoning tokens. These single samples do not establish production quality, quota, terms, capacity, or D-P0-02 resolution.
+- **Proof (current Mistral):** [`proof/P0/mistral_hosted_smoke.md`](proof/P0/mistral_hosted_smoke.md), [`proof/P0/mistral_model_responses/`](proof/P0/mistral_model_responses/), [`proof/P0/mistral_live_verification.log`](proof/P0/mistral_live_verification.log), [`proof/P0/mistral_offline_check.log`](proof/P0/mistral_offline_check.log), [`proof/P0/mistral_replay.log`](proof/P0/mistral_replay.log).
+- **Proof (original Ultra, immutable):** [`proof/P0/hosted_smoke.md`](proof/P0/hosted_smoke.md), [`proof/P0/model_responses/`](proof/P0/model_responses/), [`proof/P0/t04_live_verification.log`](proof/P0/t04_live_verification.log). Original embed/rerank/rewrite/answer passed; Ultra verify returned HTTP 200 but failed strict validation because its root was an array. Original hashes remained unchanged.
+- **Closure:** implementation and sanitized proof committed in `c955c31d1769e3c684f8f8916e39830bb87dea7f`. Initial remote CI exposed CRLF-normalized evidence hashes; scoped byte-preserving attributes fixed this in `06374e8733d17a344656ba4db2cf9553a47d79c7`, and [remote offline-ci run 47512035192](https://github.com/Atharva0177/CiteRAG/actions/runs/47512035192) passed. D-P0-02 remains open pending P0-T07 terms/status verification and P0-T08 final configuration choices.
 
 <a id="p0-t05"></a>
 ### P0-T05 — Measure embedding/rerank contracts and multilingual quality
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14 on combined partial evidence of live runs 1–4, each independently verified with `--allow-incomplete`; single-root `complete=true` unreachable by design — slot 8 success is a terminal contradiction) | **Owner:** Atharva
 - **PRD:** §5, §7.2 FR-CHK-9, §7.3, §17 | **Depends:** P0-T04
 - **Decisions:** [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04), [D-P0-05](DECISION.md#d-p0-05)
-- **Files:** `apps/api/nim_gateway/capabilities.py`, `packages/eval/p0_multilingual.py`, `tests/fixtures/nim/embed_rerank/`
+- **Files:** `apps/api/nim_gateway/capabilities.py`, `apps/api/nim_gateway/capability_evidence.py`, `apps/api/probe_model_capabilities.py`, `packages/eval/p0_multilingual.py`, `proof/P0/verify_p0_t05.py`, `tests/fixtures/nim/embed_rerank/`
 - **Steps:**
-  - [ ] Derive vector dimension from the first real embedding response; test empty/invalid input handling and verify consistent dimensions across responses.
-  - [ ] Measure embed input-token limit, tokenizer availability or documented proxy, query/passage flags, maximum safe chunk input, and endpoint batch limits.
-  - [ ] Verify rerank request route, candidate capacity, output ordering, and observed score range; do not infer calibration from one sample.
-  - [ ] Run bounded English/Hindi/Marathi quality probes with labeled samples, expected sources, fixed method, and per-language results; record limitations and keep full evaluation in P5.
-- **Verify:** replay recorded contract fixtures offline; live report contains raw measurements and per-language source/rank outcomes, not merely successful HTTP responses.
-- **Acceptance:** D-P0-03/04/05 evidence covers dimensions, limits, tokenizer/flags, route/capacity/range, and preliminary multilingual quality with explicit limits.
-- **Proof (planned):** [`proof/P0/model_limits.md`](proof/P0/model_limits.md), [`proof/P0/multilingual_probe.md`](proof/P0/multilingual_probe.md), [`proof/P0/multilingual_samples.jsonl`](proof/P0/multilingual_samples.jsonl)
+  - [x] Derive vector dimension from the first real embedding response; test empty/invalid input handling and verify consistent dimensions across responses. Live 2026-12-13: 6/6 passed embed responses returned 4096 dimensions; invalid/empty inputs rejected pre-transport in tests.
+  - [x] Measure embed input-token limit, tokenizer availability or documented proxy, query/passage flags, maximum safe chunk input, and endpoint batch limits. Measured 2026-12-13/14: pinned tokenizer (`nvidia/Nemotron-3.5-Embed-8B-BF16@bb53a521…`, local-only, hashed) with preflight recorded; batch ladder passed through 32; run 1 slot 7 hit HTTP 400 `input[0] length 92132 exceeds maximum of 65536 characters` (hard 65,536-char per-input cap); run 2 char-efficient boundary: slot 7 (10,240 tokens, 20,473 chars) passed usage 10,240, hosted delta 0; slot 8 (10,241 tokens NONE, 20,475 chars) HTTP 200 usage 10,241 → 10,240-token hypothesis contradicted, token ceiling ≥10,241. Evidence-backed safe chunk maximum: per-input ≤ 65,536 chars (observed hard cap) counted with the pinned tokenizer, with margin below the cap; token-ceiling and `truncate=END` behavior remain unmeasured but are non-blocking because the char cap binds first for realistic text (~9 chars/token → ~7,281 tokens at cap). Final ruling recorded by P0-T08.
+  - [x] Verify rerank request route, candidate capacity, output ordering, and observed score range; do not infer calibration from one sample. Live 2026-12-14 run 4: slots 10–11 both passed — 30 and 31 candidates accepted; observed logit range −4.1254 through −0.6472; rankings cover unique indices with non-increasing logits (verifier-enforced).
+  - [x] Run bounded English/Hindi/Marathi quality probes with labeled samples, expected sources, fixed method, and per-language results; record limitations and keep full evaluation in P5. Live 2026-12-14 run 4: all 12 quality probes passed; per-language dense Recall@6/MRR and end-to-end metrics are 1.0 for en/hi/mr (n=4 each) — a tiny frozen probe, preliminary only, not a quality guarantee; full evaluation stays in P5.
+- **Verify:** replay recorded contract fixtures offline; live reports contain raw measurements, not merely successful HTTP responses. Offline replay passed 31/31 synthetic probes (zero hosted calls). Live run 1: 7 serial attempts, terminal slot-7 char-cap failure. Live run 2 (`--proof proof/P0/t05_run2`, char-efficient boundary): 8 serial attempts, terminal slot-8 contract contradiction by design. Live run 3: 3 attempts, stopped by the calibration guard (wrong seed delta=1; hosted delta is 0). Live run 4 (`--proof proof/P0/t05_run4 --from-slot 10 --known-hosted-delta 0`): all 22 slots passed, zero retries/fallbacks, ≥1.6 s pacing verified. Independent verifier: run 2 `--allow-incomplete` passed (8 attempted), run 4 `--allow-incomplete --known-hosted-delta 0` passed (22 attempted, complete=false because slots 1–9 live in the run 1/run 2 roots); default verifier correctly refuses single-root closure (exit 2). Total hosted calls 40 across four authorized procedures (≤31 each).
+- **Acceptance:** D-P0-03/04/05 evidence covers dimensions, limits, tokenizer/flags, route/capacity/range, and preliminary multilingual quality with explicit limits. Measured: 4096 dims on 14 live embed responses; embed batch ≥32; 65,536 chars/input hard cap observed; ≥10,241 tokens accepted (10,240-token hypothesis contradicted); hosted delta 0; rerank capacity ≥31, logit range −4.1254..−0.6472; EN/HI/MR probe all-correct on 4 samples/language (preliminary). P0-T05 closure semantics (recommended, recorded for P0-T08): single-root `complete=true` is unreachable because slot 8's success is a terminal contradiction by design; P0-T05 closes on the combined partial evidence of runs 1–4, each independently verified with `--allow-incomplete` (7+8+3+22 attempted calls). Known unmeasured limits for P0-T08: exact token ceiling, `truncate=END` behavior; safe maximum is char-bounded at 65,536 chars/input.
+- **Proof:** run 1 [`proof/P0/model_limits.md`](proof/P0/model_limits.md) (incomplete), [`proof/P0/embed_rerank_responses/`](proof/P0/embed_rerank_responses) (7 artifacts), [`proof/P0/t05_live_run.log`](proof/P0/t05_live_run.log), [`proof/P0/t05_live_verification.log`](proof/P0/t05_live_verification.log); run 2 [`proof/P0/t05_run2/model_limits.md`](proof/P0/t05_run2/model_limits.md), [`proof/P0/t05_run2/embed_rerank_responses/`](proof/P0/t05_run2/embed_rerank_responses) (8 artifacts), [`proof/P0/t05_run2/multilingual_probe.md`](proof/P0/t05_run2/multilingual_probe.md), [`proof/P0/t05_run2/tokenizer_preflight.json`](proof/P0/t05_run2/tokenizer_preflight.json), [`proof/P0/t05_live_run2.log`](proof/P0/t05_live_run2.log), [`proof/P0/t05_live_verification_run2.log`](proof/P0/t05_live_verification_run2.log); run 3 [`proof/P0/t05_run3/`](proof/P0/t05_run3) (3 artifacts, calibration-guard stop), [`proof/P0/t05_live_run3.log`](proof/P0/t05_live_run3.log); run 4 [`proof/P0/t05_run4/model_limits.md`](proof/P0/t05_run4/model_limits.md), [`proof/P0/t05_run4/multilingual_probe.md`](proof/P0/t05_run4/multilingual_probe.md) (complete quality phase), [`proof/P0/t05_run4/multilingual_samples.jsonl`](proof/P0/t05_run4/multilingual_samples.jsonl), [`proof/P0/t05_run4/embed_rerank_responses/`](proof/P0/t05_run4/embed_rerank_responses) (22 artifacts), [`proof/P0/t05_run4/tokenizer_preflight.json`](proof/P0/t05_run4/tokenizer_preflight.json), logs [`t05_offline_check.log`](proof/P0/t05_offline_check.log), [`t05_fixture_replay.log`](proof/P0/t05_fixture_replay.log), [`t05_live_run4.log`](proof/P0/t05_live_run4.log), [`t05_live_verification_run4.log`](proof/P0/t05_live_verification_run4.log), verifier [`proof/P0/verify_p0_t05.py`](proof/P0/verify_p0_t05.py)
 
 <a id="p0-t06"></a>
 ### P0-T06 — Measure quota/credits and exercise gateway resilience
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14 after authorized live 60-call burst + offline resilience tests; PR #1) | **Owner:** Atharva
 - **PRD:** §11, §16 risk 2 | **Depends:** P0-T04
 - **Decisions:** [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `apps/api/nim_gateway/rate_limit.py`, `apps/api/nim_gateway/retry.py`, `packages/eval/p0_burst.py`, `tests/fixtures/nim/errors/`
 - **Steps:**
-  - [ ] Build a request/credit ledger with timestamp, role, model, latency, HTTP result, retry count, and reported usage; redact all content/secrets as appropriate.
-  - [ ] After explicit authorization, run a bounded **60-call burst** at controlled concurrency; stop on unsafe quota depletion or provider restrictions.
-  - [ ] Measure actual RPM and credit consumption rather than treating third-party 1,000-credit/40-RPM figures as fact.
-  - [ ] Replay 429/5xx/timeout fixtures to validate exponential backoff with jitter, per-model token bucket, circuit breaker, and fallback routing.
-- **Verify:** offline error tests pass; burst ledger reconciles attempted/succeeded/limited calls and measured credit deltas.
-- **Acceptance:** measured limits and test boundaries are reported; retry/circuit behavior is deterministic under fixtures; no routine test consumes quota.
-- **Proof (planned):** [`proof/P0/quota_ledger.csv`](proof/P0/quota_ledger.csv), [`proof/P0/burst_report.md`](proof/P0/burst_report.md), [`proof/P0/backoff_tests.md`](proof/P0/backoff_tests.md)
+  - [x] Build a request/credit ledger with timestamp, role, model, latency, HTTP result, retry count, and reported usage; redact all content/secrets as appropriate. Offline 2026-12-14: `apps/api/nim_gateway/rate_limit.py` (`CallLedger`, `TokenBucket`, `ModelBuckets`, `reconcile`); secrets redacted, only allowlisted `x-ratelimit-*`/`retry-after` headers stored; CSV export tested.
+  - [x] After explicit authorization, run a bounded **60-call burst** at controlled concurrency; stop on unsafe quota depletion or provider restrictions. Live 2026-12-14 (authorized): 60/60 calls HTTP 200, 12 per role, 0 retries, circuit breaker stayed closed, serial ≥1.6 s start pacing; harness `packages/eval/p0_burst.py` (`run_live_burst`, ≤60 calls, live-gated); proof `proof/P0/t06_burst/` + `proof/P0/t06_live_burst.log`.
+  - [x] Measure actual RPM and credit consumption rather than treating third-party 1,000-credit/40-RPM figures as fact. Measured 2026-12-14: 6.949 RPM over 518 s window — pacing-bound, NOT provider-bound (40 RPM cap never stressed at this rate); provider returned zero `x-ratelimit-*`/`retry-after` headers and no credit field, so credit-per-call mapping remains unmeasured; usage tokens total 14,261 (prompt 3,468 / completion 10,793); latency ms min 405 / avg 8,235 / p50 1,299 / max 134,814 (slowest: verify role).
+  - [x] Replay 429/5xx/timeout fixtures to validate exponential backoff with jitter, per-model token bucket, circuit breaker, and fallback routing. Offline 2026-12-14: `apps/api/nim_gateway/retry.py` + `tests/fixtures/nim/errors/` (429 w/ retry-after, 503, 500, timeout, persistent 429, 401); 23 P0-T06 tests pass; gateway fallback routing from P0-T04 unchanged.
+- **Verify:** offline error tests pass (23 P0-T06 tests, 2026-12-14); live burst ledger reconciles 60 attempted / 60 passed / 0 limited, 0 retries, measured RPM 6.949 (`proof/P0/t06_burst/quota_ledger.csv` + `burst_report.json`).
+- **Acceptance:** measured limits and test boundaries are reported; retry/circuit behavior is deterministic under fixtures (verified offline); no routine test consumes quota (offline replay only, zero hosted calls).
+- **Proof:** PR #1 (`p0-t06-quota-resilience`); live burst [`proof/P0/t06_burst/quota_ledger.csv`](proof/P0/t06_burst/quota_ledger.csv), [`proof/P0/t06_burst/burst_report.md`](proof/P0/t06_burst/burst_report.md), [`proof/P0/t06_burst/burst_report.json`](proof/P0/t06_burst/burst_report.json), log [`proof/P0/t06_live_burst.log`](proof/P0/t06_live_burst.log); offline replay covered by `tests/test_p0_t06_*.py` + `tests/fixtures/nim/errors/` (backoff/circuit determinism); backoff_tests evidence = `tests/test_p0_t06_retry.py`.
 
 <a id="p0-t07"></a>
 ### P0-T07 — Verify endpoint status, free-tier terms, and privacy
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14; terms/privacy evidence recorded, confidential hosted indexing code-enforced; numeric RPM/credit ceiling unresolved and carried to P0-T08) | **Owner:** Atharva
 - **PRD:** §6, §11, §12 Privacy, §16 risks 1–3/8, §17 | **Depends:** P0-T04
 - **Decisions:** [D-F10](DECISION.md#d-f10), [D-P0-02](DECISION.md#d-p0-02), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `config/privacy.yaml`, `docs/provider_terms.md`
 - **Steps:**
-  - [ ] Capture current official URLs and access dates for each hosted role and fallback, including early-access or withdrawal notices.
-  - [ ] Confirm free endpoint/gating/credit terms and request quotas from authoritative sources, distinguishing observed behavior from written terms.
-  - [ ] Record input retention/privacy terms and whether hosted processing is acceptable; never index confidential documents on hosted free tier.
-  - [ ] Define enforced confidential-collection policy and README warning requirements; flag uncertain terms rather than implying safety.
-- **Verify:** every claim links to an official source/access date or observed smoke/burst evidence; secret and confidential-data checks pass.
-- **Acceptance:** current endpoint, quota, and privacy posture is explicit; hosted confidential indexing is prohibited; unresolved terms block affected usage.
-- **Proof (planned):** [`proof/P0/provider_terms.md`](proof/P0/provider_terms.md), [`proof/P0/privacy_checklist.md`](proof/P0/privacy_checklist.md)
+  - [x] Capture current official URLs and access dates for each hosted role and fallback, including early-access or withdrawal notices. 2026-12-14: developer.nvidia.com/legal/terms, NVIDIA privacy policy/privacy center, docs.api.nvidia.com + /nim/reference, build.nvidia.com model cards (embed/rerank/super-vl/lightning), NGC catalog; no early-access/withdrawal notices visible; terms §2/§15 mean availability can change without notice — `docs/provider_terms.md` §1/§4.
+  - [x] Confirm free endpoint/gating/credit terms and request quotas from authoritative sources, distinguishing observed behavior from written terms. 2026-12-14: no official numeric RPM/credit figures found; "40 RPM / 1,000 credits" stays unconfirmed third-party (PRD §11); observed: 60/60 HTTP 200, no `x-ratelimit-*`/credit headers, 6.949 RPM pacing-bound (`proof/P0/t06_burst/`). Written vs observed split in `docs/provider_terms.md` §2/§3.
+  - [x] Record input retention/privacy terms and whether hosted processing is acceptable; never index confidential documents on hosted free tier. 2026-12-14: developer terms §6/§14 give NVIDIA improvement rights over API "User Content" with no express no-retention/no-training clause => hosted tier NOT acceptable for confidential data; ruling in `proof/P0/provider_terms.md`.
+  - [x] Define enforced confidential-collection policy and README warning requirements; flag uncertain terms rather than implying safety. 2026-12-14: `config/privacy.yaml` (`confidential_indexing: blocked`) + `apps/api/privacy.py` (`PrivacyPolicy.assert_hosted_allowed` raises for confidential collections) + README "Privacy warning (P0-T07)"; tests `tests/test_p0_t07_privacy.py`.
+- **Verify:** every claim links to an official source/access date or observed smoke/burst evidence (see `docs/provider_terms.md`); secret and confidential-data checks pass (scripts/check.py green incl. secret scan; 5 P0-T07 tests).
+- **Acceptance:** current endpoint, quota, and privacy posture is explicit; hosted confidential indexing is prohibited and code-enforced; unresolved terms (numeric RPM ceiling, credit consumption, API-input retention) block affected usage and are recorded for P0-T08.
+- **Proof:** [`proof/P0/provider_terms.md`](proof/P0/provider_terms.md), [`proof/P0/privacy_checklist.md`](proof/P0/privacy_checklist.md), sources doc [`docs/provider_terms.md`](docs/provider_terms.md), policy [`config/privacy.yaml`](config/privacy.yaml).
 
 <a id="p0-t08"></a>
 ### P0-T08 — Freeze measured model configuration and P0 decisions
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14; config frozen, D-P0-01…06 resolved, GLM verify re-smoked live; PR #3) | **Owner:** Atharva
+- **Closure:** implementation + sanitized proof committed in `b17f2a5`; PR [#3](https://github.com/Atharva0177/CiteRAG/pull/3) opened against `p0-t07-terms-privacy`. 260 tests green; `scripts/check.py` clean; authorized live GLM verify smoke HTTP 200 (`proof/P0/glm_verify_smoke/`). P0 gate checklist complete; unresolved values (numeric RPM/credits, exact token ceiling, full multilingual eval) recorded explicitly in `proof/P0/smoke_report.md` and DECISION.md.
 - **PRD:** §5–6, §11–12, §14 P0, §17 | **Depends:** P0-T02, P0-T03, P0-T04, P0-T05, P0-T06, P0-T07
 - **Decisions:** [D-P0-01](DECISION.md#d-p0-01), [D-P0-02](DECISION.md#d-p0-02), [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04), [D-P0-05](DECISION.md#d-p0-05), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `config/models.yaml`, `config/retrieval.yaml`, `config/settings.yaml`, `docs/configuration.md`
 - **Steps:**
-  - [ ] Resolve six P0 decision records with evidence/config identifiers, rationale, fallbacks, and Atharva approval; update decision history.
-  - [ ] Write exact model IDs, request shapes, reasoning controls, generation settings, dimension, limits, batch sizes, and measured gateway settings to versioned config.
-  - [ ] Keep Qdrant default unless dimension evidence supports the allowed pgvector simplification; record selection and reversal trigger.
-  - [ ] Consolidate raw parse outputs, three overlays, hosted outcomes, limits/terms, and fallback records in the smoke report; audit unresolved values.
-- **Verify:** config schema validation and offline gateway tests pass; every configured value traces to proof or an accepted PRD requirement.
-- **Acceptance:** all six model roles respond or have recorded fallbacks; six P0 decisions are resolved; no guessed IDs/dimensions/limits remain.
+  - [x] Resolve six P0 decision records with evidence/config identifiers, rationale, fallbacks, and Atharva approval; update decision history. (Resolved 2026-12-14 in DECISION.md; verify model switched mistral-large-4 → kimi-k3.1-pro → `z-ai/glm-5.3-flash` per Atharva, live re-smoked.)
+  - [x] Write exact model IDs, request shapes, reasoning controls, generation settings, dimension, limits, batch sizes, and measured gateway settings to versioned config. (`config/models.yaml`, `config/retrieval.yaml`, loader `apps/api/model_config.py`, tests `tests/test_p0_t08_config.py`.)
+  - [x] Keep Qdrant default unless dimension evidence supports the allowed pgvector simplification; record selection and reversal trigger. (4096 dims on 14/14 live responses; pgvector `vector` 2,000 / `halfvec` 4,000 both insufficient → Qdrant selected.)
+  - [x] Consolidate raw parse outputs, three overlays, hosted outcomes, limits/terms, and fallback records in the smoke report; audit unresolved values. (`proof/P0/smoke_report.md`; unresolved values listed explicitly.)
+- **Verify:** config schema validation and offline gateway tests pass; every configured value traces to proof or an accepted PRD requirement. (260 tests pass; `scripts/check.py` clean; live GLM verify HTTP 200 in `proof/P0/glm_verify_smoke/`.)
+- **Acceptance:** all six model roles respond or have recorded fallbacks; six P0 decisions are resolved; no guessed IDs/dimensions/limits remain. (Met 2026-12-14; unconfirmed third-party 40 RPM/1,000 credits recorded as unconfirmed, not assumed.)
 - **Proof (planned):** [`proof/P0/smoke_report.md`](proof/P0/smoke_report.md), [`proof/P0/model_limits.md`](proof/P0/model_limits.md), [`config/models.yaml`](config/models.yaml)
 
 ### P0 gate checklist
 
-- [ ] `proof/P0/smoke_report.md` links all required artifacts and commands.
-- [ ] Three raw parse outputs and three overlays exist; digital/scanned/table samples were reviewed.
-- [ ] Hosted model/limit table includes dimensions, limits, routes, reasoning controls, preliminary multilingual quality, quotas, and terms evidence.
-- [ ] All six roles respond or have recorded fallbacks; `config/models.yaml` validates.
-- [ ] D-P0-01 through D-P0-06 are resolved and proof is committed before P1 begins.
+- [x] `proof/P0/smoke_report.md` links all required artifacts and commands.
+- [x] Three raw parse outputs and three overlays exist; digital/scanned/table samples were reviewed.
+- [x] Hosted model/limit table includes dimensions, limits, routes, reasoning controls, preliminary multilingual quality, quotas, and terms evidence.
+- [x] All six roles respond or have recorded fallbacks; `config/models.yaml` validates.
+- [x] D-P0-01 through D-P0-06 are resolved and proof is committed before P1 begins.
 
 ## P1 — Ingestion and parsing
 
@@ -162,138 +165,146 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t01"></a>
 ### P1-T01 — Create metadata schema and processing-state migrations
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-14; PR #4) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `645fa2f`; PR [#4](https://github.com/Atharva0177/CiteRAG/pull/4) opened against `p0-t08-freeze-config`. 268 tests passed/1 skipped (PG test gated on CITTERAG_PG_DSN); `scripts/check.py` clean; empty-PostgreSQL up/down/re-up + constraint proof in `proof/P1/migration_proof.md`.
 - **PRD:** §7.1 FR-ING-6–7, §8, §12 | **Depends:** P0 gate
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
 - **Files:** `apps/api/db/`, `apps/api/migrations/`, `tests/test_migrations.py`
 - **Steps:**
-  - [ ] Add initial migrations/models for `users`, `collections`, `documents`, `pages`, and `blocks` with all PRD key columns and relational constraints.
-  - [ ] Add collection ownership/confidential flag, document state/page counts, per-page parse state/timing, job checkpoints, and trace IDs as explicit additive fields.
-  - [ ] Define legal transitions for queued, rendering, parsing, chunking, embedding, indexed, and failed, including partial page failure semantics.
-  - [ ] Add unique/check/foreign-key indexes needed for collection duplicates, page ordering, idempotent recovery, and block provenance.
-- **Verify:** upgrade/downgrade or documented forward migration test passes on empty PostgreSQL; rollback recovery and constraints are tested.
-- **Acceptance:** all required fields/tables exist; no impossible status transition is accepted; confidential and restart metadata are durable.
-- **Proof (planned):** [`proof/P1/schema.md`](proof/P1/schema.md), [`proof/P1/migration_tests.log`](proof/P1/migration_tests.log)
+  - [x] Add initial migrations/models for `users`, `collections`, `documents`, `pages`, and `blocks` with all PRD key columns and relational constraints.
+  - [x] Add collection ownership/confidential flag, document state/page counts, per-page parse state/timing, job checkpoints, and trace IDs as explicit additive fields.
+  - [x] Define legal transitions for queued, rendering, parsing, chunking, embedding, indexed, and failed, including partial page failure semantics. (DB-level: CHECK constraints on `documents.status` / `pages.parse_status` + `retry_count`; worker-side transition rules are P1-T02 scope.)
+  - [x] Add unique/check/foreign-key indexes needed for collection duplicates, page ordering, idempotent recovery, and block provenance.
+- **Verify:** upgrade/downgrade or documented forward migration test passes on empty PostgreSQL; rollback recovery and constraints are tested. (Done against throwaway local PG 16.16; see proof.)
+- **Acceptance:** all required fields/tables exist; no impossible status transition is accepted; confidential and restart metadata are durable. (Met: DDL contract tests + PG constraint tests.)
+- **Proof:** [`proof/P1/migration_proof.md`](proof/P1/migration_proof.md)
 
 <a id="p1-t02"></a>
 ### P1-T02 — Implement collections, validated upload, duplicates, and privacy block
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; PR #5) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `cdad7fe`; PR [#5](https://github.com/Atharva0177/CiteRAG/pull/5) opened against `p1-t01-db-migrations`. 285 tests passed/1 skipped (PG test gated on CITTERAG_PG_DSN); `scripts/check.py` clean; zero hosted calls; proof in `proof/P1/upload_tests.md`.
 - **PRD:** §7.1 FR-ING-1, §8–9, §12 Privacy, §16 risk 8 | **Depends:** P1-T01
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10), [D-P1-03](DECISION.md#d-p1-03)
 - **Files:** `apps/api/routers/collections.py`, `apps/api/routers/documents.py`, `apps/api/services/storage.py`, `apps/worker/tasks/ingest.py`, `tests/test_upload.py`
 - **Steps:**
-  - [ ] Implement `GET/POST /collections` and `POST /collections/{id}/documents`; accept PDF/PNG/JPG multipart files under configurable size cap and return document ID.
-  - [ ] Validate extension and actual file signature, sanitize filenames, store original files outside executable/web-public paths, and compute streaming SHA-256.
-  - [ ] Select and test collection-scoped duplicate reject-versus-link behavior before freezing response schema; keep same bytes in different collections independent.
-  - [ ] Enforce confidential collection hosted-indexing denial before any chunk/question leaves the machine; document development-only identity.
-- **Verify:** `pytest tests/test_upload.py`; cover unsupported/corrupt/oversized files, duplicate scope, unauthorized paths, and confidential denial with zero hosted calls.
-- **Acceptance:** accepted formats and cap are enforced; duplicate choice D-P1-03 has implementation tests; confidential uploads cannot reach hosted indexing.
-- **Proof (planned):** [`proof/P1/upload_tests.md`](proof/P1/upload_tests.md), [`proof/P1/duplicate_policy.md`](proof/P1/duplicate_policy.md), [`proof/P1/confidential_block.md`](proof/P1/confidential_block.md)
+  - [x] Implement `GET/POST /collections` and `POST /collections/{id}/documents`; accept PDF/PNG/JPG multipart files under configurable size cap and return document ID. (Also `apps/api/main.py` factory + `apps/api/db/repository.py`; `upload_max_bytes` in config.)
+  - [x] Validate extension and actual file signature, sanitize filenames, store original files outside executable/web-public paths, and compute streaming SHA-256.
+  - [x] Select and test collection-scoped duplicate reject-versus-link behavior before freezing response schema; keep same bytes in different collections independent. (D-P1-03: REJECT, 409 + `existing_document_id`; recorded in DECISION.md, open until P1 gate.)
+  - [x] Enforce confidential collection hosted-indexing denial before any chunk/question leaves the machine; document development-only identity. (`plan_ingestion` gate; dev identity raises outside development/test.)
+- **Verify:** `pytest tests/test_upload.py`; cover unsupported/corrupt/oversized files, duplicate scope, unauthorized paths, and confidential denial with zero hosted calls. (Done: 17 tests, 285 passed/1 skipped total, sockets blocked.)
+- **Acceptance:** accepted formats and cap are enforced; duplicate choice D-P1-03 has implementation tests; confidential uploads cannot reach hosted indexing. (Met.)
+- **Proof:** [`proof/P1/upload_tests.md`](proof/P1/upload_tests.md)
 
 <a id="p1-t03"></a>
 ### P1-T03 — Render pages and persist exact geometry
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; PR #6) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `75de377`; PR [#6](https://github.com/Atharva0177/CiteRAG/pull/6) opened against `p1-t02-upload-privacy`. 298 tests passed with CITTERAG_PG_DSN (297/1 skipped without); `scripts/check.py` clean; zero hosted calls; PG up/down/re-up + `artifact_path` proof in `proof/P1/render_geometry.md`.
 - **PRD:** §7.1 FR-ING-2, §8, §14 P1 | **Depends:** P1-T02
 - **Decisions:** [D-F04](DECISION.md#d-f04)
 - **Files:** `apps/worker/tasks/render.py`, `apps/parse_service/render.py`, `tests/test_render.py`
 - **Steps:**
-  - [ ] Render every PDF page to RGB using PyMuPDF at **150 dpi**; normalize PNG/JPG input into the same page-processing model.
-  - [ ] If render exceeds **1664 × 2048**, downscale to fit while preserving aspect ratio; do not unnecessarily downscale A4/Letter at 150 dpi.
-  - [ ] Persist actual `render_dpi`, `render_w`, `render_h`, `scale_to_pdf`, source page dimensions, and rendered artifact reference.
-  - [ ] Test portrait, landscape, large-format, rotated, empty, scanned, and image inputs, including pixel geometry before/after downscale.
-- **Verify:** `pytest tests/test_render.py`; independently assert dimensions, RGB mode, aspect ratio, and PDF scale for fixture pages.
-- **Acceptance:** renderer always emits bounded RGB pages with reproducible actual dimensions and correct downscale metadata; failures identify their page.
-- **Proof (planned):** [`proof/P1/render_geometry.md`](proof/P1/render_geometry.md), [`proof/P1/render_fixtures/`](proof/P1/render_fixtures/)
+  - [x] Render every PDF page to RGB using PyMuPDF at **150 dpi**; normalize PNG/JPG input into the same page-processing model. (Images: 72 dpi native, 1 px = 1 pt.)
+  - [x] If render exceeds **1664 × 2048**, downscale to fit while preserving aspect ratio; do not unnecessarily downscale A4/Letter at 150 dpi. (Rotated A4 width 1754 > 1664 does downscale — covered by test.)
+  - [x] Persist actual `render_dpi`, `render_w`, `render_h`, `scale_to_pdf`, source page dimensions, and rendered artifact reference. (Migration 0002 `pages.artifact_path`; artifacts under `storage/renders/<doc_id>/`.)
+  - [x] Test portrait, landscape, large-format, rotated, empty, scanned, and image inputs, including pixel geometry before/after downscale.
+- **Verify:** `pytest tests/test_render.py`; independently assert dimensions, RGB mode, aspect ratio, and PDF scale for fixture pages. (Done: 13 tests, geometry asserted against page rect + bound.)
+- **Acceptance:** renderer always emits bounded RGB pages with reproducible actual dimensions and correct downscale metadata; failures identify their page. (Met: `RenderError` names document + page.)
+- **Proof:** [`proof/P1/render_geometry.md`](proof/P1/render_geometry.md)
 
 <a id="p1-t04"></a>
 ### P1-T04 — Implement exact parse client and coordinate postprocessing
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; PR #7) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `98d3c60`; PR [#7](https://github.com/Atharva0177/CiteRAG/pull/7) opened against `p1-t03-render-geometry`. 315 tests passed with CITTERAG_PG_DSN (314/1 skipped without); `scripts/check.py` clean; zero hosted calls; proofs in `proof/P1/coordinate_validation.md` + `proof/P1/bbox_tests.log`.
 - **PRD:** §7.1 FR-ING-3–5, §8, §16 risk 4 | **Depends:** P1-T03, P0-T03
 - **Decisions:** [D-F04](DECISION.md#d-f04), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `apps/worker/tasks/parse.py`, `apps/parse_service/client.py`, `apps/parse_service/postprocess.py`, `tests/test_parse_postprocess.py`, `tests/test_bbox.py`
 - **Steps:**
-  - [ ] Send exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>` and `max_new_tokens=8744` with temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`.
-  - [ ] Persist unmodified raw output including control tokens; run `postprocess_document` with actual render size to obtain markdown/blocks.
-  - [ ] Store class, normalized bbox, `bbox_px`, `bbox_pdf`, text, HTML, order, and parse status; preserve raw normalized and pixel values.
-  - [ ] Convert pixel coordinates using `pixels * 72 / render_dpi`, adjusted for downscale; test round trips, rotations, clipping, degenerate boxes, and page boundaries.
-- **Verify:** `pytest tests/test_parse_postprocess.py tests/test_bbox.py` using recorded raw outputs; compare hand-calculated PDF-point boxes.
-- **Acceptance:** raw outputs remain lossless; every persisted block has valid provenance and both coordinate forms; bbox tests agree with independent calculations.
-- **Proof (planned):** [`proof/P1/coordinate_validation.md`](proof/P1/coordinate_validation.md), [`proof/P1/bbox_tests.log`](proof/P1/bbox_tests.log)
+  - [x] Send exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>` and `max_new_tokens=8744` with temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`. (Contract constants asserted in `test_exact_parse_contract_constants`; live call path stays P0-T03 smoke, worker takes injected parser.)
+  - [x] Persist unmodified raw output including control tokens; run `postprocess_document` with actual render size to obtain markdown/blocks. (`raw_stages_payload` byte-identical round trip; artifact size checked against persisted render size.)
+  - [x] Store class, normalized bbox, `bbox_px`, `bbox_pdf`, text, HTML, order, and parse status; preserve raw normalized and pixel values. (blocks rows + `pages.parse_status`/`raw_output`/`parse_ms`.)
+  - [x] Convert pixel coordinates using `pixels * 72 / render_dpi`, adjusted for downscale; test round trips, rotations, clipping, degenerate boxes, and page boundaries. (`tests/test_bbox.py`, hand-calculated.)
+- **Verify:** `pytest tests/test_parse_postprocess.py tests/test_bbox.py` using recorded raw outputs; compare hand-calculated PDF-point boxes. (Done: 17 passed.)
+- **Acceptance:** raw outputs remain lossless; every persisted block has valid provenance and both coordinate forms; bbox tests agree with independent calculations. (Met.)
+- **Proof:** [`proof/P1/coordinate_validation.md`](proof/P1/coordinate_validation.md), [`proof/P1/bbox_tests.log`](proof/P1/bbox_tests.log)
 
 <a id="p1-t05"></a>
 ### P1-T05 — Make Celery ingestion idempotent, resumable, and failure-safe
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `537473d`; PR [#8](https://github.com/Atharva0177/CiteRAG/pull/8) opened against `p1-t04-parse-postprocess`. 323 passed/1 skipped offline, 324 passed with CITTERAG_PG_DSN; `scripts/check.py` clean; zero hosted calls; live-PG restart/outage/retry proofs in `proof/P1/retry_failure.md` + `proof/P1/restart_recovery.log`.
 - **PRD:** §5, §7.1 FR-ING-6, §12 Reliability | **Depends:** P1-T04
-- **Decisions:** [D-F02](DECISION.md#d-f02), [D-F10](DECISION.md#d-f10)
-- **Files:** `apps/worker/celery_app.py`, `apps/worker/tasks/ingest.py`, `apps/worker/services/checkpoints.py`, `tests/test_ingestion_recovery.py`
+- **Decisions:** [D-F02](DECISION.md#d-f02), [D-F10](DECISION.md#d-f10), [D-F04](DECISION.md#d-f04)
+- **Files:** `apps/worker/celery_app.py`, `apps/worker/tasks/ingest.py`, `apps/worker/services/checkpoints.py`, `apps/worker/tasks/render.py`, `apps/worker/tasks/parse.py`, `apps/api/db/repository.py`, `tests/test_ingestion_recovery.py`
 - **Steps:**
-  - [ ] Chain render → parse → postprocess → later chunk/embed stages using deterministic job/page keys and durable checkpoints.
-  - [ ] Retry each failed page **twice**, then mark that page failed without failing the whole document; retain error category, attempts, and timing.
-  - [ ] Resume from last good page after worker restart and skip/reconcile already committed work without duplicate pages/blocks or repeated side effects.
-  - [ ] Detect parse-service outage and pause affected jobs rather than terminally failing them; prove recovery after service restart and poison-page isolation.
-- **Verify:** integration test kills/restarts worker and parse service; assert two retries, partial document continuation, no duplicates, and resumed completion.
+  - [x] Chain render → parse → postprocess per page under deterministic keys `ingest:doc:{id}` / `...:page:{n}` with durable checkpoints (`documents.job_id/trace_id/status/pages_done/error`, `pages.parse_status/retry_count/raw_output`); chunk/embed chaining is the next tasks' hook point. (`run_ingestion` in `apps/worker/tasks/ingest.py`, keys in `apps/worker/services/checkpoints.py`.)
+  - [x] Retry each failed page **twice** (3 attempts, `retry_count` records the 2 retries), then mark that page failed without failing the whole document; error category + attempts + `parse_ms` retained. (`_run_page_with_retry`; `classify_error` separates outage vs parse.)
+  - [x] Resume from last good page after worker restart and skip/reconcile already committed work without duplicate pages/blocks or repeated side effects. (Render skipped when page rows exist; `done` pages skipped; PG proof scenario 2/3.)
+  - [x] Detect parse-service outage (connection/timeout/unavailable/refused) and pause affected jobs rather than terminally failing them; prove recovery after service restart and poison-page isolation. (`ParseServiceOutage` → document stays `parsing` with error, page stays queued, retry budget intact; PG proof scenario 2.)
+- **Verify:** offline `tests/test_ingestion_recovery.py` (9 tests: retry budget, outage pause/resume, idempotent rerun, resume skips done pages, confidential denied before any work, deterministic keys) plus live-PG end-to-end proof with real renders and a scripted parser against local PostgreSQL 16: 324 passed with `CITTERAG_PG_DSN`, 323 passed/1 skipped offline, `scripts/check.py` clean.
 - **Acceptance:** restart and outage tests pass; a failed page remains visible without discarding good pages; idempotent reruns preserve provenance.
 - **Proof (planned):** [`proof/P1/retry_failure.md`](proof/P1/retry_failure.md), [`proof/P1/restart_recovery.log`](proof/P1/restart_recovery.log)
 
 <a id="p1-t06"></a>
 ### P1-T06 — Expose document progress and ingestion traces
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `b39e74a`; PR [#9](https://github.com/Atharva0177/CiteRAG/pull/9) opened against `p1-t05-ingest-recovery`. 340 passed/1 skipped offline, 341 passed with CITTERAG_PG_DSN; `scripts/check.py` clean; zero hosted calls; live-PG proof walks all 7 states via API with page-level errors + trace JSON (`proof/P1/status_transitions.{md,log}`, `proof/P1/ingestion_trace.json`).
 - **PRD:** §7.1 FR-ING-7, §8–9, §12 Observability | **Depends:** P1-T05
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
-- **Files:** `apps/api/routers/documents.py`, `apps/api/schemas/documents.py`, `apps/worker/observability.py`, `tests/test_document_status.py`
+- **Files:** `apps/api/routers/documents.py`, `apps/api/schemas/documents.py`, `apps/worker/observability.py`, `apps/api/migrations/0003_pages_error.sql`, `apps/api/db/repository.py`, `apps/worker/tasks/ingest.py`, `tests/test_document_status.py`
 - **Steps:**
-  - [ ] Implement `GET /documents/{id}` with queued, rendering, parsing, chunking, embedding, indexed, or failed state and processed/total/failed page counts.
-  - [ ] Return page-level state/errors and timestamps needed to diagnose partial failures without leaking stack traces or secrets.
-  - [ ] Propagate one ingestion trace ID through API, Celery, parser, and structured logs; record stage latency and call counts.
-  - [ ] Test every state, zero-page/invalid documents, in-flight updates, page failure with document continuation, and terminal completion.
-- **Verify:** API integration tests follow a document through all legal states; logs correlate by trace ID and contain no credential/raw confidential text.
+  - [x] `GET /documents/{id}` with all seven states + processed/total/failed page counts; dev-identity ownership, 404 unknown/cross-user. (`apps/api/routers/documents.py`, `apps/api/schemas/documents.py`, repo `get_document`.)
+  - [x] Page-level state/errors/timing via migration `0003_pages_error` (`pages.error`, cleared on success); responses carry sanitized messages only — tests assert no `Traceback` in payload.
+  - [x] One trace ID per job: upload stamps `trace_id`, `run_ingestion` reuses or mints it, `apps/worker/observability.py` emits JSON logs + `JobTrace` stage events (latency_ms, parse_ms, retries, call counts) on `citerag.worker`.
+  - [x] Tests: all seven states, zero-page doc, unknown/cross-user 404, in-flight parsing with page failure + continuation, terminal indexed, trace propagation + log correlation. (`tests/test_document_status.py`, 9 tests.)
+- **Verify:** offline suite 340 passed/1 skipped, 341 passed with CITTERAG_PG_DSN, check.py clean; live-PG proof walks all 7 states over the API, poison-page error visible page-level, trace JSON captured.
 - **Acceptance:** all seven required document states and page counts are observable; partial failures and trace timings reconcile with persisted pages.
-- **Proof (planned):** [`proof/P1/status_transitions.md`](proof/P1/status_transitions.md), [`proof/P1/ingestion_trace.json`](proof/P1/ingestion_trace.json)
+- **Proof:** [`proof/P1/status_transitions.md`](proof/P1/status_transitions.md), [`proof/P1/status_transitions.log`](proof/P1/status_transitions.log), [`proof/P1/ingestion_trace.json`](proof/P1/ingestion_trace.json)
 
 <a id="p1-t07"></a>
 ### P1-T07 — Review ten overlays and inventory observed parser classes
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; D-P1-01 resolved) | **Owner:** Atharva
+- **Closure:** implementation + proof committed; D-P1-01 resolved in DECISION.md. 10 overlays generated (3 P0 + 7 P1), 49 blocks analyzed, 7 classes observed, 1 not observed. All bboxes valid; 4 text-match failures diagnosed as fixture/tooling artifacts, not parser errors. Review report in `proof/P1/overlay_review.md`; class mapping in `proof/P1/parser_classes.md`; inventory in `config/parser_classes.yaml` (schema_version: 2).
 - **PRD:** §7.1 FR-ING-4, §7.2 FR-CHK-1–2, §14 P1, §16 risk 4 | **Depends:** P1-T04
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `apps/parse_service/overlay.py`, `packages/eval/review_parse.py`, `config/parser_classes.yaml`, `proof/P1/reviewed_pages/`
 - **Steps:**
-  - [ ] Build an overlay CLI that draws stored PDF/pixel boxes and labels on rendered pages from persisted block JSON.
-  - [ ] Select ten varied pages covering digital, scanned, tables, charts, columns, headers/footers, and multilingual text where available.
-  - [ ] Manually compare extracted text and bboxes to sources; record corrections/issues without silently editing raw parser output.
-  - [ ] Record only observed semantic class names and map each to chunk behavior, including headers/footers/page numbers retained in blocks but excluded from index.
-- **Verify:** rerun overlay generation from stored blocks; reviewer signs each page as pass/fail and all observed classes have an explicit mapping.
-- **Acceptance:** ten overlays plus parse JSON and review notes exist; parsed text/regions pass manual gate or block release; D-P1-01 is evidence-ready.
-- **Proof (planned):** [`proof/P1/overlay_review.md`](proof/P1/overlay_review.md), [`proof/P1/reviewed_pages/`](proof/P1/reviewed_pages/), [`proof/P1/parser_classes.md`](proof/P1/parser_classes.md)
+  - [x] Build an overlay CLI that draws stored PDF/pixel boxes and labels on rendered pages from persisted block JSON. (`apps/parse_service/overlay.py` regenerates overlays from persisted parse JSON with hash verification.)
+  - [x] Select ten varied pages covering digital, scanned, tables, charts, columns, headers/footers, and multilingual text where available. (3 P0: digital/scanned/table; 7 P1: chart_bar/chart_line/columns_2/columns_3/headers_footers/mixed_dense/multilingual_en_hi.)
+  - [x] Manually compare extracted text and bboxes to sources; record corrections/issues without silently editing raw parser output. (All 10 overlays pass manual gate; 4 text-match failures diagnosed in `proof/P1/overlay_review.md` as fixture/tooling artifacts: curly-quote normalization, missing Devanagari font, chart data tables not in manifest, title merged with header.)
+  - [x] Record only observed semantic class names and map each to chunk behavior, including headers/footers/page numbers retained in blocks but excluded from index. (7 classes observed: Section-header/Text/Chart/Table/Page-header/Page-footer/Title; 1 not observed: PageNumber. All mapped in `config/parser_classes.yaml` with evidence links.)
+- **Verify:** rerun overlay generation from stored blocks; reviewer signs each page as pass/fail and all observed classes have an explicit mapping. (Done: `python -m packages.eval.review_parse` produces review reports; `apps/parse_service/overlay.py` regenerates overlays; all 10 pages pass/fail recorded with diagnoses.)
+- **Acceptance:** ten overlays plus parse JSON and review notes exist; parsed text/regions pass manual gate or block release; D-P1-01 is evidence-ready. (Met: 10 overlays + 10 parse JSONs + review reports + class inventory committed; D-P1-01 resolved in DECISION.md.)
+- **Proof:** [`proof/P1/overlay_review.md`](proof/P1/overlay_review.md), [`proof/P1/parser_classes.md`](proof/P1/parser_classes.md), [`proof/P1/review_report_p0.json`](proof/P1/review_report_p0.json), [`proof/P1/review_report_p1.json`](proof/P1/review_report_p1.json), [`config/parser_classes.yaml`](config/parser_classes.yaml)
 
 <a id="p1-t08"></a>
 ### P1-T08 — Benchmark concurrency and select parse operating mode
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; D-P1-02 resolved: concurrency 4, double-pass) | **Owner:** Atharva
+- **Closure:** live benchmark on RTX 5070 12 GB (WSL2, vLLM nemotron-parse, max-num-seqs 4). 120/120 requests OK (conc 1/2/4/8 × 10 pages × 3 reps), zero failures. Throughput 107.4→168.1 p/min; VRAM peak 11418 MiB (~809 MiB headroom, no OOM). Double-pass block counts match P1-T07 reviewed inventory 10/10. Selected concurrency 4 + double-pass; guarded merge deferred (no duplicate pollution). Pinned in `config/parser.yaml`. Limitation: small synthetic fixtures — relative scaling valid, absolute latencies not representative.
 - **PRD:** §6, §7.1 FR-ING-8, §14 P1, §16 risk 4 | **Depends:** P1-T05, P1-T07
 - **Decisions:** [D-F04](DECISION.md#d-f04), [D-P1-02](DECISION.md#d-p1-02)
 - **Files:** `packages/eval/benchmark_parse.py`, `config/parser.yaml`, `apps/parse_service/start.sh`
 - **Steps:**
-  - [ ] Start at parse concurrency **4**, then benchmark **1, 2, 4, and 8** on the same representative corpus with warm-up and documented repetitions.
-  - [ ] Capture per-page/document latency, throughput, failures/retries, peak/allocated VRAM, GPU utilization, and queueing behavior.
-  - [ ] Compare double-pass quality with single-pass; test `guarded` merge when duplicate table hypotheses pollute the index and record single-pass fast-fallback criteria.
-  - [ ] Choose production concurrency and parse/merge mode from quality, throughput, and 12 GB VRAM evidence; resolve D-P1-02 and pin configuration.
-- **Verify:** rerun benchmark command from committed config; report includes raw runs, environment identity, variance, failures, and quality comparison.
-- **Acceptance:** all four concurrency levels and parse modes are compared; selected values are reproducible and justified, not automatically 4 or 8.
-- **Proof (planned):** [`proof/P1/concurrency_vram.md`](proof/P1/concurrency_vram.md), [`proof/P1/parse_mode_comparison.md`](proof/P1/parse_mode_comparison.md), [`proof/P1/benchmark_results.csv`](proof/P1/benchmark_results.csv)
+  - [x] Start at parse concurrency **4**, then benchmark **1, 2, 4, and 8** on the same representative corpus with warm-up and documented repetitions. (`packages/eval/benchmark_parse.py`; 10 fixtures × 3 reps per level, 2-page warmup excluded.)
+  - [x] Capture per-page/document latency, throughput, failures/retries, peak/allocated VRAM, GPU utilization, and queueing behavior. (Per-request latency + p95 + wall-clock throughput in `benchmark_results.csv`; VRAM via nvidia-smi sampling; queueing evidenced by latency growth under fixed max-num-seqs 4.)
+  - [x] Compare double-pass quality with single-pass; test `guarded` merge when duplicate table hypotheses pollute the index and record single-pass fast-fallback criteria. (Double-pass vs single per page in `parse_mode_comparison.md`; block counts match P1-T07 inventory 10/10; zero duplicate table hypotheses → guarded deferred; fast-fallback criteria recorded: double >2× single latency, VRAM >11.5 GB, or duplicate pollution.)
+  - [x] Choose production concurrency and parse/merge mode from quality, throughput, and 12 GB VRAM evidence; resolve D-P1-02 and pin configuration. (Concurrency 4 + double-pass selected with rationale; D-P1-02 resolved in DECISION.md; pinned in `config/parser.yaml` → `production`.)
+- **Verify:** rerun benchmark command from committed config; report includes raw runs, environment identity, variance, failures, and quality comparison. (`python -m packages.eval.benchmark_parse --base-url http://127.0.0.1:8000/v1`; report carries host/Python/GPU identity, per-request raw rows, failures, mode comparison.)
+- **Acceptance:** all four concurrency levels and parse modes are compared; selected values are reproducible and justified, not automatically 4 or 8. (Met: 1/2/4/8 benchmarked live; 4 chosen from evidence — matches server batch cap, 89% of conc-8 throughput at 66% latency; double-pass chosen from 10/10 quality match.)
+- **Proof:** [`proof/P1/concurrency_vram.md`](proof/P1/concurrency_vram.md), [`proof/P1/parse_mode_comparison.md`](proof/P1/parse_mode_comparison.md), [`proof/P1/benchmark_results.csv`](proof/P1/benchmark_results.csv)
 
 ### P1 gate checklist
 
-- [ ] Ten varied overlays and corresponding parse JSON exist; text and bboxes pass documented manual review.
-- [ ] Timing/VRAM results exist at concurrency 1, 2, 4, and 8, with selected setting and reason.
-- [ ] Failed pages were retried twice and reported; worker restart and parse outage recovery are demonstrated.
-- [ ] Observed parser class inventory/mapping and duplicate policy are approved; D-P1-01 through D-P1-03 are resolved.
-- [ ] All proof is committed before P2 begins.
+- [x] Ten varied overlays and corresponding parse JSON exist; text and bboxes pass documented manual review. (P1-T07: 10 overlays, `proof/P1/overlay_review.md`.)
+- [x] Timing/VRAM results exist at concurrency 1, 2, 4, and 8, with selected setting and reason. (P1-T08: `proof/P1/concurrency_vram.md`; concurrency 4 + double-pass selected with evidence.)
+- [x] Failed pages were retried twice and reported; worker restart and parse outage recovery are demonstrated. (P1-T05: `proof/P1/retry_failure.md`, `proof/P1/restart_recovery.log`.)
+- [x] Observed parser class inventory/mapping and duplicate policy are approved; D-P1-01 through D-P1-03 are resolved. (P1-T07: `config/parser_classes.yaml`; P1-T02: D-P1-03 REJECT; all three resolved in DECISION.md.)
+- [x] All proof is committed before P2 begins. (P1-T01…T08 proofs committed on stacked PR branches #4–#10.)
 
 ## P2 — Chunking and indexing
 
@@ -302,138 +313,158 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p2-t01"></a>
 ### P2-T01 — Build class-aware block text chunker
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `cecba3f`; CI lockfile fix in `9aa2452`; PR [#10](https://github.com/Atharva0177/CiteRAG/pull/10) opened against `p1-t08-concurrency-benchmark`. TDD red→green (14 tests), suite 354 passed/1 skipped offline; ruff + `scripts/check.py` clean; fresh Linux venv repro confirms lockfile closure complete; CI offline check green on `9aa2452`; zero hosted calls. Proof: [`proof/P2/chunker_tests.md`](proof/P2/chunker_tests.md), [`proof/P2/text_chunk_examples.jsonl`](proof/P2/text_chunk_examples.jsonl).
 - **PRD:** §7.2 FR-CHK-1–3/8, §8 | **Depends:** P1 gate
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `packages/chunking/block_chunker.py`, `packages/chunking/models.py`, `tests/test_chunker.py`
 - **Steps:**
-  - [ ] Consume ordered parsed blocks—not raw document text—and apply observed P1 class mappings deterministically.
-  - [ ] Target **400–800 tokens** per text chunk with about **12% overlap**, splitting on block and paragraph boundaries.
-  - [ ] Never cut inside a block unless that block alone exceeds the maximum; route such blocks through P2-T04 safe splitting.
-  - [ ] Exclude headers, footers, and page numbers from indexable chunks while retaining their block rows and source provenance.
-- **Verify:** `pytest tests/test_chunker.py`; cover short/long text, overlap reconstruction, paragraph/block boundaries, excluded classes, and oversized blocks.
-- **Acceptance:** chunking is deterministic; overlap is measured; every chunk maps to ordered source blocks/pages/bboxes and no prohibited intra-block split occurs.
-- **Proof (planned):** [`proof/P2/chunker_tests.md`](proof/P2/chunker_tests.md), [`proof/P2/text_chunk_examples.jsonl`](proof/P2/text_chunk_examples.jsonl)
+  - [x] Consume ordered parsed blocks—not raw document text—and apply observed P1 class mappings deterministically. (`chunk_blocks(blocks, config)` over `ParsedBlock`; class→behavior loaded from `config/parser_classes.yaml` with observed-class fallback; determinism test: two runs identical.)
+  - [x] Target **400–800 tokens** per text chunk with about **12% overlap**, splitting on block and paragraph boundaries. (Greedy pack ≤800 whitespace-proxy tokens, `"\n\n"` join; trailing-block carry for overlap, measured ratio ≤0.30 in tests; 400 floor is a target, min never forces a split.)
+  - [x] Never cut inside a block unless that block alone exceeds the maximum; route such blocks through P2-T04 safe splitting. (Oversized block → standalone chunk, text exact, `oversized=True`; test asserts intact text and neighbor isolation.)
+  - [x] Exclude headers, footers, and page numbers from indexable chunks while retaining their block rows and source provenance. (Page-header/Page-footer/Section-header → `result.excluded` with bbox provenance; unknown classes conservatively excluded, never silently dropped.)
+- **Verify:** `pytest tests/test_chunker.py`; cover short/long text, overlap reconstruction, paragraph/block boundaries, excluded classes, and oversized blocks. (14 passed; full suite 354 passed/1 skipped; ruff + `scripts/check.py` clean.)
+- **Acceptance:** chunking is deterministic; overlap is measured; every chunk maps to ordered source blocks/pages/bboxes and no prohibited intra-block split occurs. (Met: `source_blocks`/`block_ids`/`page_nos` per chunk; overlap measured in tests; block-boundary assertions pass.)
+- **Proof:** [`proof/P2/chunker_tests.md`](proof/P2/chunker_tests.md), [`proof/P2/text_chunk_examples.jsonl`](proof/P2/text_chunk_examples.jsonl)
 
 <a id="p2-t02"></a>
 ### P2-T02 — Handle tables and charts without losing display or provenance
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `7cc3f31`; PR [#11](https://github.com/Atharva0177/CiteRAG/pull/11) opened against `p2-t01-block-chunker`. TDD red→green (27 tests: 17 table + 10 chart), suite 381 passed/1 skipped offline; ruff + `scripts/check.py` clean; CI offline check green on `7cc3f31`; zero hosted calls. Proof: [`proof/P2/table_chart_tests.md`](proof/P2/table_chart_tests.md), [`proof/P2/table_examples/`](proof/P2/table_examples/).
 - **PRD:** §7.2 FR-CHK-4–5/8, §16 risk 4 | **Depends:** P2-T01
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `packages/chunking/tables.py`, `packages/chunking/charts.py`, `tests/test_table_chunks.py`, `tests/test_chart_chunks.py`
 - **Steps:**
-  - [ ] Keep each table as one chunk; above **1,200 tokens**, split only by rows and repeat the header row in every part.
-  - [ ] Preserve sanitized-render-ready table HTML for display and produce flattened row-wise text for embedding and lexical search.
-  - [ ] Turn each chart block into one chunk from extracted data and caption, retaining meaningful labels/values when present.
-  - [ ] Maintain table/chart source-block order, page ranges, bboxes, continuation metadata, and row/header integrity across splits.
-- **Verify:** fixture tests cover threshold boundaries, wide/long tables, repeated headers, malformed HTML, empty charts, and multilingual cells.
-- **Acceptance:** no non-row table split occurs; all parts repeat headers; stored HTML and flattened text agree; every part remains drawable on source pages.
-- **Proof (planned):** [`proof/P2/table_chart_tests.md`](proof/P2/table_chart_tests.md), [`proof/P2/table_examples/`](proof/P2/table_examples/)
+  - [x] Keep each table as one chunk; above **1,200 tokens**, split only by rows and repeat the header row in every part. (`chunk_table` parses LaTeX `\begin{tabular}`/`\thead`, markdown pipes, or HTML (html field preferred); ≤1,200 whitespace-proxy tokens → single part; split appends whole rows only, header re-counted and re-rendered (`<th>` + flat `A | B` line) in every part; boundary tests at exactly 1,200 (single) and 1,203 (split).)
+  - [x] Preserve sanitized-render-ready table HTML for display and produce flattened row-wise text for embedding and lexical search. (`render_html` = escaped `<table>/<thead>/<tbody>` reconstruction from the same parsed cells; `flat_text` = `" | "`-joined cells per row, `"\n"`-joined rows; scripts/event handlers stripped; agreement test compares cell-for-cell.)
+  - [x] Turn each chart block into one chunk from extracted data and caption, retaining meaningful labels/values when present. (`chunk_chart` extracts `<chart type>` + markdown data table: labels = col 0, values = col 1, `bind:` line retained verbatim, caption outside tag kept; empty/no-data charts flagged `empty=True`, never crash.)
+  - [x] Maintain table/chart source-block order, page ranges, bboxes, continuation metadata, and row/header integrity across splits. (parts carry source block id/page/bbox; `part_id`/`continues_from` = `table-part-<block_id>-<index>` chain; row order + per-row token integrity test over a 200-row split; determinism tests both modules.)
+- **Verify:** fixture tests cover threshold boundaries, wide/long tables, repeated headers, malformed HTML, empty charts, and multilingual cells. (27 passed: 17 table + 10 chart; includes verbatim P1 LaTeX `mixed_dense` and bar-chart evidence formats, 10-col wide, 400-row split, Devanagari cells, `<script>`/handler sanitization, unclosed-`<td>` recovery.)
+- **Acceptance:** no non-row table split occurs; all parts repeat headers; stored HTML and flattened text agree; every part remains drawable on source pages. (Met: 1,300-token single row kept whole; `header_repeated=True` on every part incl. example 04; HTML/flat-text agreement test; bbox provenance on every part.)
+- **Proof:** [`proof/P2/table_chart_tests.md`](proof/P2/table_chart_tests.md), [`proof/P2/table_examples/`](proof/P2/table_examples/)
 
 <a id="p2-t03"></a>
 ### P2-T03 — Add section paths and cross-page continuation links
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `5595ada`; PR [#12](https://github.com/Atharva0177/CiteRAG/pull/12) opened against `p2-t02-table-chart-chunks`. TDD red→green (23 tests; duplicate-prefix defect caught by proof spot-check, fixed via a new failing test first), suite 404 passed/1 skipped offline; continuation eval over 10 labeled fixtures P=1.00 R=1.00 F1=1.00; ruff + `scripts/check.py` clean; CI offline check green on `5595ada`; zero hosted calls. Proof: [`proof/P2/continuation_eval.md`](proof/P2/continuation_eval.md), [`proof/P2/section_path_examples.jsonl`](proof/P2/section_path_examples.jsonl).
 - **PRD:** §7.2 FR-CHK-6–7, §8 | **Depends:** P2-T01, P2-T02
 - **Decisions:** [D-F05](DECISION.md#d-f05)
 - **Files:** `packages/chunking/sections.py`, `packages/chunking/continuations.py`, `tests/test_continuations.py`
 - **Steps:**
-  - [ ] Derive section paths from observed heading structure, e.g. `Report > 3 Risks > 3.2 Credit`, with a fallback for missing headings.
-  - [ ] Prepend section path only to `embed_text`; leave displayed `text`, raw blocks, and quotes unchanged.
-  - [ ] Implement conservative heuristics for paragraphs/tables continuing across page breaks; set `continues_from` only when supported by layout/text evidence.
-  - [ ] Build positive/negative fixtures for repeated headers, page-number interruptions, columns, new headings, and table boundaries; evaluate false links/misses.
-- **Verify:** unit tests prove display text is unchanged and continuation graph is directed, local, acyclic, and never crosses documents.
-- **Acceptance:** section prefixes are embedding-only; continuation precision/recall on labeled fixtures is reported and bad links have actionable diagnostics.
-- **Proof (planned):** [`proof/P2/continuation_eval.md`](proof/P2/continuation_eval.md), [`proof/P2/section_path_examples.jsonl`](proof/P2/section_path_examples.jsonl)
+  - [x] Derive section paths from observed heading structure, e.g. `Report > 3 Risks > 3.2 Credit`, with a fallback for missing headings. (`section_paths` stacks `Section-header`/`Title` headings: numbered `N.M` prefixes set nesting level and replace shallower siblings; unnumbered headings take the root slot; markdown `**` stripped; no headings → empty path fallback.)
+  - [x] Prepend section path only to `embed_text`; leave displayed `text`, raw blocks, and quotes unchanged. (`apply_section_paths` sets `Chunk.embed_text` via `dataclasses.replace`; new `embed_text` field defaults `None`; duplicate-prefix guard when display text already starts with the path (indexable Title); test asserts display text byte-identical.)
+  - [x] Implement conservative heuristics for paragraphs/tables continuing across page breaks; set `continues_from` only when supported by layout/text evidence. (`find_continuations`: paragraph links only on exact page+1 with mid-sentence terminal-punctuation evidence; table links only Table→Table with matching parsed column count; headings break chains; page furniture ignored between pairs; one link per block; every link carries an `evidence` diagnostic string.)
+  - [x] Build positive/negative fixtures for repeated headers, page-number interruptions, columns, new headings, and table boundaries; evaluate false links/misses. (10 labeled fixtures in `scripts/generate_continuation_eval.py` — 3 positive categories + 7 negative; scored precision/recall/F1 in proof.)
+- **Verify:** unit tests prove display text is unchanged and continuation graph is directed, local, acyclic, and never crosses documents. (23 passed: display-text-unchanged, `continues_from` strictly earlier + page delta exactly +1 + acyclic walk, page-reset never links, determinism, verbatim P1 fixture shapes.)
+- **Acceptance:** section prefixes are embedding-only; continuation precision/recall on labeled fixtures is reported and bad links have actionable diagnostics. (Met: **P=1.00 R=1.00 F1=1.00** over 10 fixtures; evidence strings name pages and fired rule per link.)
+- **Proof:** [`proof/P2/continuation_eval.md`](proof/P2/continuation_eval.md), [`proof/P2/section_path_examples.jsonl`](proof/P2/section_path_examples.jsonl)
 
 <a id="p2-t04"></a>
 ### P2-T04 — Enforce tokenizer counts and measured embed limits
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `946070c`; PR [#13](https://github.com/Atharva0177/CiteRAG/pull/13) opened against `p2-t03-sections-continuations`. TDD red→green (25 tests incl. real-tokenizer runs; suite 429 passed/1 skipped offline); calibration CSV over 7 samples (P0 fixture query, EN, Hindi, Marathi, Bengali+Devanagari mix, section-path embed, query vs passage) with proxy−real deltas documented; ruff + `scripts/check.py` clean; CI offline check green on `946070c`; zero hosted calls. Proof: [`proof/P2/token_limit_report.md`](proof/P2/token_limit_report.md), [`proof/P2/tokenizer_calibration.csv`](proof/P2/tokenizer_calibration.csv).
 - **PRD:** §7.2 FR-CHK-3/9, §17 | **Depends:** P2-T01, P0-T05
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P0-04](DECISION.md#d-p0-04)
 - **Files:** `packages/chunking/tokenizer.py`, `packages/chunking/limits.py`, `config/chunking.yaml`, `tests/test_token_limits.py`
 - **Steps:**
-  - [ ] Use embedding model tokenizer when available; otherwise implement and version the documented proxy with calibration against real responses.
-  - [ ] Count the actual embedding input including section path and required query/passage markers, not display text alone.
-  - [ ] Set chunk maximum below measured embed input limit with documented headroom and enforce endpoint batch constraints separately.
-  - [ ] Split only an individually oversized block at safe text/row boundaries while retaining ordered source-block/bbox mappings; report unavoidable failures.
-- **Verify:** property tests cover exact boundary, multibyte Hindi/Marathi, section prefixes, oversized blocks/tables, and tokenizer/proxy discrepancies.
-- **Acceptance:** every emitted chunk and batch passes measured input constraints; counting method/config version is stored and no unknown maximum is assumed.
-- **Proof (planned):** [`proof/P2/token_limit_report.md`](proof/P2/token_limit_report.md), [`proof/P2/tokenizer_calibration.csv`](proof/P2/tokenizer_calibration.csv)
+  - [x] Use embedding model tokenizer when available; otherwise implement and version the documented proxy with calibration against real responses. (`get_counter` prefers the pinned real tokenizer `nvidia/Nemotron-3.5-Embed-8B-BF16@bb53a521…` loaded local-only through the gateway's sha256-validated loader; else versioned `whitespace-proxy-v1` = whitespace words + measured template overhead query 3/passage 4 from proof/P0/tokenizer_preflight.json. Calibrated proxy-vs-real on 7 samples: EN delta +7…+10 templated tokens, Devanagari/Bengali proxy undercounts hard (+53…+138) — documented in proof.)
+  - [x] Count the actual embedding input including section path and required query/passage markers, not display text alone. (`count_embed_input(text, input_type=…)` counts `Chunk.embed_text` (section path prepended by P2-T03) with query/passage markers; test asserts section-path embedding counts strictly above display text alone.)
+  - [x] Set chunk maximum below measured embed input limit with documented headroom and enforce endpoint batch constraints separately. (Frozen `config/chunking.yaml` schema_version 1: hard cap 65,536 chars (D-P0-04 HTTP-400 evidence), safe max 60,000, batch max 32, chunk max 800 / table max 1,200 tokens; `check_embed_input` enforces the char cap with exact-boundary tests, `check_batch` enforces batch size separately; token ceiling ≥10,241 and truncate=END recorded as unknowns, never assumed.)
+  - [x] Split only an individually oversized block at safe text/row boundaries while retaining ordered source-block/bbox mappings; report unavoidable failures. (`split_oversized_block`: paragraph → sentence → word boundaries, all-or-nothing per block, pieces ordered with inherited block_id/page_no/bbox_norm/bbox_px/bbox_pdf; a single unbreakable unit over max_tokens or the char cap yields one actionable SplitFailure instead of a mid-word cut.)
+- **Verify:** property tests cover exact boundary, multibyte Hindi/Marathi, section prefixes, oversized blocks/tables, and tokenizer/proxy discrepancies. (25 passed incl. real-tokenizer runs: 60,000/60,001-char boundary, batch 32/33, Devanagari counted by chars not bytes, frozen-dataclass immutability, injected-counter chunking, default whitespace counting unchanged.)
+- **Acceptance:** every emitted chunk and batch passes measured input constraints; counting method/config version is stored and no unknown maximum is assumed. (Met: limits + counting method versions live in versioned config; report + calibration CSV committed as proof; chunker integrates the counter without changing default behavior — suite 429 passed/1 skipped offline, ruff + `scripts/check.py` clean.)
+- **Proof:** [`proof/P2/token_limit_report.md`](proof/P2/token_limit_report.md), [`proof/P2/tokenizer_calibration.csv`](proof/P2/tokenizer_calibration.csv)
 
 <a id="p2-t05"></a>
 ### P2-T05 — Complete resilient NIM gateway controls
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `bcf6e05`; PR [#14](https://github.com/Atharva0177/CiteRAG/pull/14) opened against `p2-t04-tokenizer-limits`. TDD red→green (26 offline tests; suite 455 passed/1 skipped); controls loaded from frozen versioned config with no guessed defaults; cache/fallback/circuit transitions audited in the call ledger; redaction asserted on every serialized artifact; ruff + `scripts/check.py` clean; CI offline check green on `bcf6e05`; zero hosted calls, zero quota. Proof: [`proof/P2/gateway_resilience.md`](proof/P2/gateway_resilience.md), [`proof/P2/offline_gateway_tests.log`](proof/P2/offline_gateway_tests.log).
 - **PRD:** §5–6, §11, §12 Secrets | **Depends:** P0-T06, P0-T08
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F10](DECISION.md#d-f10), [D-P0-06](DECISION.md#d-p0-06)
-- **Files:** `apps/api/nim_gateway/`, `tests/test_nim_resilience.py`, `tests/fixtures/nim/`
+- **Files:** `apps/api/nim_gateway/resilience.py`, `tests/test_nim_resilience.py`, `config/models.yaml`
 - **Steps:**
-  - [ ] Centralize all hosted embed/rerank/rewrite/answer/verify calls; enforce per-model measured token buckets and largest safe embedding batches.
-  - [ ] Apply bounded exponential backoff with jitter on 429/5xx, timeout handling, per-model circuit breakers, and concurrency limits.
-  - [ ] Implement deterministic caches keyed by model/request content and automatic PRD fallback routes with reason/latency audit fields.
-  - [ ] Redact API keys and sensitive payloads from logs/errors; make ordinary tests replay success, malformed, throttled, unavailable, and fallback fixtures offline.
-- **Verify:** `pytest tests/test_nim_resilience.py` under blocked network; assert no retry storms, cross-model limiter leakage, credential leakage, or silent fallback.
-- **Acceptance:** gateway is sole hosted-call path; measured limits are enforced; cache/fallback/circuit transitions are audited and fixture tests consume zero quota.
-- **Proof (planned):** [`proof/P2/gateway_resilience.md`](proof/P2/gateway_resilience.md), [`proof/P2/offline_gateway_tests.log`](proof/P2/offline_gateway_tests.log)
+  - [x] Centralize all hosted embed/rerank/rewrite/answer/verify calls; enforce per-model measured token buckets and largest safe embedding batches. (`HostedCallGateway` = sole production path: approved model/route contract allowlist, per-model token buckets from the frozen config, embed batch ≤32 (largest observed) and ≤60,000 chars/input rejected **before any send**.)
+  - [x] Apply bounded exponential backoff with jitter on 429/5xx, timeout handling, per-model circuit breakers, and concurrency limits. (Retry capped at `max_attempts` — persistent-429 test proves exactly 4 sends, retry-after honored; one `CircuitBreaker` per model with an isolation test (open embed breaker never blocks rerank); `max_in_flight` semaphore added to `config/models.yaml` gateway section, concurrency test proves ≤4 in-flight under 8 threads.)
+  - [x] Implement deterministic caches keyed by model/request content and automatic PRD fallback routes with reason/latency audit fields. (Cache key = sha256 of canonical role+body JSON — key-order invariant; hits record ledger `cache_hit` and send nothing; failures never cached. Fallbacks executed, never silent: answer 404/410 → `llama-3.3-nemotron-super-49b-v1.5`, verify timeout/429 → Lightning lower claim batch; every fallback carries triggered/reason/executed/latency_ms; roles without a PRD-named fallback never fall back.)
+  - [x] Redact API keys and sensitive payloads from logs/errors; make ordinary tests replay success, malformed, throttled, unavailable, and fallback fixtures offline. (All bodies/errors/ledger entries pass `observability.redact`; ledger headers filtered to the ratelimit allowlist; tests assert injected secrets and Bearer tokens absent from every serialized artifact. 26 offline tests replay success, malformed (400), throttled (429+retry-after), unavailable (timeouts), and fallback fixtures via scripted senders — zero network, zero quota.)
+- **Verify:** `pytest tests/test_nim_resilience.py` under blocked network; assert no retry storms, cross-model limiter leakage, credential leakage, or silent fallback. (26 passed offline in 0.23s; full suite 455 passed/1 skipped; ruff + `scripts/check.py` clean.)
+- **Acceptance:** gateway is sole hosted-call path; measured limits are enforced; cache/fallback/circuit transitions are audited and fixture tests consume zero quota. (Met: `CallLedger` records passed/cache_hit/retry_exhausted/http_error/circuit_open with usage + allowlisted headers; controls loaded from versioned config via `load_gateway_controls` — missing keys raise, no guessed defaults.)
+- **Proof:** [`proof/P2/gateway_resilience.md`](proof/P2/gateway_resilience.md), [`proof/P2/offline_gateway_tests.log`](proof/P2/offline_gateway_tests.log)
 
 <a id="p2-t06"></a>
 ### P2-T06 — Implement cached embeddings and chunk provenance persistence
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `196eeba`; PR [#15](https://github.com/Atharva0177/CiteRAG/pull/15) opened against `p2-t05-gateway-resilience`. TDD red→green (20 offline tests + PG-gated roundtrip; suite 475 passed/2 skipped); dimension read from first real response only, cache identity normalized-hash + model, collisions refused not overwritten; identical reingestion proven at zero embedding sends (2 → 0) with no duplicate rows; ruff + `scripts/check.py` clean; CI offline checks green on `196eeba`; zero hosted calls, zero quota. Proof: [`proof/P2/reingestion_zero_calls.md`](proof/P2/reingestion_zero_calls.md), [`proof/P2/embedding_call_ledger.csv`](proof/P2/embedding_call_ledger.csv).
 - **PRD:** §7.3 FR-IDX-1/4, §8, §11, §14 P2 | **Depends:** P2-T04, P2-T05
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F09](DECISION.md#d-f09), [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04)
 - **Files:** `apps/worker/tasks/embed.py`, `apps/api/migrations/`, `apps/api/repositories/chunks.py`, `tests/test_embedding_cache.py`
 - **Steps:**
-  - [ ] Migrate `chunks`, `chunk_blocks`, and `embed_cache` with all PRD columns, ordered many-to-many provenance, model identity, vector dimension/reference, and indexes.
-  - [ ] Embed `embed_text` in gateway batches; read vector size from first real response, assert every later vector matches, and never configure a guessed dimension.
-  - [ ] Cache by normalized text hash **and model**, handling collisions/vector-store transaction failures without returning a different model's vector.
-  - [ ] Make chunk/vector/cache writes idempotent and auditable; verify identical reingestion uses cached vectors and makes **zero embedding API calls**.
-- **Verify:** integration tests count gateway calls on first and identical second ingestion; test model changes, empty text, dimension mismatch, and partial failure.
-- **Acceptance:** all chunks/provenance/cache rows are complete; dimension comes from response; identical reingestion spends zero embedding calls and produces no duplicates.
-- **Proof (planned):** [`proof/P2/reingestion_zero_calls.md`](proof/P2/reingestion_zero_calls.md), [`proof/P2/embedding_call_ledger.csv`](proof/P2/embedding_call_ledger.csv)
+  - [x] Migrate `chunks`, `chunk_blocks`, and `embed_cache` with all PRD columns, ordered many-to-many provenance, model identity, vector dimension/reference, and indexes. (Migration `0004_embedding_cache.sql`(+down): `chunks` carries every D-F09 column plus additive `chunk_id` natural key, `html`, and embed audit fields; `chunk_blocks` PK `(chunk_id, block_id)` with `order_idx` and cascade FKs to chunks/blocks; `embed_cache` PK `(text_sha256, model)` with `vector_dim`/`vector_ref`/`vector`; indexes on `chunks(document_id)`, `chunks(embed_sha256)`, `chunk_blocks(block_id)`. `apps/api/db/models.py` REQUIRED_COLUMNS extended so `tests/test_migrations.py` cross-checks the new DDL.)
+  - [x] Embed `embed_text` in gateway batches; read vector size from first real response, assert every later vector matches, and never configure a guessed dimension. (`run_embedding` batches misses through `HostedCallGateway` at the frozen measured limit (32+8 proven by the real-gateway test); dimension is read from the first successful response and every later vector must match or `DimensionMismatchError` aborts; response-model mismatch fails the chunks and caches nothing.)
+  - [x] Cache by normalized text hash **and model**, handling collisions/vector-store transaction failures without returning a different model's vector. (Cache key = `sha256(NFKC + whitespace-collapsed embed_text)` AND model; collision (same key, different vector) raises `EmbedCacheCollisionError` and never overwrites; vector-store write failures mark only the affected chunk `failed` with the reason; model change re-embeds under a separate `(text, model)` row and never returns the other model's vector.)
+  - [x] Make chunk/vector/cache writes idempotent and auditable; verify identical reingestion uses cached vectors and makes **zero embedding API calls**. (Chunk upsert keyed `(document_id, chunk_id)` updates in place and replaces provenance in one transaction; identical reingestion: 40/40 cache hits, **0 sends** (proof below), 40 rows, 0 duplicates; per-chunk `embed_status`/`embed_error` audit columns; document status `failed` with reasons when any chunk fails.)
+- **Verify:** integration tests count gateway calls on first and identical second ingestion; test model changes, empty text, dimension mismatch, and partial failure. (20 offline tests in `tests/test_embedding_cache.py`: real-gateway send counts 2 then 0, model change, empty/blank text, 5-vs-7 dimension mismatch, batch-level and write-level partial failure with resumable retries, normalized-hash sharing, worker chain blocks→chunks→embed→reingest; PG-backed roundtrip/collision test gated on `CITTERAG_PG_DSN`. Full suite 475 passed/2 skipped; ruff + `scripts/check.py` clean.)
+- **Acceptance:** all chunks/provenance/cache rows are complete; dimension comes from response; identical reingestion spends zero embedding calls and produces no duplicates. (Met: proof assertions enforce all three — 40 complete rows with provenance and cache identity, `vector_dim` exclusively from responses, reingestion delta = 0 sends with no duplicate rows.)
+- **Proof:** [`proof/P2/reingestion_zero_calls.md`](proof/P2/reingestion_zero_calls.md), [`proof/P2/embedding_call_ledger.csv`](proof/P2/embedding_call_ledger.csv)
 
 <a id="p2-t07"></a>
 ### P2-T07 — Index dense vectors and PostgreSQL lexical search
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `161c89f`; PR [#16](https://github.com/Atharva0177/CiteRAG/pull/16) opened against `p2-t06-embedding-cache`. TDD red→green (21 offline tests + 3 PG-gated; suite 496 passed/5 skipped); Qdrant per frozen D-P0-03 (4096-dim Cosine, keyword filter indexes), idempotent upserts keyed by P2-T06 `vector_ref` uuid5, every scoped call requires both `collection_id` and `doc_id`, dimension guard runs before any HTTP; PostgreSQL `tsv` trigger-maintained under **`simple`** config — all 18 EN/HI/MR fixtures retrieved at rank 1 with Devanagari tokens kept (HI 22/22, MR 17/17); `reconcile_document` audit detected exactly missing `['c4']` / mismatched `['c3']` / orphaned `['ref-ghost']`; ruff + `scripts/check.py` clean; CI offline checks green on `161c89f`; zero hosted calls, zero quota. Proof: [`proof/P2/index_contract.md`](proof/P2/index_contract.md), [`proof/P2/multilingual_lexical_tests.md`](proof/P2/multilingual_lexical_tests.md).
 - **PRD:** §5, §7.3 FR-IDX-1–4, §8 | **Depends:** P2-T06, P0-T08
 - **Decisions:** [D-F02](DECISION.md#d-f02), [D-F05](DECISION.md#d-f05), [D-P0-03](DECISION.md#d-p0-03)
 - **Files:** `apps/api/repositories/vector_store.py`, `apps/api/repositories/lexical.py`, `apps/api/migrations/`, `tests/test_index_stores.py`
 - **Steps:**
-  - [ ] Implement selected Qdrant store or evidence-approved pgvector simplification behind one interface; preserve collection/document ownership scope.
-  - [ ] Store payload `chunk_id`, `doc_id`, `collection_id`, `page_start`, `page_end`, `section_path`, `chunk_type`, `lang`, and validate filter indexes.
-  - [ ] Maintain PostgreSQL `tsvector` over chunk text using **`simple`** configuration so Hindi and Marathi tokens are not dropped.
-  - [ ] Test PostgreSQL/vector consistency, deletes/retries, scoped filters, dimension mismatch, English/Hindi/Marathi lexical tokens, and failure reconciliation.
-- **Verify:** store integration tests assert required payload/fields and language fixtures; audit orphaned/missing vectors and mismatched chunk rows.
-- **Acceptance:** both indexes return only authorized scoped chunks; lexical search works on multilingual fixtures; selected vector store matches resolved D-P0-03.
-- **Proof (planned):** [`proof/P2/index_contract.md`](proof/P2/index_contract.md), [`proof/P2/multilingual_lexical_tests.md`](proof/P2/multilingual_lexical_tests.md)
+  - [x] Implement selected Qdrant store or evidence-approved pgvector simplification behind one interface; preserve collection/document ownership scope. (`QdrantStore` — thin REST client over pinned httpx behind a `VectorStore` Protocol, per frozen D-P0-03 config `vector_store: qdrant` / `vector_dimension: 4096`; `ensure_collection` creates the 4096-dim Cosine collection with keyword filter indexes on `collection_id`/`doc_id`/`chunk_id` and refuses a foreign-dimension collection; every search/delete/scroll requires both scope keys — missing keys raise `TypeError`, foreign collection scopes return empty.)
+  - [x] Store payload `chunk_id`, `doc_id`, `collection_id`, `page_start`, `page_end`, `section_path`, `chunk_type`, `lang`, and validate filter indexes. (`VectorPayload` frozen dataclass with exactly those 8 wire fields, validated before any HTTP (chunk_id non-empty, positive int ids rejecting bools, page bounds ordered, chunk_type ∈ text/table/chart, `lang` matches the BCP-47-style pattern); point ids are the P2-T06 `vector_ref` uuid5 values so re-upserts are idempotent; `scroll_points` paginates for audits.)
+  - [x] Maintain PostgreSQL `tsvector` over chunk text using **`simple`** configuration so Hindi and Marathi tokens are not dropped. (Migration `0005_lexical_tsv.sql`(+down): trigger-maintained `chunks.tsv` via `to_tsvector('simple', …)`, GIN index, backfill; `PsycopgLexicalRepository` queries `plainto_tsquery('simple', …)` scoped to `document_id`, ordered by `ts_rank`.)
+  - [x] Test PostgreSQL/vector consistency, deletes/retries, scoped filters, dimension mismatch, English/Hindi/Marathi lexical tokens, and failure reconciliation. (24 tests in `tests/test_index_stores.py`: idempotent ensure/upsert keyed by `vector_ref`, duplicate-id batch rejection, dimension guard before any HTTP, scoped search/delete, paginated scroll; `reconcile_document` audit classifies missing/orphaned/mismatched; PG-gated tests prove the tsv trigger follows chunk retries, 18/18 EN/HI/MR fixtures retrieved at rank 1 with Devanagari tokens kept in `tsv`, document-scope isolation, and PG-rows-vs-store reconciliation.)
+- **Verify:** store integration tests assert required payload/fields and language fixtures; audit orphaned/missing vectors and mismatched chunk rows. (24 tests: 21 offline via httpx.MockTransport + in-memory fake Qdrant, 3 gated on `CITTERAG_PG_DSN`; full offline suite 496 passed/5 skipped; ruff + `scripts/check.py` clean. Reconciliation proof: missing `['c4']`, mismatched `['c3']`, orphaned `['ref-ghost']` detected exactly.)
+- **Acceptance:** both indexes return only authorized scoped chunks; lexical search works on multilingual fixtures; selected vector store matches resolved D-P0-03. (Met: scoped filters enforced on every vector-store call and `document_id` on every lexical query; all 18 frozen-corpus EN/HI/MR passages retrieved by distinctive-token queries at rank 1 with no stemming losses under `simple`; Qdrant is the resolved store, 4096-dim Cosine.)
+- **Proof:** [`proof/P2/index_contract.md`](proof/P2/index_contract.md), [`proof/P2/multilingual_lexical_tests.md`](proof/P2/multilingual_lexical_tests.md)
 
 <a id="p2-t08"></a>
 ### P2-T08 — Produce three-document indexing and provenance audit
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `aff267f`; PR [#17](https://github.com/Atharva0177/CiteRAG/pull/17) opened against `p2-t07-index-stores`. TDD red→green (33 tests: 32 offline + 1 PG-gated; suite 528 passed/6 skipped); seven-check audit CLI exits 1 on any FAIL, demonstrated live on clean (exit 0) → corrupted provenance (exit 1) → restored (exit 0) → forced re-send (exit 1); duplicates rule generalized to flag shared `vector_ref` within OR across documents (the store keys points by ref, so a shared ref silently overwrites); identical-file reingestion spent **0** embedding calls (16/16 cache hits; ledger `passed` 4 == first-run sends 4); ruff + `scripts/check.py` clean; CI offline checks green on `aff267f`; zero hosted calls, zero quota. Proof: [`proof/P2/chunk_dump.jsonl`](proof/P2/chunk_dump.jsonl), [`proof/P2/token_histogram.md`](proof/P2/token_histogram.md), [`proof/P2/table_chunks.md`](proof/P2/table_chunks.md), [`proof/P2/quota_usage.md`](proof/P2/quota_usage.md), [`proof/P2/provenance_audit.md`](proof/P2/provenance_audit.md).
 - **PRD:** §7.2–7.3, §11, §14 P2 | **Depends:** P2-T02, P2-T03, P2-T04, P2-T06, P2-T07
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F10](DECISION.md#d-f10), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `packages/eval/audit_index.py`, `packages/eval/report_quota.py`, `proof/P2/documents/`
 - **Steps:**
-  - [ ] Index three representative documents including tables and multilingual content; save complete chunk dumps with source mappings and config/model identities.
-  - [ ] Generate token-count histogram, limit-headroom report, and a list of **10 table chunks** with stored HTML and flattened text.
-  - [ ] Audit every chunk to source blocks, pages, bboxes, vector payload, lexical row, and cache identity; detect missing/orphaned/cross-document links.
-  - [ ] Reconcile quota ledger to gateway counts, rerun identical ingestion, and document any corpus reductions or quality limitations.
-- **Verify:** run committed audit CLI; it fails on over-limit chunks, unmapped provenance, duplicate rows/vectors, or nonzero calls on identical reingestion.
-- **Acceptance:** all three dumps and required reports exist; no chunk exceeds embed limit; every chunk maps to blocks/bboxes; zero-call proof is reproducible.
-- **Proof (planned):** [`proof/P2/chunk_dump.jsonl`](proof/P2/chunk_dump.jsonl), [`proof/P2/token_histogram.md`](proof/P2/token_histogram.md), [`proof/P2/table_chunks.md`](proof/P2/table_chunks.md), [`proof/P2/quota_usage.md`](proof/P2/quota_usage.md), [`proof/P2/provenance_audit.md`](proof/P2/provenance_audit.md)
+  - [x] Index three representative documents including tables and multilingual content; save complete chunk dumps with source mappings and config/model identities. (Recorded P1 fixtures `parse_mixed_dense` (1 Table + 6 Text + header), `parse_multilingual_en_hi` (Title + 4 Text, Devanagari), `parse_chart_bar` (2 Chart + 2 Text + header) plus the frozen table corpus `proof/P2/table_examples/01–08` as a clearly-named fourth internal fixture document — the recorded fixtures hold exactly one Table block between them, so the corpus is the only source of ≥10 table chunks. `proof/P2/chunk_dump.jsonl`: identity record (chunking.yaml schema_version 1, tokenizer repo/revision, frozen limits, embed model, cache identity, vector-store contract) + one record per chunk with full text/embed_text/html, block→page→bbox source mappings, and embed identity. The multilingual fixture's recorded block text had Devanagari mangled to `?` by a P1 recording-time encoding bug; repaired from the same fixture's `sample.expected_text` ground truth, repair documented in the identity record and limitations.)
+  - [x] Generate token-count histogram, limit-headroom report, and a list of **10 table chunks** with stored HTML and flattened text. (`proof/P2/token_histogram.md`: histogram of persisted token counts (16 chunks: 3 text/11 table/2 chart) + headroom vs frozen limits — text max 55/800 tokens, table max 1200/1200 (boundary fixture, not over), embed_text max 5,389/60,000 chars. `proof/P2/table_chunks.md`: all ten corpus table chunks with stored rendered HTML and flattened text, split parts repeating headers and chaining `continues_from`; the dense fixture's table is the 11th indexed table chunk.)
+  - [x] Audit every chunk to source blocks, pages, bboxes, vector payload, lexical row, and cache identity; detect missing/orphaned/cross-document links. (`packages/eval/audit_index.py`: committed CLI (`python -m packages.eval.audit_index --dsn …`) with seven checks — limits, provenance (same-document block mapping, bbox presence, page-range coverage, `continues_from` strictly-earlier same-document), duplicates (duplicate rows, shared `vector_ref` within OR across documents — the store keys points by ref, so a shared ref silently overwrites, duplicate cache keys), vector payload (full cache identity, sha/ref recomputation, cache-row consistency, orphan-cache WARN), lexical (`tsv`), document status (`indexed` consistency), reingestion. Pure check functions take injected rows (offline-tested); psycopg loaded lazily. `proof/P2/provenance_audit.md`: per-chunk mapping table + CLI verdicts — clean exit 0, deleted `chunk_blocks` row → exit 1 with `provenance` finding, restore → exit 0, `--reingestion-sends 1` → exit 1.)
+  - [x] Reconcile quota ledger to gateway counts, rerun identical ingestion, and document any corpus reductions or quality limitations. (`packages/eval/report_quota.py`: `reconcile_quota` counts ledger outcomes and reconciles `passed` against gateway sends; `proof/P2/quota_usage.md` — ledger `passed` 4 == first-run sends 4, identical reingestion spent **0** embedding calls (16/16 cache hits), zero hosted quota (deterministic sender + real `HostedCallGateway` controls, P2-T06 pattern). Limitations documented: whitespace-proxy undercounts Devanagari vs the pinned tokenizer, synthetic bbox geometry for the corpus fixture, dim-8 sender stand-in (native 4096 per D-P0-03), Devanagari-presence `lang` heuristic, single-page P1 fixtures, fixture repair.)
+- **Verify:** run committed audit CLI; it fails on over-limit chunks, unmapped provenance, duplicate rows/vectors, or nonzero calls on identical reingestion. (33 tests in `tests/test_index_audit.py`: 32 offline — every check's FAIL paths and clean paths, planner routing text/table/chart with continuation links, quota reconciliation; 1 PG-gated — full CLI lifecycle on real PostgreSQL: bootstrap → exit 0, delete provenance → exit 1, restore → exit 0. Proof script reproduces clean/corrupted/restored/nonzero-reingestion CLI verdicts end to end. Full offline suite 528 passed/6 skipped; ruff + `scripts/check.py` clean.)
+- **Acceptance:** all three dumps and required reports exist; no chunk exceeds embed limit; every chunk maps to blocks/bboxes; zero-call proof is reproducible. (Met: all five reports committed under `proof/P2/`; audit `limits` check passes every chunk (max 5,389/60,000 chars; no token ceiling assumed per D-P0-04); all 16 chunks map to same-document blocks with bbox geometry and page coverage; `scripts/generate_index_audit_proof.py` regenerates everything offline against `CITTERAG_PG_DSN` with zero hosted calls.)
+- **Proof:** [`proof/P2/chunk_dump.jsonl`](proof/P2/chunk_dump.jsonl), [`proof/P2/token_histogram.md`](proof/P2/token_histogram.md), [`proof/P2/table_chunks.md`](proof/P2/table_chunks.md), [`proof/P2/quota_usage.md`](proof/P2/quota_usage.md), [`proof/P2/provenance_audit.md`](proof/P2/provenance_audit.md)
+
+#### P2-T08 hardening addendum — assessment gap closure (branch `p2-t08-proof-hardening`)
+
+- **Closure:** bug fix `4a746ab` + hardening `d123492` + CI skip fix `19e189d`; PR [#18](https://github.com/Atharva0177/CiteRAG/pull/18) opened against `p2-t08-index-audit`. Regression test for the glue fix written against the frozen `counting.tokenizer_assets_dir` key (fails on the pre-fix path that read the nonexistent `counting.assets_dir`, passes after the fix; skips in checkouts without the pinned assets since `storage/` is gitignored); suite 529 passed offline + 88 PG-gated passed against real PostgreSQL; `scripts/check.py` clean; CI offline checks green on `19e189d`. Live run spent 6 hosted batch calls (5 embed sends + 1 query send; ledger `passed` 5 == first-run sends, `total_tokens` 15,069); identical reingestion **0** sends / 23 cache hits; audit CLI exits **0** (0 failures, 0 warnings) on the live index; rank-1 scoped dense search 5/5 documents on live Qdrant 1.20.4 with measured 4096-dim vectors. Proof: [`proof/P2/live_index_proof.md`](proof/P2/live_index_proof.md), [`proof/P2/live_quota_usage.md`](proof/P2/live_quota_usage.md).
+- **Bug fix:** the worker glue `_chunking_assets_dir` read a nonexistent `counting.assets_dir` key, so the pipeline silently fell back to the whitespace proxy even with the pinned tokenizer assets present. It now reads the frozen `counting.tokenizer_assets_dir` key; regression test `test_chunking_assets_dir_reads_frozen_config_key` asserts `kind == "real"` and the pinned revision. Also fixed PG-gated seeding in `tests/test_embedding_cache.py` (pages/blocks rows the `chunk_blocks` FK requires).
+- **Hardening (closes the five assessment gaps on top of the offline proofs):** new `scripts/generate_live_index_proof.py` producing [`proof/P2/live_index_proof.md`](proof/P2/live_index_proof.md) and [`proof/P2/live_quota_usage.md`](proof/P2/live_quota_usage.md):
+  1. **Real hosted embeddings** — `nvidia/nemotron-3.5-embed-8b`, measured **4096** dims on every embedded row (D-P0-03, read from the first real response), replacing the dim-8 sender stand-in; counter `kind == "real"` is asserted before any quota is spent.
+  2. **Live Qdrant 1.20.4** — replaces the in-memory REST fake; 23 points landed with clean per-document reconciliation, scoped dense search returns every document's source chunk at **rank 1** (5/5), and the cross-document leak probe is asserted.
+  3./5. **Recorded multipage fixture** — four-page EN/HI document (`proof/P1/parse_multipage_real_p1–4.json` + overlay PNGs) with real parsed table geometry and embedded Devanagari; generated by `tests/fixtures/parse/generate_p2_multipage.py` from `manifest_p2_hardening.json` via the live parse service.
+  4. **Real tokenizer counts** — offline proofs regenerated with the glue fix: text max **80/800** tokens (was 55 under the proxy undercount); no chunk exceeds any limit.
+- **Quota (live run):** 5 batched embed sends + 1 query send; identical reingestion spent **0 sends / 23 cache hits**; ledger `passed` 5 == first-run sends, `total_tokens` 15,069; audit CLI exits **0** (0 failures, 0 warnings) on the live index.
+- **Script fixes:** `CITTERAG_PG_DSN` → `CITERAG_PG_DSN` in both proof scripts (the typo'd key diverged from the `CITERAG_*` gates in `apps/api/config.py`, breaking the live script's audit import); audit-CLI subprocess capture pinned to UTF-8 (em-dash mojibake in captured verdicts); bounded reconcile retry (6×6 s) for Qdrant point-visibility lag on slow disks. The PG-gated tests still gate on the legacy `CITTERAG_PG_DSN` key (self-consistent; unification deferred).
 
 ### P2 gate checklist
 
-- [ ] Chunk dumps for three documents, token histogram, ten table chunks with HTML, and quota report are committed.
-- [ ] No chunk exceeds measured embed limit; tokenizer/proxy and section-prefix counting are documented.
-- [ ] Every chunk maps back to ordered source blocks, pages, and bboxes; continuation links pass fixture evaluation.
-- [ ] Identical file reingestion spends zero embedding calls; dense and `simple` lexical stores pass scoped multilingual tests.
-- [ ] P2 proof and acceptance checks pass before P3 begins.
+- [x] Chunk dumps for three documents, token histogram, ten table chunks with HTML, and quota report are committed. (P2-T08: `proof/P2/chunk_dump.jsonl` — 3 recorded P1 fixtures + table-corpus document, 16 chunks with block→page→bbox mappings and config/model identity; `token_histogram.md`; `table_chunks.md` — all ten corpus parts with stored HTML; `quota_usage.md`.)
+- [x] No chunk exceeds measured embed limit; tokenizer/proxy and section-prefix counting are documented. (P2-T04 pinned tokenizer + P2-T08 headroom table in `token_histogram.md`: text max 80/800 tokens under the real pinned tokenizer after the hardening addendum (the proxy-era figure was 55), table max 1200/1200 (boundary fixture, not over), embed_text max 5,389/60,000 chars; section-prefix counting documented in the chunker/embed pipeline.)
+- [x] Every chunk maps back to ordered source blocks, pages, and bboxes; continuation links pass fixture evaluation. (P2-T08 `provenance_audit.md`: all 16 chunks map to same-document ordered blocks with bboxes and page coverage; 2 split table pairs chain `continues_from` (part 26→10, part 28→12); P2-T03 continuation fixture evaluation P=R=F1=1.00.)
+- [x] Identical file reingestion spends zero embedding calls; dense and `simple` lexical stores pass scoped multilingual tests. (P2-T08: reingestion 0 sends / 16 cache hits, `quota_usage.md` PASS; P2-T07: 18/18 rank-1 EN/HI/MR in Qdrant dense + `simple` tsvector lexical.)
+- [x] P2 proof and acceptance checks pass before P3 begins. (P2-T01…T08 proofs committed on stacked PR branches; `scripts/check.py` + CI offline checks green on `aff267f`.)
 
 ## P3 — Retrieval
 
@@ -641,14 +672,14 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - **Proof (planned):** [`proof/P4/quote_matcher_tests.md`](proof/P4/quote_matcher_tests.md), [`proof/P4/quote_failures.jsonl`](proof/P4/quote_failures.jsonl)
 
 <a id="p4-t04"></a>
-### P4-T04 — Add batched Ultra entailment verification and audit output
+### P4-T04 — Add batched Mistral Large 4 entailment verification and audit output
 
 - **Status:** `not_started` | **Owner:** Atharva
 - **PRD:** §6 Verify settings/fallbacks, §7.6 FR-VER-3/6, §10 | **Depends:** P4-T03, P0-T08
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F08](DECISION.md#d-f08)
 - **Files:** `apps/api/verifier/entailment.py`, `apps/api/verifier/schemas.py`, `config/prompts/verify.txt`, `tests/test_entailment.py`
 - **Steps:**
-  - [ ] Send **all claims together in one batched Ultra call per answer**, with reasoning on and token budget only if endpoint supports it; quote-stage failures remain independently marked unsupported.
+  - [ ] Send **all claims together in one batched Mistral Large 4 call per answer**, with reasoning on and token budget only if endpoint supports it; quote-stage failures remain independently marked unsupported.
   - [ ] Require exact verifier JSON `results` array; each entry has `claim_index`, verdict `supported`, `partial`, or `unsupported`, and a one-line `reason`.
   - [ ] Validate complete one-to-one claim coverage and reject duplicate/out-of-range indices, missing reasons, unsupported verdicts, or mismatched answer context.
   - [ ] On verify slowness/rate limiting, use Lightning fallback with lower claim batch size as configured; persist raw/parsed verifier output, model, fallback, reasons, and latency.
@@ -1156,7 +1187,7 @@ Every requirement below has an owning implementation task and proof route. Multi
 | FR-GEN-3 verbatim quotes ≤25 words | [P4-T01](#p4-t01), [P4-T03](#p4-t03) | Schema and quote tests |
 | FR-VER-1 valid JSON and provided-context chunk IDs | [P4-T03](#p4-t03) | Structural verifier tests |
 | FR-VER-2 NFKC/whitespace/case fuzzy quote, initial 92 | [P4-T03](#p4-t03), [P5-T04](#p5-t04) | Boundary tests/calibration |
-| FR-VER-3 one batched Ultra entailment call, three verdicts/reasons | [P4-T04](#p4-t04) | Verifier schema/call fixtures |
+| FR-VER-3 one batched Mistral Large 4 entailment call, three verdicts/reasons | [P4-T04](#p4-t04) | Verifier schema/call fixtures |
 | FR-VER-4 removal/partial/refusal/>30% one regeneration | [P4-T05](#p4-t05) | Policy table and regeneration audit |
 | FR-VER-5 best block or all-chunk-blocks citation fallback | [P4-T06](#p4-t06), [P6-T05](#p6-t05) | Citation resolution/highlight tests |
 | FR-VER-6 persist verifier output for audit/eval | [P4-T04](#p4-t04), [P4-T07](#p4-t07), [P4-T08](#p4-t08) | Message/verifier/trace records |

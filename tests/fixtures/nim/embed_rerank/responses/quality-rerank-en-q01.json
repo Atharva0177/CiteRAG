@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "quality-rerank-en-q01",
+  "budget_slot": 20,
+  "request": {
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "method": "POST",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "query": {
+        "text": "What time does the Riverton library open on Mondays?"
+      },
+      "passages": [
+        {
+          "text": "The Riverton library opens at 09:30 on Mondays and offers a quiet reading room on the second floor."
+        },
+        {
+          "text": "The Hillcrest library opens at 11:00 on Mondays and hosts a chess club in the basement."
+        },
+        {
+          "text": "सारंगपुर ग्रंथालयात महिन्याच्या दुसऱ्या गुरुवारी संध्याकाळी 5 वाजता मुलांच्या कथावाचनाचा कार्यक्रम होतो आणि नोंदणी मोफत असते."
+        },
+        {
+          "text": "The Blue Line ferry departs from North Pier at 14:15 on Saturdays and accepts bicycles without a reservation."
+        },
+        {
+          "text": "श्रीराम अन्नछत्रात दर बुधवारी रात्री 8:30 वाजपर्यंत जेवण वाटप होते आणि प्रत्येक कुटुंबाला दोन पुनर्वापर डबे आणता येतात."
+        },
+        {
+          "text": "The Green Line ferry departs from East Pier at 16:45 on Saturdays and requires a bicycle reservation."
+        }
+      ],
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-quality-rerank-en-q01"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "rankings": [
+        {
+          "index": 2,
+          "logit": 4.5
+        },
+        {
+          "index": 0,
+          "logit": 3.5
+        },
+        {
+          "index": 4,
+          "logit": 2.5
+        },
+        {
+          "index": 1,
+          "logit": 1.5
+        },
+        {
+          "index": 5,
+          "logit": 0.5
+        },
+        {
+          "index": 3,
+          "logit": -0.5
+        }
+      ]
+    }
+  }
+}

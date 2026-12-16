@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "table",
+    "kind": "table-heavy",
+    "file": "table.pdf",
+    "page_number": 1,
+    "title": "CiteRAG Parser Table Fixture",
+    "paragraphs": [],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "table_rows": [
+        [
+          "Sample",
+          "Modality",
+          "Pages",
+          "Status"
+        ],
+        [
+          "alpha",
+          "digital",
+          "12",
+          "parsed"
+        ],
+        [
+          "beta",
+          "scanned",
+          "8",
+          "parsed"
+        ],
+        [
+          "gamma",
+          "table",
+          "5",
+          "reviewed"
+        ],
+        [
+          "delta",
+          "mixed",
+          "17",
+          "queued"
+        ]
+      ]
+    },
+    "source_regions": [
+      {
+        "kind": "heading",
+        "bbox_pdf": [
+          72,
+          54,
+          540,
+          96
+        ]
+      },
+      {
+        "kind": "table",
+        "bbox_pdf": [
+          72,
+          150,
+          540,
+          390
+        ]
+      }
+    ],
+    "expected_text": [
+      "CiteRAG Parser Table Fixture",
+      "Sample",
+      "Modality",
+      "Pages",
+      "Status",
+      "alpha",
+      "digital",
+      "12",
+      "parsed",
+      "beta",
+      "scanned",
+      "8",
+      "parsed",
+      "gamma",
+      "table",
+      "5",
+      "reviewed",
+      "delta",
+      "mixed",
+      "17",
+      "queued"
+    ],
+    "sha256": "23bf45dc1e751dea087591922f65a7df5047f3d6e0fb55d276de35a5a3c2b639"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/table.pdf",
+    "sha256": "23bf45dc1e751dea087591922f65a7df5047f3d6e0fb55d276de35a5a3c2b639",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "6dd3f8525b4292c7e9d8e195f572cd4bf9a41bb6febb1c9b26586acb90d5afb4",
+    "pixels_sha256": "cc7283fde4b1bac5015610c43ab82fe7481a735e079a3df6d0063d6c31a32003"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-11-30T03:40:19.473479+00:00",
+    "git_sha": "74d3b1b4f18d476c9bd6ce620c456592d07ca7ac",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "0.26.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.14.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "12.2.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1133><y_0.0734>**CiteRAG Parser Table Fixture**<x_0.624><y_0.1031><class_Section-header>\n\n<x_0.1152><y_0.1875>\\begin{tabular}{cccc}\n\\thead{Sample} & \\thead{Modality} & \\thead{Pages} & \\thead{Status}\\\\\nalpha & digital & 12 & parsed\\\\\nbeta & scanned & 8 & parsed\\\\\ngamma & table & 5 & reviewed\\\\\ndelta & mixed & 17 & queued\\\\\n\\end{tabular}<x_0.8828><y_0.4922><class_Table>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1133><y_0.0734>**CiteRAG Parser Table Fixture**<x_0.624><y_0.1031><class_Section-header>\n\n<x_0.1152><y_0.1875>\\begin{tabular}{cccc}\n\\thead{Sample} & \\thead{Modality} & \\thead{Pages} & \\thead{Status}\\\\\nalpha & digital & 12 & parsed\\\\\nbeta & scanned & 8 & parsed\\\\\ngamma & table & 5 & reviewed\\\\\ndelta & mixed & 17 & queued\\\\\n\\end{tabular}<x_0.8828><y_0.4922><class_Table>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2197,
+        "completion_tokens": 109,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0479><y_0.0602>\\begin{tabular}{cccc}\n\\thead{Sample} & \\thead{Modality} & \\thead{Pages} & \\thead{Status}\\\\\nalpha & digital & 12 & parsed\\\\\nbeta & scanned & 8 & parsed\\\\\ngamma & table & 5 & reviewed\\\\\ndelta & mixed & 17 & queued\\\\\n\\end{tabular}<x_0.9521><y_0.943><class_Table>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 620,
+          "total_tokens": 712,
+          "completion_tokens": 92,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "table",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1152,
+          0.1875,
+          0.8828,
+          0.4922
+        ],
+        "crop_bbox_pixels": [
+          95,
+          277,
+          1177,
+          845
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1133><y_0.0734>**CiteRAG Parser Table Fixture**<x_0.624><y_0.1031><class_Section-header>\n\n<x_0.1152><y_0.1875>\\begin{tabular}{cccc}\n\\thead{Sample} & \\thead{Modality} & \\thead{Pages} & \\thead{Status}\\\\\nalpha & digital & 12 & parsed\\\\\nbeta & scanned & 8 & parsed\\\\\ngamma & table & 5 & reviewed\\\\\ndelta & mixed & 17 & queued\\\\\n\\end{tabular}<x_0.8828><y_0.4922><class_Table>",
+    "markdown": "## **CiteRAG Parser Table Fixture**\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">Sample</th><th colspan=\"1\" rowspan=\"1\">Modality</th><th colspan=\"1\" rowspan=\"1\">Pages</th><th colspan=\"1\" rowspan=\"1\">Status</th></tr><tr><td colspan=\"1\" rowspan=\"1\">alpha</td><td colspan=\"1\" rowspan=\"1\">digital</td><td colspan=\"1\" rowspan=\"1\">12</td><td colspan=\"1\" rowspan=\"1\">parsed</td></tr><tr><td colspan=\"1\" rowspan=\"1\">beta</td><td colspan=\"1\" rowspan=\"1\">scanned</td><td colspan=\"1\" rowspan=\"1\">8</td><td colspan=\"1\" rowspan=\"1\">parsed</td></tr><tr><td colspan=\"1\" rowspan=\"1\">gamma</td><td colspan=\"1\" rowspan=\"1\">table</td><td colspan=\"1\" rowspan=\"1\">5</td><td colspan=\"1\" rowspan=\"1\">reviewed</td></tr><tr><td colspan=\"1\" rowspan=\"1\">delta</td><td colspan=\"1\" rowspan=\"1\">mixed</td><td colspan=\"1\" rowspan=\"1\">17</td><td colspan=\"1\" rowspan=\"1\">queued</td></tr></table>",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1133,
+          0.0734,
+          0.624,
+          0.1031
+        ],
+        "text": "**CiteRAG Parser Table Fixture**",
+        "content": "**CiteRAG Parser Table Fixture**",
+        "bbox_pixels": [
+          144.4575,
+          121.11000000000001,
+          795.6,
+          170.115
+        ],
+        "bbox_pdf": [
+          69.3396,
+          58.1328,
+          381.888,
+          81.65520000000001
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.1152,
+          0.1875,
+          0.8828,
+          0.4922
+        ],
+        "text": "\\begin{tabular}{cccc}\n\\thead{Sample} & \\thead{Modality} & \\thead{Pages} & \\thead{Status}\\\\\nalpha & digital & 12 & parsed\\\\\nbeta & scanned & 8 & parsed\\\\\ngamma & table & 5 & reviewed\\\\\ndelta & mixed & 17 & queued\\\\\n\\end{tabular}",
+        "content": "<table><tr><th colspan=\"1\" rowspan=\"1\">Sample</th><th colspan=\"1\" rowspan=\"1\">Modality</th><th colspan=\"1\" rowspan=\"1\">Pages</th><th colspan=\"1\" rowspan=\"1\">Status</th></tr><tr><td colspan=\"1\" rowspan=\"1\">alpha</td><td colspan=\"1\" rowspan=\"1\">digital</td><td colspan=\"1\" rowspan=\"1\">12</td><td colspan=\"1\" rowspan=\"1\">parsed</td></tr><tr><td colspan=\"1\" rowspan=\"1\">beta</td><td colspan=\"1\" rowspan=\"1\">scanned</td><td colspan=\"1\" rowspan=\"1\">8</td><td colspan=\"1\" rowspan=\"1\">parsed</td></tr><tr><td colspan=\"1\" rowspan=\"1\">gamma</td><td colspan=\"1\" rowspan=\"1\">table</td><td colspan=\"1\" rowspan=\"1\">5</td><td colspan=\"1\" rowspan=\"1\">reviewed</td></tr><tr><td colspan=\"1\" rowspan=\"1\">delta</td><td colspan=\"1\" rowspan=\"1\">mixed</td><td colspan=\"1\" rowspan=\"1\">17</td><td colspan=\"1\" rowspan=\"1\">queued</td></tr></table>",
+        "bbox_pixels": [
+          146.88,
+          309.375,
+          1125.57,
+          812.13
+        ],
+        "bbox_pdf": [
+          70.5024,
+          148.5,
+          540.2736,
+          389.82239999999996
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "table",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1152,
+          0.1875,
+          0.8828,
+          0.4922
+        ],
+        "model_class": "Table",
+        "model_order": 1
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": []
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

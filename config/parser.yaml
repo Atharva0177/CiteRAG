@@ -1,0 +1,47 @@
+# Parser configuration for P1-T08 concurrency benchmark.
+# Selected values will be pinned here after benchmark runs.
+
+schema_version: 1
+
+# Benchmark settings (P1-T08)
+benchmark:
+  concurrency_levels: [1, 2, 4, 8]
+  parse_modes: [double, single]
+  warmup_pages: 2
+  repetitions: 3
+  timeout_seconds: 1800
+
+# Production settings (selected 2026-12-15 from P1-T08 benchmark evidence)
+production:
+  concurrency: 4
+  parse_mode: double   # merge_policy=alternatives; guarded deferred (no duplicate pollution observed)
+  rationale: >
+    Concurrency 4 matches server --max-num-seqs 4 and captures 147.8 p/min
+    (89% of conc-8 throughput) at 1504 ms mean latency vs 2287 ms at conc 8;
+    VRAM peak 11418 MiB identical at conc 4/8 with ~809 MiB headroom.
+    Double-pass block counts match the P1-T07 reviewed inventory 10/10 with
+    comparable latency. Evidence: proof/P1/parse_mode_comparison.md,
+    proof/P1/benchmark_results.csv. Reversal: runtime/GPU/model/server-flag
+    changes require a new benchmark (D-P1-02).
+
+# Parse service settings (from P0-T02/P0-T03)
+parse_service:
+  model: nemotron-parse
+  model_revision: ea2e1fe486bea3e7d0d505df9bafa4ad562407a0
+  max_tokens: 8744
+  temperature: 0
+  top_k: 1
+  repetition_penalty: 1.1
+  skip_special_tokens: false
+  prompt: "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>"
+
+# GPU constraints (RTX 5070 12 GB)
+gpu:
+  total_memory_gib: 12
+  recommended_utilization: 0.85
+  max_concurrent_requests: null  # To be determined from benchmark
+
+# Quality thresholds
+quality:
+  min_success_rate: 0.95  # Fail benchmark if <95% pages parse successfully
+  max_p95_latency_ms: 60000  # Warn if p95 latency > 60s

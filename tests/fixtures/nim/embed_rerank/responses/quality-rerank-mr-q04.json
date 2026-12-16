@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "quality-rerank-mr-q04",
+  "budget_slot": 31,
+  "request": {
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "method": "POST",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "query": {
+        "text": "सारंगपुर ग्रंथालयात मुलांच्या कथावाचनाचा कार्यक्रम कोणत्या वारी होतो?"
+      },
+      "passages": [
+        {
+          "text": "बस सेवा B-12 सोमवार से शुक्रवार तक स्टेशन चौक से शाम 6:20 बजे चलती है और विद्यार्थियों को किराए में 25 प्रतिशत की छूट देती है।"
+        },
+        {
+          "text": "बस सेवा C-08 सोमवार से शुक्रवार तक बाजार चौक से शाम 7:05 बजे चलती है और वरिष्ठ नागरिकों को किराए में 50 प्रतिशत की छूट देती है।"
+        },
+        {
+          "text": "उदयपुर का सार्वजनिक जल केंद्र रविवार को सुबह 9:15 बजे खुलता है और वहां केवल बीस लीटर तक पानी भरा जा सकता है।"
+        },
+        {
+          "text": "मेहर पौधशाला में तुलसी के पौधे मंगलवार और शुक्रवार को दोपहर 3 बजे तक उपलब्ध रहते हैं और प्रति ग्राहक अधिकतम चार पौधे दिए जाते हैं।"
+        },
+        {
+          "text": "जयपुर का सार्वजनिक जल केंद्र रविवार को सुबह 7:45 बजे खुलता है और वहां नि:शुल्क पेयजल की बोतलें भरने की सुविधा है।"
+        },
+        {
+          "text": "The Alder Museum allows free entry for students on Wednesdays after 15:00 when a valid student card is shown."
+        }
+      ],
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-quality-rerank-mr-q04"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "rankings": [
+        {
+          "index": 2,
+          "logit": 4.5
+        },
+        {
+          "index": 0,
+          "logit": 3.5
+        },
+        {
+          "index": 4,
+          "logit": 2.5
+        },
+        {
+          "index": 1,
+          "logit": 1.5
+        },
+        {
+          "index": 5,
+          "logit": 0.5
+        },
+        {
+          "index": 3,
+          "logit": -0.5
+        }
+      ]
+    }
+  }
+}

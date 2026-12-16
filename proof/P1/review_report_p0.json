@@ -1,0 +1,99 @@
+{
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "class_inventory": {
+    "Section-header": {
+      "observed": true,
+      "total_blocks": 3,
+      "samples": [
+        "digital",
+        "scanned",
+        "table"
+      ]
+    },
+    "Text": {
+      "observed": true,
+      "total_blocks": 7,
+      "samples": [
+        "digital",
+        "scanned"
+      ]
+    },
+    "Table": {
+      "observed": true,
+      "total_blocks": 1,
+      "samples": [
+        "table"
+      ]
+    }
+  },
+  "results": [
+    {
+      "sample_id": "digital",
+      "parse_status": "passed",
+      "text_match": {
+        "match": true,
+        "missing": [],
+        "extra": [],
+        "expected_count": 5,
+        "extracted_count": 5
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 5
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Text": 4
+      },
+      "block_count": 5,
+      "pass": true
+    },
+    {
+      "sample_id": "scanned",
+      "parse_status": "passed",
+      "text_match": {
+        "match": true,
+        "missing": [],
+        "extra": [],
+        "expected_count": 4,
+        "extracted_count": 4
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 4
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Text": 3
+      },
+      "block_count": 4,
+      "pass": true
+    },
+    {
+      "sample_id": "table",
+      "parse_status": "passed",
+      "text_match": {
+        "match": true,
+        "missing": [],
+        "extra": [],
+        "expected_count": 21,
+        "extracted_count": 2
+      },
+      "bbox_valid": {
+        "valid": true,
+        "issues": [],
+        "block_count": 2
+      },
+      "classes_observed": {
+        "Section-header": 1,
+        "Table": 1
+      },
+      "block_count": 2,
+      "pass": true
+    }
+  ]
+}

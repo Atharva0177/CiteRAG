@@ -20,6 +20,7 @@ class Settings:
     fixtures_only: bool
     development_user_id: str
     log_level: str
+    upload_max_bytes: int = 52428800  # 50 MiB configurable cap (FR-ING-1)
     nim_api_key: str | None = field(default=None, repr=False)
     allow_live_nim: bool = False
     live_call_reason: str = ""
@@ -56,6 +57,7 @@ def load_settings(
         "fixtures_only": True,
         "development_user_id": "dev-local",
         "log_level": "INFO",
+        "upload_max_bytes": 52428800,
     }
     unknown = set(raw) - set(defaults)
     if unknown:
@@ -77,12 +79,16 @@ def load_settings(
         "DEBUG",
     }:
         raise ConfigurationError("log_level must be a standard logging level")
+    if not isinstance(values["upload_max_bytes"], int) or isinstance(values["upload_max_bytes"], bool) \
+            or values["upload_max_bytes"] <= 0:
+        raise ConfigurationError("upload_max_bytes must be a positive integer")
 
     return Settings(
         environment=values["environment"],
         fixtures_only=values["fixtures_only"],
         development_user_id=values["development_user_id"].strip(),
         log_level=values["log_level"],
+        upload_max_bytes=values["upload_max_bytes"],
         nim_api_key=env.get("NVIDIA_API_KEY") or None,
         allow_live_nim=_parse_bool("CITERAG_ALLOW_LIVE_NIM", env.get("CITERAG_ALLOW_LIVE_NIM", "false")),
         live_call_reason=env.get("CITERAG_LIVE_CALL_REASON", "").strip(),

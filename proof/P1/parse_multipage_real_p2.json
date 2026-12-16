@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "multipage_real_p2",
+    "kind": "multipage_real",
+    "file": "multipage_real.pdf",
+    "page_number": 2,
+    "title": "2. Results",
+    "description": "Dense prose above a 4-column, 6-row results table.",
+    "paragraphs": [
+      "Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data only and carry no operational meaning.",
+      "Dense prose on this page exercises paragraph segmentation alongside the results table below it."
+    ],
+    "table_rows": [
+      [
+        "Metric",
+        "Value",
+        "Tolerance",
+        "Status"
+      ],
+      [
+        "Throughput",
+        "150 pages/min",
+        "+/- 5%",
+        "OK"
+      ],
+      [
+        "Accuracy",
+        "98.5%",
+        "+/- 0.5%",
+        "OK"
+      ],
+      [
+        "Latency p50",
+        "1.8 s",
+        "+/- 0.3 s",
+        "OK"
+      ],
+      [
+        "Latency p95",
+        "4.2 s",
+        "+/- 1.0 s",
+        "OK"
+      ],
+      [
+        "Cache hit rate",
+        "100%",
+        "exact",
+        "OK"
+      ]
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "has_table": true,
+      "languages": [
+        "en"
+      ],
+      "page_of": 4
+    },
+    "expected_text": [
+      "2. Results",
+      "Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data only and carry no operational meaning.",
+      "Dense prose on this page exercises paragraph segmentation alongside the results table below it.",
+      "Metric",
+      "Value",
+      "Tolerance",
+      "Status",
+      "Throughput",
+      "150 pages/min",
+      "+/- 5%",
+      "OK",
+      "Accuracy",
+      "98.5%",
+      "+/- 0.5%",
+      "OK",
+      "Latency p50",
+      "1.8 s",
+      "+/- 0.3 s",
+      "OK",
+      "Latency p95",
+      "4.2 s",
+      "+/- 1.0 s",
+      "OK",
+      "Cache hit rate",
+      "100%",
+      "exact",
+      "OK"
+    ],
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/multipage_real.pdf",
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698",
+    "page_number": 2
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "786520a5a1594c7f8f1de048e410baa73aa98a166c92db8c07013275507f7f8d",
+    "pixels_sha256": "b9ccf84a1666b2afa4c49d2f9085d1174c9700eb9b78e3c1e58d304d637abaa3"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-16T05:03:20.176624+00:00",
+    "git_sha": "5c5292f6f0510a3bf4c90f2e5b1dfa94c607c4bb",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.15",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "not-installed",
+      "torch": "2.14.1+cu132",
+      "transformers": "5.22.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "13.0.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1123><y_0.0711>**2. Results**<x_0.2285><y_0.0906><class_Section-header>\n\n<x_0.1113><y_0.1281>Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data\nonly and carry no operational meaning.<x_0.8818><y_0.1672><class_Text>\n\n<x_0.1133><y_0.1898>Dense prose on this page exercises paragraph segmentation alongside the results table below\nit.<x_0.8721><y_0.2273><class_Text>\n\n<x_0.1162><y_0.4273>\\begin{tabular}{cccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Tolerance} & \\thead{Status}\\\\\nThroughput & 150 pages/min & +/- 5\\% & OK\\\\\nAccuracy & 98.5\\% & +/- 0.5\\% & OK\\\\\nLatency p50 & 1.8 s & +/- 0.3 s & OK\\\\\nLatency p95 & 4.2 s & +/- 1.0 s & OK\\\\\nCache hit rate & 100\\% & exact & OK\\\\\n\\end{tabular}<x_0.8701><y_0.6414><class_Table>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1123><y_0.0711>**2. Results**<x_0.2285><y_0.0906><class_Section-header>\n\n<x_0.1113><y_0.1281>Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data\nonly and carry no operational meaning.<x_0.8818><y_0.1672><class_Text>\n\n<x_0.1133><y_0.1898>Dense prose on this page exercises paragraph segmentation alongside the results table below\nit.<x_0.8721><y_0.2273><class_Text>\n\n<x_0.1162><y_0.4273>\\begin{tabular}{cccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Tolerance} & \\thead{Status}\\\\\nThroughput & 150 pages/min & +/- 5\\% & OK\\\\\nAccuracy & 98.5\\% & +/- 0.5\\% & OK\\\\\nLatency p50 & 1.8 s & +/- 0.3 s & OK\\\\\nLatency p95 & 4.2 s & +/- 1.0 s & OK\\\\\nCache hit rate & 100\\% & exact & OK\\\\\n\\end{tabular}<x_0.8701><y_0.6414><class_Table>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2305,
+        "completion_tokens": 217,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0469><y_0.0672>\\begin{tabular}{cccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Tolerance} & \\thead{Status}\\\\\nThroughput & 150 pages/min & +/- 5\\% & OK\\\\\nAccuracy & 98.5\\% & +/- 0.5\\% & OK\\\\\nLatency p50 & 1.8 s & +/- 0.3 s & OK\\\\\nLatency p95 & 4.2 s & +/- 1.0 s & OK\\\\\nCache hit rate & 100\\% & exact & OK\\\\\n\\end{tabular}<x_0.9521><y_0.932><class_Table>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 450,
+          "total_tokens": 603,
+          "completion_tokens": 153,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "table",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1162,
+          0.4273,
+          0.8701,
+          0.6414
+        ],
+        "crop_bbox_pixels": [
+          97,
+          678,
+          1160,
+          1085
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1123><y_0.0711>**2. Results**<x_0.2285><y_0.0906><class_Section-header>\n\n<x_0.1113><y_0.1281>Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data\nonly and carry no operational meaning.<x_0.8818><y_0.1672><class_Text>\n\n<x_0.1133><y_0.1898>Dense prose on this page exercises paragraph segmentation alongside the results table below\nit.<x_0.8721><y_0.2273><class_Text>\n\n<x_0.1162><y_0.4273>\\begin{tabular}{cccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Tolerance} & \\thead{Status}\\\\\nThroughput & 150 pages/min & +/- 5\\% & OK\\\\\nAccuracy & 98.5\\% & +/- 0.5\\% & OK\\\\\nLatency p50 & 1.8 s & +/- 0.3 s & OK\\\\\nLatency p95 & 4.2 s & +/- 1.0 s & OK\\\\\nCache hit rate & 100\\% & exact & OK\\\\\n\\end{tabular}<x_0.8701><y_0.6414><class_Table>",
+    "markdown": "## **2. Results**\n\nSection 2 reports synthetic throughput and accuracy measurements. The values are fixture data\nonly and carry no operational meaning.\n\nDense prose on this page exercises paragraph segmentation alongside the results table below\nit.\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">Metric</th><th colspan=\"1\" rowspan=\"1\">Value</th><th colspan=\"1\" rowspan=\"1\">Tolerance</th><th colspan=\"1\" rowspan=\"1\">Status</th></tr><tr><td colspan=\"1\" rowspan=\"1\">Throughput</td><td colspan=\"1\" rowspan=\"1\">150 pages/min</td><td colspan=\"1\" rowspan=\"1\">+/- 5%</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Accuracy</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">+/- 0.5%</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Latency p50</td><td colspan=\"1\" rowspan=\"1\">1.8 s</td><td colspan=\"1\" rowspan=\"1\">+/- 0.3 s</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Latency p95</td><td colspan=\"1\" rowspan=\"1\">4.2 s</td><td colspan=\"1\" rowspan=\"1\">+/- 1.0 s</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Cache hit rate</td><td colspan=\"1\" rowspan=\"1\">100%</td><td colspan=\"1\" rowspan=\"1\">exact</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr></table>",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1123,
+          0.0711,
+          0.2285,
+          0.0906
+        ],
+        "text": "**2. Results**",
+        "content": "**2. Results**",
+        "bbox_pixels": [
+          143.1825,
+          117.315,
+          291.33750000000003,
+          149.49
+        ],
+        "bbox_pdf": [
+          68.7276,
+          56.3112,
+          139.842,
+          71.7552
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1113,
+          0.1281,
+          0.8818,
+          0.1672
+        ],
+        "text": "Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data\nonly and carry no operational meaning.",
+        "content": "Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data\nonly and carry no operational meaning.",
+        "bbox_pixels": [
+          141.9075,
+          211.36499999999998,
+          1124.295,
+          275.88
+        ],
+        "bbox_pdf": [
+          68.1156,
+          101.45519999999999,
+          539.6616,
+          132.42239999999998
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.1898,
+          0.8721,
+          0.2273
+        ],
+        "text": "Dense prose on this page exercises paragraph segmentation alongside the results table below\nit.",
+        "content": "Dense prose on this page exercises paragraph segmentation alongside the results table below\nit.",
+        "bbox_pixels": [
+          144.4575,
+          313.17,
+          1111.9275,
+          375.045
+        ],
+        "bbox_pdf": [
+          69.3396,
+          150.3216,
+          533.7252,
+          180.0216
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.1162,
+          0.4273,
+          0.8701,
+          0.6414
+        ],
+        "text": "\\begin{tabular}{cccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Tolerance} & \\thead{Status}\\\\\nThroughput & 150 pages/min & +/- 5\\% & OK\\\\\nAccuracy & 98.5\\% & +/- 0.5\\% & OK\\\\\nLatency p50 & 1.8 s & +/- 0.3 s & OK\\\\\nLatency p95 & 4.2 s & +/- 1.0 s & OK\\\\\nCache hit rate & 100\\% & exact & OK\\\\\n\\end{tabular}",
+        "content": "<table><tr><th colspan=\"1\" rowspan=\"1\">Metric</th><th colspan=\"1\" rowspan=\"1\">Value</th><th colspan=\"1\" rowspan=\"1\">Tolerance</th><th colspan=\"1\" rowspan=\"1\">Status</th></tr><tr><td colspan=\"1\" rowspan=\"1\">Throughput</td><td colspan=\"1\" rowspan=\"1\">150 pages/min</td><td colspan=\"1\" rowspan=\"1\">+/- 5%</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Accuracy</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">+/- 0.5%</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Latency p50</td><td colspan=\"1\" rowspan=\"1\">1.8 s</td><td colspan=\"1\" rowspan=\"1\">+/- 0.3 s</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Latency p95</td><td colspan=\"1\" rowspan=\"1\">4.2 s</td><td colspan=\"1\" rowspan=\"1\">+/- 1.0 s</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Cache hit rate</td><td colspan=\"1\" rowspan=\"1\">100%</td><td colspan=\"1\" rowspan=\"1\">exact</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr></table>",
+        "bbox_pixels": [
+          148.155,
+          705.0450000000001,
+          1109.3775,
+          1058.31
+        ],
+        "bbox_pdf": [
+          71.1144,
+          338.4216,
+          532.5012,
+          507.98879999999997
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "table",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1162,
+          0.4273,
+          0.8701,
+          0.6414
+        ],
+        "model_class": "Table",
+        "model_order": 3
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": []
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

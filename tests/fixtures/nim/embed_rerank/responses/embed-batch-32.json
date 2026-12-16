@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "probe_id": "embed-batch-32",
+  "budget_slot": 6,
+  "request": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "body": {
+      "input": [
+        "contract passage 31 unique",
+        "contract passage 32 unique",
+        "contract passage 33 unique",
+        "contract passage 34 unique",
+        "contract passage 35 unique",
+        "contract passage 36 unique",
+        "contract passage 37 unique",
+        "contract passage 38 unique",
+        "contract passage 39 unique",
+        "contract passage 40 unique",
+        "contract passage 41 unique",
+        "contract passage 42 unique",
+        "contract passage 43 unique",
+        "contract passage 44 unique",
+        "contract passage 45 unique",
+        "contract passage 46 unique",
+        "contract passage 47 unique",
+        "contract passage 48 unique",
+        "contract passage 49 unique",
+        "contract passage 50 unique",
+        "contract passage 51 unique",
+        "contract passage 52 unique",
+        "contract passage 53 unique",
+        "contract passage 54 unique",
+        "contract passage 55 unique",
+        "contract passage 56 unique",
+        "contract passage 57 unique",
+        "contract passage 58 unique",
+        "contract passage 59 unique",
+        "contract passage 60 unique",
+        "contract passage 61 unique",
+        "contract passage 62 unique"
+      ],
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "input_type": "passage",
+      "modality": "text",
+      "encoding_format": "float",
+      "truncate": "NONE"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fixture-embed-batch-32"
+    },
+    "body": {
+      "model": "nvidia/nemotron-3.5-embed-8b",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 31,
+          "embedding": [
+            63.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 30,
+          "embedding": [
+            62.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 29,
+          "embedding": [
+            61.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 28,
+          "embedding": [
+            60.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 27,
+          "embedding": [
+            59.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 26,
+          "embedding": [
+            58.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 25,
+          "embedding": [
+            57.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 24,
+          "embedding": [
+            56.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 23,
+          "embedding": [
+            55.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 22,
+          "embedding": [
+            54.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 21,
+          "embedding": [
+            53.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 20,
+          "embedding": [
+            52.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 19,
+          "embedding": [
+            51.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 18,
+          "embedding": [
+            50.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 17,
+          "embedding": [
+            49.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 16,
+          "embedding": [
+            48.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 15,
+          "embedding": [
+            47.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 14,
+          "embedding": [
+            46.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 13,
+          "embedding": [
+            45.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 12,
+          "embedding": [
+            44.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 11,
+          "embedding": [
+            43.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 10,
+          "embedding": [
+            42.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 9,
+          "embedding": [
+            41.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 8,
+          "embedding": [
+            40.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 7,
+          "embedding": [
+            39.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 6,
+          "embedding": [
+            38.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 5,
+          "embedding": [
+            37.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 4,
+          "embedding": [
+            36.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 3,
+          "embedding": [
+            35.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 2,
+          "embedding": [
+            34.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 1,
+          "embedding": [
+            33.0,
+            1.0
+          ]
+        },
+        {
+          "object": "embedding",
+          "index": 0,
+          "embedding": [
+            32.0,
+            1.0
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 224,
+        "total_tokens": 224
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "counts": {
+    "calls": 31,
+    "passages": 18,
+    "queries": 12
+  },
+  "probe_ids": [
+    "embed-batch-01",
+    "embed-batch-02",
+    "embed-batch-04",
+    "embed-batch-08",
+    "embed-batch-16",
+    "embed-batch-32",
+    "embed-token-10240-none",
+    "embed-token-10241-none",
+    "embed-token-10241-end",
+    "rerank-capacity-30",
+    "rerank-capacity-31",
+    "quality-passages-01",
+    "quality-passages-02",
+    "quality-passages-03",
+    "quality-passages-04",
+    "quality-passages-05",
+    "quality-queries-01",
+    "quality-queries-02",
+    "quality-queries-03",
+    "quality-rerank-en-q01",
+    "quality-rerank-en-q02",
+    "quality-rerank-en-q03",
+    "quality-rerank-en-q04",
+    "quality-rerank-hi-q01",
+    "quality-rerank-hi-q02",
+    "quality-rerank-hi-q03",
+    "quality-rerank-hi-q04",
+    "quality-rerank-mr-q01",
+    "quality-rerank-mr-q02",
+    "quality-rerank-mr-q03",
+    "quality-rerank-mr-q04"
+  ],
+  "fixtures": {
+    "embed-batch-01": {
+      "file": "responses/embed-batch-01.json",
+      "sha256": "3333fe10dad8804503991795b21a7993e406da2e545ab4dc8968d04632fd5d80"
+    },
+    "embed-batch-02": {
+      "file": "responses/embed-batch-02.json",
+      "sha256": "855bab7c631e22590d29b64905f66e22e283c3d9284a444f47b9c92af9d5746f"
+    },
+    "embed-batch-04": {
+      "file": "responses/embed-batch-04.json",
+      "sha256": "be750f72406cf97af6a81e1ceaf42a9db2047c06473c6f9fb7e5d751deeee53b"
+    },
+    "embed-batch-08": {
+      "file": "responses/embed-batch-08.json",
+      "sha256": "e365934f935187725c90eea2fbaa6b464e67ed503e3a7e4016565b6d929681f9"
+    },
+    "embed-batch-16": {
+      "file": "responses/embed-batch-16.json",
+      "sha256": "ffb5b2922e1572e1c4ffe1fee619e7a0d2d8d90474d1f857fa1f6f7010e028b5"
+    },
+    "embed-batch-32": {
+      "file": "responses/embed-batch-32.json",
+      "sha256": "78f9b1126c7c1588c203ab46eaefbfdb89c4d0e5492ef1955f8d409959b87062"
+    },
+    "embed-token-10240-none": {
+      "file": "responses/embed-token-10240-none.json",
+      "sha256": "49f0f50e71f9333a24f4d851769f2ff1236711ef780cb1ef4529aff6e25fba2f"
+    },
+    "embed-token-10241-none": {
+      "file": "responses/embed-token-10241-none.json",
+      "sha256": "db4b2fec4892f56dd6c4c1563df608471f3ad108f35e7e61068abdab4cf05711"
+    },
+    "embed-token-10241-end": {
+      "file": "responses/embed-token-10241-end.json",
+      "sha256": "5ca5500dea6d0f684978e0ea4303113109eec7b8a1328b7433659e02ca8be181"
+    },
+    "rerank-capacity-30": {
+      "file": "responses/rerank-capacity-30.json",
+      "sha256": "b497cfbd90e97bdd3a96e8442e8508b8fc6a333594615aeea03ba774768488f4"
+    },
+    "rerank-capacity-31": {
+      "file": "responses/rerank-capacity-31.json",
+      "sha256": "aee96228eac11b36ad5d53e47e302c85952e12b3214f787b3bfbfba8d36d52a2"
+    },
+    "quality-passages-01": {
+      "file": "responses/quality-passages-01.json",
+      "sha256": "a9a097ce86bae85388b1fd71512168a50b4845ad4058c7d14833aab3cc875cac"
+    },
+    "quality-passages-02": {
+      "file": "responses/quality-passages-02.json",
+      "sha256": "886aee249791e616ae345c653d29bb638a6feed16cecbc5b08d39b0026192a9d"
+    },
+    "quality-passages-03": {
+      "file": "responses/quality-passages-03.json",
+      "sha256": "c8b951f921a3d5c441ebf0a9f1273a9f9835312af1a0d458d7610fe4b3dc4d41"
+    },
+    "quality-passages-04": {
+      "file": "responses/quality-passages-04.json",
+      "sha256": "254ea374355154ea7f95857774fbcdf2d8d06420e9a298847177fd170f99eb3c"
+    },
+    "quality-passages-05": {
+      "file": "responses/quality-passages-05.json",
+      "sha256": "b9d37e0f42395f1b376a3cbbe3fca510e946f3202a6f20f7a70fb1d6de33ca0a"
+    },
+    "quality-queries-01": {
+      "file": "responses/quality-queries-01.json",
+      "sha256": "7519b63c7aeed599daf270524b20642f7d5a882d0172b6482612352d4d65ea7c"
+    },
+    "quality-queries-02": {
+      "file": "responses/quality-queries-02.json",
+      "sha256": "14e109bab56749cb723651aac19ac30740b99ef15b815847a72e3fa9668d08e4"
+    },
+    "quality-queries-03": {
+      "file": "responses/quality-queries-03.json",
+      "sha256": "1bb8bc88cd87ea0409a0cbcc212c64342b0e4c56dd50158d69b081d1151293c0"
+    },
+    "quality-rerank-en-q01": {
+      "file": "responses/quality-rerank-en-q01.json",
+      "sha256": "290dab399be3e3e516b63edadf0ae9501fb827d93bab92ee8737164d6ed34846"
+    },
+    "quality-rerank-en-q02": {
+      "file": "responses/quality-rerank-en-q02.json",
+      "sha256": "ffea506c5c94fcc0407362e8af33dd06b859bbb394e1ded6d5db34680942eb10"
+    },
+    "quality-rerank-en-q03": {
+      "file": "responses/quality-rerank-en-q03.json",
+      "sha256": "00f9ba206deae9babf628132a1df3081522c62c4d56ba545d9718cd99244870e"
+    },
+    "quality-rerank-en-q04": {
+      "file": "responses/quality-rerank-en-q04.json",
+      "sha256": "b7a5704e9e2bda64afa9cb2808c59e998253b1074303b66c4e73754f1b252bf1"
+    },
+    "quality-rerank-hi-q01": {
+      "file": "responses/quality-rerank-hi-q01.json",
+      "sha256": "1680b0f96e4afae3746d8300dfa200fb75995ba09b1d1bbe59a9991b3737e680"
+    },
+    "quality-rerank-hi-q02": {
+      "file": "responses/quality-rerank-hi-q02.json",
+      "sha256": "a4f83bbc7696ae59ab04021a82d368e3028cd6e80d2a176be159ddf26fd76f9a"
+    },
+    "quality-rerank-hi-q03": {
+      "file": "responses/quality-rerank-hi-q03.json",
+      "sha256": "e01998c7e5c3166816ec659afc051d46895a4718b4f88831cd885f2835c76fd2"
+    },
+    "quality-rerank-hi-q04": {
+      "file": "responses/quality-rerank-hi-q04.json",
+      "sha256": "71e4de18d42ffa798bbe572aa8f3724050008db0d293094436dba06b3b2d08f0"
+    },
+    "quality-rerank-mr-q01": {
+      "file": "responses/quality-rerank-mr-q01.json",
+      "sha256": "218a302e3ffcea358312e69c428a940d5c1b092dc5e0c3c40d14fe28f2ba3b99"
+    },
+    "quality-rerank-mr-q02": {
+      "file": "responses/quality-rerank-mr-q02.json",
+      "sha256": "7fb322948f17d13866dd0efd9dbffac239d86edd4c2ca79145e0cad0a78da3ad"
+    },
+    "quality-rerank-mr-q03": {
+      "file": "responses/quality-rerank-mr-q03.json",
+      "sha256": "77f3daeca73b846ecfc8d403c9a9ed4eb4e55472825d0bb1bd9f2a505798ab37"
+    },
+    "quality-rerank-mr-q04": {
+      "file": "responses/quality-rerank-mr-q04.json",
+      "sha256": "bcfc852c31f7b64c03cb447aa9f1bf3c2c24cf3190d3efa35699ae742be1b329"
+    }
+  },
+  "corpus_sha256": "f4691f0714a1ca28ed9ff93f88039fc5a3b84b8d29a0ce4ad3d28bf5ece2d649",
+  "queries_sha256": "d7391d3219921f623c9ba8fb0f79a12ab098d5130b9f5c2801ac07c904ea2f85",
+  "tokenizer": {
+    "kind": "fixture_whitespace",
+    "template_overhead": 2,
+    "repeat_unit": "token",
+    "hosted_delta": 1
+  }
+}

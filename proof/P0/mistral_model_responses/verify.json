@@ -1,0 +1,137 @@
+{
+  "documented_version": "Mistral Large 4 (NVFP4)",
+  "error": null,
+  "fallback": {
+    "executed": false,
+    "fallback_model": null,
+    "reason": null,
+    "triggered": false
+  },
+  "finish_reason": "stop",
+  "latency_ms": 41965.384,
+  "observed_model": "mistralai/mistral-large-4-1t-a52b",
+  "outcome": "passed",
+  "reason": "P0-T04 provider availability and contract validation",
+  "reasoning": {
+    "message_fields_present": [
+      "reasoning_content"
+    ],
+    "usage_reasoning_tokens": 942
+  },
+  "request": {
+    "body": {
+      "max_tokens": 2048,
+      "messages": [
+        {
+          "content": "Evaluate the two claims against the supplied context. Return raw JSON only as one object with exactly this structure: {\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"one-line reason\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"one-line reason\"}]}. Do not return a top-level array. Each result requires claim_index, verdict (supported, partial, unsupported), and a one-line reason.",
+          "role": "system"
+        },
+        {
+          "content": "Context: A GPU accelerates parallel math. The context says nothing about document storage.\nClaims:\n0. A GPU accelerates parallel math.\n1. A GPU stores every document.",
+          "role": "user"
+        }
+      ],
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "reasoning_effort": "high",
+      "stream": false
+    },
+    "method": "POST",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions"
+  },
+  "requested_model": "mistralai/mistral-large-4-1t-a52b",
+  "response_body": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"The context directly states that a GPU accelerates parallel math.\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"The context explicitly states it says nothing about document storage.\"}]}",
+          "reasoning_content": "The user wants me to evaluate two claims against the supplied context and return a specific JSON structure.\n\nContext: \"A GPU accelerates parallel math. The context says nothing about document storage.\"\n\nClaims:\n0. \"A GPU accelerates parallel math.\"\n1. \"A GPU stores every document.\"\n\nAnalysis:\n- Claim 0: The context explicitly states \"A GPU accelerates parallel math.\" This is directly supported.\n- Claim 1: The context explicitly states \"The context says nothing about document storage.\" Claim 1 says \"A GPU stores every document\" which is not supported by the context (in fact, the context explicitly says nothing is said about it, so we can't confirm this claim). This would be \"unsupported\" (or possibly \"contradicted\" but since the options are supported/partial/unsupported, and the context doesn't say it's false, just that it says nothing about it, \"unsupported\" is correct).\n\nRequired JSON structure:\n{\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"one-line reason\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"one-line reason\"}]}\n\nSo:\n- claim_index 0: verdict \"supported\", reason something like \"The context explicitly states this fact.\"\n- claim_index 1: verdict \"unsupported\", reason something like \"The context explicitly states it says nothing about document storage.\"\n\nWait, let me check the exact wording requirements:\n- \"Return raw JSON only as one object with exactly this structure: {\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"one-line reason\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"one-line reason\"}]}.\"\n- \"Do not return a top-level array.\"\n- \"Each result requires claim_index, verdict (supported, partial, unsupported), and a one-line reason.\"\n\nSo the output should be exactly:\n{\n  \"results\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\": \"supported\",\n      \"reason\": \"The context directly states that a GPU accelerates parallel math.\"\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"unsupported\",\n      \"reason\": \"The context explicitly states it says nothing about document storage.\"\n    }\n  ]\n}\n\nOr similar one-line reasons.\n\nLet me make sure the reasons are one-line:\n- For claim 0: \"Directly stated in the context.\" or \"Explicitly mentioned in the first sentence of the context.\"\n- For claim 1: \"The context explicitly notes the absence of information about document storage.\" or \"Context states nothing about document storage, so the claim cannot be verified.\"\n\nActually, looking at the claim 1: \"A GPU stores every document.\" The context says \"The context says nothing about document storage.\" So the claim is unsupported because the context doesn't provide evidence for it.\n\nVerdict options are: supported, partial, unsupported. So I must use one of those.\n\nFinal check of JSON format:\n- Must be raw JSON only\n- One object with key \"results\"\n- \"results\" is an array of objects\n- Each object has \"claim_index\", \"verdict\", \"reason\"\n\nExample given: {\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"one-line reason\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"one-line reason\"}]}\n\nSo I should follow that exactly.\n\nMy output:\n{\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"The context explicitly states that a GPU accelerates parallel math.\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"The context explicitly states it says nothing about document storage.\"}]}\n\nOr shorter reasons:\n- \"Directly stated in the context.\"\n- \"Context explicitly lacks any mention of document storage.\"\n\nBut the example shows the structure, not the exact content. I'll provide clear one-line reasons.\n\nOne nuance: The user says \"Return raw JSON only\". So I should not include markdown code blocks (like ```json), just the raw JSON.\n\nLet me verify:\n- Claim 0: supported - yes, direct quote.\n- Claim 1: unsupported - yes, context says nothing about it.\n\nCould claim 1 be \"partial\"? No, there's zero information, so it's unsupported.\n\nFinal JSON:\n{\"results\":[{\"claim_index\":0,\"verdict\":\"supported\",\"reason\":\"The context directly states this exact fact.\"},{\"claim_index\":1,\"verdict\":\"unsupported\",\"reason\":\"The context explicitly states it contains no information about document storage.\"}]}\n\nThat looks good.",
+          "refusal": null,
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796458644,
+    "id": "chatcmpl-8bbcdbf8-5c9b-4377-9ee7-6855812048c2",
+    "model": "mistralai/mistral-large-4-1t-a52b",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 995,
+      "completion_tokens_details": {
+        "reasoning_tokens": 942
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1134
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json",
+    "x-request-id": "5ecf3718-7e54-4180-a23d-d744f91a9282"
+  },
+  "role": "verify",
+  "schema_version": 1,
+  "sources": {
+    "accessed_on": "2026-12-03",
+    "api_reference_updated_at": "2026-11-30T17:44:10.879Z",
+    "api_reference_url": "https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/apireference",
+    "overview_updated_at": null,
+    "overview_url": "https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b"
+  },
+  "started_at": "2026-12-05T08:17:24.129Z",
+  "status_code": 200,
+  "task": "P0-T04",
+  "usage": {
+    "completion_tokens": 995,
+    "completion_tokens_details": {
+      "reasoning_tokens": 942
+    },
+    "prompt_tokens": 139,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1134
+  },
+  "validation": {
+    "data": {
+      "results": [
+        {
+          "claim_index": 0,
+          "reason": "The context directly states that a GPU accelerates parallel math.",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "reason": "The context explicitly states it says nothing about document storage.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "finish_reason": "stop",
+    "model_match": true,
+    "observed_model": "mistralai/mistral-large-4-1t-a52b",
+    "reasoning": {
+      "message_fields_present": [
+        "reasoning_content"
+      ],
+      "usage_reasoning_tokens": 942
+    },
+    "status": "passed",
+    "usage": {
+      "completion_tokens": 995,
+      "completion_tokens_details": {
+        "reasoning_tokens": 942
+      },
+      "prompt_tokens": 139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1134
+    },
+    "warnings": []
+  }
+}

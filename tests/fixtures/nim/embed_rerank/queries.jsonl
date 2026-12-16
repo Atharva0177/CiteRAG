@@ -1,0 +1,12 @@
+{"query_id": "en-q01", "language": "en", "text": "What time does the Riverton library open on Mondays?", "gold_passage_id": "en-p01"}
+{"query_id": "en-q02", "language": "en", "text": "When does the Blue Line ferry leave North Pier on Saturdays?", "gold_passage_id": "en-p03"}
+{"query_id": "en-q03", "language": "en", "text": "What should patients bring to Tuesday asthma appointments at Surya Clinic?", "gold_passage_id": "en-p05"}
+{"query_id": "en-q04", "language": "en", "text": "On which day can students enter the Alder Museum free after 15:00?", "gold_passage_id": "en-p06"}
+{"query_id": "hi-q01", "language": "hi", "text": "जयपुर का सार्वजनिक जल केंद्र रविवार को कितने बजे खुलता है?", "gold_passage_id": "hi-p01"}
+{"query_id": "hi-q02", "language": "hi", "text": "बस सेवा B-12 में विद्यार्थियों को किराए में कितनी छूट मिलती है?", "gold_passage_id": "hi-p03"}
+{"query_id": "hi-q03", "language": "hi", "text": "मेहर पौधशाला में एक ग्राहक अधिकतम कितने तुलसी के पौधे ले सकता है?", "gold_passage_id": "hi-p05"}
+{"query_id": "hi-q04", "language": "hi", "text": "नगर निगम का ई-कचरा केंद्र कौन सी वस्तुएँ स्वीकार करता है और कौन सी नहीं?", "gold_passage_id": "hi-p06"}
+{"query_id": "mr-q01", "language": "mr", "text": "कोल्हापूरच्या समुदाय क्रीडा केंद्रातील योग वर्गासाठी सहभागींनी काय आणायचे असते?", "gold_passage_id": "mr-p01"}
+{"query_id": "mr-q02", "language": "mr", "text": "गोदा नदीकाठीच्या सफाई मोहिमेसाठी शनिवारी किती वाजता नोंदणी करावी लागते?", "gold_passage_id": "mr-p03"}
+{"query_id": "mr-q03", "language": "mr", "text": "श्रीराम अन्नछत्रात बुधवारी रात्री किती वाजेपर्यंत जेवण वाटप होते?", "gold_passage_id": "mr-p05"}
+{"query_id": "mr-q04", "language": "mr", "text": "सारंगपुर ग्रंथालयात मुलांच्या कथावाचनाचा कार्यक्रम कोणत्या वारी होतो?", "gold_passage_id": "mr-p06"}

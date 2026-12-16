@@ -1,0 +1,99 @@
+
+## readiness
+$ wsl.exe -d Ubuntu-24.04 -- storage/parse-service/venv/bin/python apps/parse_service/smoke_gpu.py wait --timeout 900
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "nemotron-parse",
+      "object": "model",
+      "created": 1795771824,
+      "owned_by": "vllm",
+      "root": "/mnt/e/RAG/storage/models/Nemotron-3.5-Parse",
+      "parent": null,
+      "max_model_len": 16384,
+      "permission": [
+        {
+          "id": "modelperm-997e94faa68cb504",
+          "object": "model_permission",
+          "created": 1795771824,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ]
+    }
+  ]
+}
+[readiness_exit_code=0]
+
+## ready_state_nvidia_smi
+$ nvidia-smi.exe
+Fri Nov 27 15:00:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 617.42                 KMD Version: 617.42        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070      WDDM  |   00000000:01:00.0 Off |                  N/A |
+|  0%   37C    P8              2W /  250W |   10368MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[ready_state_nvidia_smi_exit_code=0]
+
+## request
+$ wsl.exe -d Ubuntu-24.04 -- storage/parse-service/venv/bin/python apps/parse_service/smoke_gpu.py request storage/models/Nemotron-3.5-Parse/assets/parse-demo.png
+stdout is stored separately in run1_response.json
+[request_exit_code=0]
+
+## verified_sigterm_and_post_shutdown_nvidia_smi
+$ wsl.exe -d Ubuntu-24.04 -- python3.12 /mnt/e/RAG/storage/stop_p0_parse_service.py
+Validated parser API PID: 310
+Command: /mnt/e/RAG/storage/parse-service/venv/bin/python /mnt/e/RAG/storage/parse-service/venv/bin/vllm serve /mnt/e/RAG/storage/models/Nemotron-3.5-Parse --served-model-name nemotron-parse --trust-remote-code --dtype bfloat16 --distributed-executor-backend uni --tensor-parallel-size 1 --data-parallel-size 1 --max-model-len 16384 --max-num-seqs 4 --max-num-batched-tokens 16384 --gpu-memory-utilization 0.85 --no-enable-prefix-caching --limit-mm-per-prompt {"image":1} --attention-config {"flash_attn_version":3} --chat-template /mnt/e/RAG/storage/models/Nemotron-3.5-Parse/chat_template.jinja --host 127.0.0.1 --port 8000
+Sent SIGTERM to parser API PID 310
+Parser API PID 310 exited
+Remaining validated parser API processes: 0
+Post-shutdown nvidia-smi:
+Fri Nov 27 09:30:35 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.78.05              KMD Version: 617.42        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0 Off |                  N/A |
+|  0%   38C    P3             18W /  250W |       0MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[verified_sigterm_and_post_shutdown_nvidia_smi_exit_code=0]
+[service_exit_code=0]
+
+## final_memory_query
+$ nvidia-smi.exe --query-gpu=memory.used,memory.total --format=csv,noheader
+0 MiB, 12227 MiB
+[final_memory_query_exit_code=0]

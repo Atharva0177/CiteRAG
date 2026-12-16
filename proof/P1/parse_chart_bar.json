@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "chart_bar",
+    "kind": "chart",
+    "file": "chart_bar.pdf",
+    "page_number": 1,
+    "title": "CiteRAG Parser Chart Fixture (Bar)",
+    "description": "Page with a bar chart showing sample counts by modality.",
+    "paragraphs": [
+      "This page contains a bar chart as visual content.",
+      "The parser should detect the chart region and classify it appropriately."
+    ],
+    "chart_type": "bar",
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "has_chart": true
+    },
+    "expected_text": [
+      "CiteRAG Parser Chart Fixture (Bar)",
+      "This page contains a bar chart as visual content.",
+      "The parser should detect the chart region and classify it appropriately.",
+      "digital",
+      "scanned",
+      "table",
+      "mixed"
+    ],
+    "sha256": "97ef5e6dc03ae3190932a412675a14d628294d909126e154e101011f49e34ee8"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/chart_bar.pdf",
+    "sha256": "97ef5e6dc03ae3190932a412675a14d628294d909126e154e101011f49e34ee8",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "b066513e1ad0c0acd2a715fb017fda093bc97aac99a92434913ccb9f5006bb27",
+    "pixels_sha256": "f050516f4d49000b514b66d5b02b9750405cfb76d477bce9c2e87323f37d9f61"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-15T10:07:04.557518+00:00",
+    "git_sha": "2cb6160bbc096fa25b9818d95de64e8378ebf7e9",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "0.26.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.14.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "12.2.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1133><y_0.0719>**CiteRAG Parser Chart Fixture (Bar)**<x_0.6094><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1398>This page contains a bar chart as visual content.<x_0.5049><y_0.1594><class_Text>\n\n<x_0.1143><y_0.1812>The parser should detect the chart region and classify it appropriately.<x_0.6758><y_0.2><class_Text>\n\n<x_0.1514><y_0.2484><chart type=\"bar\">\nbind: value ;  ; y\n\n| category | value |\n| --- | --- |\n| digital | 70 |\n| scanned | 45 |\n| table | 25 |\n| mixed | 95 |\n</chart><x_0.8193><y_0.6539><class_Chart>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1133><y_0.0719>**CiteRAG Parser Chart Fixture (Bar)**<x_0.6094><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1398>This page contains a bar chart as visual content.<x_0.5049><y_0.1594><class_Text>\n\n<x_0.1143><y_0.1812>The parser should detect the chart region and classify it appropriately.<x_0.6758><y_0.2><class_Text>\n\n<x_0.1514><y_0.2484><chart type=\"bar\">\nbind: value ;  ; y\n\n| category | value |\n| --- | --- |\n| digital | 70 |\n| scanned | 45 |\n| table | 25 |\n| mixed | 95 |\n</chart><x_0.8193><y_0.6539><class_Chart>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2192,
+        "completion_tokens": 104,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0><y_0.0><chart type=\"bar\">\n\n|  | column_2 |\n| --- | --- |\n| digital | 50 |\n| scanned | 30 |\n| table | 15 |\n| mixed | 85 |\n</chart><x_0.998><y_0.9984><class_Chart>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 713,
+          "total_tokens": 757,
+          "completion_tokens": 44,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "chart",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1514,
+          0.2484,
+          0.8193,
+          0.6539
+        ],
+        "crop_bbox_pixels": [
+          146,
+          371,
+          1091,
+          1118
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1133><y_0.0719>**CiteRAG Parser Chart Fixture (Bar)**<x_0.6094><y_0.0984><class_Section-header>\n\n<x_0.1123><y_0.1398>This page contains a bar chart as visual content.<x_0.5049><y_0.1594><class_Text>\n\n<x_0.1143><y_0.1812>The parser should detect the chart region and classify it appropriately.<x_0.6758><y_0.2><class_Text>\n\n<x_0.11451><y_0.224848><chart type=\"bar\">\n\n|  | column_2 |\n| --- | --- |\n| digital | 50 |\n| scanned | 30 |\n| table | 15 |\n| mixed | 85 |\n</chart><x_0.854204><y_0.676851><class_Chart>\n\n<x_0.1514><y_0.2484><chart type=\"bar\">\nbind: value ;  ; y\n\n| category | value |\n| --- | --- |\n| digital | 70 |\n| scanned | 45 |\n| table | 25 |\n| mixed | 95 |\n</chart><x_0.8193><y_0.6539><class_Chart>",
+    "markdown": "## **CiteRAG Parser Chart Fixture (Bar)**\n\nThis page contains a bar chart as visual content.\n\nThe parser should detect the chart region and classify it appropriately.\n\n<chart type=\"bar\">\n\n|  | column_2 |\n| --- | --- |\n| digital | 50 |\n| scanned | 30 |\n| table | 15 |\n| mixed | 85 |\n</chart>\n\n<chart type=\"bar\">\nbind: value ;  ; y\n\n| category | value |\n| --- | --- |\n| digital | 70 |\n| scanned | 45 |\n| table | 25 |\n| mixed | 95 |\n</chart>",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1133,
+          0.0719,
+          0.6094,
+          0.0984
+        ],
+        "text": "**CiteRAG Parser Chart Fixture (Bar)**",
+        "content": "**CiteRAG Parser Chart Fixture (Bar)**",
+        "bbox_pixels": [
+          144.4575,
+          118.635,
+          776.985,
+          162.36
+        ],
+        "bbox_pdf": [
+          69.3396,
+          56.9448,
+          372.95279999999997,
+          77.9328
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.1398,
+          0.5049,
+          0.1594
+        ],
+        "text": "This page contains a bar chart as visual content.",
+        "content": "This page contains a bar chart as visual content.",
+        "bbox_pixels": [
+          143.1825,
+          230.67000000000002,
+          643.7475000000001,
+          263.01
+        ],
+        "bbox_pdf": [
+          68.7276,
+          110.72160000000001,
+          308.9988,
+          126.2448
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1143,
+          0.1812,
+          0.6758,
+          0.2
+        ],
+        "text": "The parser should detect the chart region and classify it appropriately.",
+        "content": "The parser should detect the chart region and classify it appropriately.",
+        "bbox_pixels": [
+          145.7325,
+          298.98,
+          861.645,
+          330.0
+        ],
+        "bbox_pdf": [
+          69.95159999999998,
+          143.5104,
+          413.58959999999996,
+          158.4
+        ]
+      },
+      {
+        "class": "Chart",
+        "bbox": [
+          0.11451,
+          0.224848,
+          0.854204,
+          0.676851
+        ],
+        "text": "<chart type=\"bar\">\n\n|  | column_2 |\n| --- | --- |\n| digital | 50 |\n| scanned | 30 |\n| table | 15 |\n| mixed | 85 |\n</chart>",
+        "content": "<chart type=\"bar\">\n\n|  | column_2 |\n| --- | --- |\n| digital | 50 |\n| scanned | 30 |\n| table | 15 |\n| mixed | 85 |\n</chart>",
+        "bbox_pixels": [
+          146.00025,
+          370.9992,
+          1089.1100999999999,
+          1116.80415
+        ],
+        "bbox_pdf": [
+          70.08012,
+          178.079616,
+          522.772848,
+          536.0659919999999
+        ]
+      },
+      {
+        "class": "Chart",
+        "bbox": [
+          0.1514,
+          0.2484,
+          0.8193,
+          0.6539
+        ],
+        "text": "<chart type=\"bar\">\nbind: value ;  ; y\n\n| category | value |\n| --- | --- |\n| digital | 70 |\n| scanned | 45 |\n| table | 25 |\n| mixed | 95 |\n</chart>",
+        "content": "<chart type=\"bar\">\nbind: value ;  ; y\n\n| category | value |\n| --- | --- |\n| digital | 70 |\n| scanned | 45 |\n| table | 25 |\n| mixed | 95 |\n</chart>",
+        "bbox_pixels": [
+          193.035,
+          409.86,
+          1044.6075,
+          1078.9350000000002
+        ],
+        "bbox_pdf": [
+          92.65679999999999,
+          196.7328,
+          501.4116,
+          517.8888000000001
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "chart",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1514,
+          0.2484,
+          0.8193,
+          0.6539
+        ],
+        "model_class": "Chart",
+        "model_order": 3
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": [
+      {
+        "block_indices": [
+          3,
+          4
+        ],
+        "class": "Chart",
+        "intersection_over_union": 0.8100445208160364
+      }
+    ]
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

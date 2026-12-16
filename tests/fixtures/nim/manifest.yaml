@@ -1,0 +1,7 @@
+schema_version: 1
+fixtures:
+  embed: embed.json
+  rerank: rerank.json
+  rewrite: rewrite.json
+  answer: answer.json
+  verify: verify.json

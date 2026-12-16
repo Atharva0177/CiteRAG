@@ -1,0 +1,117 @@
+{
+  "budget_slot": 31,
+  "error": null,
+  "fallback_executed": false,
+  "latency_ms": 3315.759900000103,
+  "outcome": "passed",
+  "probe_id": "quality-rerank-mr-q04",
+  "reason": "P0-T05 embedding/rerank contract and multilingual quality measurement",
+  "request": {
+    "body": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "passages": [
+        {
+          "text": "सारंगपुर ग्रंथालयात महिन्याच्या दुसऱ्या गुरुवारी संध्याकाळी 5 वाजता मुलांच्या कथावाचनाचा कार्यक्रम होतो आणि नोंदणी मोफत असते."
+        },
+        {
+          "text": "The Riverton library opens at 09:30 on Mondays and offers a quiet reading room on the second floor."
+        },
+        {
+          "text": "श्रीराम अन्नछत्रात दर बुधवारी रात्री 8:30 वाजपर्यंत जेवण वाटप होते आणि प्रत्येक कुटुंबाला दोन पुनर्वापर डबे आणता येतात."
+        },
+        {
+          "text": "साताऱ्याच्या समुदाय क्रीडा केंद्रात मंगळवारी सकाळी 7:45 वाजता कराटे वर्ग सुरू होतो आणि सहभागींनी पांढरा खेळाचा पोशाख घालायचा असतो."
+        },
+        {
+          "text": "कोल्हापूरच्या समुदाय क्रीडा केंद्रात मंगळवारी सकाळी 6:30 वाजता योग वर्ग सुरू होतो आणि सहभागींनी स्वतःची योगपेटी आणायची असते."
+        },
+        {
+          "text": "The Hillcrest library opens at 11:00 on Mondays and hosts a chess club in the basement."
+        }
+      ],
+      "query": {
+        "text": "सारंगपुर ग्रंथालयात मुलांच्या कथावाचनाचा कार्यक्रम कोणत्या वारी होतो?"
+      },
+      "truncate": "NONE"
+    },
+    "method": "POST",
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+  },
+  "response_body": {
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.9979832172393799
+      },
+      {
+        "index": 3,
+        "logit": -3.3864874839782715
+      },
+      {
+        "index": 4,
+        "logit": -3.4203341007232666
+      },
+      {
+        "index": 5,
+        "logit": -3.434370994567871
+      },
+      {
+        "index": 1,
+        "logit": -3.471590518951416
+      },
+      {
+        "index": 2,
+        "logit": -3.4730122089385986
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 473,
+      "total_tokens": 473
+    }
+  },
+  "response_headers": {
+    "content-type": "application/json"
+  },
+  "retry_count": 0,
+  "schema_version": 1,
+  "sequence": 22,
+  "started_at": "2026-12-14T06:16:50.226Z",
+  "status_code": 200,
+  "stop_after": false,
+  "task": "P0-T05",
+  "validation": {
+    "observed_model": null,
+    "rankings": [
+      {
+        "index": 0,
+        "logit": -0.9979832172393799
+      },
+      {
+        "index": 3,
+        "logit": -3.3864874839782715
+      },
+      {
+        "index": 4,
+        "logit": -3.4203341007232666
+      },
+      {
+        "index": 5,
+        "logit": -3.434370994567871
+      },
+      {
+        "index": 1,
+        "logit": -3.471590518951416
+      },
+      {
+        "index": 2,
+        "logit": -3.4730122089385986
+      }
+    ],
+    "tied_index_pairs": [],
+    "usage": {
+      "prompt_tokens": 473,
+      "total_tokens": 473
+    }
+  }
+}

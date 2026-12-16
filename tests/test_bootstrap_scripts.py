@@ -1,9 +1,11 @@
 import subprocess
 import sys
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
+import scripts.check as check_module
 from scripts.check import CheckError, offline_environment, scan_for_secrets, scan_for_whitespace
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,8 +33,25 @@ def test_lockfile_pins_all_python_dependencies():
     assert pins
     assert all("==" in line for line in pins)
     assert "pytest==9.1.1" in pins
+    assert "PyMuPDF==2.1" in pins
+    assert "Pillow==13.0.0" in pins
+    assert "networkx==3.6.1" in pins
+    assert "numpy==2.5.2" in pins
+    assert "onnxruntime==1.31.1" in pins
+    assert "pymupdf-layout==2.1" in pins
+    assert "pymupdf4llm==2.1" in pins
     assert "PyYAML==6.0.3" in pins
     assert "ruff==0.17.1" in pins
+    for pin in [
+        "anyio==4.15.1",
+        "certifi==2026.10.23",
+        "h11==0.16.0",
+        "httpcore==1.0.9",
+        "httpx==0.28.1",
+        "idna==3.20",
+        "typing_extensions==4.16.0",
+    ]:
+        assert pin in pins
 
 
 def test_check_environment_removes_credentials_and_disables_network_installs():
@@ -83,6 +102,17 @@ def test_whitespace_scan_checks_untracked_source_without_leaking_content(tmp_pat
         (source, 2, "trailing whitespace")
     ]
     assert "invalid line" not in str(findings[0])
+
+
+def test_source_scan_excludes_storage_before_stat(monkeypatch, tmp_path):
+    inaccessible = Mock(spec=Path)
+    inaccessible.is_file.side_effect = OSError("inaccessible WSL symlink")
+    inaccessible.relative_to.return_value = Path("storage/parse-service/venv/lib64")
+    monkeypatch.setattr(check_module, "ROOT", tmp_path)
+    monkeypatch.setattr(Path, "rglob", lambda self, pattern: iter([inaccessible]))
+
+    assert check_module._source_files() == []
+    inaccessible.is_file.assert_not_called()
 
 
 def test_check_rejects_live_nim_opt_in(monkeypatch):

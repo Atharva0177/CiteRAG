@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "mixed_dense",
+    "kind": "mixed",
+    "file": "mixed_dense.pdf",
+    "page_number": 1,
+    "title": "CiteRAG Parser Mixed Dense Fixture",
+    "description": "Dense text page with embedded table and mixed content.",
+    "paragraphs": [
+      "This page combines dense text with an embedded table.",
+      "Mixed content pages test the parser's ability to segment regions.",
+      "The parser must handle text, tables, and potentially other elements.",
+      "Dense layouts challenge the model's ability to preserve structure.",
+      "Each paragraph adds complexity to the parsing task.",
+      "The combination of text and table requires careful segmentation."
+    ],
+    "table_rows": [
+      [
+        "Metric",
+        "Value",
+        "Status"
+      ],
+      [
+        "Throughput",
+        "150 pages/min",
+        "OK"
+      ],
+      [
+        "Accuracy",
+        "98.5%",
+        "OK"
+      ]
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "has_table": true,
+      "dense": true
+    },
+    "expected_text": [
+      "CiteRAG Parser Mixed Dense Fixture",
+      "This page combines dense text with an embedded table.",
+      "Mixed content pages test the parser's ability to segment regions.",
+      "The parser must handle text, tables, and potentially other elements.",
+      "Dense layouts challenge the model's ability to preserve structure.",
+      "Each paragraph adds complexity to the parsing task.",
+      "The combination of text and table requires careful segmentation.",
+      "Metric",
+      "Value",
+      "Status",
+      "Throughput",
+      "150 pages/min",
+      "OK",
+      "Accuracy",
+      "98.5%",
+      "OK"
+    ],
+    "sha256": "d3709db57ea797dc90d17b935f52a28da4f09c0f621319f6cc376dbe394c7059"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/mixed_dense.pdf",
+    "sha256": "d3709db57ea797dc90d17b935f52a28da4f09c0f621319f6cc376dbe394c7059",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "f0cf31b7ca7e2132989661d0f8ac864ee05b353e66c5e8a74ff68ba32c200954",
+    "pixels_sha256": "08c641ea6123967daeabc1dd4f49fef591f8a23e14714ce51fd5b0d3a52fba8d"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-15T10:07:04.557518+00:00",
+    "git_sha": "2cb6160bbc096fa25b9818d95de64e8378ebf7e9",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "0.26.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.14.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "12.2.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1143><y_0.0711>**CiteRAG Parser Mixed Dense Fixture**<x_0.5771><y_0.0938><class_Section-header>\n\n<x_0.1133><y_0.1406>This page combines dense text with an embedded table.<x_0.5273><y_0.157><class_Text>\n\n<x_0.1123><y_0.1727>Mixed content pages test the parser’s ability to segment regions.<x_0.585><y_0.1891><class_Text>\n\n<x_0.1133><y_0.2055>The parser must handle text, tables, and potentially other elements.<x_0.6064><y_0.2219><class_Text>\n\n<x_0.1133><y_0.2383>Dense layouts challenge the model’s ability to preserve structure.<x_0.5918><y_0.2547><class_Text>\n\n<x_0.1133><y_0.2711>Each paragraph adds complexity to the parsing task.<x_0.5><y_0.2875><class_Text>\n\n<x_0.1133><y_0.3031>The combination of text and table requires careful segmentation.<x_0.5859><y_0.3195><class_Text>\n\n<x_0.1162><y_0.5289>\\begin{tabular}{ccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Status}\\\\\nThroughput & 150 pages/min & OK\\\\\nAccuracy & 98.5\\% & OK\\\\\n\\end{tabular}<x_0.8525><y_0.6438><class_Table>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1143><y_0.0711>**CiteRAG Parser Mixed Dense Fixture**<x_0.5771><y_0.0938><class_Section-header>\n\n<x_0.1133><y_0.1406>This page combines dense text with an embedded table.<x_0.5273><y_0.157><class_Text>\n\n<x_0.1123><y_0.1727>Mixed content pages test the parser’s ability to segment regions.<x_0.585><y_0.1891><class_Text>\n\n<x_0.1133><y_0.2055>The parser must handle text, tables, and potentially other elements.<x_0.6064><y_0.2219><class_Text>\n\n<x_0.1133><y_0.2383>Dense layouts challenge the model’s ability to preserve structure.<x_0.5918><y_0.2547><class_Text>\n\n<x_0.1133><y_0.2711>Each paragraph adds complexity to the parsing task.<x_0.5><y_0.2875><class_Text>\n\n<x_0.1133><y_0.3031>The combination of text and table requires careful segmentation.<x_0.5859><y_0.3195><class_Text>\n\n<x_0.1162><y_0.5289>\\begin{tabular}{ccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Status}\\\\\nThroughput & 150 pages/min & OK\\\\\nAccuracy & 98.5\\% & OK\\\\\n\\end{tabular}<x_0.8525><y_0.6438><class_Table>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2276,
+        "completion_tokens": 188,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0469><y_0.0859>\\begin{tabular}{ccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Status}\\\\\nThroughput & 150 pages/min & OK\\\\\nAccuracy & 98.5\\% & OK\\\\\n\\end{tabular}<x_0.9521><y_0.9234><class_Table>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 263,
+          "total_tokens": 329,
+          "completion_tokens": 66,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "table",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1162,
+          0.5289,
+          0.8525,
+          0.6438
+        ],
+        "crop_bbox_pixels": [
+          98,
+          853,
+          1137,
+          1082
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1143><y_0.0711>**CiteRAG Parser Mixed Dense Fixture**<x_0.5771><y_0.0938><class_Section-header>\n\n<x_0.1133><y_0.1406>This page combines dense text with an embedded table.<x_0.5273><y_0.157><class_Text>\n\n<x_0.1123><y_0.1727>Mixed content pages test the parser’s ability to segment regions.<x_0.585><y_0.1891><class_Text>\n\n<x_0.1133><y_0.2055>The parser must handle text, tables, and potentially other elements.<x_0.6064><y_0.2219><class_Text>\n\n<x_0.1133><y_0.2383>Dense layouts challenge the model’s ability to preserve structure.<x_0.5918><y_0.2547><class_Text>\n\n<x_0.1133><y_0.2711>Each paragraph adds complexity to the parsing task.<x_0.5><y_0.2875><class_Text>\n\n<x_0.1133><y_0.3031>The combination of text and table requires careful segmentation.<x_0.5859><y_0.3195><class_Text>\n\n<x_0.1162><y_0.5289>\\begin{tabular}{ccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Status}\\\\\nThroughput & 150 pages/min & OK\\\\\nAccuracy & 98.5\\% & OK\\\\\n\\end{tabular}<x_0.8525><y_0.6438><class_Table>",
+    "markdown": "## **CiteRAG Parser Mixed Dense Fixture**\n\nThis page combines dense text with an embedded table.\n\nMixed content pages test the parser’s ability to segment regions.\n\nThe parser must handle text, tables, and potentially other elements.\n\nDense layouts challenge the model’s ability to preserve structure.\n\nEach paragraph adds complexity to the parsing task.\n\nThe combination of text and table requires careful segmentation.\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">Metric</th><th colspan=\"1\" rowspan=\"1\">Value</th><th colspan=\"1\" rowspan=\"1\">Status</th></tr><tr><td colspan=\"1\" rowspan=\"1\">Throughput</td><td colspan=\"1\" rowspan=\"1\">150 pages/min</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Accuracy</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr></table>",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1143,
+          0.0711,
+          0.5771,
+          0.0938
+        ],
+        "text": "**CiteRAG Parser Mixed Dense Fixture**",
+        "content": "**CiteRAG Parser Mixed Dense Fixture**",
+        "bbox_pixels": [
+          145.7325,
+          117.315,
+          735.8024999999999,
+          154.76999999999998
+        ],
+        "bbox_pdf": [
+          69.95159999999998,
+          56.3112,
+          353.18519999999995,
+          74.2896
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.1406,
+          0.5273,
+          0.157
+        ],
+        "text": "This page combines dense text with an embedded table.",
+        "content": "This page combines dense text with an embedded table.",
+        "bbox_pixels": [
+          144.4575,
+          231.99,
+          672.3075,
+          259.05
+        ],
+        "bbox_pdf": [
+          69.3396,
+          111.3552,
+          322.7076,
+          124.344
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.1727,
+          0.585,
+          0.1891
+        ],
+        "text": "Mixed content pages test the parser’s ability to segment regions.",
+        "content": "Mixed content pages test the parser’s ability to segment regions.",
+        "bbox_pixels": [
+          143.1825,
+          284.955,
+          745.875,
+          312.015
+        ],
+        "bbox_pdf": [
+          68.7276,
+          136.77839999999998,
+          358.02,
+          149.76719999999997
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.2055,
+          0.6064,
+          0.2219
+        ],
+        "text": "The parser must handle text, tables, and potentially other elements.",
+        "content": "The parser must handle text, tables, and potentially other elements.",
+        "bbox_pixels": [
+          144.4575,
+          339.075,
+          773.1600000000001,
+          366.135
+        ],
+        "bbox_pdf": [
+          69.3396,
+          162.756,
+          371.1168,
+          175.7448
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.2383,
+          0.5918,
+          0.2547
+        ],
+        "text": "Dense layouts challenge the model’s ability to preserve structure.",
+        "content": "Dense layouts challenge the model’s ability to preserve structure.",
+        "bbox_pixels": [
+          144.4575,
+          393.195,
+          754.545,
+          420.255
+        ],
+        "bbox_pdf": [
+          69.3396,
+          188.7336,
+          362.18159999999995,
+          201.7224
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.2711,
+          0.5,
+          0.2875
+        ],
+        "text": "Each paragraph adds complexity to the parsing task.",
+        "content": "Each paragraph adds complexity to the parsing task.",
+        "bbox_pixels": [
+          144.4575,
+          447.315,
+          637.5,
+          474.37499999999994
+        ],
+        "bbox_pdf": [
+          69.3396,
+          214.7112,
+          306.0,
+          227.69999999999996
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.3031,
+          0.5859,
+          0.3195
+        ],
+        "text": "The combination of text and table requires careful segmentation.",
+        "content": "The combination of text and table requires careful segmentation.",
+        "bbox_pixels": [
+          144.4575,
+          500.11499999999995,
+          747.0224999999999,
+          527.175
+        ],
+        "bbox_pdf": [
+          69.3396,
+          240.05519999999996,
+          358.57079999999996,
+          253.04399999999998
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.1162,
+          0.5289,
+          0.8525,
+          0.6438
+        ],
+        "text": "\\begin{tabular}{ccc}\n\\thead{Metric} & \\thead{Value} & \\thead{Status}\\\\\nThroughput & 150 pages/min & OK\\\\\nAccuracy & 98.5\\% & OK\\\\\n\\end{tabular}",
+        "content": "<table><tr><th colspan=\"1\" rowspan=\"1\">Metric</th><th colspan=\"1\" rowspan=\"1\">Value</th><th colspan=\"1\" rowspan=\"1\">Status</th></tr><tr><td colspan=\"1\" rowspan=\"1\">Throughput</td><td colspan=\"1\" rowspan=\"1\">150 pages/min</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Accuracy</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">OK</td></tr></table>",
+        "bbox_pixels": [
+          148.155,
+          872.6850000000001,
+          1086.9375,
+          1062.27
+        ],
+        "bbox_pdf": [
+          71.1144,
+          418.8888,
+          521.73,
+          509.8896
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "table",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1162,
+          0.5289,
+          0.8525,
+          0.6438
+        ],
+        "model_class": "Table",
+        "model_order": 7
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": []
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}
