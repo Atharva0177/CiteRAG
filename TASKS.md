@@ -313,18 +313,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p2-t01"></a>
 ### P2-T01 — Build class-aware block text chunker
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `cecba3f`; CI lockfile fix in `9aa2452`; PR [#10](https://github.com/Atharva0177/CiteRAG/pull/10) opened against `p1-t08-concurrency-benchmark`. TDD red→green (14 tests), suite 354 passed/1 skipped offline; ruff + `scripts/check.py` clean; fresh Linux venv repro confirms lockfile closure complete; CI offline check green on `9aa2452`; zero hosted calls. Proof: [`proof/P2/chunker_tests.md`](proof/P2/chunker_tests.md), [`proof/P2/text_chunk_examples.jsonl`](proof/P2/text_chunk_examples.jsonl).
 - **PRD:** §7.2 FR-CHK-1–3/8, §8 | **Depends:** P1 gate
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `packages/chunking/block_chunker.py`, `packages/chunking/models.py`, `tests/test_chunker.py`
 - **Steps:**
-  - [ ] Consume ordered parsed blocks—not raw document text—and apply observed P1 class mappings deterministically.
-  - [ ] Target **400–800 tokens** per text chunk with about **12% overlap**, splitting on block and paragraph boundaries.
-  - [ ] Never cut inside a block unless that block alone exceeds the maximum; route such blocks through P2-T04 safe splitting.
-  - [ ] Exclude headers, footers, and page numbers from indexable chunks while retaining their block rows and source provenance.
-- **Verify:** `pytest tests/test_chunker.py`; cover short/long text, overlap reconstruction, paragraph/block boundaries, excluded classes, and oversized blocks.
-- **Acceptance:** chunking is deterministic; overlap is measured; every chunk maps to ordered source blocks/pages/bboxes and no prohibited intra-block split occurs.
-- **Proof (planned):** [`proof/P2/chunker_tests.md`](proof/P2/chunker_tests.md), [`proof/P2/text_chunk_examples.jsonl`](proof/P2/text_chunk_examples.jsonl)
+  - [x] Consume ordered parsed blocks—not raw document text—and apply observed P1 class mappings deterministically. (`chunk_blocks(blocks, config)` over `ParsedBlock`; class→behavior loaded from `config/parser_classes.yaml` with observed-class fallback; determinism test: two runs identical.)
+  - [x] Target **400–800 tokens** per text chunk with about **12% overlap**, splitting on block and paragraph boundaries. (Greedy pack ≤800 whitespace-proxy tokens, `"\n\n"` join; trailing-block carry for overlap, measured ratio ≤0.30 in tests; 400 floor is a target, min never forces a split.)
+  - [x] Never cut inside a block unless that block alone exceeds the maximum; route such blocks through P2-T04 safe splitting. (Oversized block → standalone chunk, text exact, `oversized=True`; test asserts intact text and neighbor isolation.)
+  - [x] Exclude headers, footers, and page numbers from indexable chunks while retaining their block rows and source provenance. (Page-header/Page-footer/Section-header → `result.excluded` with bbox provenance; unknown classes conservatively excluded, never silently dropped.)
+- **Verify:** `pytest tests/test_chunker.py`; cover short/long text, overlap reconstruction, paragraph/block boundaries, excluded classes, and oversized blocks. (14 passed; full suite 354 passed/1 skipped; ruff + `scripts/check.py` clean.)
+- **Acceptance:** chunking is deterministic; overlap is measured; every chunk maps to ordered source blocks/pages/bboxes and no prohibited intra-block split occurs. (Met: `source_blocks`/`block_ids`/`page_nos` per chunk; overlap measured in tests; block-boundary assertions pass.)
+- **Proof:** [`proof/P2/chunker_tests.md`](proof/P2/chunker_tests.md), [`proof/P2/text_chunk_examples.jsonl`](proof/P2/text_chunk_examples.jsonl)
 
 <a id="p2-t02"></a>
 ### P2-T02 — Handle tables and charts without losing display or provenance
