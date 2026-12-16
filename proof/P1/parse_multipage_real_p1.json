@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "multipage_real_p1",
+    "kind": "multipage_real",
+    "file": "multipage_real.pdf",
+    "page_number": 1,
+    "title": "CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)",
+    "description": "Title, overview section, and a 3-column inventory table.",
+    "paragraphs": [
+      "Section 1 introduces the hardening fixture and explains why real multi-page geometry matters for indexing proofs.",
+      "Every table on the following pages is drawn as an explicit cell grid, so the vision parser observes genuine row and column structure instead of placeholder rectangles."
+    ],
+    "table_rows": [
+      [
+        "Element",
+        "Count",
+        "Purpose"
+      ],
+      [
+        "Pages",
+        "4",
+        "Multi-page coverage"
+      ],
+      [
+        "Tables",
+        "3",
+        "Real cell grids"
+      ],
+      [
+        "Languages",
+        "2",
+        "English and Hindi"
+      ]
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "has_table": true,
+      "languages": [
+        "en"
+      ],
+      "page_of": 4
+    },
+    "expected_text": [
+      "CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)",
+      "1. Overview",
+      "Section 1 introduces the hardening fixture and explains why real multi-page geometry matters for indexing proofs.",
+      "Every table on the following pages is drawn as an explicit cell grid, so the vision parser observes genuine row and column structure instead of placeholder rectangles.",
+      "Element",
+      "Count",
+      "Purpose",
+      "Pages",
+      "4",
+      "Multi-page coverage",
+      "Tables",
+      "3",
+      "Real cell grids",
+      "Languages",
+      "2",
+      "English and Hindi"
+    ],
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/multipage_real.pdf",
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698",
+    "page_number": 1
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "d86a026914c1b65f1eb79cfe5e959087e97361004d6837f31ba4f383dd22417e",
+    "pixels_sha256": "9f29bc551dfd48dcd48dc0bfad4ba8727ca0297247c576a8e3fbd3a2a6a4e9ad"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-16T05:03:20.176624+00:00",
+    "git_sha": "5c5292f6f0510a3bf4c90f2e5b1dfa94c607c4bb",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.15",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "not-installed",
+      "torch": "2.14.1+cu132",
+      "transformers": "5.22.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "13.0.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1143><y_0.0711>**CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)**<x_0.7314><y_0.0953><class_Title>\n\n<x_0.1152><y_0.1414>## 1. Overview<x_0.248><y_0.1617><class_Section-header>\n\n<x_0.1123><y_0.1914>Section 1 introduces the hardening fixture and explains why real multi-page geometry matters\nfor indexing proofs.<x_0.8633><y_0.2297><class_Text>\n\n<x_0.1133><y_0.2531>Every table on the following pages is drawn as an explicit cell grid, so the vision parser\nobserves genuine row and column structure instead of placeholder rectangles.<x_0.8086><y_0.2922><class_Text>\n\n<x_0.1162><y_0.4781>\\begin{tabular}{ccc}\n\\thead{Element} & \\thead{Count} & \\thead{Purpose}\\\\\nPages & 4 & Multi-page coverage\\\\\nTables & 3 & Real cell grids\\\\\nLanguages & 2 & English and Hindi\\\\\n\\end{tabular}<x_0.8701><y_0.6219><class_Table>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1143><y_0.0711>**CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)**<x_0.7314><y_0.0953><class_Title>\n\n<x_0.1152><y_0.1414>## 1. Overview<x_0.248><y_0.1617><class_Section-header>\n\n<x_0.1123><y_0.1914>Section 1 introduces the hardening fixture and explains why real multi-page geometry matters\nfor indexing proofs.<x_0.8633><y_0.2297><class_Text>\n\n<x_0.1133><y_0.2531>Every table on the following pages is drawn as an explicit cell grid, so the vision parser\nobserves genuine row and column structure instead of placeholder rectangles.<x_0.8086><y_0.2922><class_Text>\n\n<x_0.1162><y_0.4781>\\begin{tabular}{ccc}\n\\thead{Element} & \\thead{Count} & \\thead{Purpose}\\\\\nPages & 4 & Multi-page coverage\\\\\nTables & 3 & Real cell grids\\\\\nLanguages & 2 & English and Hindi\\\\\n\\end{tabular}<x_0.8701><y_0.6219><class_Table>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2265,
+        "completion_tokens": 177,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0469><y_0.0672>\\begin{tabular}{ccc}\n\\thead{Element} & \\thead{Count} & \\thead{Purpose}\\\\\nPages & 4 & Multi-page coverage\\\\\nTables & 3 & Real cell grids\\\\\nLanguages & 2 & English and Hindi\\\\\n\\end{tabular}<x_0.9521><y_0.9234><class_Table>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 314,
+          "total_tokens": 389,
+          "completion_tokens": 75,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "table",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1162,
+          0.4781,
+          0.8701,
+          0.6219
+        ],
+        "crop_bbox_pixels": [
+          97,
+          767,
+          1160,
+          1048
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1143><y_0.0711>**CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)**<x_0.7314><y_0.0953><class_Title>\n\n<x_0.1152><y_0.1414>## 1. Overview<x_0.248><y_0.1617><class_Section-header>\n\n<x_0.1123><y_0.1914>Section 1 introduces the hardening fixture and explains why real multi-page geometry matters\nfor indexing proofs.<x_0.8633><y_0.2297><class_Text>\n\n<x_0.1133><y_0.2531>Every table on the following pages is drawn as an explicit cell grid, so the vision parser\nobserves genuine row and column structure instead of placeholder rectangles.<x_0.8086><y_0.2922><class_Text>\n\n<x_0.1162><y_0.4781>\\begin{tabular}{ccc}\n\\thead{Element} & \\thead{Count} & \\thead{Purpose}\\\\\nPages & 4 & Multi-page coverage\\\\\nTables & 3 & Real cell grids\\\\\nLanguages & 2 & English and Hindi\\\\\n\\end{tabular}<x_0.8701><y_0.6219><class_Table>",
+    "markdown": "# **CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)**\n\n## 1. Overview\n\nSection 1 introduces the hardening fixture and explains why real multi-page geometry matters\nfor indexing proofs.\n\nEvery table on the following pages is drawn as an explicit cell grid, so the vision parser\nobserves genuine row and column structure instead of placeholder rectangles.\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">Element</th><th colspan=\"1\" rowspan=\"1\">Count</th><th colspan=\"1\" rowspan=\"1\">Purpose</th></tr><tr><td colspan=\"1\" rowspan=\"1\">Pages</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">Multi-page coverage</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Tables</td><td colspan=\"1\" rowspan=\"1\">3</td><td colspan=\"1\" rowspan=\"1\">Real cell grids</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Languages</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">English and Hindi</td></tr></table>",
+    "blocks": [
+      {
+        "class": "Title",
+        "bbox": [
+          0.1143,
+          0.0711,
+          0.7314,
+          0.0953
+        ],
+        "text": "**CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)**",
+        "content": "**CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)**",
+        "bbox_pixels": [
+          145.7325,
+          117.315,
+          932.5350000000001,
+          157.245
+        ],
+        "bbox_pdf": [
+          69.95159999999998,
+          56.3112,
+          447.6168,
+          75.4776
+        ]
+      },
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1152,
+          0.1414,
+          0.248,
+          0.1617
+        ],
+        "text": "## 1. Overview",
+        "content": "## 1. Overview",
+        "bbox_pixels": [
+          146.88,
+          233.31,
+          316.2,
+          266.805
+        ],
+        "bbox_pdf": [
+          70.5024,
+          111.9888,
+          151.77599999999998,
+          128.0664
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.1914,
+          0.8633,
+          0.2297
+        ],
+        "text": "Section 1 introduces the hardening fixture and explains why real multi-page geometry matters\nfor indexing proofs.",
+        "content": "Section 1 introduces the hardening fixture and explains why real multi-page geometry matters\nfor indexing proofs.",
+        "bbox_pixels": [
+          143.1825,
+          315.81,
+          1100.7075,
+          379.005
+        ],
+        "bbox_pdf": [
+          68.7276,
+          151.5888,
+          528.3396,
+          181.92239999999998
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.2531,
+          0.8086,
+          0.2922
+        ],
+        "text": "Every table on the following pages is drawn as an explicit cell grid, so the vision parser\nobserves genuine row and column structure instead of placeholder rectangles.",
+        "content": "Every table on the following pages is drawn as an explicit cell grid, so the vision parser\nobserves genuine row and column structure instead of placeholder rectangles.",
+        "bbox_pixels": [
+          144.4575,
+          417.615,
+          1030.965,
+          482.13000000000005
+        ],
+        "bbox_pdf": [
+          69.3396,
+          200.4552,
+          494.86319999999995,
+          231.4224
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.1162,
+          0.4781,
+          0.8701,
+          0.6219
+        ],
+        "text": "\\begin{tabular}{ccc}\n\\thead{Element} & \\thead{Count} & \\thead{Purpose}\\\\\nPages & 4 & Multi-page coverage\\\\\nTables & 3 & Real cell grids\\\\\nLanguages & 2 & English and Hindi\\\\\n\\end{tabular}",
+        "content": "<table><tr><th colspan=\"1\" rowspan=\"1\">Element</th><th colspan=\"1\" rowspan=\"1\">Count</th><th colspan=\"1\" rowspan=\"1\">Purpose</th></tr><tr><td colspan=\"1\" rowspan=\"1\">Pages</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">Multi-page coverage</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Tables</td><td colspan=\"1\" rowspan=\"1\">3</td><td colspan=\"1\" rowspan=\"1\">Real cell grids</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Languages</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">English and Hindi</td></tr></table>",
+        "bbox_pixels": [
+          148.155,
+          788.865,
+          1109.3775,
+          1026.135
+        ],
+        "bbox_pdf": [
+          71.1144,
+          378.6552,
+          532.5012,
+          492.54479999999995
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "table",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1162,
+          0.4781,
+          0.8701,
+          0.6219
+        ],
+        "model_class": "Table",
+        "model_order": 4
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": []
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

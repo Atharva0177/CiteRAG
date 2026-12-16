@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "multipage_real_p4",
+    "kind": "multipage_real",
+    "file": "multipage_real.pdf",
+    "page_number": 4,
+    "title": "4. Mixed Content",
+    "description": "English and Devanagari paragraphs plus a bilingual table and footer.",
+    "paragraphs_en": [
+      "Section 4 mixes both languages on one page to verify that block segmentation keeps English and Devanagari runs separate."
+    ],
+    "paragraphs_hi": [
+      "एक ही पृष्ठ पर अंग्रेज़ी और हिंदी मिश्रित पाठ।"
+    ],
+    "table_rows": [
+      [
+        "Language",
+        "भाषा",
+        "Rows"
+      ],
+      [
+        "English",
+        "अंग्रेज़ी",
+        "2"
+      ],
+      [
+        "Hindi",
+        "हिंदी",
+        "2"
+      ]
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "has_table": true,
+      "has_footer": true,
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "page_of": 4
+    },
+    "expected_text": [
+      "4. Mixed Content",
+      "Section 4 mixes both languages on one page to verify that block segmentation keeps English and Devanagari runs separate.",
+      "एक ही पृष्ठ पर अंग्रेज़ी और हिंदी मिश्रित पाठ।",
+      "Page 4 of 4 - Synthetic fixture - No confidential data",
+      "Language",
+      "भाषा",
+      "Rows",
+      "English",
+      "अंग्रेज़ी",
+      "2",
+      "Hindi",
+      "हिंदी",
+      "2"
+    ],
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/multipage_real.pdf",
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698",
+    "page_number": 4
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "002ebd932c8c36556ac408509b670280a01a717716f55640ca3a1ef4b84d4e0d",
+    "pixels_sha256": "753d26bbe0d5c29c9a6f5fa7f0b5dcfb06b3463686b007421dc8aa4066b6f557"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-16T05:03:20.176624+00:00",
+    "git_sha": "5c5292f6f0510a3bf4c90f2e5b1dfa94c607c4bb",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.15",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "not-installed",
+      "torch": "2.14.1+cu132",
+      "transformers": "5.22.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "13.0.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1133><y_0.0711>**4. Mixed Content**<x_0.3037><y_0.0906><class_Section-header>\n\n<x_0.1123><y_0.1281>Section 4 mixes both languages on one page to verify that block segmentation keeps English\nand Devanagari runs separate.<x_0.8594><y_0.1672><class_Text>\n\n<x_0.1113><y_0.268>एक ही पृष्ठ पर अंग्रेजी और हिदौ मश्रित पाठ।<x_0.5195><y_0.2898><class_Text>\n\n<x_0.1152><y_0.4273>\\begin{tabular}{ccc}\n\\thead{Language} & \\thead{भाषा} & \\thead{Rows}\\\\\nEnglish & अंग्रेजी & 2\\\\\nHindi & हिदी & 2\\\\\n\\end{tabular}<x_0.7715><y_0.5656><class_Table>\n\n<x_0.1143><y_0.9227>Page 4 of 4 - Synthetic fixture - No confidential data<x_0.4561><y_0.9375><class_Page-footer>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1133><y_0.0711>**4. Mixed Content**<x_0.3037><y_0.0906><class_Section-header>\n\n<x_0.1123><y_0.1281>Section 4 mixes both languages on one page to verify that block segmentation keeps English\nand Devanagari runs separate.<x_0.8594><y_0.1672><class_Text>\n\n<x_0.1113><y_0.268>एक ही पृष्ठ पर अंग्रेजी और हिदौ मश्रित पाठ।<x_0.5195><y_0.2898><class_Text>\n\n<x_0.1152><y_0.4273>\\begin{tabular}{ccc}\n\\thead{Language} & \\thead{भाषा} & \\thead{Rows}\\\\\nEnglish & अंग्रेजी & 2\\\\\nHindi & हिदी & 2\\\\\n\\end{tabular}<x_0.7715><y_0.5656><class_Table>\n\n<x_0.1143><y_0.9227>Page 4 of 4 - Synthetic fixture - No confidential data<x_0.4561><y_0.9375><class_Page-footer>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2274,
+        "completion_tokens": 186,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0508><y_0.0852>\\begin{tabular}{ccc}\n\\thead{Language} & \\thead{भाषा} & \\thead{Rows}\\\\\nEnglish & अंगरेजी & 2\\\\\nHindi & हदिौ & 2\\\\\n\\end{tabular}<x_0.9521><y_0.9234><class_Table>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 263,
+          "total_tokens": 336,
+          "completion_tokens": 73,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "table",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1152,
+          0.4273,
+          0.7715,
+          0.5656
+        ],
+        "crop_bbox_pixels": [
+          101,
+          683,
+          1030,
+          955
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1133><y_0.0711>**4. Mixed Content**<x_0.3037><y_0.0906><class_Section-header>\n\n<x_0.1123><y_0.1281>Section 4 mixes both languages on one page to verify that block segmentation keeps English\nand Devanagari runs separate.<x_0.8594><y_0.1672><class_Text>\n\n<x_0.1113><y_0.268>एक ही पृष्ठ पर अंग्रेजी और हिदौ मश्रित पाठ।<x_0.5195><y_0.2898><class_Text>\n\n<x_0.1152><y_0.4273>\\begin{tabular}{ccc}\n\\thead{Language} & \\thead{भाषा} & \\thead{Rows}\\\\\nEnglish & अंग्रेजी & 2\\\\\nHindi & हिदी & 2\\\\\n\\end{tabular}<x_0.7715><y_0.5656><class_Table>\n\n<x_0.11623><y_0.427984>\\begin{tabular}{ccc}\n\\thead{Language} & \\thead{भाषा} & \\thead{Rows}\\\\\nEnglish & अंगरेजी & 2\\\\\nHindi & हदिौ & 2\\\\\n\\end{tabular}<x_0.772942><y_0.56616><class_Table>\n\n<x_0.1143><y_0.9227>Page 4 of 4 - Synthetic fixture - No confidential data<x_0.4561><y_0.9375><class_Page-footer>",
+    "markdown": "## **4. Mixed Content**\n\nSection 4 mixes both languages on one page to verify that block segmentation keeps English\nand Devanagari runs separate.\n\nएक ही पृष्ठ पर अंग्रेजी और हिदौ मश्रित पाठ।\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">Language</th><th colspan=\"1\" rowspan=\"1\">भाषा</th><th colspan=\"1\" rowspan=\"1\">Rows</th></tr><tr><td colspan=\"1\" rowspan=\"1\">English</td><td colspan=\"1\" rowspan=\"1\">अंग्रेजी</td><td colspan=\"1\" rowspan=\"1\">2</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Hindi</td><td colspan=\"1\" rowspan=\"1\">हिदी</td><td colspan=\"1\" rowspan=\"1\">2</td></tr></table>\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">Language</th><th colspan=\"1\" rowspan=\"1\">भाषा</th><th colspan=\"1\" rowspan=\"1\">Rows</th></tr><tr><td colspan=\"1\" rowspan=\"1\">English</td><td colspan=\"1\" rowspan=\"1\">अंगरेजी</td><td colspan=\"1\" rowspan=\"1\">2</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Hindi</td><td colspan=\"1\" rowspan=\"1\">हदिौ</td><td colspan=\"1\" rowspan=\"1\">2</td></tr></table>\n\nPage 4 of 4 - Synthetic fixture - No confidential data",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1133,
+          0.0711,
+          0.3037,
+          0.0906
+        ],
+        "text": "**4. Mixed Content**",
+        "content": "**4. Mixed Content**",
+        "bbox_pixels": [
+          144.4575,
+          117.315,
+          387.21750000000003,
+          149.49
+        ],
+        "bbox_pdf": [
+          69.3396,
+          56.3112,
+          185.86440000000002,
+          71.7552
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.1281,
+          0.8594,
+          0.1672
+        ],
+        "text": "Section 4 mixes both languages on one page to verify that block segmentation keeps English\nand Devanagari runs separate.",
+        "content": "Section 4 mixes both languages on one page to verify that block segmentation keeps English\nand Devanagari runs separate.",
+        "bbox_pixels": [
+          143.1825,
+          211.36499999999998,
+          1095.7350000000001,
+          275.88
+        ],
+        "bbox_pdf": [
+          68.7276,
+          101.45519999999999,
+          525.9528,
+          132.42239999999998
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1113,
+          0.268,
+          0.5195,
+          0.2898
+        ],
+        "text": "एक ही पृष्ठ पर अंग्रेजी और हिदौ मश्रित पाठ।",
+        "content": "एक ही पृष्ठ पर अंग्रेजी और हिदौ मश्रित पाठ।",
+        "bbox_pixels": [
+          141.9075,
+          442.20000000000005,
+          662.3625,
+          478.17
+        ],
+        "bbox_pdf": [
+          68.1156,
+          212.256,
+          317.93399999999997,
+          229.5216
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.1152,
+          0.4273,
+          0.7715,
+          0.5656
+        ],
+        "text": "\\begin{tabular}{ccc}\n\\thead{Language} & \\thead{भाषा} & \\thead{Rows}\\\\\nEnglish & अंग्रेजी & 2\\\\\nHindi & हिदी & 2\\\\\n\\end{tabular}",
+        "content": "<table><tr><th colspan=\"1\" rowspan=\"1\">Language</th><th colspan=\"1\" rowspan=\"1\">भाषा</th><th colspan=\"1\" rowspan=\"1\">Rows</th></tr><tr><td colspan=\"1\" rowspan=\"1\">English</td><td colspan=\"1\" rowspan=\"1\">अंग्रेजी</td><td colspan=\"1\" rowspan=\"1\">2</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Hindi</td><td colspan=\"1\" rowspan=\"1\">हिदी</td><td colspan=\"1\" rowspan=\"1\">2</td></tr></table>",
+        "bbox_pixels": [
+          146.88,
+          705.0450000000001,
+          983.6624999999999,
+          933.24
+        ],
+        "bbox_pdf": [
+          70.5024,
+          338.4216,
+          472.15799999999996,
+          447.9552
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.11623,
+          0.427984,
+          0.772942,
+          0.56616
+        ],
+        "text": "\\begin{tabular}{ccc}\n\\thead{Language} & \\thead{भाषा} & \\thead{Rows}\\\\\nEnglish & अंगरेजी & 2\\\\\nHindi & हदिौ & 2\\\\\n\\end{tabular}",
+        "content": "<table><tr><th colspan=\"1\" rowspan=\"1\">Language</th><th colspan=\"1\" rowspan=\"1\">भाषा</th><th colspan=\"1\" rowspan=\"1\">Rows</th></tr><tr><td colspan=\"1\" rowspan=\"1\">English</td><td colspan=\"1\" rowspan=\"1\">अंगरेजी</td><td colspan=\"1\" rowspan=\"1\">2</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Hindi</td><td colspan=\"1\" rowspan=\"1\">हदिौ</td><td colspan=\"1\" rowspan=\"1\">2</td></tr></table>",
+        "bbox_pixels": [
+          148.19325,
+          706.1736,
+          985.5010500000001,
+          934.164
+        ],
+        "bbox_pdf": [
+          71.13276,
+          338.963328,
+          473.040504,
+          448.39871999999997
+        ]
+      },
+      {
+        "class": "Page-footer",
+        "bbox": [
+          0.1143,
+          0.9227,
+          0.4561,
+          0.9375
+        ],
+        "text": "Page 4 of 4 - Synthetic fixture - No confidential data",
+        "content": "Page 4 of 4 - Synthetic fixture - No confidential data",
+        "bbox_pixels": [
+          145.7325,
+          1522.455,
+          581.5275,
+          1546.875
+        ],
+        "bbox_pdf": [
+          69.95159999999998,
+          730.7783999999999,
+          279.1332,
+          742.5
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "table",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1152,
+          0.4273,
+          0.7715,
+          0.5656
+        ],
+        "model_class": "Table",
+        "model_order": 3
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": [
+      {
+        "block_indices": [
+          3,
+          4
+        ],
+        "class": "Table",
+        "intersection_over_union": 0.9873335911521199
+      }
+    ]
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

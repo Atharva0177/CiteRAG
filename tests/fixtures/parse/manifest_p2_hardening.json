@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "generator": "tests/fixtures/parse/generate_p2_multipage.py",
+  "provenance": "Deterministic synthetic non-confidential documents for P2 proof hardening; no external source material.",
+  "limitations": "Four pages share one PDF; each sample records a single page via page_number. Devanagari is rendered from an embedded TTF without complex-text shaping, so glyph order follows logical code points; fixture strings avoid leading matras.",
+  "samples": [
+    {
+      "id": "multipage_real_p1",
+      "kind": "multipage_real",
+      "file": "multipage_real.pdf",
+      "page_number": 1,
+      "title": "CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)",
+      "description": "Title, overview section, and a 3-column inventory table.",
+      "paragraphs": [
+        "Section 1 introduces the hardening fixture and explains why real multi-page geometry matters for indexing proofs.",
+        "Every table on the following pages is drawn as an explicit cell grid, so the vision parser observes genuine row and column structure instead of placeholder rectangles."
+      ],
+      "table_rows": [
+        [
+          "Element",
+          "Count",
+          "Purpose"
+        ],
+        [
+          "Pages",
+          "4",
+          "Multi-page coverage"
+        ],
+        [
+          "Tables",
+          "3",
+          "Real cell grids"
+        ],
+        [
+          "Languages",
+          "2",
+          "English and Hindi"
+        ]
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_table": true,
+        "languages": [
+          "en"
+        ],
+        "page_of": 4
+      },
+      "expected_text": [
+        "CiteRAG P2 Hardening Fixture (EN/HI Multi-Page)",
+        "1. Overview",
+        "Section 1 introduces the hardening fixture and explains why real multi-page geometry matters for indexing proofs.",
+        "Every table on the following pages is drawn as an explicit cell grid, so the vision parser observes genuine row and column structure instead of placeholder rectangles.",
+        "Element",
+        "Count",
+        "Purpose",
+        "Pages",
+        "4",
+        "Multi-page coverage",
+        "Tables",
+        "3",
+        "Real cell grids",
+        "Languages",
+        "2",
+        "English and Hindi"
+      ],
+      "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+    },
+    {
+      "id": "multipage_real_p2",
+      "kind": "multipage_real",
+      "file": "multipage_real.pdf",
+      "page_number": 2,
+      "title": "2. Results",
+      "description": "Dense prose above a 4-column, 6-row results table.",
+      "paragraphs": [
+        "Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data only and carry no operational meaning.",
+        "Dense prose on this page exercises paragraph segmentation alongside the results table below it."
+      ],
+      "table_rows": [
+        [
+          "Metric",
+          "Value",
+          "Tolerance",
+          "Status"
+        ],
+        [
+          "Throughput",
+          "150 pages/min",
+          "+/- 5%",
+          "OK"
+        ],
+        [
+          "Accuracy",
+          "98.5%",
+          "+/- 0.5%",
+          "OK"
+        ],
+        [
+          "Latency p50",
+          "1.8 s",
+          "+/- 0.3 s",
+          "OK"
+        ],
+        [
+          "Latency p95",
+          "4.2 s",
+          "+/- 1.0 s",
+          "OK"
+        ],
+        [
+          "Cache hit rate",
+          "100%",
+          "exact",
+          "OK"
+        ]
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_table": true,
+        "languages": [
+          "en"
+        ],
+        "page_of": 4
+      },
+      "expected_text": [
+        "2. Results",
+        "Section 2 reports synthetic throughput and accuracy measurements. The values are fixture data only and carry no operational meaning.",
+        "Dense prose on this page exercises paragraph segmentation alongside the results table below it.",
+        "Metric",
+        "Value",
+        "Tolerance",
+        "Status",
+        "Throughput",
+        "150 pages/min",
+        "+/- 5%",
+        "OK",
+        "Accuracy",
+        "98.5%",
+        "+/- 0.5%",
+        "OK",
+        "Latency p50",
+        "1.8 s",
+        "+/- 0.3 s",
+        "OK",
+        "Latency p95",
+        "4.2 s",
+        "+/- 1.0 s",
+        "OK",
+        "Cache hit rate",
+        "100%",
+        "exact",
+        "OK"
+      ],
+      "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+    },
+    {
+      "id": "multipage_real_p3",
+      "kind": "multipage_real",
+      "file": "multipage_real.pdf",
+      "page_number": 3,
+      "title": "3. परिणाम",
+      "description": "Full Devanagari page: heading, paragraphs, and table in an embedded TTF.",
+      "paragraphs_hi": [
+        "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+        "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।",
+        "सूचकांक परीक्षण के लिए वास्तविक देवनागरी पाठ एम्बेड किया गया है।"
+      ],
+      "table_rows": [
+        [
+          "मापदंड",
+          "मान",
+          "स्थिति"
+        ],
+        [
+          "थ्रूपुट",
+          "150 पृष्ठ/मिनट",
+          "ठीक"
+        ],
+        [
+          "सटीकता",
+          "98.5%",
+          "ठीक"
+        ],
+        [
+          "कैश हिट",
+          "100%",
+          "ठीक"
+        ]
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_table": true,
+        "languages": [
+          "hi"
+        ],
+        "devanagari_font_embedded": true,
+        "page_of": 4
+      },
+      "expected_text": [
+        "3. परिणाम",
+        "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+        "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।",
+        "सूचकांक परीक्षण के लिए वास्तविक देवनागरी पाठ एम्बेड किया गया है।",
+        "मापदंड",
+        "मान",
+        "स्थिति",
+        "थ्रूपुट",
+        "150 पृष्ठ/मिनट",
+        "ठीक",
+        "सटीकता",
+        "98.5%",
+        "ठीक",
+        "कैश हिट",
+        "100%",
+        "ठीक"
+      ],
+      "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+    },
+    {
+      "id": "multipage_real_p4",
+      "kind": "multipage_real",
+      "file": "multipage_real.pdf",
+      "page_number": 4,
+      "title": "4. Mixed Content",
+      "description": "English and Devanagari paragraphs plus a bilingual table and footer.",
+      "paragraphs_en": [
+        "Section 4 mixes both languages on one page to verify that block segmentation keeps English and Devanagari runs separate."
+      ],
+      "paragraphs_hi": [
+        "एक ही पृष्ठ पर अंग्रेज़ी और हिंदी मिश्रित पाठ।"
+      ],
+      "table_rows": [
+        [
+          "Language",
+          "भाषा",
+          "Rows"
+        ],
+        [
+          "English",
+          "अंग्रेज़ी",
+          "2"
+        ],
+        [
+          "Hindi",
+          "हिंदी",
+          "2"
+        ]
+      ],
+      "source_facts": {
+        "text_layer": true,
+        "image_only": false,
+        "has_table": true,
+        "has_footer": true,
+        "languages": [
+          "en",
+          "hi"
+        ],
+        "page_of": 4
+      },
+      "expected_text": [
+        "4. Mixed Content",
+        "Section 4 mixes both languages on one page to verify that block segmentation keeps English and Devanagari runs separate.",
+        "एक ही पृष्ठ पर अंग्रेज़ी और हिंदी मिश्रित पाठ।",
+        "Page 4 of 4 - Synthetic fixture - No confidential data",
+        "Language",
+        "भाषा",
+        "Rows",
+        "English",
+        "अंग्रेज़ी",
+        "2",
+        "Hindi",
+        "हिंदी",
+        "2"
+      ],
+      "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+    }
+  ]
+}
