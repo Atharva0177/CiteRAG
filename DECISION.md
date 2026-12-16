@@ -615,6 +615,8 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No quota measurement or terms confirmation is asserted. Planned: [P0 smoke report, measured-limit table, burst ledger, and terms sources](proof/P0/smoke_report.md), [P0 raw call evidence](proof/P0/), [`config/models.yaml`](config/models.yaml), [P2 quota proof](proof/P2/), [P7 load/release proof](proof/P7/), and [README privacy notes](README.md).
 
+**P0-T06 evidence (2026-12-14, PR #1):** authorized serial 60-call burst, 60/60 HTTP 200 (12 per role), 0 retries, circuit breaker stayed closed; measured 6.949 RPM over 518 s — pacing-bound, so the third-party 40 RPM figure is still unconfirmed (never stressed); provider returned no `x-ratelimit-*`/`retry-after` headers and no credit field, so credit-per-call consumption remains unmeasured; usage 14,261 total tokens, latency avg 8.2 s / max 134.8 s (verify). Offline: backoff+jitter, retry-after, per-model token bucket, and circuit breaker verified deterministically against `tests/fixtures/nim/errors/` (429/503/500/timeout/persistent-429/401); ledger in [`proof/P0/t06_burst/quota_ledger.csv`](proof/P0/t06_burst/quota_ledger.csv), report in [`burst_report.md`](proof/P0/t06_burst/burst_report.md). Gateway controls (token bucket + backoff + breaker) implemented in `apps/api/nim_gateway/rate_limit.py`/`retry.py`. Terms/availability still owed by P0-T07; final gateway settings recorded at P0-T08.
+
 ### P1 gate records
 
 <a id="d-p1-01"></a>
