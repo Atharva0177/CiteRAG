@@ -20,7 +20,7 @@ Pipeline (P2-T06/T07 pattern, fully offline):
   zero calls -> committed audit CLI exits 0 on the clean index and 1 on
   a corrupted one.
 
-Requires CITTERAG_PG_DSN pointing at a real PostgreSQL (migrations are
+Requires CITERAG_PG_DSN pointing at a real PostgreSQL (migrations are
 applied and rolled back by this script). The vector store and the
 embedding sender are offline fakes; no network, no quota.
 """
@@ -31,15 +31,16 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-PG_DSN = os.environ.get("CITTERAG_PG_DSN", "")
+PG_DSN = os.environ.get("CITERAG_PG_DSN", "")
 if not PG_DSN:
     raise SystemExit(
-        "CITTERAG_PG_DSN is required (real PostgreSQL); the vector store and embedding "
+        "CITERAG_PG_DSN is required (real PostgreSQL); the vector store and embedding "
         "sender are offline fakes."
     )
 
@@ -282,17 +283,29 @@ def _land_vectors(
             )
         )
     store.upsert(COLLECTION, points)
+    expected = [
+        ExpectedVector(chunk_id=r.chunk_id, vector_ref=r.vector_ref, vector_dim=r.vector_dim)
+        for r in repo.list_chunks(document_id=doc["id"])
+        if r.embed_status == "embedded"
+    ]
+    # Against a real Qdrant on slow disks, a successful upsert's point
+    # visibility can lag (segment/field-index application); give reconciliation
+    # a bounded retry window before declaring vectors missing. The offline
+    # in-memory fake is clean on the first attempt.
     report = reconcile_document(
-        store,
-        collection=COLLECTION,
-        collection_id=collection_id,
-        doc_id=doc["id"],
-        expected=[
-            ExpectedVector(chunk_id=r.chunk_id, vector_ref=r.vector_ref, vector_dim=r.vector_dim)
-            for r in repo.list_chunks(document_id=doc["id"])
-            if r.embed_status == "embedded"
-        ],
+        store, collection=COLLECTION, collection_id=collection_id, doc_id=doc["id"], expected=expected
     )
+    for _ in range(6):
+        if not report.missing and not report.mismatched and not report.orphaned:
+            break
+        time.sleep(6.0)
+        report = reconcile_document(
+            store,
+            collection=COLLECTION,
+            collection_id=collection_id,
+            doc_id=doc["id"],
+            expected=expected,
+        )
     assert not report.missing and not report.mismatched and not report.orphaned, report
     return len(points)
 
@@ -318,9 +331,12 @@ def _block_links(conn, document_ids: list[int]) -> dict[tuple[int, str], list[di
 
 
 def _run_cli(args: list[str]) -> subprocess.CompletedProcess:
+    # Pin UTF-8 on both sides: the CLI emits non-ASCII verdict text (em dash),
+    # and the capturing process defaults to the Windows locale codec otherwise.
     return subprocess.run(
         [sys.executable, "-m", "packages.eval.audit_index", "--dsn", PG_DSN, *args],
-        cwd=REPO_ROOT, capture_output=True, text=True,
+        cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
     )
 
 
@@ -571,9 +587,10 @@ def main() -> int:
                     "",
                     "## Counting caveats",
                     "",
-                    "- The whitespace proxy undercounts Devanagari-dense text relative to "
-                    "the pinned tokenizer (P2-T04 calibration); headroom above is therefore "
-                    "an upper bound on the true margin, never a violation source.",
+                    "- Counts above come from the pinned real tokenizer (assets present at "
+                    "generation time). The frozen whitespace proxy (P2-T04 calibration) "
+                    "undercounts Devanagari-dense text; it applies only when the tokenizer "
+                    "assets are missing, in which case headroom would be an upper bound.",
                     "- Section-path prefixes are included in `embed_text` and counted by the "
                     "audit's `limits` check exactly as sent to the embed endpoint.",
                     "",
@@ -735,8 +752,9 @@ def main() -> int:
                     "",
                     "## Quality limitations (documented, not assumed away)",
                     "",
-                    "- Whitespace-proxy token counting undercounts Devanagari-dense text "
-                    "versus the pinned tokenizer; headroom figures are upper bounds.",
+                    "- Token counts were produced by the pinned real tokenizer (assets "
+                    "present at generation time); the frozen whitespace-proxy fallback "
+                    "undercounts Devanagari-dense text and does not reflect these figures.",
                     "- The table-corpus fixture document uses synthetic bbox geometry (its "
                     "frozen examples carry no source-page coordinates); the three P1 "
                     "fixtures carry their recorded geometry verbatim.",

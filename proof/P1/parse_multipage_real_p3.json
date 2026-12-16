@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "sample": {
+    "id": "multipage_real_p3",
+    "kind": "multipage_real",
+    "file": "multipage_real.pdf",
+    "page_number": 3,
+    "title": "3. परिणाम",
+    "description": "Full Devanagari page: heading, paragraphs, and table in an embedded TTF.",
+    "paragraphs_hi": [
+      "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+      "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।",
+      "सूचकांक परीक्षण के लिए वास्तविक देवनागरी पाठ एम्बेड किया गया है।"
+    ],
+    "table_rows": [
+      [
+        "मापदंड",
+        "मान",
+        "स्थिति"
+      ],
+      [
+        "थ्रूपुट",
+        "150 पृष्ठ/मिनट",
+        "ठीक"
+      ],
+      [
+        "सटीकता",
+        "98.5%",
+        "ठीक"
+      ],
+      [
+        "कैश हिट",
+        "100%",
+        "ठीक"
+      ]
+    ],
+    "source_facts": {
+      "text_layer": true,
+      "image_only": false,
+      "has_table": true,
+      "languages": [
+        "hi"
+      ],
+      "devanagari_font_embedded": true,
+      "page_of": 4
+    },
+    "expected_text": [
+      "3. परिणाम",
+      "यह पृष्ठ हिंदी पाठ भी शामिल करता है।",
+      "बहुभाषी सामग्री के लिए उचित फ़ॉन्ट और एन्कोडिंग हैंडलिंग आवश्यक है।",
+      "सूचकांक परीक्षण के लिए वास्तविक देवनागरी पाठ एम्बेड किया गया है।",
+      "मापदंड",
+      "मान",
+      "स्थिति",
+      "थ्रूपुट",
+      "150 पृष्ठ/मिनट",
+      "ठीक",
+      "सटीकता",
+      "98.5%",
+      "ठीक",
+      "कैश हिट",
+      "100%",
+      "ठीक"
+    ],
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698"
+  },
+  "source": {
+    "path": "tests/fixtures/parse/multipage_real.pdf",
+    "sha256": "ef0623126546baedd52b6e5c98cf2520c85f05490653edad089f7bdbd7040698",
+    "page_number": 3
+  },
+  "render": {
+    "dpi": 150,
+    "color_mode": "RGB",
+    "bounds": [
+      1664,
+      2048
+    ],
+    "initial_size": [
+      1275,
+      1650
+    ],
+    "actual_size": [
+      1275,
+      1650
+    ],
+    "pdf_size_points": [
+      612.0,
+      792.0
+    ],
+    "nominal_downscale": 1.0,
+    "actual_downscale": [
+      1.0,
+      1.0
+    ],
+    "scale_to_pdf": [
+      0.48,
+      0.48
+    ],
+    "png_sha256": "fb8a9e0b3b498c6788fca0d38068ffef48f4702b9ac0616d57aa52883acaf509",
+    "pixels_sha256": "bf3b9d3b7fe5d8231a580bdcc3c87256efe08418643ebca0485760a042b5db3b"
+  },
+  "parse_contract": {
+    "model": "nemotron-parse",
+    "model_revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
+    "mode": "double",
+    "merge_policy": "alternatives",
+    "prompt": "</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>",
+    "stage_sampling": {
+      "fullpage": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      },
+      "crop": {
+        "max_tokens": 8744,
+        "temperature": 0,
+        "top_k": 1,
+        "repetition_penalty": 1.1
+      }
+    },
+    "skip_special_tokens": false
+  },
+  "runtime": {
+    "captured_at": "2026-12-16T05:03:20.176624+00:00",
+    "git_sha": "5c5292f6f0510a3bf4c90f2e5b1dfa94c607c4bb",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.15",
+    "packages": {
+      "nemotron-parse": "3.5.0.post7",
+      "vllm": "not-installed",
+      "torch": "2.14.1+cu132",
+      "transformers": "5.22.1",
+      "PyMuPDF": "2.1",
+      "Pillow": "13.0.0"
+    },
+    "hosted_nim_calls": 0
+  },
+  "raw_output": "<x_0.1143><y_0.0727>3. परणिाम<x_0.2256><y_0.093><class_Section-header>\n\n<x_0.1123><y_0.1414>यह पृष्ठ हनदौ पाठ भी शामलि करता है।<x_0.4453><y_0.1625><class_Text>\n\n<x_0.1113><y_0.2047>बढुभाषी सामग्री के िए उचनत फॉन्ट और एन्कोडगि हैडिगि आवश्यक है।<x_0.7295><y_0.2258><class_Text>\n\n<x_0.1133><y_0.268>सूचकांक परीक्षण के िए वास्तवक्क देवनागरी पाठ एम्बेड कथया गया है।<x_0.7139><y_0.2891><class_Text>\n\n<x_0.1162><y_0.4281>\\begin{tabular}{ccc}\n\\thead{मापदंड} & \\thead{मान} & \\thead{स्थनतः}\\\\\nथ्रपुट & 150 पृष्ठ/मनिट & ठीक\\\\\nसटीकता & 98.5\\% & ठीक\\\\\nकैश हटि & 100\\% & ठीक\\\\\n\\end{tabular}<x_0.8369><y_0.6117><class_Table>",
+  "raw_stages": {
+    "fullpage": {
+      "raw_out": "<x_0.1143><y_0.0727>3. परणिाम<x_0.2256><y_0.093><class_Section-header>\n\n<x_0.1123><y_0.1414>यह पृष्ठ हनदौ पाठ भी शामलि करता है।<x_0.4453><y_0.1625><class_Text>\n\n<x_0.1113><y_0.2047>बढुभाषी सामग्री के िए उचनत फॉन्ट और एन्कोडगि हैडिगि आवश्यक है।<x_0.7295><y_0.2258><class_Text>\n\n<x_0.1133><y_0.268>सूचकांक परीक्षण के िए वास्तवक्क देवनागरी पाठ एम्बेड कथया गया है।<x_0.7139><y_0.2891><class_Text>\n\n<x_0.1162><y_0.4281>\\begin{tabular}{ccc}\n\\thead{मापदंड} & \\thead{मान} & \\thead{स्थनतः}\\\\\nथ्रपुट & 150 पृष्ठ/मनिट & ठीक\\\\\nसटीकता & 98.5\\% & ठीक\\\\\nकैश हटि & 100\\% & ठीक\\\\\n\\end{tabular}<x_0.8369><y_0.6117><class_Table>",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2088,
+        "total_tokens": 2403,
+        "completion_tokens": 315,
+        "prompt_tokens_details": null
+      }
+    },
+    "crops": [
+      {
+        "raw_out": "<x_0.0479><y_0.0695>\\begin{tabular}{ccc}\nमापदंड & मान & स्थरिति\\\\\nथ्रपुट & 150 पृष्ठ/मनिट & ठीक\\\\\nसटीकता & 98.5\\% & ठीक\\\\\nकेश हटि & 100\\% & ठीक\\\\\n\\end{tabular}<x_0.9521><y_0.932><class_Table>",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 360,
+          "total_tokens": 470,
+          "completion_tokens": 110,
+          "prompt_tokens_details": null
+        },
+        "crop_id": "page__000",
+        "page_key": "page",
+        "detector_label": "table",
+        "detector_score": 1.0,
+        "detector_bbox_norm": [
+          0.1162,
+          0.4281,
+          0.8369,
+          0.6117
+        ],
+        "crop_bbox_pixels": [
+          99,
+          682,
+          1116,
+          1034
+        ],
+        "page_size": [
+          1275,
+          1650
+        ]
+      }
+    ]
+  },
+  "postprocessed": {
+    "raw_out": "<x_0.1143><y_0.0727>3. परणिाम<x_0.2256><y_0.093><class_Section-header>\n\n<x_0.1123><y_0.1414>यह पृष्ठ हनदौ पाठ भी शामलि करता है।<x_0.4453><y_0.1625><class_Text>\n\n<x_0.1113><y_0.2047>बढुभाषी सामग्री के िए उचनत फॉन्ट और एन्कोडगि हैडिगि आवश्यक है।<x_0.7295><y_0.2258><class_Text>\n\n<x_0.1133><y_0.268>सूचकांक परीक्षण के िए वास्तवक्क देवनागरी पाठ एम्बेड कथया गया है।<x_0.7139><y_0.2891><class_Text>\n\n<x_0.1162><y_0.4281>\\begin{tabular}{ccc}\n\\thead{मापदंड} & \\thead{मान} & \\thead{स्थनतः}\\\\\nथ्रपुट & 150 पृष्ठ/मनिट & ठीक\\\\\nसटीकता & 98.5\\% & ठीक\\\\\nकैश हटि & 100\\% & ठीक\\\\\n\\end{tabular}<x_0.8369><y_0.6117><class_Table>\n\n<x_0.115854><y_0.42816>\\begin{tabular}{ccc}\nमापदंड & मान & स्थरिति\\\\\nथ्रपुट & 150 पृष्ठ/मनिट & ठीक\\\\\nसटीकता & 98.5\\% & ठीक\\\\\nकेश हटि & 100\\% & ठीक\\\\\n\\end{tabular}<x_0.837087><y_0.61216><class_Table>",
+    "markdown": "## 3. परणिाम\n\nयह पृष्ठ हनदौ पाठ भी शामलि करता है।\n\nबढुभाषी सामग्री के िए उचनत फॉन्ट और एन्कोडगि हैडिगि आवश्यक है।\n\nसूचकांक परीक्षण के िए वास्तवक्क देवनागरी पाठ एम्बेड कथया गया है।\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">मापदंड</th><th colspan=\"1\" rowspan=\"1\">मान</th><th colspan=\"1\" rowspan=\"1\">स्थनतः</th></tr><tr><td colspan=\"1\" rowspan=\"1\">थ्रपुट</td><td colspan=\"1\" rowspan=\"1\">150 पृष्ठ/मनिट</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">सटीकता</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">कैश हटि</td><td colspan=\"1\" rowspan=\"1\">100%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr></table>\n\n<table><tr><td colspan=\"1\" rowspan=\"1\">मापदंड</td><td colspan=\"1\" rowspan=\"1\">मान</td><td colspan=\"1\" rowspan=\"1\">स्थरिति</td></tr><tr><td colspan=\"1\" rowspan=\"1\">थ्रपुट</td><td colspan=\"1\" rowspan=\"1\">150 पृष्ठ/मनिट</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">सटीकता</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">केश हटि</td><td colspan=\"1\" rowspan=\"1\">100%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr></table>",
+    "blocks": [
+      {
+        "class": "Section-header",
+        "bbox": [
+          0.1143,
+          0.0727,
+          0.2256,
+          0.093
+        ],
+        "text": "3. परणिाम",
+        "content": "3. परणिाम",
+        "bbox_pixels": [
+          145.7325,
+          119.955,
+          287.64,
+          153.45
+        ],
+        "bbox_pdf": [
+          69.95159999999998,
+          57.578399999999995,
+          138.06719999999999,
+          73.65599999999999
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1123,
+          0.1414,
+          0.4453,
+          0.1625
+        ],
+        "text": "यह पृष्ठ हनदौ पाठ भी शामलि करता है।",
+        "content": "यह पृष्ठ हनदौ पाठ भी शामलि करता है।",
+        "bbox_pixels": [
+          143.1825,
+          233.31,
+          567.7574999999999,
+          268.125
+        ],
+        "bbox_pdf": [
+          68.7276,
+          111.9888,
+          272.5236,
+          128.7
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1113,
+          0.2047,
+          0.7295,
+          0.2258
+        ],
+        "text": "बढुभाषी सामग्री के िए उचनत फॉन्ट और एन्कोडगि हैडिगि आवश्यक है।",
+        "content": "बढुभाषी सामग्री के िए उचनत फॉन्ट और एन्कोडगि हैडिगि आवश्यक है।",
+        "bbox_pixels": [
+          141.9075,
+          337.755,
+          930.1125000000001,
+          372.57
+        ],
+        "bbox_pdf": [
+          68.1156,
+          162.1224,
+          446.454,
+          178.8336
+        ]
+      },
+      {
+        "class": "Text",
+        "bbox": [
+          0.1133,
+          0.268,
+          0.7139,
+          0.2891
+        ],
+        "text": "सूचकांक परीक्षण के िए वास्तवक्क देवनागरी पाठ एम्बेड कथया गया है।",
+        "content": "सूचकांक परीक्षण के िए वास्तवक्क देवनागरी पाठ एम्बेड कथया गया है।",
+        "bbox_pixels": [
+          144.4575,
+          442.20000000000005,
+          910.2225,
+          477.01500000000004
+        ],
+        "bbox_pdf": [
+          69.3396,
+          212.256,
+          436.9068,
+          228.96720000000002
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.1162,
+          0.4281,
+          0.8369,
+          0.6117
+        ],
+        "text": "\\begin{tabular}{ccc}\n\\thead{मापदंड} & \\thead{मान} & \\thead{स्थनतः}\\\\\nथ्रपुट & 150 पृष्ठ/मनिट & ठीक\\\\\nसटीकता & 98.5\\% & ठीक\\\\\nकैश हटि & 100\\% & ठीक\\\\\n\\end{tabular}",
+        "content": "<table><tr><th colspan=\"1\" rowspan=\"1\">मापदंड</th><th colspan=\"1\" rowspan=\"1\">मान</th><th colspan=\"1\" rowspan=\"1\">स्थनतः</th></tr><tr><td colspan=\"1\" rowspan=\"1\">थ्रपुट</td><td colspan=\"1\" rowspan=\"1\">150 पृष्ठ/मनिट</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">सटीकता</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">कैश हटि</td><td colspan=\"1\" rowspan=\"1\">100%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr></table>",
+        "bbox_pixels": [
+          148.155,
+          706.365,
+          1067.0475,
+          1009.3050000000001
+        ],
+        "bbox_pdf": [
+          71.1144,
+          339.0552,
+          512.1827999999999,
+          484.4664
+        ]
+      },
+      {
+        "class": "Table",
+        "bbox": [
+          0.115854,
+          0.42816,
+          0.837087,
+          0.61216
+        ],
+        "text": "\\begin{tabular}{ccc}\nमापदंड & मान & स्थरिति\\\\\nथ्रपुट & 150 पृष्ठ/मनिट & ठीक\\\\\nसटीकता & 98.5\\% & ठीक\\\\\nकेश हटि & 100\\% & ठीक\\\\\n\\end{tabular}",
+        "content": "<table><tr><td colspan=\"1\" rowspan=\"1\">मापदंड</td><td colspan=\"1\" rowspan=\"1\">मान</td><td colspan=\"1\" rowspan=\"1\">स्थरिति</td></tr><tr><td colspan=\"1\" rowspan=\"1\">थ्रपुट</td><td colspan=\"1\" rowspan=\"1\">150 पृष्ठ/मनिट</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">सटीकता</td><td colspan=\"1\" rowspan=\"1\">98.5%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr><tr><td colspan=\"1\" rowspan=\"1\">केश हटि</td><td colspan=\"1\" rowspan=\"1\">100%</td><td colspan=\"1\" rowspan=\"1\">ठीक</td></tr></table>",
+        "bbox_pixels": [
+          147.71385,
+          706.4639999999999,
+          1067.2859250000001,
+          1010.0640000000001
+        ],
+        "bbox_pdf": [
+          70.902648,
+          339.10272,
+          512.2972440000001,
+          484.83072000000004
+        ]
+      }
+    ],
+    "warnings": [],
+    "coordinate_frame": "content_normalized"
+  },
+  "inference": {
+    "model": "nemotron-parse",
+    "backend": "LocalVLLMBackend",
+    "base_url": null,
+    "mode": "double",
+    "triple_regions": null,
+    "image_size": [
+      1275,
+      1650
+    ],
+    "regions": [
+      {
+        "label": "table",
+        "score": 1.0,
+        "bbox_norm": [
+          0.1162,
+          0.4281,
+          0.8369,
+          0.6117
+        ],
+        "model_class": "Table",
+        "model_order": 4
+      }
+    ],
+    "requests": 2,
+    "sampling": {
+      "fullpage": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "detection": {
+        "temperature": 0.2,
+        "repetition_penalty": 1.05,
+        "max_tokens": 4096,
+        "top_k": 50,
+        "top_p": 1.0,
+        "seed": 0
+      },
+      "crop": {
+        "temperature": 0,
+        "repetition_penalty": 1.1,
+        "max_tokens": 8744,
+        "top_k": 1,
+        "top_p": 1.0,
+        "seed": 0
+      }
+    },
+    "postprocessing": {
+      "infer_headers": true,
+      "render_charts": true,
+      "split_chart_value_percent": true,
+      "relocate_chart_captions": true,
+      "normalize_text": true,
+      "deduplicate": true
+    },
+    "max_regions": 80,
+    "merge_policy": "alternatives",
+    "crop_margin_ratio": 0.04,
+    "crop_margin_px": 12,
+    "crop_jpeg_quality": 95
+  },
+  "double_pass": {
+    "request_count": 2,
+    "region_count": 1,
+    "crop_count": 1,
+    "overlap_hypotheses": [
+      {
+        "block_indices": [
+          4,
+          5
+        ],
+        "class": "Table",
+        "intersection_over_union": 0.9964381499514188
+      }
+    ]
+  },
+  "fallback": {
+    "docling": {
+      "activated": false,
+      "result": "not_run",
+      "reason": "local parser succeeded"
+    }
+  },
+  "error": null
+}

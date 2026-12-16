@@ -68,7 +68,7 @@ Over-limit chunks and duplicate rows/vectors fail the same CLI; those paths are 
 
 ## Quality limitations (documented, not assumed away)
 
-- Whitespace-proxy token counting undercounts Devanagari-dense text versus the pinned tokenizer; headroom figures are upper bounds.
+- Token counts were produced by the pinned real tokenizer (assets present at generation time); the frozen whitespace-proxy fallback undercounts Devanagari-dense text and does not reflect these figures.
 - The table-corpus fixture document uses synthetic bbox geometry (its frozen examples carry no source-page coordinates); the three P1 fixtures carry their recorded geometry verbatim.
 - Embedding runs through the deterministic sender stand-in (dim 8); vector identity/ref semantics are exercised, the native 4096 width is the measured D-P0-03 value enforced by the store contract.
 - The vector-store `lang` payload uses a Devanagari-presence heuristic (en/hi only); a production langid pass is out of P2 scope.

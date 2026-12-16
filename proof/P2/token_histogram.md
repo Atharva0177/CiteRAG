@@ -9,8 +9,8 @@ Corpus: 4 documents, 16 chunks (3 text, 11 table, 2 chart).
 
 | Tokens | Chunks | |
 | --- | --- | --- |
-| 0–49 | 10 | ██████████ |
-| 50–99 | 1 | █ |
+| 0–49 | 9 | █████████ |
+| 50–99 | 2 | ██ |
 | 100–199 | 1 | █ |
 | 200–399 | 0 |  |
 | 400–799 | 0 |  |
@@ -21,7 +21,7 @@ Corpus: 4 documents, 16 chunks (3 text, 11 table, 2 chart).
 
 | Limit | Value | Observed max | Headroom |
 | --- | --- | --- | --- |
-| Text chunk tokens (D-F05) | 800 | 55 | 745 |
+| Text chunk tokens (D-F05) | 800 | 80 | 720 |
 | Table split threshold (D-F05) | 1200 | 1200 | 0 |
 | Chart chunk tokens (no ceiling; reported) | — | 20 | — |
 | Safe embed input chars (D-P0-04) | 60000 | 5389 | 54611 |
@@ -31,5 +31,5 @@ No chunk exceeds any enforced limit; the audit CLI re-verifies the character cap
 
 ## Counting caveats
 
-- The whitespace proxy undercounts Devanagari-dense text relative to the pinned tokenizer (P2-T04 calibration); headroom above is therefore an upper bound on the true margin, never a violation source.
+- Counts above come from the pinned real tokenizer (assets present at generation time). The frozen whitespace proxy (P2-T04 calibration) undercounts Devanagari-dense text; it applies only when the tokenizer assets are missing, in which case headroom would be an upper bound.
 - Section-path prefixes are included in `embed_text` and counted by the audit's `limits` check exactly as sent to the embed endpoint.

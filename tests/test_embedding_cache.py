@@ -339,6 +339,32 @@ def test_plan_batches_respects_limit():
     assert plan_batches([], 32) == []
 
 
+def test_chunking_assets_dir_reads_frozen_config_key():
+    """The worker glue must read `counting.tokenizer_assets_dir` from the frozen config.
+
+    Regression: `_chunking_assets_dir` read a nonexistent `counting.assets_dir`
+    key, so the pipeline silently fell back to the whitespace proxy even when
+    the pinned tokenizer assets are present (the frozen config declares
+    "real counts when present, else proxy").
+    """
+
+    from apps.worker.tasks.embed import _chunking_assets_dir
+
+    assets = _chunking_assets_dir()
+    assert assets == "storage/p0-t05-tokenizer"
+
+    if not (REPO_ROOT / assets).is_dir():
+        # storage/ is local-only (gitignored); CI checkouts have no pinned
+        # assets and the documented proxy fallback is the correct behavior.
+        pytest.skip("pinned tokenizer assets not present in this checkout")
+
+    from packages.chunking.tokenizer import get_counter
+
+    counter = get_counter(assets)
+    assert counter.kind == "real", "pinned tokenizer assets present but counter fell back to proxy"
+    assert "bb53a52" in counter.method_version
+
+
 # ---------------------------------------------------------------------------
 # First ingestion: persistence, provenance, cache, dimension from response
 # ---------------------------------------------------------------------------
@@ -738,6 +764,24 @@ def test_psycopg_chunk_repository_roundtrip_on_postgres():
                 "VALUES (%s, 'f.pdf', %s) RETURNING id",
                 (collection_id, "ab" * 32),
             ).fetchone()[0]
+            # make_items references blocks 100-103 and chunk_blocks has an FK to
+            # blocks, so seed the referenced rows (explicit ids need OVERRIDING
+            # SYSTEM VALUE because blocks.id is GENERATED ALWAYS AS IDENTITY).
+            page_id = conn.execute(
+                "INSERT INTO pages (document_id, page_no, parse_status) "
+                "VALUES (%s, 1, 'done') RETURNING id",
+                (document_id,),
+            ).fetchone()[0]
+            for block_id in range(100, 104):
+                conn.execute(
+                    "INSERT INTO blocks (id, page_id, order_idx, class, bbox_norm, bbox_px, "
+                    "bbox_pdf, text, html) "
+                    "OVERRIDING SYSTEM VALUE VALUES (%s, %s, %s, 'Text', %s, %s, %s, %s, NULL)",
+                    (
+                        block_id, page_id, block_id - 100,
+                        "[]", "[]", "[]", f"seeded block {block_id}",
+                    ),
+                )
             conn.commit()
 
         items = make_items(2)
