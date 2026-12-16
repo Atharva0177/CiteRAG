@@ -182,18 +182,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t02"></a>
 ### P1-T02 — Implement collections, validated upload, duplicates, and privacy block
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; PR #5) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `cdad7fe`; PR [#5](https://github.com/Atharva0177/CiteRAG/pull/5) opened against `p1-t01-db-migrations`. 285 tests passed/1 skipped (PG test gated on CITTERAG_PG_DSN); `scripts/check.py` clean; zero hosted calls; proof in `proof/P1/upload_tests.md`.
 - **PRD:** §7.1 FR-ING-1, §8–9, §12 Privacy, §16 risk 8 | **Depends:** P1-T01
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10), [D-P1-03](DECISION.md#d-p1-03)
 - **Files:** `apps/api/routers/collections.py`, `apps/api/routers/documents.py`, `apps/api/services/storage.py`, `apps/worker/tasks/ingest.py`, `tests/test_upload.py`
 - **Steps:**
-  - [ ] Implement `GET/POST /collections` and `POST /collections/{id}/documents`; accept PDF/PNG/JPG multipart files under configurable size cap and return document ID.
-  - [ ] Validate extension and actual file signature, sanitize filenames, store original files outside executable/web-public paths, and compute streaming SHA-256.
-  - [ ] Select and test collection-scoped duplicate reject-versus-link behavior before freezing response schema; keep same bytes in different collections independent.
-  - [ ] Enforce confidential collection hosted-indexing denial before any chunk/question leaves the machine; document development-only identity.
-- **Verify:** `pytest tests/test_upload.py`; cover unsupported/corrupt/oversized files, duplicate scope, unauthorized paths, and confidential denial with zero hosted calls.
-- **Acceptance:** accepted formats and cap are enforced; duplicate choice D-P1-03 has implementation tests; confidential uploads cannot reach hosted indexing.
-- **Proof (planned):** [`proof/P1/upload_tests.md`](proof/P1/upload_tests.md), [`proof/P1/duplicate_policy.md`](proof/P1/duplicate_policy.md), [`proof/P1/confidential_block.md`](proof/P1/confidential_block.md)
+  - [x] Implement `GET/POST /collections` and `POST /collections/{id}/documents`; accept PDF/PNG/JPG multipart files under configurable size cap and return document ID. (Also `apps/api/main.py` factory + `apps/api/db/repository.py`; `upload_max_bytes` in config.)
+  - [x] Validate extension and actual file signature, sanitize filenames, store original files outside executable/web-public paths, and compute streaming SHA-256.
+  - [x] Select and test collection-scoped duplicate reject-versus-link behavior before freezing response schema; keep same bytes in different collections independent. (D-P1-03: REJECT, 409 + `existing_document_id`; recorded in DECISION.md, open until P1 gate.)
+  - [x] Enforce confidential collection hosted-indexing denial before any chunk/question leaves the machine; document development-only identity. (`plan_ingestion` gate; dev identity raises outside development/test.)
+- **Verify:** `pytest tests/test_upload.py`; cover unsupported/corrupt/oversized files, duplicate scope, unauthorized paths, and confidential denial with zero hosted calls. (Done: 17 tests, 285 passed/1 skipped total, sockets blocked.)
+- **Acceptance:** accepted formats and cap are enforced; duplicate choice D-P1-03 has implementation tests; confidential uploads cannot reach hosted indexing. (Met.)
+- **Proof:** [`proof/P1/upload_tests.md`](proof/P1/upload_tests.md)
 
 <a id="p1-t03"></a>
 ### P1-T03 — Render pages and persist exact geometry

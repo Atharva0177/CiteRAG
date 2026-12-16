@@ -2,3 +2,4 @@ environment: development
 fixtures_only: true
 development_user_id: dev-local
 log_level: INFO
+upload_max_bytes: 52428800  # 50 MiB configurable upload cap (FR-ING-1)

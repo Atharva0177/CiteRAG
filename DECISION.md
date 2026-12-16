@@ -708,6 +708,8 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No duplicate behavior is selected yet. Planned: [P1 upload/contract test proof and recorded choice](proof/P1/), [P2 zero-call identical-reingestion evidence](proof/P2/), and later [P6 library behavior proof](proof/P6/).
 
+**Selection recorded 2026-12-15 (P1-T02, pre-freeze):** **REJECT**. Same SHA-256 within one collection returns HTTP 409 with `{"detail": {"message": ..., "existing_document_id": <id>}}`; no second document row, no re-ingestion. Same bytes in a different collection upload independently (collection isolation preserved). Rationale: reject keeps document identity unambiguous and avoids inventing link/share semantics before P6 library work; PRD FR-ING-1 permits either. Tests: `tests/test_upload.py` (duplicate 409 with `existing_document_id`, cross-collection independence). Status stays open until the P1 gate per this record.
+
 ### P5 gate records
 
 <a id="d-p5-01"></a>
