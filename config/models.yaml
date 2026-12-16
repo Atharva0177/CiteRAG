@@ -1,0 +1,70 @@
+schema_version: 1
+frozen_at: "2026-12-14"
+frozen_by: P0-T08
+vector_store:
+  selected: qdrant
+  vector_dimension: 4096
+  rationale: >-
+    Measured 4096 dimensions on 14/14 live embed responses (P0-T05 runs 1-4,
+    proof/P0/t05_run4/model_limits.md). 4096 exceeds pgvector vector (2000) and
+    halfvec (4000) index caps, so the allowed pgvector simplification is NOT
+    taken; Qdrant stays default per PRD §5. Reversal: only via superseding
+    record with migration + retrieval eval.
+  evidence: proof/P0/t05_run4/model_limits.md
+embed:
+  model: nvidia/nemotron-3.5-embed-8b
+  url: https://integrate.api.nvidia.com/v1/embeddings
+  request: {input_type: query, modality: text, encoding_format: float, truncate: NONE}
+  measured:
+    dimension: 4096
+    batch_limit_observed: 32
+    per_input_char_cap: 65536        # observed hard cap; HTTP 400 above
+    token_ceiling_observed: ">=10241" # 10240 hypothesis contradicted; END behavior unmeasured
+    safe_max_chars: 60000            # margin below observed 65536-char cap
+  tokenizer:
+    repository: nvidia/Nemotron-3.5-Embed-8B-BF16
+    revision: bb53a521a740a113625b1d24794af5aefd2dfea7
+    local_only: true
+  evidence: proof/P0/t05_run2/model_limits.md
+rerank:
+  model: nvidia/nemotron-3.5-rerank-8b
+  url: https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking
+  request: {truncate: NONE}
+  measured:
+    candidate_capacity_observed: ">=31"  # 30 and 31 both accepted
+    observed_logit_range: [-4.1254, -0.6472]
+  evidence: proof/P0/t05_run4/model_limits.md
+roles:
+  rewrite:
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
+    url: https://integrate.api.nvidia.com/v1/chat/completions
+    request: {temperature: 0.1, max_tokens: 128, enable_thinking: false}
+    status: active
+  answer:
+    model: nvidia/nemotron-3.5-super-vl-120b-a12b
+    url: https://integrate.api.nvidia.com/v1/chat/completions
+    request: {temperature: 0, max_tokens: 512, reasoning_effort: none}
+    status: active
+    fallback: {model: llama-3.3-nemotron-super-49b-v1.5, trigger: "HTTP 404/410 change or withdrawal"}
+  verify:
+    model: z-ai/glm-5.3-flash  # hosted catalog id (build page slug glm-5-3-flash)
+    url: https://integrate.api.nvidia.com/v1/chat/completions
+    request: {max_tokens: 2048, reasoning_effort: high}
+    status: active
+    switched_from: mistralai/mistral-large-4-1t-a52b (deprecating; Atharva 2026-12-14; kimi-k3.1-pro tried then replaced same day)
+    note: GLM ChatCompletionRequest additionalProperties=false; temperature 0..1 supported; API reference lists no response_format/json_schema (overview labels structured output supported); reasoning_effort low/high/max (overview default max); context 1048576 tokens
+    fallback: {model: nvidia/nemotron-3.5-lightning-30b-a3b, trigger: "timeout or HTTP 429; lower claim batch size"}
+gateway:
+  live_reason_required: true
+  min_start_interval_seconds: 1.6
+  token_bucket: {capacity: 40, refill_per_second: 0.6667}  # nominal 40 RPM; unstressed by P0-T06 burst
+  retry: {max_attempts: 4, base_delay_seconds: 0.5, max_delay_seconds: 8.0, jitter_ratio: 0.25, retry_after_wins: true}
+  circuit_breaker: {failure_threshold: 10, recovery_seconds: 30.0}
+  quota_posture: >-
+    40 RPM / 1,000 credits remain unconfirmed third-party figures; P0-T06 burst
+    measured 6.949 RPM pacing-bound with zero 429s and no provider ratelimit
+    headers; credit-per-call unmeasured. See docs/provider_terms.md.
+  evidence: proof/P0/t06_burst/burst_report.md
+privacy:
+  policy_file: config/privacy.yaml
+  confidential_hosted_indexing: blocked

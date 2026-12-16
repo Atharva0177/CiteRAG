@@ -20,7 +20,7 @@ EXPECTED_MODELS = {
     "rerank": "nvidia/nemotron-3.5-rerank-8b",
     "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "verify": "mistralai/mistral-large-4-1t-a52b",
+    "verify": "z-ai/glm-5.3-flash",
 }
 EXPECTED_ROUTES = {
     "embed": "https://integrate.api.nvidia.com/v1/embeddings",

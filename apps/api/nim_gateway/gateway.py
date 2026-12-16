@@ -229,7 +229,7 @@ class NimGateway:
                 "triggered": True,
                 "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
                 "reason": (
-                    "Mistral Large 4 timed out or was rate limited; review Lightning with a lower claim batch size"
+                    "GLM 5.3 Flash timed out or was rate limited; review Lightning with a lower claim batch size"
                 ),
                 "executed": False,
             }

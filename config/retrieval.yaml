@@ -1,0 +1,25 @@
+schema_version: 1
+frozen_at: "2026-12-14"
+frozen_by: P0-T08
+retrieval:
+  candidates_top_k: 30       # fixed product semantics 30 -> 8
+  rerank_output_top_k: 8
+  rerank_model: nvidia/nemotron-3.5-rerank-8b
+  rerank_route: https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking
+  rerank_candidate_capacity_observed: ">=31"
+  embed_batch_size: 32       # observed batch limit >=32 (P0-T05 slots 1-6)
+chunking:
+  safe_max_chars_per_input: 60000   # margin below observed 65536-char hard cap
+  hard_cap_chars_observed: 65536
+  tokenizer_repository: nvidia/Nemotron-3.5-Embed-8B-BF16
+  tokenizer_revision: bb53a521a740a113625b1d24794af5aefd2dfea7
+  note: >-
+    Char cap binds first for realistic text (~9 chars/token => ~7,281 tokens at
+    cap); token ceiling >=10241 and truncate=END behavior unmeasured,
+    non-blocking. Evidence: proof/P0/t05_run2/model_limits.md.
+quality_probe:
+  status: preliminary_only
+  languages: [en, hi, mr]
+  result: "Recall@1/MRR = 1.0 per language (n=4 each) on frozen probe"
+  evidence: proof/P0/t05_run4/multilingual_probe.md
+  limitation: tiny frozen probe, not a quality guarantee; full eval in P5

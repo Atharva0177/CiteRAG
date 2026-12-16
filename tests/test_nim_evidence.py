@@ -57,13 +57,13 @@ def test_live_evidence_is_complete_hashed_and_secret_free(tmp_path):
     text = report.read_text(encoding="utf-8")
     assert SECRET not in text
     assert "Attempted primary calls: **5**" in text
-    assert "mistralai/mistral-large-4-1t-a52b" in text
+    assert "z-ai/glm-5.3-flash" in text
     assert "(mistral_model_responses/embed.json)" in text
     assert "| `mistral_model_responses/embed.json` |" in text
-    assert "overview labels structured output supported" in text
+    assert "`additionalProperties: false`" in text
     assert "declares neither `response_format` nor `json_schema`" in text
-    assert "schema declares `reasoning_effort` default `high`" in text
-    assert "omission is served as `none`" in text
+    assert "default `max`" in text
+    assert "`[low, high, max]`" in text
     assert "array-to-object conversion" in text
     assert "Ultra structured output" not in text
     assert "nvidia/nemotron-3.5-super-vl-120b-a12b" in text
