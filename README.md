@@ -55,6 +55,10 @@ The P0-T03 digital/scanned-like/table sample procedure, exact live command, and 
 
 Routine development and CI use fixtures only and consume no hosted-model quota. Live calls require a separate authorized procedure, `fixtures_only: false`, explicit live opt-in, a credential, and a recorded reason. P0-T01 implements only the policy boundary, not a hosted client.
 
+### Privacy warning (P0-T07)
+
+Hosted NVIDIA NIM endpoints may record API inputs — the governing terms ([developer.nvidia.com/legal/terms](https://developer.nvidia.com/legal/terms)) contain no express no-retention/no-training clause for API inputs. **Never index confidential documents on the hosted free tier.** Collections flagged `confidential` are blocked from hosted indexing by `config/privacy.yaml` and enforced in code by `apps/api/privacy.py` (`PrivacyPolicy.assert_hosted_allowed`) until a local model path exists. Current terms, quota posture, and evidence: [`docs/provider_terms.md`](docs/provider_terms.md) and [`proof/P0/provider_terms.md`](proof/P0/provider_terms.md).
+
 The pre-P7 identity in `apps/api/identity.py` is a development-only single-user identity. It is not authentication and is rejected in production configuration.
 
 See `tests/fixtures/README.md` for fixture rules and `TASKS.md` for phase gates. Full architecture, service, privacy, and clean-machine release documentation belongs to P7-T05.
