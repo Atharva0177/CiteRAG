@@ -216,18 +216,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p1-t04"></a>
 ### P1-T04 — Implement exact parse client and coordinate postprocessing
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-15; PR #7) | **Owner:** Atharva
+- **Closure:** implementation + proof committed in `98d3c60`; PR [#7](https://github.com/Atharva0177/CiteRAG/pull/7) opened against `p1-t03-render-geometry`. 315 tests passed with CITTERAG_PG_DSN (314/1 skipped without); `scripts/check.py` clean; zero hosted calls; proofs in `proof/P1/coordinate_validation.md` + `proof/P1/bbox_tests.log`.
 - **PRD:** §7.1 FR-ING-3–5, §8, §16 risk 4 | **Depends:** P1-T03, P0-T03
 - **Decisions:** [D-F04](DECISION.md#d-f04), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `apps/worker/tasks/parse.py`, `apps/parse_service/client.py`, `apps/parse_service/postprocess.py`, `tests/test_parse_postprocess.py`, `tests/test_bbox.py`
 - **Steps:**
-  - [ ] Send exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>` and `max_new_tokens=8744` with temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`.
-  - [ ] Persist unmodified raw output including control tokens; run `postprocess_document` with actual render size to obtain markdown/blocks.
-  - [ ] Store class, normalized bbox, `bbox_px`, `bbox_pdf`, text, HTML, order, and parse status; preserve raw normalized and pixel values.
-  - [ ] Convert pixel coordinates using `pixels * 72 / render_dpi`, adjusted for downscale; test round trips, rotations, clipping, degenerate boxes, and page boundaries.
-- **Verify:** `pytest tests/test_parse_postprocess.py tests/test_bbox.py` using recorded raw outputs; compare hand-calculated PDF-point boxes.
-- **Acceptance:** raw outputs remain lossless; every persisted block has valid provenance and both coordinate forms; bbox tests agree with independent calculations.
-- **Proof (planned):** [`proof/P1/coordinate_validation.md`](proof/P1/coordinate_validation.md), [`proof/P1/bbox_tests.log`](proof/P1/bbox_tests.log)
+  - [x] Send exact prompt `</s><s><predict_bbox><predict_classes><output_markdown><predict_text_in_pic>` and `max_new_tokens=8744` with temperature 0, `top_k=1`, `repetition_penalty=1.1`, `skip_special_tokens=false`. (Contract constants asserted in `test_exact_parse_contract_constants`; live call path stays P0-T03 smoke, worker takes injected parser.)
+  - [x] Persist unmodified raw output including control tokens; run `postprocess_document` with actual render size to obtain markdown/blocks. (`raw_stages_payload` byte-identical round trip; artifact size checked against persisted render size.)
+  - [x] Store class, normalized bbox, `bbox_px`, `bbox_pdf`, text, HTML, order, and parse status; preserve raw normalized and pixel values. (blocks rows + `pages.parse_status`/`raw_output`/`parse_ms`.)
+  - [x] Convert pixel coordinates using `pixels * 72 / render_dpi`, adjusted for downscale; test round trips, rotations, clipping, degenerate boxes, and page boundaries. (`tests/test_bbox.py`, hand-calculated.)
+- **Verify:** `pytest tests/test_parse_postprocess.py tests/test_bbox.py` using recorded raw outputs; compare hand-calculated PDF-point boxes. (Done: 17 passed.)
+- **Acceptance:** raw outputs remain lossless; every persisted block has valid provenance and both coordinate forms; bbox tests agree with independent calculations. (Met.)
+- **Proof:** [`proof/P1/coordinate_validation.md`](proof/P1/coordinate_validation.md), [`proof/P1/bbox_tests.log`](proof/P1/bbox_tests.log)
 
 <a id="p1-t05"></a>
 ### P1-T05 — Make Celery ingestion idempotent, resumable, and failure-safe
