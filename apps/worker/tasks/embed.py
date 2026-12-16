@@ -337,7 +337,7 @@ def _chunking_assets_dir() -> str | None:
     if not path.is_file():
         return None
     raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    assets = (raw.get("counting") or {}).get("assets_dir")
+    assets = (raw.get("counting") or {}).get("tokenizer_assets_dir")
     return str(assets) if assets else None
 
 
