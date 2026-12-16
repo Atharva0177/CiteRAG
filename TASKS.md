@@ -381,18 +381,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p2-t05"></a>
 ### P2-T05 — Complete resilient NIM gateway controls
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `bcf6e05`; PR [#14](https://github.com/Atharva0177/CiteRAG/pull/14) opened against `p2-t04-tokenizer-limits`. TDD red→green (26 offline tests; suite 455 passed/1 skipped); controls loaded from frozen versioned config with no guessed defaults; cache/fallback/circuit transitions audited in the call ledger; redaction asserted on every serialized artifact; ruff + `scripts/check.py` clean; CI offline check green on `bcf6e05`; zero hosted calls, zero quota. Proof: [`proof/P2/gateway_resilience.md`](proof/P2/gateway_resilience.md), [`proof/P2/offline_gateway_tests.log`](proof/P2/offline_gateway_tests.log).
 - **PRD:** §5–6, §11, §12 Secrets | **Depends:** P0-T06, P0-T08
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F10](DECISION.md#d-f10), [D-P0-06](DECISION.md#d-p0-06)
-- **Files:** `apps/api/nim_gateway/`, `tests/test_nim_resilience.py`, `tests/fixtures/nim/`
+- **Files:** `apps/api/nim_gateway/resilience.py`, `tests/test_nim_resilience.py`, `config/models.yaml`
 - **Steps:**
-  - [ ] Centralize all hosted embed/rerank/rewrite/answer/verify calls; enforce per-model measured token buckets and largest safe embedding batches.
-  - [ ] Apply bounded exponential backoff with jitter on 429/5xx, timeout handling, per-model circuit breakers, and concurrency limits.
-  - [ ] Implement deterministic caches keyed by model/request content and automatic PRD fallback routes with reason/latency audit fields.
-  - [ ] Redact API keys and sensitive payloads from logs/errors; make ordinary tests replay success, malformed, throttled, unavailable, and fallback fixtures offline.
-- **Verify:** `pytest tests/test_nim_resilience.py` under blocked network; assert no retry storms, cross-model limiter leakage, credential leakage, or silent fallback.
-- **Acceptance:** gateway is sole hosted-call path; measured limits are enforced; cache/fallback/circuit transitions are audited and fixture tests consume zero quota.
-- **Proof (planned):** [`proof/P2/gateway_resilience.md`](proof/P2/gateway_resilience.md), [`proof/P2/offline_gateway_tests.log`](proof/P2/offline_gateway_tests.log)
+  - [x] Centralize all hosted embed/rerank/rewrite/answer/verify calls; enforce per-model measured token buckets and largest safe embedding batches. (`HostedCallGateway` = sole production path: approved model/route contract allowlist, per-model token buckets from the frozen config, embed batch ≤32 (largest observed) and ≤60,000 chars/input rejected **before any send**.)
+  - [x] Apply bounded exponential backoff with jitter on 429/5xx, timeout handling, per-model circuit breakers, and concurrency limits. (Retry capped at `max_attempts` — persistent-429 test proves exactly 4 sends, retry-after honored; one `CircuitBreaker` per model with an isolation test (open embed breaker never blocks rerank); `max_in_flight` semaphore added to `config/models.yaml` gateway section, concurrency test proves ≤4 in-flight under 8 threads.)
+  - [x] Implement deterministic caches keyed by model/request content and automatic PRD fallback routes with reason/latency audit fields. (Cache key = sha256 of canonical role+body JSON — key-order invariant; hits record ledger `cache_hit` and send nothing; failures never cached. Fallbacks executed, never silent: answer 404/410 → `llama-3.3-nemotron-super-49b-v1.5`, verify timeout/429 → Lightning lower claim batch; every fallback carries triggered/reason/executed/latency_ms; roles without a PRD-named fallback never fall back.)
+  - [x] Redact API keys and sensitive payloads from logs/errors; make ordinary tests replay success, malformed, throttled, unavailable, and fallback fixtures offline. (All bodies/errors/ledger entries pass `observability.redact`; ledger headers filtered to the ratelimit allowlist; tests assert injected secrets and Bearer tokens absent from every serialized artifact. 26 offline tests replay success, malformed (400), throttled (429+retry-after), unavailable (timeouts), and fallback fixtures via scripted senders — zero network, zero quota.)
+- **Verify:** `pytest tests/test_nim_resilience.py` under blocked network; assert no retry storms, cross-model limiter leakage, credential leakage, or silent fallback. (26 passed offline in 0.23s; full suite 455 passed/1 skipped; ruff + `scripts/check.py` clean.)
+- **Acceptance:** gateway is sole hosted-call path; measured limits are enforced; cache/fallback/circuit transitions are audited and fixture tests consume zero quota. (Met: `CallLedger` records passed/cache_hit/retry_exhausted/http_error/circuit_open with usage + allowlisted headers; controls loaded from versioned config via `load_gateway_controls` — missing keys raise, no guessed defaults.)
+- **Proof:** [`proof/P2/gateway_resilience.md`](proof/P2/gateway_resilience.md), [`proof/P2/offline_gateway_tests.log`](proof/P2/offline_gateway_tests.log)
 
 <a id="p2-t06"></a>
 ### P2-T06 — Implement cached embeddings and chunk provenance persistence
