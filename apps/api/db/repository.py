@@ -55,6 +55,18 @@ class Repository(Protocol):
         html: str | None,
     ) -> Block: ...
 
+    def list_pages(self, *, document_id: int) -> list[Page]: ...
+
+    def set_page_count(self, *, document_id: int, page_count: int) -> None: ...
+
+    def set_document_status(self, *, document_id: int, status: str, error: str | None = None) -> None: ...
+
+    def set_document_job(self, *, document_id: int, job_id: str | None, trace_id: str | None) -> None: ...
+
+    def set_pages_done(self, *, document_id: int, pages_done: int) -> None: ...
+
+    def increment_page_retry(self, *, page_id: int) -> int: ...
+
 
 def _row_to_collection(row: Any) -> Collection:
     return Collection(id=row[0], user_id=row[1], name=row[2], confidential=row[3], created_at=row[4])
@@ -226,3 +238,61 @@ class PsycopgRepository:
             ).fetchone()
             conn.commit()
             return _row_to_block(row)
+
+    def list_pages(self, *, document_id: int) -> list[Page]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id, document_id, page_no, parse_status, render_dpi, render_w, render_h, "
+                "scale_to_pdf, artifact_path, raw_output, parse_ms, retry_count "
+                "FROM pages WHERE document_id = %s ORDER BY page_no",
+                (document_id,),
+            ).fetchall()
+            return [
+                Page(
+                    id=r[0], document_id=r[1], page_no=r[2], parse_status=r[3], render_dpi=r[4],
+                    render_w=r[5], render_h=r[6], scale_to_pdf=r[7], artifact_path=r[8],
+                    raw_output=r[9], parse_ms=r[10], retry_count=r[11],
+                )
+                for r in rows
+            ]
+
+    def set_page_count(self, *, document_id: int, page_count: int) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE documents SET page_count = %s, updated_at = now() WHERE id = %s",
+                (page_count, document_id),
+            )
+            conn.commit()
+
+    def set_document_status(self, *, document_id: int, status: str, error: str | None = None) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE documents SET status = %s, error = %s, updated_at = now() WHERE id = %s",
+                (status, error, document_id),
+            )
+            conn.commit()
+
+    def set_document_job(self, *, document_id: int, job_id: str | None, trace_id: str | None) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE documents SET job_id = %s, trace_id = %s, updated_at = now() WHERE id = %s",
+                (job_id, trace_id, document_id),
+            )
+            conn.commit()
+
+    def set_pages_done(self, *, document_id: int, pages_done: int) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE documents SET pages_done = %s, updated_at = now() WHERE id = %s",
+                (pages_done, document_id),
+            )
+            conn.commit()
+
+    def increment_page_retry(self, *, page_id: int) -> int:
+        with self._connect() as conn:
+            row = conn.execute(
+                "UPDATE pages SET retry_count = retry_count + 1 WHERE id = %s RETURNING retry_count",
+                (page_id,),
+            ).fetchone()
+            conn.commit()
+            return int(row[0])

@@ -144,6 +144,7 @@ def persist_pages(repo, *, document_id: int, records: list[PageRecord]) -> list:
                 artifact_path=rec.artifact_path,
             )
         )
+    repo.set_page_count(document_id=document_id, page_count=len(records))
     return pages
 
 

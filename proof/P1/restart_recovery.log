@@ -1,0 +1,15 @@
+migrations applied: ['0001_initial', '0002_pages_artifact_path']
+collection id=1 confidential=False
+scenario1 summary: {'job': 'ingest:doc:1', 'pages': [{'page': 1, 'status': 'done', 'key': 'ingest:doc:1:page:1'}, {'page': 2, 'status': 'failed', 'key': 'ingest:doc:1:page:2'}], 'paused': False, 'completed': True, 'pages_done': 1, 'page_count': 2}
+scenario1 db: doc(status=parsing, page_count=2, pages_done=1, job_id=ingest:doc:1, trace=trace-A, error=None)
+scenario1 pages: [(1, 'done', 0, True, True), (2, 'failed', 2, False, False)]
+scenario1 blocks/page: [(1, 1), (2, 0)]
+scenario1 OK: page retried twice then failed; document stays parsing; blocks only from done page
+scenario2 paused summary: {'job': 'ingest:doc:2', 'pages': [{'page': 1, 'status': 'done', 'key': 'ingest:doc:2:page:1'}], 'paused': True, 'completed': False, 'error': 'page 4: connection refused'}
+scenario2 after outage: doc(status=parsing, pages_done=1, error='page 4: connection refused') pages=[(1, 'done', 0, True, True), (2, 'queued', 0, False, False)] blocks=[(1, 1), (2, 0)]
+scenario2 OK: outage paused job; page 2 queued, retry_count 0, error recorded
+scenario2 resumed summary: {'job': 'ingest:doc:2', 'pages': [{'page': 1, 'status': 'done', 'key': 'ingest:doc:2:page:1'}, {'page': 2, 'status': 'done', 'key': 'ingest:doc:2:page:2'}], 'paused': False, 'completed': True, 'pages_done': 2, 'page_count': 2}
+scenario2 after resume: doc(status=parsing, page_count=2, pages_done=2, job_id=ingest:doc:2) pages=[(1, 'done', 0, True, True), (2, 'done', 0, True, True)] blocks=[(1, 1), (2, 1)]
+scenario2 OK: resume after restart completed both pages, exactly one block set per page, no re-render
+scenario3 rerun summary pages=[{'page': 1, 'status': 'done', 'key': 'ingest:doc:2:page:1'}, {'page': 2, 'status': 'done', 'key': 'ingest:doc:2:page:2'}] blocks=[(1, 1), (2, 1)]
+scenario3 OK: rerun skips done pages, zero duplicate blocks

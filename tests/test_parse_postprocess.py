@@ -106,23 +106,24 @@ def test_parse_page_persists_raw_lossless_and_blocks(tmp_path):
     assert parser.seen_size == (1240, 1754)
 
 
-def test_parse_page_size_mismatch_fails_page(tmp_path):
+def test_parse_page_size_mismatch_raises_no_failed_mark(tmp_path):
     page, img = make_page(tmp_path, w=1240, h=1754)
     repo = FakeRepo(page)
     parser = FakeParser(document=make_document((999, 999)))
     with pytest.raises(ParseError, match="page 1"):
         parse_page(repo=repo, page_id=1, image_path=img, parser=parser)
-    assert repo.updates[-1][1] == "failed"
+    # failure marking belongs to the P1-T05 retry layer, not parse_page
+    assert not repo.updates
     assert not repo.blocks
 
 
-def test_parse_page_parser_error_marks_failed(tmp_path):
+def test_parse_page_parser_error_raises_no_failed_mark(tmp_path):
     page, img = make_page(tmp_path)
     repo = FakeRepo(page)
     parser = FakeParser(error=RuntimeError("vllm down"))
     with pytest.raises(ParseError, match="page 1.*vllm down"):
         parse_page(repo=repo, page_id=1, image_path=img, parser=parser)
-    assert repo.updates[-1][1] == "failed"
+    assert not repo.updates
 
 
 def test_parse_page_truncated_output_rejected(tmp_path):
@@ -131,7 +132,7 @@ def test_parse_page_truncated_output_rejected(tmp_path):
     parser = FakeParser(document=make_document((1240, 1754), finish="length"))
     with pytest.raises(ParseError, match="page 1"):
         parse_page(repo=repo, page_id=1, image_path=img, parser=parser)
-    assert repo.updates[-1][1] == "failed"
+    assert not repo.updates
 
 
 def test_parse_page_unknown_page(tmp_path):

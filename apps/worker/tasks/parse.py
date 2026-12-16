@@ -3,8 +3,9 @@
 The parser is injected (local vLLM DocumentParser in production, a fake in
 tests) — pytest never touches the live path. Raw stage output including
 control tokens is persisted unmodified in `pages.raw_output`; blocks carry
-class, normalized bbox, bbox_px, bbox_pdf, text, html, order. Failures mark the
-page failed and name it (page-level isolation per D-F04; retries are P1-T05).
+class, normalized bbox, bbox_px, bbox_pdf, text, html, order. Failures raise
+ParseError naming the page; marking failed after retries is P1-T05's job
+(page-level isolation per D-F04).
 """
 
 from __future__ import annotations
@@ -52,7 +53,8 @@ def parse_page(*, repo, page_id: int, image_path: Path, parser: Any) -> dict[str
     except ParseError:
         raise
     except Exception as exc:
-        repo.set_page_parse_result(page_id=page_id, status="failed", raw_output=None, parse_ms=None)
+        # failure marking is the retry layer's job (P1-T05): outages must not
+        # mark the page failed, so parse_page only raises
         raise ParseError(f"page {page_id}: {exc}") from exc
 
     raw = raw_stages_payload(document)
