@@ -1,0 +1,41 @@
+{
+  "kind": "table",
+  "name": "02_wide_10col",
+  "input": {
+    "class": "Table",
+    "text": "| c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| r0c0 | r0c1 | r0c2 | r0c3 | r0c4 | r0c5 | r0c6 | r0c7 | r0c8 | r0c9 |\n| r1c0 | r1c1 | r1c2 | r1c3 | r1c4 | r1c5 | r1c6 | r1c7 | r1c8 | r1c9 |\n| r2c0 | r2c1 | r2c2 | r2c3 | r2c4 | r2c5 | r2c6 | r2c7 | r2c8 | r2c9 |\n| r3c0 | r3c1 | r3c2 | r3c3 | r3c4 | r3c5 | r3c6 | r3c7 | r3c8 | r3c9 |\n| r4c0 | r4c1 | r4c2 | r4c3 | r4c4 | r4c5 | r4c6 | r4c7 | r4c8 | r4c9 |",
+    "html": null
+  },
+  "parsed": {
+    "format": "markdown",
+    "header": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9"
+    ],
+    "row_count": 5
+  },
+  "output": {
+    "token_count": 114,
+    "split": false,
+    "parts": [
+      {
+        "part_id": "table-part-2-0",
+        "part_index": 0,
+        "total_parts": 1,
+        "token_count": 114,
+        "continues_from": null,
+        "header_repeated": true,
+        "flat_text_preview": "c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9\nr0c0 | r0c1 | r0c2 | r0c3 | r0c4 | r0c5 | r0c6 | r0c7 | r0c8 | r0c9\nr1c0 | r1c1 | r1c2 | r1c3 | r1c4 | r1c5 | r1",
+        "html_preview": "<table>\n<thead><tr><th>c0</th><th>c1</th><th>c2</th><th>c3</th><th>c4</th><th>c5</th><th>c6</th><th>c7</th><th>c8</th><th>c9</th></tr></thead>\n<tbody>\n<tr><td>r0c0</td><td>r0c1</td><td>r0c2</td><td>r0c3</td><td>r0c4</td><td>r0c5</td><td>r0c"
+      }
+    ]
+  }
+}

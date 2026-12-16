@@ -1,0 +1,33 @@
+{
+  "kind": "table",
+  "name": "07_html_input",
+  "input": {
+    "class": "Table",
+    "text": "",
+    "html": "<table><thead><tr><th>Quarter</th><th>Revenue</th></tr></thead><tbody><tr><td>Q1</td><td>10</td></tr><tr><td>Q2</td><td>20</td></tr></tbody></table>"
+  },
+  "parsed": {
+    "format": "html",
+    "header": [
+      "Quarter",
+      "Revenue"
+    ],
+    "row_count": 2
+  },
+  "output": {
+    "token_count": 9,
+    "split": false,
+    "parts": [
+      {
+        "part_id": "table-part-7-0",
+        "part_index": 0,
+        "total_parts": 1,
+        "token_count": 9,
+        "continues_from": null,
+        "header_repeated": true,
+        "flat_text_preview": "Quarter | Revenue\nQ1 | 10\nQ2 | 20",
+        "html_preview": "<table>\n<thead><tr><th>Quarter</th><th>Revenue</th></tr></thead>\n<tbody>\n<tr><td>Q1</td><td>10</td></tr>\n<tr><td>Q2</td><td>20</td></tr>\n</tbody>\n</table>"
+      }
+    ]
+  }
+}

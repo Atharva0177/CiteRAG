@@ -1,0 +1,33 @@
+{
+  "kind": "table",
+  "name": "08_malformed_html_sanitized",
+  "input": {
+    "class": "Table",
+    "text": "",
+    "html": "<table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr><script>alert('xss')</script><tr><td>3<td>4</table>"
+  },
+  "parsed": {
+    "format": "html",
+    "header": [
+      "A",
+      "B"
+    ],
+    "row_count": 2
+  },
+  "output": {
+    "token_count": 9,
+    "split": false,
+    "parts": [
+      {
+        "part_id": "table-part-8-0",
+        "part_index": 0,
+        "total_parts": 1,
+        "token_count": 9,
+        "continues_from": null,
+        "header_repeated": true,
+        "flat_text_preview": "A | B\n1 | 2\n3 | 4",
+        "html_preview": "<table>\n<thead><tr><th>A</th><th>B</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>2</td></tr>\n<tr><td>3</td><td>4</td></tr>\n</tbody>\n</table>"
+      }
+    ]
+  }
+}

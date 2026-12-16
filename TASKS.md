@@ -330,18 +330,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p2-t02"></a>
 ### P2-T02 — Handle tables and charts without losing display or provenance
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `7cc3f31`; PR [#11](https://github.com/Atharva0177/CiteRAG/pull/11) opened against `p2-t01-block-chunker`. TDD red→green (27 tests: 17 table + 10 chart), suite 381 passed/1 skipped offline; ruff + `scripts/check.py` clean; CI offline check green on `7cc3f31`; zero hosted calls. Proof: [`proof/P2/table_chart_tests.md`](proof/P2/table_chart_tests.md), [`proof/P2/table_examples/`](proof/P2/table_examples/).
 - **PRD:** §7.2 FR-CHK-4–5/8, §16 risk 4 | **Depends:** P2-T01
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-P1-01](DECISION.md#d-p1-01)
 - **Files:** `packages/chunking/tables.py`, `packages/chunking/charts.py`, `tests/test_table_chunks.py`, `tests/test_chart_chunks.py`
 - **Steps:**
-  - [ ] Keep each table as one chunk; above **1,200 tokens**, split only by rows and repeat the header row in every part.
-  - [ ] Preserve sanitized-render-ready table HTML for display and produce flattened row-wise text for embedding and lexical search.
-  - [ ] Turn each chart block into one chunk from extracted data and caption, retaining meaningful labels/values when present.
-  - [ ] Maintain table/chart source-block order, page ranges, bboxes, continuation metadata, and row/header integrity across splits.
-- **Verify:** fixture tests cover threshold boundaries, wide/long tables, repeated headers, malformed HTML, empty charts, and multilingual cells.
-- **Acceptance:** no non-row table split occurs; all parts repeat headers; stored HTML and flattened text agree; every part remains drawable on source pages.
-- **Proof (planned):** [`proof/P2/table_chart_tests.md`](proof/P2/table_chart_tests.md), [`proof/P2/table_examples/`](proof/P2/table_examples/)
+  - [x] Keep each table as one chunk; above **1,200 tokens**, split only by rows and repeat the header row in every part. (`chunk_table` parses LaTeX `\begin{tabular}`/`\thead`, markdown pipes, or HTML (html field preferred); ≤1,200 whitespace-proxy tokens → single part; split appends whole rows only, header re-counted and re-rendered (`<th>` + flat `A | B` line) in every part; boundary tests at exactly 1,200 (single) and 1,203 (split).)
+  - [x] Preserve sanitized-render-ready table HTML for display and produce flattened row-wise text for embedding and lexical search. (`render_html` = escaped `<table>/<thead>/<tbody>` reconstruction from the same parsed cells; `flat_text` = `" | "`-joined cells per row, `"\n"`-joined rows; scripts/event handlers stripped; agreement test compares cell-for-cell.)
+  - [x] Turn each chart block into one chunk from extracted data and caption, retaining meaningful labels/values when present. (`chunk_chart` extracts `<chart type>` + markdown data table: labels = col 0, values = col 1, `bind:` line retained verbatim, caption outside tag kept; empty/no-data charts flagged `empty=True`, never crash.)
+  - [x] Maintain table/chart source-block order, page ranges, bboxes, continuation metadata, and row/header integrity across splits. (parts carry source block id/page/bbox; `part_id`/`continues_from` = `table-part-<block_id>-<index>` chain; row order + per-row token integrity test over a 200-row split; determinism tests both modules.)
+- **Verify:** fixture tests cover threshold boundaries, wide/long tables, repeated headers, malformed HTML, empty charts, and multilingual cells. (27 passed: 17 table + 10 chart; includes verbatim P1 LaTeX `mixed_dense` and bar-chart evidence formats, 10-col wide, 400-row split, Devanagari cells, `<script>`/handler sanitization, unclosed-`<td>` recovery.)
+- **Acceptance:** no non-row table split occurs; all parts repeat headers; stored HTML and flattened text agree; every part remains drawable on source pages. (Met: 1,300-token single row kept whole; `header_repeated=True` on every part incl. example 04; HTML/flat-text agreement test; bbox provenance on every part.)
+- **Proof:** [`proof/P2/table_chart_tests.md`](proof/P2/table_chart_tests.md), [`proof/P2/table_examples/`](proof/P2/table_examples/)
 
 <a id="p2-t03"></a>
 ### P2-T03 — Add section paths and cross-page continuation links
