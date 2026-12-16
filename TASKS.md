@@ -433,6 +433,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 ### P2-T08 — Produce three-document indexing and provenance audit
 
 - **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation + proofs committed in `aff267f`; PR [#17](https://github.com/Atharva0177/CiteRAG/pull/17) opened against `p2-t07-index-stores`. TDD red→green (33 tests: 32 offline + 1 PG-gated; suite 528 passed/6 skipped); seven-check audit CLI exits 1 on any FAIL, demonstrated live on clean (exit 0) → corrupted provenance (exit 1) → restored (exit 0) → forced re-send (exit 1); duplicates rule generalized to flag shared `vector_ref` within OR across documents (the store keys points by ref, so a shared ref silently overwrites); identical-file reingestion spent **0** embedding calls (16/16 cache hits; ledger `passed` 4 == first-run sends 4); ruff + `scripts/check.py` clean; CI offline checks green on `aff267f`; zero hosted calls, zero quota. Proof: [`proof/P2/chunk_dump.jsonl`](proof/P2/chunk_dump.jsonl), [`proof/P2/token_histogram.md`](proof/P2/token_histogram.md), [`proof/P2/table_chunks.md`](proof/P2/table_chunks.md), [`proof/P2/quota_usage.md`](proof/P2/quota_usage.md), [`proof/P2/provenance_audit.md`](proof/P2/provenance_audit.md).
 - **PRD:** §7.2–7.3, §11, §14 P2 | **Depends:** P2-T02, P2-T03, P2-T04, P2-T06, P2-T07
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F10](DECISION.md#d-f10), [D-P0-06](DECISION.md#d-p0-06)
 - **Files:** `packages/eval/audit_index.py`, `packages/eval/report_quota.py`, `proof/P2/documents/`
@@ -447,11 +448,11 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 
 ### P2 gate checklist
 
-- [ ] Chunk dumps for three documents, token histogram, ten table chunks with HTML, and quota report are committed.
-- [ ] No chunk exceeds measured embed limit; tokenizer/proxy and section-prefix counting are documented.
-- [ ] Every chunk maps back to ordered source blocks, pages, and bboxes; continuation links pass fixture evaluation.
-- [ ] Identical file reingestion spends zero embedding calls; dense and `simple` lexical stores pass scoped multilingual tests.
-- [ ] P2 proof and acceptance checks pass before P3 begins.
+- [x] Chunk dumps for three documents, token histogram, ten table chunks with HTML, and quota report are committed. (P2-T08: `proof/P2/chunk_dump.jsonl` — 3 recorded P1 fixtures + table-corpus document, 16 chunks with block→page→bbox mappings and config/model identity; `token_histogram.md`; `table_chunks.md` — all ten corpus parts with stored HTML; `quota_usage.md`.)
+- [x] No chunk exceeds measured embed limit; tokenizer/proxy and section-prefix counting are documented. (P2-T04 pinned tokenizer + P2-T08 headroom table in `token_histogram.md`: text max 55/800 tokens, table max 1200/1200 (boundary fixture, not over), embed_text max 5,389/60,000 chars; section-prefix counting documented in the chunker/embed pipeline.)
+- [x] Every chunk maps back to ordered source blocks, pages, and bboxes; continuation links pass fixture evaluation. (P2-T08 `provenance_audit.md`: all 16 chunks map to same-document ordered blocks with bboxes and page coverage; 2 split table pairs chain `continues_from` (part 26→10, part 28→12); P2-T03 continuation fixture evaluation P=R=F1=1.00.)
+- [x] Identical file reingestion spends zero embedding calls; dense and `simple` lexical stores pass scoped multilingual tests. (P2-T08: reingestion 0 sends / 16 cache hits, `quota_usage.md` PASS; P2-T07: 18/18 rank-1 EN/HI/MR in Qdrant dense + `simple` tsvector lexical.)
+- [x] P2 proof and acceptance checks pass before P3 begins. (P2-T01…T08 proofs committed on stacked PR branches; `scripts/check.py` + CI offline checks green on `aff267f`.)
 
 ## P3 — Retrieval
 
