@@ -1,0 +1,34 @@
+# P2-T04: versioned counting method and measured embed-limit enforcement.
+#
+# Sources (no value here is guessed):
+#   - D-P0-04 resolution 2026-12-14 (P0-T08): binding observed limit
+#     65,536 characters per input (HTTP 400 above it); frozen safe maximum
+#     60,000; batch ladder passed through 32; pinned tokenizer local-only
+#     with hosted delta 0.
+#   - proof/P0/tokenizer_preflight.json: query/passage template overhead
+#     (empty-text template counts 3 / 4) used by the documented proxy.
+#   - D-F05: 400-800 token text chunks; 1,200 token table split threshold.
+
+schema_version: 1
+frozen_at: "2026-12-15"
+frozen_by: P2-T04
+
+counting:
+  tokenizer_repository: nvidia/Nemotron-3.5-Embed-8B-BF16
+  tokenizer_revision: bb53a521a740a113625b1d24794af5aefd2dfea7
+  tokenizer_assets_dir: storage/p0-t05-tokenizer  # gitignored; real counts when present, else proxy
+  proxy_method: whitespace-proxy-v1
+  proxy_marker_overhead:   # tokens added by query:/passage: template (evidence: tokenizer_preflight.json)
+    query: 3
+    passage: 4
+
+limits:
+  hard_char_cap_per_input: 65536   # observed HTTP 400 above this (P0-T05 run 1); evidence only
+  safe_max_chars_per_input: 60000  # enforced ceiling; frozen margin below the hard cap (D-P0-04)
+  batch_max_inputs: 32             # largest observed passing batch; not a proven hard maximum
+  chunk_max_tokens: 800            # D-F05 text chunk maximum
+  table_max_tokens: 1200           # D-F05 table split threshold
+
+unknowns_not_assumed:
+  token_ceiling: ">=10241 tokens observed accepted (10,240 hypothesis contradicted); exact ceiling unmeasured — not an enforcement value"
+  truncate_end_behavior: "unmeasured; truncate=NONE is the frozen request contract"
