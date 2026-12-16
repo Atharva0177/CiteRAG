@@ -66,6 +66,42 @@ REQUIRED_COLUMNS: dict[str, list[tuple[str, bool]]] = {
         ("text", False),
         ("html", False),
     ],
+    # P2-T06 (D-F09): chunk provenance + cached embeddings (migration 0004).
+    "chunks": [
+        ("id", False),
+        ("document_id", False),
+        ("chunk_type", False),
+        ("text", False),
+        ("embed_text", False),
+        ("token_count", False),
+        ("section_path", False),
+        ("page_start", False),
+        ("page_end", False),
+        ("continues_from", False),
+        ("tsv", False),
+        ("chunk_id", True),
+        ("html", True),
+        ("embed_sha256", True),
+        ("embed_model", True),
+        ("vector_dim", True),
+        ("vector_ref", True),
+        ("embed_status", True),
+        ("embed_error", True),
+        ("created_at", True),
+    ],
+    "chunk_blocks": [
+        ("chunk_id", False),
+        ("block_id", False),
+        ("order_idx", False),
+    ],
+    "embed_cache": [
+        ("text_sha256", False),
+        ("model", False),
+        ("vector_dim", False),
+        ("vector_ref", False),
+        ("vector", True),
+        ("created_at", True),
+    ],
 }
 
 
@@ -133,6 +169,41 @@ class Block:
     html: str | None = None
 
 
+@dataclass(frozen=True)
+class StoredChunk:
+    """One persisted chunk row (P2-T06) with embed/cache audit fields."""
+
+    id: int
+    document_id: int
+    chunk_id: str
+    chunk_type: str
+    text: str
+    embed_text: str
+    token_count: int
+    section_path: str | None
+    page_start: int
+    page_end: int
+    continues_from: int | None
+    html: str | None
+    embed_sha256: str | None
+    embed_model: str | None
+    vector_dim: int | None
+    vector_ref: str | None
+    embed_status: str
+    embed_error: str | None
+
+
+@dataclass(frozen=True)
+class EmbedCacheEntry:
+    """One cached embedding: normalized-text hash AND model identity (D-F09)."""
+
+    text_sha256: str
+    model: str
+    vector_dim: int
+    vector_ref: str
+    vector: list[float]
+
+
 __all__ = [
     "REQUIRED_COLUMNS",
     "DOCUMENT_STATES",
@@ -142,4 +213,6 @@ __all__ = [
     "Document",
     "Page",
     "Block",
+    "StoredChunk",
+    "EmbedCacheEntry",
 ]
