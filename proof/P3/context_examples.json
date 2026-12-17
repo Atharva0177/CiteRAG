@@ -1,0 +1,327 @@
+{
+  "generated_by": "apps.api.services.context.assemble_context (real module, offline fixtures)",
+  "hosted_calls": 0,
+  "frozen_config": {
+    "context_token_budget": 8000,
+    "rerank_output_top_k": 8
+  },
+  "example_1_eight_labeled_chunks": {
+    "budget_tokens": 8000,
+    "used_tokens": 6400,
+    "chunks": [
+      {
+        "label": "C1",
+        "chunk_id": "chunk-1",
+        "document_id": 1,
+        "text": "ranked chunk 1",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 1,
+        "page_end": 1,
+        "section_path": "1. Section",
+        "chunk_type": "text"
+      },
+      {
+        "label": "C2",
+        "chunk_id": "chunk-2",
+        "document_id": 1,
+        "text": "ranked chunk 2",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 2,
+        "page_end": 2,
+        "section_path": "2. Section",
+        "chunk_type": "text"
+      },
+      {
+        "label": "C3",
+        "chunk_id": "chunk-3",
+        "document_id": 1,
+        "text": "ranked chunk 3",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 3,
+        "page_end": 3,
+        "section_path": "3. Section",
+        "chunk_type": "text"
+      },
+      {
+        "label": "C4",
+        "chunk_id": "chunk-4",
+        "document_id": 1,
+        "text": "ranked chunk 4",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 4,
+        "page_end": 4,
+        "section_path": "4. Section",
+        "chunk_type": "text"
+      },
+      {
+        "label": "C5",
+        "chunk_id": "chunk-5",
+        "document_id": 1,
+        "text": "ranked chunk 5",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 5,
+        "page_end": 5,
+        "section_path": "5. Section",
+        "chunk_type": "text"
+      },
+      {
+        "label": "C6",
+        "chunk_id": "chunk-6",
+        "document_id": 1,
+        "text": "ranked chunk 6",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 6,
+        "page_end": 6,
+        "section_path": "6. Section",
+        "chunk_type": "text"
+      },
+      {
+        "label": "C7",
+        "chunk_id": "chunk-7",
+        "document_id": 1,
+        "text": "ranked chunk 7",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 7,
+        "page_end": 7,
+        "section_path": "7. Section",
+        "chunk_type": "text"
+      },
+      {
+        "label": "C8",
+        "chunk_id": "chunk-8",
+        "document_id": 1,
+        "text": "ranked chunk 8",
+        "token_count": 800,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 8,
+        "page_end": 8,
+        "section_path": "8. Section",
+        "chunk_type": "text"
+      }
+    ],
+    "trace": {
+      "labels": {
+        "C1": "chunk-1",
+        "C2": "chunk-2",
+        "C3": "chunk-3",
+        "C4": "chunk-4",
+        "C5": "chunk-5",
+        "C6": "chunk-6",
+        "C7": "chunk-7",
+        "C8": "chunk-8"
+      },
+      "excluded": [],
+      "neighbors_added": [],
+      "duplicate_neighbors_skipped": 0,
+      "missing_neighbor_links": []
+    }
+  },
+  "example_2_links_neighbors": {
+    "budget_tokens": 1000,
+    "used_tokens": 170,
+    "chunks": [
+      {
+        "label": "C1",
+        "chunk_id": "primary",
+        "document_id": 1,
+        "text": "primary text",
+        "token_count": 100,
+        "is_neighbor": false,
+        "continues_from_chunk_id": "pred",
+        "page_start": 1,
+        "page_end": 1,
+        "section_path": null,
+        "chunk_type": "text"
+      },
+      {
+        "label": null,
+        "chunk_id": "pred",
+        "document_id": 1,
+        "text": "predecessor text",
+        "token_count": 50,
+        "is_neighbor": true,
+        "continues_from_chunk_id": null,
+        "page_start": 1,
+        "page_end": 1,
+        "section_path": null,
+        "chunk_type": "text"
+      },
+      {
+        "label": "C2",
+        "chunk_id": "A",
+        "document_id": 1,
+        "text": "chunk text",
+        "token_count": 10,
+        "is_neighbor": false,
+        "continues_from_chunk_id": "primary",
+        "page_start": 1,
+        "page_end": 1,
+        "section_path": null,
+        "chunk_type": "text"
+      },
+      {
+        "label": "C3",
+        "chunk_id": "ghost-link",
+        "document_id": 1,
+        "text": "chunk text",
+        "token_count": 10,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 1,
+        "page_end": 1,
+        "section_path": null,
+        "chunk_type": "text"
+      }
+    ],
+    "trace": {
+      "labels": {
+        "C1": "primary",
+        "C2": "A",
+        "C3": "ghost-link"
+      },
+      "excluded": [],
+      "neighbors_added": [
+        {
+          "chunk_id": "pred",
+          "for_chunk_id": "primary"
+        }
+      ],
+      "duplicate_neighbors_skipped": 1,
+      "missing_neighbor_links": [
+        {
+          "row_id": 404,
+          "for_chunk_id": "ghost-link"
+        }
+      ]
+    }
+  },
+  "example_3_budget_boundary": {
+    "exact_fit_200": {
+      "budget_tokens": 200,
+      "used_tokens": 200,
+      "chunks": [
+        {
+          "label": "C1",
+          "chunk_id": "s1",
+          "document_id": 1,
+          "text": "chunk text",
+          "token_count": 100,
+          "is_neighbor": false,
+          "continues_from_chunk_id": null,
+          "page_start": 1,
+          "page_end": 1,
+          "section_path": null,
+          "chunk_type": "text"
+        },
+        {
+          "label": "C2",
+          "chunk_id": "s2",
+          "document_id": 1,
+          "text": "chunk text",
+          "token_count": 100,
+          "is_neighbor": false,
+          "continues_from_chunk_id": null,
+          "page_start": 1,
+          "page_end": 1,
+          "section_path": null,
+          "chunk_type": "text"
+        }
+      ],
+      "trace": {
+        "labels": {
+          "C1": "s1",
+          "C2": "s2"
+        },
+        "excluded": [],
+        "neighbors_added": [],
+        "duplicate_neighbors_skipped": 0,
+        "missing_neighbor_links": []
+      }
+    },
+    "over_by_one_199": {
+      "budget_tokens": 199,
+      "used_tokens": 100,
+      "chunks": [
+        {
+          "label": "C1",
+          "chunk_id": "s1",
+          "document_id": 1,
+          "text": "chunk text",
+          "token_count": 100,
+          "is_neighbor": false,
+          "continues_from_chunk_id": null,
+          "page_start": 1,
+          "page_end": 1,
+          "section_path": null,
+          "chunk_type": "text"
+        }
+      ],
+      "trace": {
+        "labels": {
+          "C1": "s1"
+        },
+        "excluded": [
+          {
+            "chunk_id": "s2",
+            "document_id": 1,
+            "reason": "budget_exceeded",
+            "kind": "primary"
+          }
+        ],
+        "neighbors_added": [],
+        "duplicate_neighbors_skipped": 0,
+        "missing_neighbor_links": []
+      }
+    }
+  },
+  "example_4_multilingual_budget": {
+    "budget_tokens": 599,
+    "used_tokens": 300,
+    "chunks": [
+      {
+        "label": "C1",
+        "chunk_id": "hi",
+        "document_id": 1,
+        "text": "मैट्रिक्स कार्य को तेज़ करने में GPU सहायक है।",
+        "token_count": 300,
+        "is_neighbor": false,
+        "continues_from_chunk_id": null,
+        "page_start": 1,
+        "page_end": 1,
+        "section_path": null,
+        "chunk_type": "text"
+      }
+    ],
+    "trace": {
+      "labels": {
+        "C1": "hi"
+      },
+      "excluded": [
+        {
+          "chunk_id": "mr",
+          "document_id": 1,
+          "reason": "budget_exceeded",
+          "kind": "primary"
+        }
+      ],
+      "neighbors_added": [],
+      "duplicate_neighbors_skipped": 0,
+      "missing_neighbor_links": []
+    }
+  }
+}
