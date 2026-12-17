@@ -1,4 +1,4 @@
-"""Data-model declarations for the P1-T01 tables.
+"""Data-model declarations for the P1-T01/P2-T06/P3-T01 tables.
 
 Column specs here are the single source of truth that `tests/test_migrations.py`
 cross-checks against the SQL DDL in `apps/api/migrations/`. PRD §8 lists key
@@ -102,6 +102,25 @@ REQUIRED_COLUMNS: dict[str, list[tuple[str, bool]]] = {
         ("vector", True),
         ("created_at", True),
     ],
+    # P3-T01 (D-F09): conversation persistence (migration 0006). Exactly the
+    # PRD §8 key columns: collection ownership, original question (content),
+    # rewritten query, answer/verifier/trace JSON, timestamps.
+    "conversations": [
+        ("id", False),
+        ("collection_id", False),
+        ("created_at", False),
+    ],
+    "messages": [
+        ("id", False),
+        ("conversation_id", False),
+        ("role", False),
+        ("content", False),
+        ("rewritten_query", False),
+        ("answer_json", False),
+        ("verifier_json", False),
+        ("trace_json", False),
+        ("created_at", False),
+    ],
 }
 
 
@@ -194,6 +213,35 @@ class StoredChunk:
 
 
 @dataclass(frozen=True)
+class Conversation:
+    """One chat conversation, owned through its collection (P3-T01)."""
+
+    id: int
+    collection_id: int
+    created_at: Any = None
+
+
+@dataclass(frozen=True)
+class Message:
+    """One persisted conversation message.
+
+    For ``role == "user"`` the ``content`` is the original question and
+    ``rewritten_query`` the standalone query used for retrieval (D-F06).
+    Assistant rows carry ``answer_json``/``verifier_json``/``trace_json``.
+    """
+
+    id: int
+    conversation_id: int
+    role: str
+    content: str
+    rewritten_query: str | None = None
+    answer_json: Any = None
+    verifier_json: Any = None
+    trace_json: Any = None
+    created_at: Any = None
+
+
+@dataclass(frozen=True)
 class EmbedCacheEntry:
     """One cached embedding: normalized-text hash AND model identity (D-F09)."""
 
@@ -215,4 +263,6 @@ __all__ = [
     "Block",
     "StoredChunk",
     "EmbedCacheEntry",
+    "Conversation",
+    "Message",
 ]
