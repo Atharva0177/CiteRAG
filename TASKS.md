@@ -507,18 +507,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t03"></a>
 ### P3-T03 — Fuse with RRF 60 and rerank 30 candidates to 8
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation `594f0f9`; PR [#22](https://github.com/Atharva0177/CiteRAG/pull/22) opened against `p0-t01-bootstrap` (stacked on #21). TDD red→green (28 tests: 9 RRF + 19 rerank; suite 626 passed/8 skipped offline); RRF k=60 (D-F06) over dense/lexical top-40 with merge key `(document_id, chunk_id)` — shared chunks sum both lists, raw scores never mixed, deterministic tie-break `(-rrf_score, document_id, chunk_id)`, capped at frozen `candidates_top_k` (30) with `rrf_rank` 1..n; rerank request body per the P0-measured contract frozen in `config/models.yaml` (`model`, `query.text`, `passages[].text`, `truncate: NONE`), strict response validation (model match, unique full-coverage indices, non-increasing logits), top **8** kept with 1-based `rerank_rank` and logits as `rerank_score`; >30 candidates rejected before any call, empty fused list spends **zero** hosted calls, gateway failure/malformed response raises `RetrievalError` (rerank has no named fallback — D-F10); hand-calculated fixtures compared against exact `Fraction` values (overlap/disjoint/ties/cap/custom-k); 30→8 path verified with every final ID tracing to a merged candidate; `build_query_trace` persists every stage (dense/lexical ranks+scores, RRF rank/score, rerank input/output rank+score, model IDs, latency, call counts) asserted against frozen `config/retrieval.yaml`; ruff + `scripts/check.py` clean; zero hosted calls, zero quota. Proof: [`proof/P3/rrf_hand_calculation.md`](proof/P3/rrf_hand_calculation.md), [`proof/P3/rerank_trace.json`](proof/P3/rerank_trace.json).
 - **PRD:** §6, §7.4 FR-RET-3–4, §8, §15 | **Depends:** P3-T02, P0-T05
 - **Decisions:** [D-F06](DECISION.md#d-f06), [D-P0-05](DECISION.md#d-p0-05)
 - **Files:** `apps/api/services/retrieval/rrf.py`, `apps/api/services/retrieval/rerank.py`, `tests/test_rrf.py`, `tests/test_rerank.py`
 - **Steps:**
-  - [ ] Merge dense/lexical ranks using Reciprocal Rank Fusion constant **k=60**, with deterministic handling of shared chunks and ties.
-  - [ ] Send top **30** merged candidates through measured rerank route and keep top **8**, respecting capacity/fallback behavior from P0.
-  - [ ] Persist dense/lexical ranks and scores, RRF score, rerank input/output rank and score, model IDs, and latency in query trace.
-  - [ ] Hand-calculate RRF fixtures including overlap/disjoint lists/ties; test rerank duplicates, missing candidates, invalid responses, and service failure.
+  - [x] Merge dense/lexical ranks using Reciprocal Rank Fusion constant **k=60**, with deterministic handling of shared chunks and ties.
+  - [x] Send top **30** merged candidates through measured rerank route and keep top **8**, respecting capacity/fallback behavior from P0.
+  - [x] Persist dense/lexical ranks and scores, RRF score, rerank input/output rank and score, model IDs, and latency in query trace.
+  - [x] Hand-calculate RRF fixtures including overlap/disjoint lists/ties; test rerank duplicates, missing candidates, invalid responses, and service failure.
 - **Verify:** `pytest tests/test_rrf.py tests/test_rerank.py`; independent expected scores/ranks match exactly and all eight final IDs trace to merged candidates.
 - **Acceptance:** RRF 60 and actual 30 → 8 path are verified; score semantics are not invented; traces reproduce every ranking stage.
-- **Proof (planned):** [`proof/P3/rrf_hand_calculation.md`](proof/P3/rrf_hand_calculation.md), [`proof/P3/rerank_trace.json`](proof/P3/rerank_trace.json)
+- **Proof:** [`proof/P3/rrf_hand_calculation.md`](proof/P3/rrf_hand_calculation.md), [`proof/P3/rerank_trace.json`](proof/P3/rerank_trace.json)
 
 <a id="p3-t04"></a>
 ### P3-T04 — Assemble labeled C1–C8 context under token budget
