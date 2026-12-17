@@ -14,50 +14,66 @@ owner documents ingested into the local `citerag_gold` PostgreSQL database:
   with block-level provenance. **Zero hosted calls** were made; embedding/Qdrant indexing is
   deferred to P3-T07/P3-T08 pending quota confirmation, so `draft_v1` is validated against
   **block + chunk provenance only** — no embeddings exist for these documents yet.
-- **Items:** 60 questions, 70 expected-source entries. Every labeled source resolves to stored
+- **Items:** 100 questions, 119 expected-source entries. Every labeled source resolves to stored
   rows (documents/pages/blocks/chunks) and every `quote` is a **verbatim substring of stored
   block text**, machine-checked by `validate_draft.py` (exit 0 required, never by hand).
-- **Stable IDs:** `gold-draft-v1-001` … `gold-draft-v1-060`; never reused or renumbered across
-  dataset versions.
+- **Stable IDs:** `gold-draft-v1-001` … `gold-draft-v1-100`; never reused or renumbered across
+  dataset versions. Items 001–060 were published first (commit `03603bb`); items 061–100 were
+  added in the same PR before merge to close the D-F11 composition gaps (see proof file §4).
 
 ## Distribution (draft_v1)
 
 | Category | Count | Share | D-F11 final target |
 |---|---|---|---|
-| factoid | 34 | 56.7% | ~35% |
-| table | 15 | 25.0% | ~25% |
-| multi_passage | 4 | 6.7% | ~15% |
-| cross_document | 2 | 3.3% | ~10% |
-| unanswerable | 5 | 8.3% | ≥15% |
-| **Total** | **60** | 100% | 60–100 final |
+| factoid | 35 | 35% | ~35% |
+| table | 25 | 25% | ~25% |
+| multi_passage | 15 | 15% | ~15% |
+| cross_document | 10 | 10% | ~10% |
+| unanswerable | 15 | 15% | ≥15% |
+| **Total** | **100** | 100% | 60–100 final |
 
 | Language | Count | D-F11 final target |
 |---|---|---|
-| en | 60 | — |
-| hi | 0 | ≥10 Hindi/Marathi total |
-| mr | 0 | (same ≥10 bucket) |
+| en | 88 | — |
+| hi | 7 | ≥10 Hindi/Marathi total |
+| mr | 5 | (same ≥10 bucket) |
 
-Review: 42 `first_pass`, 18 `second_pass_approved` (ambiguous or multiple-valid-source items;
-notes on each). Answerability labels: 54 answerable/answerable, 1 answerable/partially_answerable
-(caption-block item `gold-draft-v1-017`, no text chunk covers it — `chunk_ids` null),
-4 unanswerable/unanswerable, 1 partially_answerable/unanswerable (near-miss `gold-draft-v1-058`).
+Hindi/Marathi: **12 questions** (7 hi + 5 mr, ids 062/063/067/071/077/085/096 and
+065/069/074/079/089). Caveat in [Known gaps](#known-gaps--what-remains-open): all 12 target
+**English** sources, because the owner corpus contains no Hindi/Marathi documents.
 
-Document coverage: all 13 documents appear in at least 3 items (scope counts 3–8 per document).
+Review: 58 `first_pass`, 42 `second_pass_approved` (ambiguous, multi-source, duplicated-table,
+or distractor-boundary items; notes on each). Answerability labels — page level: 85 answerable,
+1 partially_answerable (near-miss `gold-draft-v1-058`), 14 unanswerable; chunk level: 84
+answerable, 1 partially_answerable (caption-block item `gold-draft-v1-017`, no text chunk covers
+it — `chunk_ids` null), 15 unanswerable. The 15 unanswerable-category items are 053, 055–058 and
+091–100.
 
-## Known composition gaps vs D-F11 (why this is NOT the final set)
+Document coverage: all 13 documents appear in at least 4 items (scope counts 4–13 per document).
 
-1. **No Hindi/Marathi questions (0 vs ≥10).** The owner corpus is entirely English. Adding
-   hi/mr items requires either translated questions (with provenance still resolving to the
-   English sources) or additional owner documents in those languages. Unclaimed here.
-2. **factoid over-represented** (56.7% vs ~35% target); **multi_passage** (6.7% vs ~15%),
-   **cross_document** (3.3% vs ~10%) and **unanswerable** (8.3% vs ≥15%) under-represented.
-   The 13-document corpus limits how many genuine multi-passage and cross-document questions
-   exist without contrivance.
-3. **Size 60** sits at the bottom of the 60–100 final range; P5 expansion (per D-F11) is
-   **unclaimed** by this draft — this task delivers the draft + validator + contract only.
-4. **Chunk-level gold is partial:** one source (`gold-draft-v1-017`, a Caption block) has no
+## Known gaps — what remains open (why this is still a draft, not a final-coverage claim)
+
+The expansion to 100 items (061–100) closed the composition gaps that the original 60-item
+draft documented: category shares now hit the D-F11 targets exactly (35/25/15/10/15), size sits
+at the top of the 60–100 range, and 12 questions are in Hindi/Marathi. What remains open:
+
+1. **Hindi/Marathi *documents* (strictest reading of D-F11).** D-F11 line 419 asks for "at
+   least 10 questions on Hindi or Marathi **documents**". The 12 hi/mr questions added here are
+   written in those languages but all target **English** sources, because the owner corpus
+   contains no Hindi/Marathi documents. Under the schema reading (question language) the ≥10
+   target is met; under the strictest document-language reading it is **not met and cannot be
+   met from this corpus**. Fabricating hi/mr "owner documents" was rejected; closing this gap
+   requires the owner to supply documents in those languages. Documented, not claimed.
+2. **Block reuse under a small corpus.** Several blocks support multiple items (e.g. the doc-3
+   filter table block 69 appears in 3 items; the doc-6 financial table block 148 in 3). Each
+   question is distinct and asks for different rows/links, and every item's review notes state
+   the overlap — but a 13-document corpus inevitably concentrates table-heavy coverage.
+3. **Chunk-level gold is partial:** one source (`gold-draft-v1-017`, a Caption block) has no
    covering text chunk and carries `chunk_ids: null` with `chunk: partially_answerable`.
    Once P3-T07/T08 embedding+indexing lands, chunk-level recall can be re-validated end to end.
+4. **Final coverage is unclaimed.** Per D-F11, composition gaps are documented in the draft
+   rather than claimed as final. Whether `draft_v1` becomes the final set is an owner decision
+   after P3-T07 retrieval metrics; P5 expansion remains unclaimed by this task.
 
 ## Quote conventions (stored-text fidelity)
 
@@ -82,7 +98,7 @@ python packages/eval/gold/validate_draft.py \
 Enforces `schema.json` field-by-field **without a jsonschema dependency** (frozen toolchain),
 plus: unique IDs, collection/document resolution, page existence, block existence on page,
 chunk_id membership per document, and verbatim quote containment. Exit 0 = all valid.
-Current result: `OK: 60 item(s) valid; provenance resolved (13 documents in scope)`.
+Current result: `OK: 100 item(s) valid; provenance resolved (13 documents in scope)`.
 
 ## Dataset/config versioning
 
@@ -90,4 +106,6 @@ Current result: `OK: 60 item(s) valid; provenance resolved (13 documents in scop
 - Config: none yet — retrieval config for eval runs arrives with P3-T07 (`run_retrieval.py`);
   this draft deliberately ships no config hash of its own.
 - Any future revision is a **new** version (`draft_v2`, …) with new IDs; `draft_v1` items are
-  immutable once published.
+  immutable once the PR containing them is merged. Items 061–100 were appended before that
+  merge (same PR #25, same version) because an unmerged draft branch is still revisable;
+  items 001–060 were not modified at any point.
