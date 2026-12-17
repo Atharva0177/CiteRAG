@@ -558,18 +558,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t06"></a>
 ### P3-T06 — Create versioned draft retrieval gold set
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation `03603bb`; PR [#25](https://github.com/Atharva0177/CiteRAG/pull/25) opened against `p0-t01-bootstrap` (stacked on #24). Draft `draft_v1`: 60 items / 70 expected-source entries (34 factoid, 15 table, 4 multi_passage, 2 cross_document, 5 unanswerable; 60 en, 0 hi/mr — corpus is English-only, gap documented and unclaimed), stable IDs `gold-draft-v1-001..060`, all 13 owner documents covered; authored strictly from a read-only dump of stored block/chunk text in `citerag_gold` (13 PDFs ingested fully locally: 27/27 pages, 56 chunks, zero hosted calls; embedding/Qdrant deferred to P3-T07/T08 pending quota confirmation — documents honestly left at status `chunking`). `schema.json` is the canonical item contract (category invariants: unanswerable → null answer + 0 sources; cross_document → scope ≥ 2); `validate_draft.py` mirrors it field-by-field without a jsonschema dependency (frozen toolchain) and resolves every labeled source against stored PostgreSQL rows plus verbatim quote containment — validator run 1 FAIL (5 line-wrap quote mismatches, fixed by re-quoting to single stored lines), run 2 `OK: 60 item(s) valid; provenance resolved (13 documents in scope)`; 18 items second-pass approved with per-item notes; one honest chunk-level gap (Caption-block item `gold-draft-v1-017`, `chunk_ids: null`, `chunk: partially_answerable`); README documents distribution vs D-F11 targets, composition gaps, quote-fidelity conventions, and why this is not the final 60–100 set — P5 expansion remains unclaimed; ruff clean.
 - **PRD:** §13 Gold set, §14 P3, §16 risk 7 | **Depends:** P2-T08
 - **Decisions:** [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/gold/draft_v1.jsonl`, `packages/eval/gold/schema.json`, `packages/eval/gold/README.md`
 - **Steps:**
-  - [ ] Write draft questions from owner's documents with expected answer, expected source page, expected source block, and chunk/page answerability labels.
-  - [ ] Include factoid, table, multi-passage, cross-document, unanswerable, and English/Hindi/Marathi examples with stable IDs and collection/document scope.
-  - [ ] Validate labels against stored block provenance; have a second review pass for ambiguous/multiple valid sources.
-  - [ ] Version dataset/config and document size, category/language distribution, known composition gaps, and why it is not yet the final 60–100 set.
-- **Verify:** schema/provenance validator passes; every labeled source resolves to existing document/page/block and no answer is copied without review.
+  - [x] Write draft questions from owner's documents with expected answer, expected source page, expected source block, and chunk/page answerability labels.
+  - [x] Include factoid, table, multi-passage, cross-document, unanswerable, and English/Hindi/Marathi examples with stable IDs and collection/document scope. *(hi/mr examples: 0 — corpus English-only; gap documented in README, target unclaimed until P5 or new-language documents.)*
+  - [x] Validate labels against stored block provenance; have a second review pass for ambiguous/multiple valid sources. *(18 items second-pass approved.)*
+  - [x] Version dataset/config and document size, category/language distribution, known composition gaps, and why it is not yet the final 60–100 set.
+- **Verify:** schema/provenance validator passes; every labeled source resolves to existing document/page/block and no answer is copied without review. *(Validator exit 0: 60/60 items, 13 documents resolved; quotes verbatim against stored block text.)*
 - **Acceptance:** draft supports reproducible Recall/MRR; gaps and target composition are explicit; P5 expansion requirements remain unclaimed.
-- **Proof (planned):** [`proof/P3/gold_set_draft.md`](proof/P3/gold_set_draft.md), [`packages/eval/gold/draft_v1.jsonl`](packages/eval/gold/draft_v1.jsonl)
+- **Proof:** [`proof/P3/gold_set_draft.md`](proof/P3/gold_set_draft.md), [`packages/eval/gold/draft_v1.jsonl`](packages/eval/gold/draft_v1.jsonl)
 
 <a id="p3-t07"></a>
 ### P3-T07 — Build LLM-free retrieval metrics and trace harness
