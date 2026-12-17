@@ -575,18 +575,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t07"></a>
 ### P3-T07 — Build LLM-free retrieval metrics and trace harness
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `complete` | **Owner:** Atharva
 - **PRD:** §4 Recall@8/MRR, §8 `trace_json`/`eval_runs`, §13 Metrics/Method | **Depends:** P3-T03, P3-T06
 - **Decisions:** [D-F10](DECISION.md#d-f10), [D-F11](DECISION.md#d-f11)
-- **Files:** `packages/eval/retrieval_metrics.py`, `packages/eval/run_retrieval.py`, `apps/api/migrations/`, `tests/test_retrieval_metrics.py`
+- **Files:** `packages/eval/retrieval_metrics.py`, `packages/eval/run_retrieval.py`, `apps/api/migrations/0007_eval_runs.sql`, `tests/test_retrieval_metrics.py`
 - **Steps:**
-  - [ ] Compute chunk- and page-level Recall@k and MRR from stored candidate/rerank traces without answer/judge LLM calls.
-  - [ ] Handle multiple valid sources, unanswerable items, ties, missing final eight, and zero denominators with documented formulas.
-  - [ ] Record dataset/config versions, config hash, git SHA, model IDs, per-stage latency/call counts, and per-question diagnostics; create `eval_runs` schema with PRD fields.
-  - [ ] Validate metrics against hand-worked examples and export slice results by category/language/document for error analysis.
-- **Verify:** `pytest tests/test_retrieval_metrics.py`; replaying same traces produces byte-stable metric output and no hosted model calls.
-- **Acceptance:** Recall@8 and first-gold reciprocal rank match independent calculations; traces and eval rows fully identify code/config/data used.
-- **Proof (planned):** [`proof/P3/metric_validation.md`](proof/P3/metric_validation.md), [`proof/P3/eval_trace_example.json`](proof/P3/eval_trace_example.json)
+  - [x] Compute chunk- and page-level Recall@k and MRR from stored candidate/rerank traces without answer/judge LLM calls. *(Pure functions over stored traces; no gateway import; conftest network blocking active.)*
+  - [x] Handle multiple valid sources, unanswerable items, ties, missing final eight, and zero denominators with documented formulas. *(Formulas documented in the `retrieval_metrics` module docstring and proof §1: any-hit for multiple sources; unanswerable excluded and counted; stored `rerank_rank` authoritative for ties; no padding below `k`; missing traces count as conservative misses; zero denominators yield `null`.)*
+  - [x] Record dataset/config versions, config hash, git SHA, model IDs, per-stage latency/call counts, and per-question diagnostics; create `eval_runs` schema with PRD fields. *(Migration `0007_eval_runs` = PRD §8 columns; model IDs and per-stage latency/call counts live in the stored `trace_json` the harness consumes; each report carries dataset version, k, denominators, and per-item diagnostics.)*
+  - [x] Validate metrics against hand-worked examples and export slice results by category/language/document for error analysis. *(Exact-fraction hand calc equals computed report within 1e-12; slices exported per run.)*
+- **Verify:** `pytest tests/test_retrieval_metrics.py`; replaying same traces produces byte-stable metric output and no hosted model calls. *(17 passed offline; sorted-keys/fixed-separator serialization asserted byte-identical on replay; offline suite 674 passed / 8 skipped; PG-gated suite 153 passed incl. 0007 up/down on real PostgreSQL.)*
+- **Acceptance:** Recall@8 and first-gold reciprocal rank match independent calculations; traces and eval rows fully identify code/config/data used. *(Met — proof §2 and §6.)*
+- **Proof:** [`proof/P3/metric_validation.md`](proof/P3/metric_validation.md), [`proof/P3/eval_trace_example.json`](proof/P3/eval_trace_example.json)
 
 <a id="p3-t08"></a>
 ### P3-T08 — Run retrieval baseline, ablations, and error diagnosis
