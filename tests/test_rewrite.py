@@ -418,7 +418,9 @@ def test_conversation_message_persistence_lifecycle():
 
     migrate.down(PG_DSN, all=True)
     try:
-        assert "0006_conversations" in migrate.up(PG_DSN)[-1]
+        applied = migrate.up(PG_DSN)
+        assert "0006_conversations" in applied
+        assert "0007_eval_runs" in applied
         repo = PsycopgRepository(PG_DSN)
         owner = repo.dev_user_id(email="p3-t01-owner@dev.local")
         stranger = repo.dev_user_id(email="p3-t01-stranger@dev.local")
