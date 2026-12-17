@@ -524,18 +524,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t04"></a>
 ### P3-T04 — Assemble labeled C1–C8 context under token budget
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation `6cf0572`; PR [#23](https://github.com/Atharva0177/CiteRAG/pull/23) opened against `p0-t01-bootstrap` (stacked on #22). TDD red→green (15 tests, suite 641 passed/8 skipped offline); `apps/api/services/context.py` labels the final 8 ranked chunks **C1..C8** in rank order — model-facing labels only, `document_id`/`chunk_id`/`row_id` travel alongside, never conflated (FR-RET-6); neighbors join **only** through explicit `continues_from` links (chunks.continues_from → chunks.id, FR-CHK-7), never inferred from page numbers or chunk-ID sequences, capped at one hop so continuation cycles cannot hang or duplicate, shared neighbors join once (`duplicate_neighbors_skipped`), dangling links recorded in `missing_neighbor_links` not fatal; `context_token_budget` (default 8000, `config/retrieval.yaml`, validated positive by `load_retrieval`, `budget=None` reads frozen config at call time) enforced with whole-chunk inclusion only — text never truncated, table rows never cut, `used + token_count <= budget` on stored per-chunk token counts (language-agnostic: Hindi/Marathi counted in tokens, not characters); no silent drops — every ranked chunk included or excluded in the trace with reason (`missing_source`/`budget_exceeded`) and kind (`primary`/`neighbor`), neighbors must also fit; trace persists `labels`, `excluded`, `neighbors_added`, `duplicate_neighbors_skipped`, `missing_neighbor_links`; hand-built fixtures cover eight chunks, chains/cycles, budget boundaries (200 fits/199 excludes), duplicate neighbors, missing links, multilingual token counts; ruff + `scripts/check.py` clean; zero hosted calls. GREEN note: one test fixture bug (sources keyed `(1, "abc-123")` vs `document_id=42`) corrected in the fixture; implementation untouched. Proof: [`proof/P3/context_contract.md`](proof/P3/context_contract.md), [`proof/P3/context_examples.json`](proof/P3/context_examples.json).
 - **PRD:** §7.4 FR-RET-6, §7.2 FR-CHK-7, §10 | **Depends:** P3-T03
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F06](DECISION.md#d-f06)
 - **Files:** `apps/api/services/context.py`, `config/retrieval.yaml`, `tests/test_context_assembly.py`
 - **Steps:**
-  - [ ] Label final ranked chunks **C1 through C8** consistently across prompt, trace, citations, and persisted answer.
-  - [ ] Add neighbor chunks only through explicit `continues_from` links; do not infer adjacency from page/chunk numbers.
-  - [ ] Enforce configurable context token budget with deterministic inclusion/truncation policy that never silently drops a cited source or cuts table rows arbitrarily.
-  - [ ] Include source document/page/section metadata and displayed text without confusing model-only labels with database IDs.
+  - [x] Label final ranked chunks **C1 through C8** consistently across prompt, trace, citations, and persisted answer.
+  - [x] Add neighbor chunks only through explicit `continues_from` links; do not infer adjacency from page/chunk numbers.
+  - [x] Enforce configurable context token budget with deterministic inclusion/truncation policy that never silently drops a cited source or cuts table rows arbitrarily.
+  - [x] Include source document/page/section metadata and displayed text without confusing model-only labels with database IDs.
 - **Verify:** fixtures cover eight chunks, continuation chains/cycles, budget boundaries, duplicate neighbors, missing links, and multilingual token counts.
 - **Acceptance:** context never exceeds configured budget; only linked neighbors are added; labels are unique/stable and all included text is source-faithful.
-- **Proof (planned):** [`proof/P3/context_contract.md`](proof/P3/context_contract.md), [`proof/P3/context_examples.json`](proof/P3/context_examples.json)
+- **Proof:** [`proof/P3/context_contract.md`](proof/P3/context_contract.md), [`proof/P3/context_examples.json`](proof/P3/context_examples.json)
 
 <a id="p3-t05"></a>
 ### P3-T05 — Implement abstention gate without guessing threshold
