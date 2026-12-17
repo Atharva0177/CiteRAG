@@ -150,6 +150,16 @@ class VectorStore(Protocol):
         limit: int = 10,
     ) -> list[SearchHit]: ...
 
+    def search_scoped(
+        self,
+        collection: str,
+        *,
+        vector: Sequence[float],
+        collection_id: int,
+        doc_ids: Sequence[int] | None = None,
+        limit: int = 40,
+    ) -> list[SearchHit]: ...
+
     def delete_document(self, collection: str, *, collection_id: int, doc_id: int) -> None: ...
 
     def scroll_points(
@@ -164,6 +174,24 @@ def _scope_filter(collection_id: int, doc_id: int) -> dict:
             {"key": "collection_id", "match": {"value": collection_id}},
             {"key": "doc_id", "match": {"value": doc_id}},
         ]
+    }
+
+
+def scope_filter(collection_id: int, doc_ids: Sequence[int] | None = None) -> dict:
+    """Collection-scoped search filter (P3-T02, FR-RET-2).
+
+    The collection match is mandatory — a filter without it cannot be built.
+    An optional ``doc_ids`` subset narrows the search with a should-any
+    clause; ``None`` means the whole (caller-authorized) collection.
+    """
+    must = [{"key": "collection_id", "match": {"value": collection_id}}]
+    if doc_ids is None:
+        return {"must": must}
+    ids = [int(value) for value in doc_ids]
+    return {
+        "must": must,
+        "should": [{"key": "doc_id", "match": {"any": ids}}],
+        "min_should_match": 1,
     }
 
 
@@ -282,6 +310,33 @@ class QdrantStore:
             for item in response.json()["result"]
         ]
 
+    def search_scoped(
+        self,
+        collection: str,
+        *,
+        vector: Sequence[float],
+        collection_id: int,
+        doc_ids: Sequence[int] | None = None,
+        limit: int = 40,
+    ) -> list[SearchHit]:
+        """Collection-scoped search with an optional doc_ids subset (P3-T02)."""
+
+        self._validate_vector("<query>", vector)
+        response = self._client.post(
+            f"/collections/{collection}/points/search",
+            json={
+                "vector": list(vector),
+                "limit": limit,
+                "with_payload": True,
+                "filter": scope_filter(collection_id, doc_ids),
+            },
+        )
+        self._check(response, "search")
+        return [
+            SearchHit(score=float(item["score"]), payload=VectorPayload.from_mapping(item["payload"]))
+            for item in response.json()["result"]
+        ]
+
     def delete_document(self, collection: str, *, collection_id: int, doc_id: int) -> None:
         """Delete exactly one document's points; retries stay safe."""
         response = self._client.post(
@@ -390,4 +445,5 @@ __all__ = [
     "VectorStore",
     "VectorStoreError",
     "reconcile_document",
+    "scope_filter",
 ]

@@ -1,0 +1,142 @@
+{
+  "generated_by": "apps/api/services/retrieval (P3-T02) via offline fakes; zero hosted calls",
+  "query": "Why does a GPU make matrix work faster?",
+  "hindi_query": "मैट्रिक्स कार्य तेज़ कैसे करें",
+  "dense_top_k": 40,
+  "lexical_top_k": 40,
+  "embed_model": "nvidia/nemotron-3.5-embed-8b",
+  "embed_request_flags": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "input_type": "query",
+    "modality": "text",
+    "encoding_format": "float",
+    "truncate": "NONE"
+  },
+  "dense_example": {
+    "note": "scores 0.90/0.90/0.50; tie broken deterministically by chunk_id",
+    "store_call": {
+      "collection": "citterag_chunks",
+      "collection_id": 1,
+      "doc_ids": [
+        1,
+        2,
+        3
+      ],
+      "limit": 40
+    },
+    "candidates": [
+      {
+        "chunk_id": "chunk-a",
+        "document_id": 1,
+        "collection_id": 1,
+        "dense_rank": 1,
+        "dense_score": 0.9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_start": 4,
+        "page_end": 6,
+        "section_path": "2. Results",
+        "chunk_type": "table"
+      },
+      {
+        "chunk_id": "chunk-c",
+        "document_id": 3,
+        "collection_id": 1,
+        "dense_rank": 2,
+        "dense_score": 0.9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_start": 4,
+        "page_end": 6,
+        "section_path": "2. Results",
+        "chunk_type": "table"
+      },
+      {
+        "chunk_id": "chunk-b",
+        "document_id": 2,
+        "collection_id": 1,
+        "dense_rank": 3,
+        "dense_score": 0.5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_start": 4,
+        "page_end": 6,
+        "section_path": "2. Results",
+        "chunk_type": "table"
+      }
+    ]
+  },
+  "lexical_example": {
+    "note": "all ranks tie at 0.5; order is (document_id, chunk_id)",
+    "repo_call": {
+      "collection_id": 1,
+      "doc_ids": [
+        1,
+        2
+      ],
+      "query": "Why does a GPU make matrix work faster?",
+      "limit": 40
+    },
+    "candidates": [
+      {
+        "chunk_id": "chunk-00",
+        "document_id": 1,
+        "collection_id": 1,
+        "dense_rank": null,
+        "dense_score": null,
+        "lexical_rank": 1,
+        "lexical_score": 0.5,
+        "page_start": 4,
+        "page_end": 6,
+        "section_path": "2. Results",
+        "chunk_type": "table"
+      },
+      {
+        "chunk_id": "chunk-02",
+        "document_id": 1,
+        "collection_id": 1,
+        "dense_rank": null,
+        "dense_score": null,
+        "lexical_rank": 2,
+        "lexical_score": 0.5,
+        "page_start": 1,
+        "page_end": 1,
+        "section_path": null,
+        "chunk_type": "text"
+      },
+      {
+        "chunk_id": "chunk-01",
+        "document_id": 2,
+        "collection_id": 1,
+        "dense_rank": null,
+        "dense_score": null,
+        "lexical_rank": 3,
+        "lexical_score": 0.5,
+        "page_start": 1,
+        "page_end": 2,
+        "section_path": "1. Intro",
+        "chunk_type": "text"
+      }
+    ]
+  },
+  "service_example": {
+    "note": "doc_ids [2,3,4] intersected with indexed [1,3] -> effective [3]; one embed call",
+    "query": "मैट्रिक्स कार्य तेज़ कैसे करें",
+    "collection_id": 1,
+    "effective_doc_ids": [
+      3
+    ],
+    "gateway_calls": 1,
+    "trace": {
+      "collection_id": 1,
+      "doc_ids": [
+        3
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "gateway_calls": 1,
+      "dense_top_k": 40,
+      "lexical_top_k": 40
+    },
+    "result_type": "RetrievalResult"
+  }
+}

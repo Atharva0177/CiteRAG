@@ -490,18 +490,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t02"></a>
 ### P3-T02 — Implement scoped dense and lexical top-40 retrieval
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation `40c9ea2`; PR [#21](https://github.com/Atharva0177/CiteRAG/pull/21) opened against `p0-t01-bootstrap` (stacked on #20). TDD red→green (22 tests: 21 offline with sockets blocked + 1 PG-gated lifecycle; suite 598 passed/8 skipped offline); dense top-40 embedded through the gateway only, with frozen `config/models.yaml` query-input flags (`input_type: query`, `truncate: NONE`, D-P0-04) and new additive `QdrantStore.search_scoped` + public `scope_filter` (mandatory collection match, optional `doc_ids` should-clause; P2-T07 doc-scoped API untouched); lexical `simple`-configuration FTS top-40 over the migration-0005 tsvector with identical scope plus `d.status = 'indexed'` enforced in SQL; deterministic tie-breaks dense `(-score, chunk_id)`, lexical `(-rank, document_id, chunk_id)`; scope structural — eligibility from indexed status, requested `doc_ids` intersected before either retriever runs, empty eligible scope spends **zero** hosted calls (query never embedded); dense/lexical raw scores kept in separate fields, never mixed (RRF is P3-T03); trace records scope, model, top-k, gateway calls; GREEN fixes: failed-document leak in lexical SQL (caught by PG-gated test) and psycopg connection leaks (idle-in-transaction blocking DDL); ruff + `scripts/check.py` clean; zero hosted calls, zero quota. Proof: [`proof/P3/retrieval_scope_tests.md`](proof/P3/retrieval_scope_tests.md), [`proof/P3/candidate_examples.json`](proof/P3/candidate_examples.json).
 - **PRD:** §7.4 FR-RET-2, §7.3, §8 | **Depends:** P3-T01, P2-T07
 - **Decisions:** [D-F06](DECISION.md#d-f06), [D-P0-03](DECISION.md#d-p0-03), [D-P0-04](DECISION.md#d-p0-04)
 - **Files:** `apps/api/services/retrieval/dense.py`, `apps/api/services/retrieval/lexical.py`, `apps/api/services/retrieval/service.py`, `tests/test_retrieval_scope.py`
 - **Steps:**
-  - [ ] Embed standalone query using measured query-input flags and gateway; retrieve dense **top 40** with collection and optional document filters.
-  - [ ] Retrieve PostgreSQL `simple` full-text lexical **top 40** with identical collection/doc restrictions and deterministic tie-breaking.
-  - [ ] Normalize result contracts with chunk ID, source rank/score, document/page/section metadata, and trace fields without mixing incomparable raw scores.
-  - [ ] Test empty indexes, fewer than 40 results, ties, deleted/failed documents, multilingual terms, cross-collection isolation, and optional `doc_ids` subsets.
+  - [x] Embed standalone query using measured query-input flags and gateway; retrieve dense **top 40** with collection and optional document filters.
+  - [x] Retrieve PostgreSQL `simple` full-text lexical **top 40** with identical collection/doc restrictions and deterministic tie-breaking.
+  - [x] Normalize result contracts with chunk ID, source rank/score, document/page/section metadata, and trace fields without mixing incomparable raw scores.
+  - [x] Test empty indexes, fewer than 40 results, ties, deleted/failed documents, multilingual terms, cross-collection isolation, and optional `doc_ids` subsets.
 - **Verify:** integration tests seed known chunks and assert exact top-k/filter behavior; no result outside selected collection/documents is permitted.
 - **Acceptance:** dense and lexical each return at most 40 eligible candidates with stable ranks and complete provenance; query embedding flows only through gateway.
-- **Proof (planned):** [`proof/P3/retrieval_scope_tests.md`](proof/P3/retrieval_scope_tests.md), [`proof/P3/candidate_examples.json`](proof/P3/candidate_examples.json)
+- **Proof:** [`proof/P3/retrieval_scope_tests.md`](proof/P3/retrieval_scope_tests.md), [`proof/P3/candidate_examples.json`](proof/P3/candidate_examples.json)
 
 <a id="p3-t03"></a>
 ### P3-T03 — Fuse with RRF 60 and rerank 30 candidates to 8
