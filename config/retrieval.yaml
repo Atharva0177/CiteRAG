@@ -8,6 +8,8 @@ retrieval:
   rerank_route: https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking
   rerank_candidate_capacity_observed: ">=31"
   embed_batch_size: 32       # observed batch limit >=32 (P0-T05 slots 1-6)
+  context_token_budget: 8000 # configurable product default (P3-T04, FR-RET-6);
+                             # whole-chunk inclusion policy; recalibrate with P5
 chunking:
   safe_max_chars_per_input: 60000   # margin below observed 65536-char hard cap
   hard_cap_chars_observed: 65536

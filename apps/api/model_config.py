@@ -58,6 +58,7 @@ class FrozenRetrieval:
     rerank_output_top_k: int
     embed_batch_size: int
     safe_max_chars_per_input: int
+    context_token_budget: int
     raw: dict[str, Any]
 
 
@@ -129,11 +130,15 @@ def load_retrieval(path: str | Path = DEFAULT_RETRIEVAL_PATH) -> FrozenRetrieval
         raise ModelConfigError("chunking char limits must match measured cap with a safe margin below it")
     if int(retrieval.get("embed_batch_size", 0)) < 1:
         raise ModelConfigError("embed_batch_size must be positive")
+    context_budget = int(retrieval.get("context_token_budget", 0))
+    if context_budget < 1:
+        raise ModelConfigError("context_token_budget must be positive")
     return FrozenRetrieval(
         candidates_top_k=top_k,
         rerank_output_top_k=out_k,
         embed_batch_size=int(retrieval.get("embed_batch_size", 0)),
         safe_max_chars_per_input=safe_chars,
+        context_token_budget=context_budget,
         raw=raw,
     )
 
