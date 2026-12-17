@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -59,6 +60,7 @@ class FrozenRetrieval:
     embed_batch_size: int
     safe_max_chars_per_input: int
     context_token_budget: int
+    abstention_threshold: float | None  # None = explicitly unset pending P5 (D-P5-01)
     raw: dict[str, Any]
 
 
@@ -133,12 +135,22 @@ def load_retrieval(path: str | Path = DEFAULT_RETRIEVAL_PATH) -> FrozenRetrieval
     context_budget = int(retrieval.get("context_token_budget", 0))
     if context_budget < 1:
         raise ModelConfigError("context_token_budget must be positive")
+    raw_threshold = retrieval.get("abstention_threshold")
+    if raw_threshold is None:
+        abstention_threshold: float | None = None
+    elif (isinstance(raw_threshold, bool)
+          or not isinstance(raw_threshold, (int, float))
+          or not math.isfinite(raw_threshold)):
+        raise ModelConfigError("abstention_threshold must be null or a finite number (D-P5-01)")
+    else:
+        abstention_threshold = float(raw_threshold)
     return FrozenRetrieval(
         candidates_top_k=top_k,
         rerank_output_top_k=out_k,
         embed_batch_size=int(retrieval.get("embed_batch_size", 0)),
         safe_max_chars_per_input=safe_chars,
         context_token_budget=context_budget,
+        abstention_threshold=abstention_threshold,
         raw=raw,
     )
 
