@@ -473,18 +473,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t01"></a>
 ### P3-T01 — Persist conversations and conditionally rewrite queries
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation `079e4f3`; PR [#20](https://github.com/Atharva0177/CiteRAG/pull/20) opened against `p0-t01-bootstrap`. TDD red→green (51 offline + 1 PG-gated lifecycle test; suite 577 passed/7 skipped offline); migration 0006 conversations/messages with PRD §8 key columns only in `REQUIRED_COLUMNS` (offline DDL cross-check + real-PostgreSQL up/down); conditional rewrite fires only on prior turns or under-specified questions (EN/Devanagari anaphora, follow-up openers, <3 words) — specific first turn spends **zero** calls; frozen Lightning contract (temperature 0.1, max_tokens 128, thinking off, D-F03); versioned prompt `p3-t01-rewrite-v1`; safe fallbacks (`not_needed`/`unavailable`/`hosted_call_failed`/`invalid_response`) always retain the original; scope safety structural (no scope parameters, body carries no scope fields — history cannot broaden document scope); content-keyed cache absorbs identical repeats (2 calls → 1 send); `POST /conversations` + `GET /conversations/{id}/messages` dev-identity scoped (unowned → 404); ruff + `scripts/check.py` clean; zero hosted calls, zero quota. Proof: [`proof/P3/rewrite_cases.md`](proof/P3/rewrite_cases.md), [`proof/P3/conversation_api_tests.log`](proof/P3/conversation_api_tests.log).
 - **PRD:** §6, §7.4 FR-RET-1, §8–9 | **Depends:** P2 gate
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F06](DECISION.md#d-f06), [D-F09](DECISION.md#d-f09)
 - **Files:** `apps/api/routers/conversations.py`, `apps/api/services/rewrite.py`, `apps/api/migrations/`, `config/prompts/rewrite.txt`, `tests/test_rewrite.py`
 - **Steps:**
-  - [ ] Migrate `conversations` and `messages` with every PRD key column, collection ownership, original question, rewritten query, answer/verifier/trace JSON, and timestamps.
-  - [ ] Implement `GET /conversations/{id}/messages` and conversation creation/loading with development-only identity boundaries.
-  - [ ] Rewrite with Lightning at low temperature/short output only when prior turns exist or query is under-specified; use last few turns without changing collection/doc scope.
-  - [ ] Retain original question for display/audit, version prompt/config, and safely fall back to original when rewrite is unnecessary, unavailable, or invalid.
+  - [x] Migrate `conversations` and `messages` with every PRD key column, collection ownership, original question, rewritten query, answer/verifier/trace JSON, and timestamps.
+  - [x] Implement `GET /conversations/{id}/messages` and conversation creation/loading with development-only identity boundaries.
+  - [x] Rewrite with Lightning at low temperature/short output only when prior turns exist or query is under-specified; use last few turns without changing collection/doc scope.
+  - [x] Retain original question for display/audit, version prompt/config, and safely fall back to original when rewrite is unnecessary, unavailable, or invalid.
 - **Verify:** recorded fixtures cover first turn, pronoun follow-up, under-specified query, multilingual query, malicious history, and unavailable rewrite; assert call condition.
 - **Acceptance:** original and standalone queries are persisted correctly; unnecessary rewrite calls are zero; history cannot broaden selected document scope.
-- **Proof (planned):** [`proof/P3/rewrite_cases.md`](proof/P3/rewrite_cases.md), [`proof/P3/conversation_api_tests.log`](proof/P3/conversation_api_tests.log)
+- **Proof:** [`proof/P3/rewrite_cases.md`](proof/P3/rewrite_cases.md), [`proof/P3/conversation_api_tests.log`](proof/P3/conversation_api_tests.log)
 
 <a id="p3-t02"></a>
 ### P3-T02 — Implement scoped dense and lexical top-40 retrieval
