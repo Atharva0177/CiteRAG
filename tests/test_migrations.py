@@ -101,6 +101,33 @@ def test_pending_versions_planning():
     assert migrate.pending_versions(available, {first}) == [v for v, _, _ in available if v != first]
 
 
+def test_conversations_messages_ddl_p3_t01():
+    conversations = _table_block(UP_SQL, "conversations")
+    messages = _table_block(UP_SQL, "messages")
+    # collection ownership + cascade (PRD §8, D-F09)
+    assert "REFERENCES collections (id) ON DELETE CASCADE" in conversations
+    assert "REFERENCES conversations (id) ON DELETE CASCADE" in messages
+    assert re.search(r"^\s*collection_id\s+", conversations, re.MULTILINE)
+    # role domain check
+    assert re.search(
+        r"role\s+TEXT NOT NULL\s+CHECK \(role IN \('user', 'assistant'\)\)", messages
+    )
+    # original question, rewritten query, JSON audit columns, timestamps
+    assert re.search(r"^\s*content\s+TEXT NOT NULL", messages, re.MULTILINE)
+    assert re.search(r"^\s*rewritten_query\s+TEXT", messages, re.MULTILINE)
+    for column in ("answer_json", "verifier_json", "trace_json"):
+        assert re.search(rf"^\s*{column}\s+JSONB", messages, re.MULTILINE), f"messages.{column} missing"
+    assert re.search(r"^\s*created_at\s+TIMESTAMPTZ", conversations, re.MULTILINE)
+    assert re.search(r"^\s*created_at\s+TIMESTAMPTZ", messages, re.MULTILINE)
+
+
+def test_conversations_down_migration_drops_in_reverse_order():
+    down_path = MIGRATIONS / "0006_conversations_down.sql"
+    assert down_path.is_file(), "missing down migration for 0006_conversations"
+    drops = re.findall(r"DROP TABLE IF EXISTS (\w+);", down_path.read_text(encoding="utf-8"))
+    assert drops == ["messages", "conversations"]
+
+
 def test_migration_runner_requires_dsn(monkeypatch):
     monkeypatch.delenv("DATABASE_URL", raising=False)
     with pytest.raises(SystemExit):

@@ -1,4 +1,4 @@
-"""Repository protocol + psycopg implementation for P1-T02 collections/documents.
+"""Repository protocol + psycopg implementation (P1-T02 collections/documents; P3-T01 conversations).
 
 Psycopg import is lazy so offline tests never need a driver or a database;
 tests inject a fake implementing the same protocol.
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
-from apps.api.db.models import Block, Collection, Document, Page
+from apps.api.db.models import Block, Collection, Conversation, Document, Message, Page
 
 
 class Repository(Protocol):
@@ -72,6 +72,36 @@ class Repository(Protocol):
     def set_pages_done(self, *, document_id: int, pages_done: int) -> None: ...
 
     def increment_page_retry(self, *, page_id: int) -> int: ...
+
+    def create_conversation(self, *, collection_id: int, user_id: int) -> Conversation | None: ...
+
+    def get_conversation(self, *, conversation_id: int, user_id: int) -> Conversation | None: ...
+
+    def add_message(
+        self,
+        *,
+        conversation_id: int,
+        role: str,
+        content: str,
+        rewritten_query: str | None = None,
+        answer_json: Any = None,
+        verifier_json: Any = None,
+        trace_json: Any = None,
+    ) -> Message: ...
+
+    def list_messages(self, *, conversation_id: int) -> list[Message]: ...
+
+
+def _row_to_conversation(row: Any) -> Conversation:
+    return Conversation(id=row[0], collection_id=row[1], created_at=row[2])
+
+
+def _row_to_message(row: Any) -> Message:
+    return Message(
+        id=row[0], conversation_id=row[1], role=row[2], content=row[3],
+        rewritten_query=row[4], answer_json=row[5], verifier_json=row[6],
+        trace_json=row[7], created_at=row[8],
+    )
 
 
 def _row_to_collection(row: Any) -> Collection:
@@ -341,3 +371,68 @@ class PsycopgRepository:
             ).fetchone()
             conn.commit()
             return int(row[0])
+
+    def create_conversation(self, *, collection_id: int, user_id: int) -> Conversation | None:
+        """Insert only when the collection belongs to user_id; else None (404-safe)."""
+
+        with self._connect() as conn:
+            row = conn.execute(
+                "INSERT INTO conversations (collection_id) "
+                "SELECT c.id FROM collections c WHERE c.id = %s AND c.user_id = %s "
+                "RETURNING id, collection_id, created_at",
+                (collection_id, user_id),
+            ).fetchone()
+            if row is None:
+                return None
+            conn.commit()
+            return _row_to_conversation(row)
+
+    def get_conversation(self, *, conversation_id: int, user_id: int) -> Conversation | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT v.id, v.collection_id, v.created_at FROM conversations v "
+                "JOIN collections c ON c.id = v.collection_id "
+                "WHERE v.id = %s AND c.user_id = %s",
+                (conversation_id, user_id),
+            ).fetchone()
+            return _row_to_conversation(row) if row else None
+
+    def add_message(
+        self,
+        *,
+        conversation_id: int,
+        role: str,
+        content: str,
+        rewritten_query: str | None = None,
+        answer_json: Any = None,
+        verifier_json: Any = None,
+        trace_json: Any = None,
+    ) -> Message:
+        import json
+
+        with self._connect() as conn:
+            row = conn.execute(
+                "INSERT INTO messages (conversation_id, role, content, rewritten_query, "
+                "answer_json, verifier_json, trace_json) "
+                "VALUES (%s, %s, %s, %s, %s::jsonb, %s::jsonb, %s::jsonb) "
+                "RETURNING id, conversation_id, role, content, rewritten_query, "
+                "answer_json, verifier_json, trace_json, created_at",
+                (
+                    conversation_id, role, content, rewritten_query,
+                    json.dumps(answer_json) if answer_json is not None else None,
+                    json.dumps(verifier_json) if verifier_json is not None else None,
+                    json.dumps(trace_json) if trace_json is not None else None,
+                ),
+            ).fetchone()
+            conn.commit()
+            return _row_to_message(row)
+
+    def list_messages(self, *, conversation_id: int) -> list[Message]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id, conversation_id, role, content, rewritten_query, "
+                "answer_json, verifier_json, trace_json, created_at "
+                "FROM messages WHERE conversation_id = %s ORDER BY id",
+                (conversation_id,),
+            ).fetchall()
+            return [_row_to_message(r) for r in rows]
