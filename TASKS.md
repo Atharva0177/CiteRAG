@@ -541,18 +541,19 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t05"></a>
 ### P3-T05 — Implement abstention gate without guessing threshold
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
+- **Closure:** implementation `69a66d4`; PR [#24](https://github.com/Atharva0177/CiteRAG/pull/24) opened against `p0-t01-bootstrap` (stacked on #23). TDD red→green (16 tests incl. 5-case invalid-score and 3-case loader-rejection parametrizations; suite 657 passed/8 skipped offline); `apps/api/services/abstention.py` compares the top rerank score (`rerank_rank == 1`, selected by rank not list position) against the configured threshold — below refuses with reason and skips generation (FR-RET-5), equal passes, negative thresholds supported for the observed negative logit scale (D-P0-05); production threshold is **explicitly unset** (`retrieval.abstention_threshold: null` in `config/retrieval.yaml`, explicit key not absent-by-accident) pending P5 labeled calibration — unset disables the gate (`gate_disabled_uninitialized`, version `uncalibrated`), and `load_retrieval` rejects any non-null threshold that is not a finite number (bools/NaN/inf fail closed at config load); safe paths: empty candidates refuse (`no_candidates`, any gate state), missing/non-numeric/bool/NaN/inf top score refuses (`invalid_score`) and is never persisted as valid; `AbstentionDecision.to_dict()` persists score, threshold, threshold version, and outcome; `calibration_trace()` emits every candidate rerank rank/score with `answerability_label: None` for the P5 label join — no universal threshold inferred from P0 score-range probes; synthetic fixture thresholds carry version `synthetic-fixture-not-calibrated`, never presented as calibrated; D-P5-01 remains open with required labeled evidence; ruff + `scripts/check.py` clean; zero hosted calls (pure decision logic, no gateway imports — zero generation below gate holds structurally). Proof: [`proof/P3/abstention_fixtures.md`](proof/P3/abstention_fixtures.md), [`proof/P3/abstention_config_audit.md`](proof/P3/abstention_config_audit.md).
 - **PRD:** §7.4 FR-RET-5, §4 Refusal accuracy, §17 | **Depends:** P3-T03
 - **Decisions:** [D-F06](DECISION.md#d-f06), [D-P5-01](DECISION.md#d-p5-01)
 - **Files:** `apps/api/services/abstention.py`, `config/retrieval.yaml`, `tests/test_abstention.py`
 - **Steps:**
-  - [ ] Implement comparison of top rerank score against a configured threshold; below threshold skips generation and returns a clear refusal with reason.
-  - [ ] Leave production threshold explicitly unset pending P5 labeled calibration; allow synthetic fixture thresholds only in tests, never present them as calibrated values.
-  - [ ] Define safe behavior for missing/invalid rerank scores and ensure an abstention decision is persisted with score, threshold version, and outcome.
-  - [ ] Generate calibration-ready traces with answerability labels joined later; do not infer a universal threshold from P0 score-range probes.
+  - [x] Implement comparison of top rerank score against a configured threshold; below threshold skips generation and returns a clear refusal with reason.
+  - [x] Leave production threshold explicitly unset pending P5 labeled calibration; allow synthetic fixture thresholds only in tests, never present them as calibrated values.
+  - [x] Define safe behavior for missing/invalid rerank scores and ensure an abstention decision is persisted with score, threshold version, and outcome.
+  - [x] Generate calibration-ready traces with answerability labels joined later; do not infer a universal threshold from P0 score-range probes.
 - **Verify:** synthetic fixtures exercise just below/equal/above, empty candidates, NaN/missing score, and disabled-unset pre-calibration behavior; zero generation calls below gate.
 - **Acceptance:** gate mechanics and refusal path are correct; no guessed production threshold is enabled; D-P5-01 remains open with required labeled evidence.
-- **Proof (planned):** [`proof/P3/abstention_fixtures.md`](proof/P3/abstention_fixtures.md), [`proof/P3/abstention_config_audit.md`](proof/P3/abstention_config_audit.md)
+- **Proof:** [`proof/P3/abstention_fixtures.md`](proof/P3/abstention_fixtures.md), [`proof/P3/abstention_config_audit.md`](proof/P3/abstention_config_audit.md)
 
 <a id="p3-t06"></a>
 ### P3-T06 — Create versioned draft retrieval gold set
