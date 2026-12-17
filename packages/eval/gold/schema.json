@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Atharva0177/CiteRAG/packages/eval/gold/schema.json",
+  "title": "CiteRAG retrieval gold item (draft v1)",
+  "description": "One retrieval gold item. Draft v1 is NOT the final 60-100 question set (D-F11): composition gaps are documented in README.md and P5 expansion requirements remain unclaimed. Every expected source must resolve to stored provenance (documents/pages/blocks/chunks in PostgreSQL) — validated by validate_draft.py, never by hand.",
+  "type": "object",
+  "required": [
+    "id",
+    "dataset",
+    "question",
+    "language",
+    "category",
+    "collection",
+    "document_scope",
+    "expected_answer",
+    "expected_sources",
+    "answerability",
+    "review"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^gold-draft-v1-[0-9]{3}$",
+      "description": "Stable item ID; never reused or renumbered across dataset versions."
+    },
+    "dataset": {
+      "type": "string",
+      "const": "draft_v1",
+      "description": "Dataset version tag; matches the draft_v1.jsonl filename."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 5,
+      "description": "The query as a user would ask it, in the item's language."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "hi", "mr"],
+      "description": "Question language (D-F11: Hindi/Marathi reported separately; final set needs >=10 such questions)."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["factoid", "table", "multi_passage", "cross_document", "unanswerable"],
+      "description": "D-F11 final composition targets: ~35% factoid, ~25% table, ~15% multi-passage, ~10% cross-document, >=15% unanswerable. Draft gaps documented in README.md."
+    },
+    "collection": {
+      "type": "string",
+      "description": "Collection name the item's documents live in (scope must match retrieval filters)."
+    },
+    "document_scope": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "description": "Documents the question is scoped to (empty for unanswerable items). Cross-document items list >=2."
+    },
+    "expected_answer": {
+      "type": ["string", "null"],
+      "description": "Expected answer text, written from the source documents (never copied into the dataset without the review pass). Null only for unanswerable items."
+    },
+    "expected_sources": {
+      "type": "array",
+      "description": "Sources that answer the question. Multiple entries are valid when several passages/sources genuinely answer it (P3-T07 handles multiple valid sources); unanswerable items carry an empty array.",
+      "items": {
+        "type": "object",
+        "required": ["document_id", "page_no", "block_ids", "chunk_ids", "quote"],
+        "additionalProperties": false,
+        "properties": {
+          "document_id": { "type": "integer", "minimum": 1 },
+          "page_no": { "type": "integer", "minimum": 1 },
+          "block_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer", "minimum": 1 },
+            "description": "Stored blocks (primary keys) the answer is drawn from."
+          },
+          "chunk_ids": {
+            "type": ["array", "null"],
+            "items": { "type": "string" },
+            "description": "Stored chunk IDs (text chunk_id, unique within document) covering the expected sources; null when chunk-level gold is not yet established for this item."
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 5,
+            "description": "Verbatim quote from the source block(s) supporting the expected answer; validated against stored block text."
+          }
+        }
+      }
+    },
+    "answerability": {
+      "type": "object",
+      "required": ["page", "chunk"],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "enum": ["answerable", "partially_answerable", "unanswerable"],
+          "description": "Page-level answerability label for the expected source pages (or, for unanswerable items, the pages checked to establish that)."
+        },
+        "chunk": {
+          "type": "string",
+          "enum": ["answerable", "partially_answerable", "unanswerable"],
+          "description": "Chunk-level answerability label for the expected source chunks."
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["status", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["first_pass", "second_pass_approved"],
+          "description": "Second review pass for ambiguous or multiple-valid-source items (TASKS.md P3-T05 step 3 pattern): approved items carry second_pass_approved with notes."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Reviewer notes: ambiguity, multiple valid sources, alternatives considered, provenance caveats."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "category": { "const": "unanswerable" } } },
+      "then": {
+        "properties": {
+          "expected_answer": { "type": "null" },
+          "expected_sources": { "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "category": { "const": "cross_document" } },
+        "required": ["category"]
+      },
+      "then": {
+        "properties": { "document_scope": { "minItems": 2 } }
+      }
+    },
+    {
+      "not": {
+        "properties": { "category": { "const": "unanswerable" } },
+        "required": ["category"]
+      },
+      "properties": { "expected_sources": { "minItems": 1 } }
+    }
+  ]
+}
