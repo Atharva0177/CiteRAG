@@ -230,7 +230,9 @@ class PsycopgChunkRepository:
 
         Identical re-puts are no-ops; a colliding write (same key, different
         vector or dimension) raises EmbedCacheCollisionError and never
-        overwrites the stored vector.
+        overwrites the stored vector. The stored ``vector_ref`` is the first
+        writer's per-chunk ref — informational only; each chunk carries its
+        own deterministic per-chunk ref on its own row.
         """
 
         with self._connect() as conn:

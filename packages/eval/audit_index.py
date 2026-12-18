@@ -11,14 +11,15 @@ Audits the persisted index state (PostgreSQL `chunks` / `chunk_blocks` /
   bbox, and every `continues_from` link points at an earlier chunk of the
   same document (P2-T01/T03, D-F05).
 - **duplicates** — no duplicate `(document_id, chunk_id)` rows, no vector
-  reference shared by two chunk rows (within or across documents: the store
-  keys points by ref, so a shared ref silently overwrites), no duplicate
-  cache keys.
+  reference shared by two chunk rows (a shared ref means one chunk would
+  silently overwrite the other in the store; refs are per-chunk, so identical
+  text no longer produces one), no duplicate cache keys.
 - **vector payload** — embedded chunks carry the full cache identity
   (`embed_sha256` of the normalized embed text AND `embed_model`, D-F09),
-  the deterministic `vector_ref` uuid5 of that identity (D-P0-03), and a
-  matching `embed_cache` row with consistent dimension; unreferenced cache
-  rows are warnings (they may belong to other collections' history).
+  the deterministic per-chunk `vector_ref` uuid5 of
+  (model, embed identity, document_id, chunk_id) (D-P0-03), and a matching
+  `embed_cache` row with consistent dimension; unreferenced cache rows are
+  warnings (they may belong to other collections' history).
 - **lexical** — every chunk has a populated `tsv` (migration 0005 trigger).
 - **document status** — a document whose chunks are all embedded has
   advanced to `indexed`; an `indexed` document has no pending/failed chunks.
@@ -283,13 +284,15 @@ def audit_vector_payload(
                     f"chunk {row.chunk_id}: embed_sha256 does not match the normalized embed text",
                 )
             )
-        expected_ref = vector_ref_for(str(row.embed_model), str(row.embed_sha256))
+        expected_ref = vector_ref_for(
+            str(row.embed_model), str(row.embed_sha256), int(row.document_id), str(row.chunk_id)
+        )
         if row.vector_ref != expected_ref:
             findings.append(
                 AuditFinding(
                     "vector_payload",
                     f"chunk {row.chunk_id}: vector_ref {row.vector_ref} is not the deterministic "
-                    "uuid5 of (model, embed_sha256)",
+                    "per-chunk uuid5 of (model, embed_sha256, document_id, chunk_id)",
                 )
             )
         key = (row.embed_sha256, row.embed_model)
@@ -312,13 +315,10 @@ def audit_vector_payload(
                     f"differs from chunk vector_dim {row.vector_dim}",
                 )
             )
-        if entry.vector_ref != row.vector_ref:
-            findings.append(
-                AuditFinding(
-                    "vector_payload",
-                    f"chunk {row.chunk_id}: cache vector_ref differs from the chunk vector_ref",
-                )
-            )
+        # NOTE: the cache row's vector_ref is the FIRST writer's per-chunk ref
+        # (embed_cache is keyed by text+model, shared across identical texts);
+        # it deliberately does not have to equal every chunk's own ref. Chunk
+        # refs are validated against the per-chunk formula above.
     for key in sorted(set(cache_by_key) - referenced):
         findings.append(
             AuditFinding(

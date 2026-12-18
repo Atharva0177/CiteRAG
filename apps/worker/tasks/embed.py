@@ -60,10 +60,19 @@ def _error_text(result) -> str:
     return str(err or "gateway call failed")
 
 
-def vector_ref_for(model: str, text_sha256: str) -> str:
-    """Deterministic vector-store reference (Qdrant point id, D-P0-03)."""
+def vector_ref_for(model: str, text_sha256: str, document_id: int, chunk_id: str) -> str:
+    """Deterministic per-chunk vector-store reference (Qdrant point id, D-P0-03).
 
-    return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{model}:{text_sha256}"))
+    The ref is keyed on the chunk identity, not the content hash alone: two
+    chunks may carry byte-identical text (table continuation parts at a split
+    boundary, repeated boilerplate), and a text-level ref would make them
+    share one Qdrant point — the second upsert would silently overwrite the
+    first. Embedding itself is still deduplicated by content through
+    ``embed_cache``, so identical text costs one embed call no matter how
+    many chunks carry it.
+    """
+
+    return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{model}:{text_sha256}:{document_id}:{chunk_id}"))
 
 
 _vector_ref = vector_ref_for  # internal alias kept for the module history
@@ -123,9 +132,13 @@ def run_embedding(
         digest = sha256_text(normalized)
         cached = repo.get_cached_vector(text_sha256=digest, model=model)
         if cached is not None:
+            # The cache row's own vector_ref is the first writer's; every chunk
+            # gets its own deterministic per-chunk ref so identical texts never
+            # share a Qdrant point.
             repo.set_chunk_embed_result(
                 chunk_pk=row.id, status="embedded", embed_sha256=digest, embed_model=model,
-                vector_dim=cached.vector_dim, vector_ref=cached.vector_ref,
+                vector_dim=cached.vector_dim,
+                vector_ref=vector_ref_for(model, digest, document_id, row.chunk_id),
             )
             embedded += 1
             cache_hits += 1
@@ -182,7 +195,7 @@ def run_embedding(
                 raise DimensionMismatchError(
                     f"vector width {dim} disagrees with the first response width {expected_dim}"
                 )
-            ref = _vector_ref(model, digest)
+            ref = _vector_ref(model, digest, document_id, item.chunk_id)
             try:
                 repo.put_cached_vector(
                     text_sha256=digest, model=model, vector_dim=dim, vector_ref=ref, vector=vector,

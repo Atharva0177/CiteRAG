@@ -19,7 +19,9 @@ of same-document chunks with byte-identical text (repeated table continuation
 parts), and ``vector_ref_for(model, text_sha256)`` derives the ref from the
 content hash — so those pairs share one ``vector_ref`` and collide in both
 ``QdrantStore.upsert`` and ``reconcile_document`` (a latent production bug in
-the store-landing step, flagged for a later task). A per-chunk deterministic
+the store-landing step, fixed 2026-12-18: ``vector_ref_for`` is now per-chunk
+via ``(model, text_sha256, document_id, chunk_id)``; the gold-corpus rows were
+backfilled to the new scheme). A per-chunk deterministic
 uuid keeps every chunk independently retrievable (the gold set references 3 of
 the shadow chunk ids) while staying idempotent across re-runs. Retrieval only
 ever reads the payload, never the point id, so this divergence is inert for
