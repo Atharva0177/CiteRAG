@@ -1,0 +1,6 @@
+{
+  "results": [
+    {"claim_index": 0, "verdict": "supported", "reason": "claim matches the C1 quote verbatim"},
+    {"claim_index": 1, "verdict": "probably", "reason": "not an allowed verdict"}
+  ]
+}

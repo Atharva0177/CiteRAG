@@ -1,0 +1,757 @@
+{
+  "examples": [
+    {
+      "decision_status": "ok",
+      "entailments": [
+        {
+          "claim_index": 0,
+          "reason": "claim matches the C1 quote verbatim",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "reason": "claim overstates the retained data window",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        },
+        {
+          "claim_index": 2,
+          "reason": "claim contradicts the cited chunk",
+          "stage": "entailment",
+          "status": "unsupported",
+          "verdict": "unsupported"
+        }
+      ],
+      "example": "normal_batched_path_all_verdicts",
+      "fallback": null,
+      "gateway_calls": 1,
+      "hosted_calls": "scripted (zero live)",
+      "record": {
+        "batch_outputs": [],
+        "calls": [
+          {
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "phase": "batch",
+            "status_code": 200
+          }
+        ],
+        "claims": [
+          {
+            "claim_index": 0,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim matches the C1 quote verbatim",
+            "stage": "entailment",
+            "status": "supported",
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 1,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim overstates the retained data window",
+            "stage": "entailment",
+            "status": "partial",
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim contradicts the cited chunk",
+            "stage": "entailment",
+            "status": "unsupported",
+            "verdict": "unsupported"
+          }
+        ],
+        "config_identity": {
+          "fallback_claim_batch_size": 2,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "max_tokens": 2048,
+          "model": "z-ai/glm-5.3-flash",
+          "prompt_version": "p4-t04-verify-v1",
+          "reasoning_effort": "high"
+        },
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error_message": null,
+        "fallback": null,
+        "fallback_rounds": [],
+        "gateway_calls": 1,
+        "model": "z-ai/glm-5.3-flash",
+        "prompt_version": "p4-t04-verify-v1",
+        "raw_output": "{\n  \"results\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"claim matches the C1 quote verbatim\"},\n    {\"claim_index\": 1, \"verdict\": \"partial\", \"reason\": \"claim overstates the retained data window\"},\n    {\"claim_index\": 2, \"verdict\": \"unsupported\", \"reason\": \"claim contradicts the cited chunk\"}\n  ]\n}",
+        "schema_version": 1,
+        "status": "ok",
+        "task": "P4-T04",
+        "verdicts": [
+          "supported",
+          "partial",
+          "unsupported"
+        ],
+        "verifier_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "claim_index": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "supported",
+                      "partial",
+                      "unsupported"
+                    ]
+                  }
+                },
+                "required": [
+                  "claim_index",
+                  "verdict",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "results"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "decision_status": "ok",
+      "entailments": [
+        {
+          "claim_index": 0,
+          "reason": "claim matches the C1 quote verbatim",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "reason": "claim overstates the retained data window",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        },
+        {
+          "claim_index": 2,
+          "reason": "claim contradicts the cited chunk",
+          "stage": "entailment",
+          "status": "unsupported",
+          "verdict": "unsupported"
+        }
+      ],
+      "example": "gateway_lightning_fallback_success",
+      "fallback": {
+        "executed": true,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "latency_ms": 50.0,
+        "reason": "timeout or HTTP 429",
+        "triggered": true
+      },
+      "gateway_calls": 1,
+      "hosted_calls": "scripted (zero live)",
+      "record": {
+        "batch_outputs": [],
+        "calls": [
+          {
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "phase": "batch",
+            "status_code": 200
+          }
+        ],
+        "claims": [
+          {
+            "claim_index": 0,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim matches the C1 quote verbatim",
+            "stage": "entailment",
+            "status": "supported",
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 1,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim overstates the retained data window",
+            "stage": "entailment",
+            "status": "partial",
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim contradicts the cited chunk",
+            "stage": "entailment",
+            "status": "unsupported",
+            "verdict": "unsupported"
+          }
+        ],
+        "config_identity": {
+          "fallback_claim_batch_size": 2,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "max_tokens": 2048,
+          "model": "z-ai/glm-5.3-flash",
+          "prompt_version": "p4-t04-verify-v1",
+          "reasoning_effort": "high"
+        },
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error_message": null,
+        "fallback": {
+          "executed": true,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "latency_ms": 50.0,
+          "reason": "timeout or HTTP 429",
+          "triggered": true
+        },
+        "fallback_rounds": [],
+        "gateway_calls": 1,
+        "model": "z-ai/glm-5.3-flash",
+        "prompt_version": "p4-t04-verify-v1",
+        "raw_output": "{\n  \"results\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"claim matches the C1 quote verbatim\"},\n    {\"claim_index\": 1, \"verdict\": \"partial\", \"reason\": \"claim overstates the retained data window\"},\n    {\"claim_index\": 2, \"verdict\": \"unsupported\", \"reason\": \"claim contradicts the cited chunk\"}\n  ]\n}",
+        "schema_version": 1,
+        "status": "ok",
+        "task": "P4-T04",
+        "verdicts": [
+          "supported",
+          "partial",
+          "unsupported"
+        ],
+        "verifier_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "claim_index": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "supported",
+                      "partial",
+                      "unsupported"
+                    ]
+                  }
+                },
+                "required": [
+                  "claim_index",
+                  "verdict",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "results"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "decision_status": "ok",
+      "entailments": [
+        {
+          "claim_index": 0,
+          "reason": "checked against C1",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "reason": "checked against C1",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        },
+        {
+          "claim_index": 2,
+          "reason": "checked against C1",
+          "stage": "entailment",
+          "status": "unsupported",
+          "verdict": "unsupported"
+        }
+      ],
+      "example": "failed_fallback_lower_batch_size_round",
+      "fallback": {
+        "executed": true,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "latency_ms": 50.0,
+        "reason": "timeout or HTTP 429",
+        "triggered": true
+      },
+      "gateway_calls": 4,
+      "hosted_calls": "scripted (zero live)",
+      "record": {
+        "batch_outputs": [
+          {
+            "claim_indices": [
+              0
+            ],
+            "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"checked against C1\"}]}"
+          },
+          {
+            "claim_indices": [
+              1
+            ],
+            "raw_output": "{\"results\": [{\"claim_index\": 1, \"verdict\": \"partial\", \"reason\": \"checked against C1\"}]}"
+          },
+          {
+            "claim_indices": [
+              2
+            ],
+            "raw_output": "{\"results\": [{\"claim_index\": 2, \"verdict\": \"unsupported\", \"reason\": \"checked against C1\"}]}"
+          }
+        ],
+        "calls": [
+          {
+            "error": {
+              "kind": "timeout",
+              "message": "upstream timeout"
+            },
+            "latency_ms": 12.5,
+            "ok": false,
+            "phase": "batch",
+            "status_code": 504
+          },
+          {
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "phase": "fallback_batch",
+            "status_code": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "phase": "fallback_batch",
+            "status_code": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "phase": "fallback_batch",
+            "status_code": 200
+          }
+        ],
+        "claims": [
+          {
+            "claim_index": 0,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "checked against C1",
+            "stage": "entailment",
+            "status": "supported",
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 1,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "checked against C1",
+            "stage": "entailment",
+            "status": "partial",
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "checked against C1",
+            "stage": "entailment",
+            "status": "unsupported",
+            "verdict": "unsupported"
+          }
+        ],
+        "config_identity": {
+          "fallback_claim_batch_size": 2,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "max_tokens": 2048,
+          "model": "z-ai/glm-5.3-flash",
+          "prompt_version": "p4-t04-verify-v1",
+          "reasoning_effort": "high"
+        },
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error_message": "{'kind': 'timeout', 'message': 'upstream timeout'}",
+        "fallback": {
+          "executed": true,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "latency_ms": 50.0,
+          "reason": "timeout or HTTP 429",
+          "triggered": true
+        },
+        "fallback_rounds": [
+          {
+            "claim_indices": [
+              0
+            ],
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "status_code": 200
+          },
+          {
+            "claim_indices": [
+              1
+            ],
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "status_code": 200
+          },
+          {
+            "claim_indices": [
+              2
+            ],
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "status_code": 200
+          }
+        ],
+        "gateway_calls": 4,
+        "model": "z-ai/glm-5.3-flash",
+        "prompt_version": "p4-t04-verify-v1",
+        "raw_output": null,
+        "schema_version": 1,
+        "status": "ok",
+        "task": "P4-T04",
+        "verdicts": [
+          "supported",
+          "partial",
+          "unsupported"
+        ],
+        "verifier_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "claim_index": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "supported",
+                      "partial",
+                      "unsupported"
+                    ]
+                  }
+                },
+                "required": [
+                  "claim_index",
+                  "verdict",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "results"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "decision_status": "failed",
+      "entailments": [
+        {
+          "claim_index": 0,
+          "reason": "omitted claim indices [1] (one-to-one coverage required)",
+          "stage": "entailment",
+          "status": "unavailable",
+          "verdict": null
+        },
+        {
+          "claim_index": 1,
+          "reason": "omitted claim indices [1] (one-to-one coverage required)",
+          "stage": "entailment",
+          "status": "unavailable",
+          "verdict": null
+        },
+        {
+          "claim_index": 2,
+          "reason": "omitted claim indices [1] (one-to-one coverage required)",
+          "stage": "entailment",
+          "status": "unavailable",
+          "verdict": null
+        }
+      ],
+      "example": "invalid_verifier_output_terminal",
+      "fallback": null,
+      "gateway_calls": 1,
+      "hosted_calls": "scripted (zero live)",
+      "record": {
+        "batch_outputs": [],
+        "calls": [
+          {
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "phase": "batch",
+            "status_code": 200
+          }
+        ],
+        "claims": [
+          {
+            "claim_index": 0,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "omitted claim indices [1] (one-to-one coverage required)",
+            "stage": "entailment",
+            "status": "unavailable",
+            "verdict": null
+          },
+          {
+            "claim_index": 1,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "omitted claim indices [1] (one-to-one coverage required)",
+            "stage": "entailment",
+            "status": "unavailable",
+            "verdict": null
+          },
+          {
+            "claim_index": 2,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "omitted claim indices [1] (one-to-one coverage required)",
+            "stage": "entailment",
+            "status": "unavailable",
+            "verdict": null
+          }
+        ],
+        "config_identity": {
+          "fallback_claim_batch_size": 2,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "max_tokens": 2048,
+          "model": "z-ai/glm-5.3-flash",
+          "prompt_version": "p4-t04-verify-v1",
+          "reasoning_effort": "high"
+        },
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error_message": "omitted claim indices [1] (one-to-one coverage required)",
+        "fallback": null,
+        "fallback_rounds": [],
+        "gateway_calls": 1,
+        "model": "z-ai/glm-5.3-flash",
+        "prompt_version": "p4-t04-verify-v1",
+        "raw_output": "{\n  \"results\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"claim matches the C1 quote verbatim\"},\n    {\"claim_index\": 2, \"verdict\": \"unsupported\", \"reason\": \"claim contradicts the cited chunk\"}\n  ]\n}",
+        "schema_version": 1,
+        "status": "failed",
+        "task": "P4-T04",
+        "verdicts": [
+          "supported",
+          "partial",
+          "unsupported"
+        ],
+        "verifier_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "claim_index": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "supported",
+                      "partial",
+                      "unsupported"
+                    ]
+                  }
+                },
+                "required": [
+                  "claim_index",
+                  "verdict",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "results"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "decision_status": "ok",
+      "entailments": [
+        {
+          "claim_index": 0,
+          "reason": "claim matches the C1 quote verbatim",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "reason": "quote match 62.1 below threshold 92",
+          "stage": "quote",
+          "status": "unsupported",
+          "verdict": null
+        },
+        {
+          "claim_index": 2,
+          "reason": "claim contradicts the cited chunk",
+          "stage": "entailment",
+          "status": "unsupported",
+          "verdict": "unsupported"
+        }
+      ],
+      "example": "mixed_quote_failures",
+      "fallback": null,
+      "gateway_calls": 1,
+      "hosted_calls": "scripted (zero live)",
+      "record": {
+        "batch_outputs": [],
+        "calls": [
+          {
+            "error": null,
+            "latency_ms": 12.5,
+            "ok": true,
+            "phase": "batch",
+            "status_code": 200
+          }
+        ],
+        "claims": [
+          {
+            "claim_index": 0,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim matches the C1 quote verbatim",
+            "stage": "entailment",
+            "status": "supported",
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 1,
+            "quote_ok": false,
+            "quote_reason": "quote match 62.1 below threshold 92",
+            "reason": "quote match 62.1 below threshold 92",
+            "stage": "quote",
+            "status": "unsupported",
+            "verdict": null
+          },
+          {
+            "claim_index": 2,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "claim contradicts the cited chunk",
+            "stage": "entailment",
+            "status": "unsupported",
+            "verdict": "unsupported"
+          }
+        ],
+        "config_identity": {
+          "fallback_claim_batch_size": 2,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "max_tokens": 2048,
+          "model": "z-ai/glm-5.3-flash",
+          "prompt_version": "p4-t04-verify-v1",
+          "reasoning_effort": "high"
+        },
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error_message": null,
+        "fallback": null,
+        "fallback_rounds": [],
+        "gateway_calls": 1,
+        "model": "z-ai/glm-5.3-flash",
+        "prompt_version": "p4-t04-verify-v1",
+        "raw_output": "{\n  \"results\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"claim matches the C1 quote verbatim\"},\n    {\"claim_index\": 2, \"verdict\": \"unsupported\", \"reason\": \"claim contradicts the cited chunk\"}\n  ]\n}",
+        "schema_version": 1,
+        "status": "ok",
+        "task": "P4-T04",
+        "verdicts": [
+          "supported",
+          "partial",
+          "unsupported"
+        ],
+        "verifier_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "claim_index": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "supported",
+                      "partial",
+                      "unsupported"
+                    ]
+                  }
+                },
+                "required": [
+                  "claim_index",
+                  "verdict",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "results"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "generated_at": "2026-12-18T12:00:00.000Z",
+  "generated_by": "Temp/citerag_t04_proof.py (deterministic; zero hosted calls)",
+  "task": "P4-T04"
+}

@@ -1,0 +1,5 @@
+{
+  "results": [
+    {"claim_index": 0, "verdict": "supported", "reason": "claim matches the C1 quote verbatim", "note": "extra key"}
+  ]
+}

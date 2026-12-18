@@ -689,18 +689,20 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t04"></a>
 ### P4-T04 — Add batched Mistral Large 4 entailment verification and audit output
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §6 Verify settings/fallbacks, §7.6 FR-VER-3/6, §10 | **Depends:** P4-T03, P0-T08
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F08](DECISION.md#d-f08)
 - **Files:** `apps/api/verifier/entailment.py`, `apps/api/verifier/schemas.py`, `config/prompts/verify.txt`, `tests/test_entailment.py`
 - **Steps:**
-  - [ ] Send **all claims together in one batched Mistral Large 4 call per answer**, with reasoning on and token budget only if endpoint supports it; quote-stage failures remain independently marked unsupported.
-  - [ ] Require exact verifier JSON `results` array; each entry has `claim_index`, verdict `supported`, `partial`, or `unsupported`, and a one-line `reason`.
-  - [ ] Validate complete one-to-one claim coverage and reject duplicate/out-of-range indices, missing reasons, unsupported verdicts, or mismatched answer context.
-  - [ ] On verify slowness/rate limiting, use Lightning fallback with lower claim batch size as configured; persist raw/parsed verifier output, model, fallback, reasons, and latency.
+  - [x] Send **all claims together in one batched Mistral Large 4 call per answer**, with reasoning on and token budget only if endpoint supports it; quote-stage failures remain independently marked unsupported.
+  - [x] Require exact verifier JSON `results` array; each entry has `claim_index`, verdict `supported`, `partial`, or `unsupported`, and a one-line `reason`.
+  - [x] Validate complete one-to-one claim coverage and reject duplicate/out-of-range indices, missing reasons, unsupported verdicts, or mismatched answer context.
+  - [x] On verify slowness/rate limiting, use Lightning fallback with lower claim batch size as configured; persist raw/parsed verifier output, model, fallback, reasons, and latency.
+
+  **Closure notes (2026-12-18):** model traced to the frozen `roles.verify` switch — `z-ai/glm-5.3-flash` (TASKS title still says "Mistral Large 4"; `switched_from` recorded in models.yaml 2026-12-14), request `{max_tokens: 2048, reasoning_effort: high}` — reasoning on + token budget because the endpoint supports it; no `response_format` in the GLM API reference, so `verifier/schemas.py` enforces the exact contract offline (all violations collected, one-to-one coverage, int indices, one-line reasons). Prompt `config/prompts/verify.txt` version `p4-t04-verify-v1`. Invalid verifier output is terminal (no repair budget — D-F07 scopes repair to answer JSON); fail-closed `unavailable` status for claims without a validated verdict. Fallback split: gateway executes Lightning itself (audited in `CallResult.fallback`); if that also fails, one bounded module-level retry round at `roles.verify.fallback.claim_batch_size: 2` (key added this task, P2-T05 precedent). Closed `ENTAILMENT_STATUSES` vocabulary for T05. 32 offline tests over 11 recorded fixtures (all verdicts, omitted/duplicate/out-of-range, invalid verdict, string index, extra keys, empty/multiline reason, invalid JSON, timeout/fallback, mixed quote failures); scripted gateways raise on extra calls, so zero live calls by construction. Suite 818 passed / 8 skipped; ruff clean. Proof: [`proof/P4/entailment_contract.md`](proof/P4/entailment_contract.md), [`proof/P4/verifier_output_examples.json`](proof/P4/verifier_output_examples.json).
 - **Verify:** recorded fixtures cover all verdicts, omitted/duplicate claims, invalid JSON, timeout/fallback, and mixed quote failures; ordinary tests make zero live calls.
 - **Acceptance:** normal path makes one entailment call per answer containing all claims; every claim has one validated verdict plus any independent quote-stage failure; verifier output is persisted for audit/evaluation.
-- **Proof (planned):** [`proof/P4/entailment_contract.md`](proof/P4/entailment_contract.md), [`proof/P4/verifier_output_examples.json`](proof/P4/verifier_output_examples.json)
+- **Proof:** [`proof/P4/entailment_contract.md`](proof/P4/entailment_contract.md), [`proof/P4/verifier_output_examples.json`](proof/P4/verifier_output_examples.json)
 
 <a id="p4-t05"></a>
 ### P4-T05 — Apply removal, partial, refusal, and one-time regeneration policy
@@ -1304,7 +1306,7 @@ Update counts only from task records. A gate passes only when its checklist and 
 | [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
 | [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
 | [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 3/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P4](#p4--generation-and-verification) | 4/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |
