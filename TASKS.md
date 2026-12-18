@@ -707,18 +707,20 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t05"></a>
 ### P4-T05 — Apply removal, partial, refusal, and one-time regeneration policy
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.6 FR-VER-4, §10 summary rule, §4 Refusal accuracy | **Depends:** P4-T04
 - **Decisions:** [D-F07](DECISION.md#d-f07), [D-F08](DECISION.md#d-f08)
 - **Files:** `apps/api/verifier/policy.py`, `apps/api/services/regenerate.py`, `config/prompts/answer_strict_v1.txt`, `tests/test_verifier_policy.py`
 - **Steps:**
-  - [ ] Remove every unsupported claim from displayed paragraphs; retain `partial` claims with explicit visible badge state and preserve audit of removals.
-  - [ ] If every factual claim is removed, return a clear refusal; do not leave a factual summary or unsupported connective-only explanation.
-  - [ ] If **more than 30%** of factual claims were removed, regenerate **once** with stricter prompt and apply the same structural, quote, and entailment checks.
-  - [ ] Compose summary only from claims surviving final verification; bound regeneration to one attempt and expose final failure/refusal honestly.
+  - [x] Remove every unsupported claim from displayed paragraphs; retain `partial` claims with explicit visible badge state and preserve audit of removals.
+  - [x] If every factual claim is removed, return a clear refusal; do not leave a factual summary or unsupported connective-only explanation.
+  - [x] If **more than 30%** of factual claims were removed, regenerate **once** with stricter prompt and apply the same structural, quote, and entailment checks.
+  - [x] Compose summary only from claims surviving final verification; bound regeneration to one attempt and expose final failure/refusal honestly.
+
+  **Closure notes (2026-12-18):** pure `apply_removal_policy(payload, entailments)` in `verifier/policy.py` — removal statuses `{unsupported, unavailable}` (fail-closed), `partial` kept with visible badge, connectives never removed (no facts, P4-T01), paragraphs emptied by removal dropped with survivor paragraph indices preserved, every removal audited with text/status/reason/chunk_ids. All-removed → final refusal with **unconditional precedence over regeneration** (task step order + D-F08 wording); refusal display carries no factual summary and no connective-only explanation. Strictly >30% via integer math `removed*10 > total*3` (exactly 30% does not trigger). One-time regeneration uses the **existing** `config/prompts/answer_strict_v1.txt` shipped by P4-T01 (its docstring anticipated FR-VER-4) — no new prompt file this task; `answer_with_repair` gained a `strict` param selecting its `response_format: json_schema` name. Summary: model prose kept only when nothing was removed; after any removal recomposed strictly from surviving claim texts (D-F08). `services/regenerate.py` pipeline outcome split: `answer` / `refusal` / `failure` (generation failure, verifier invalid/unavailable, no gateway → `display=None`, nothing unverifiable displays); audit carries every attempt (prompt/repair/verifier statuses, removal counts, removed-claim list = the P4 gate's removal list), redacted JSONL. 23 offline tests (17 functions; 30% boundary is a 7-case parametrized table); scripted-gateway budgets raise on extra calls, proving the one-regeneration bound and the zero-call abstain path by construction. Suite 841 passed / 8 skipped; ruff clean; zero hosted calls. Proof: [`proof/P4/verification_policy_tests.md`](proof/P4/verification_policy_tests.md), [`proof/P4/regeneration_example.json`](proof/P4/regeneration_example.json).
 - **Verify:** table-driven tests cover exactly 30% vs >30%, zero/all removed, partial-only, regeneration success/failure, and second-attempt policy violations.
 - **Acceptance:** displayed summary/details contain only surviving verified claims; no more than one regeneration occurs; all-removed and >30% branches match PRD exactly.
-- **Proof (planned):** [`proof/P4/verification_policy_tests.md`](proof/P4/verification_policy_tests.md), [`proof/P4/regeneration_example.json`](proof/P4/regeneration_example.json)
+- **Proof:** [`proof/P4/verification_policy_tests.md`](proof/P4/verification_policy_tests.md), [`proof/P4/regeneration_example.json`](proof/P4/regeneration_example.json)
 
 <a id="p4-t06"></a>
 ### P4-T06 — Resolve surviving claims to page and block bboxes
@@ -1306,7 +1308,7 @@ Update counts only from task records. A gate passes only when its checklist and 
 | [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
 | [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
 | [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 4/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P4](#p4--generation-and-verification) | 5/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |

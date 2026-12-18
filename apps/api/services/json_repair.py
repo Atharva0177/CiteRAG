@@ -232,8 +232,13 @@ def answer_with_repair(
     models_path: Path | str = DEFAULT_MODELS_PATH,
     clock: Callable[[], datetime] | None = None,
     secrets: tuple[str, ...] = (),
+    strict: bool = False,
 ) -> RepairDecision:
     """Generate a grounded answer with exactly one bounded repair attempt.
+
+    ``strict=True`` selects the stricter regeneration contract (FR-VER-4 /
+    P4-T05): the caller passes ``prompt_path=config/prompts/answer_strict_v1.txt``
+    and the response_format schema is named ``answer_strict_v1`` for traceability.
 
     Flow: initial answer call → classify. ``ok`` runs the P4-T03 structural +
     quote gate and returns. ``syntax``/``schema`` spend the single repair call
@@ -291,7 +296,7 @@ def answer_with_repair(
 
     # -- initial answer call -------------------------------------------------
     body = build_answer_body(
-        question, context, prompt=answer_prompt, settings=settings
+        question, context, prompt=answer_prompt, settings=settings, strict=strict
     )
     result = gateway.call("answer", body)
     calls.append(_call_audit("initial", result))
