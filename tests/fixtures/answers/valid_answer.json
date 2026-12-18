@@ -1,0 +1,21 @@
+{
+  "abstain": false,
+  "abstain_reason": null,
+  "summary": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+  "paragraphs": [
+    [
+      {
+        "text": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+        "type": "claim",
+        "chunk_ids": ["C1"],
+        "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels."
+      },
+      {
+        "text": "Buffering behavior follows the same channel count.",
+        "type": "connective",
+        "chunk_ids": [],
+        "quote": null
+      }
+    ]
+  ]
+}

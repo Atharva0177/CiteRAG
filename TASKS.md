@@ -652,18 +652,21 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t02"></a>
 ### P4-T02 — Parse JSON with exactly one repair attempt
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.5 FR-GEN-2, §15 | **Depends:** P4-T01
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F07](DECISION.md#d-f07)
 - **Files:** `apps/api/services/json_repair.py`, `config/prompts/json_repair.txt`, `tests/test_json_repair.py`, `tests/fixtures/answers/`
 - **Steps:**
-  - [ ] Parse answer JSON strictly and classify syntax vs schema/context validation errors without executing model-provided content.
-  - [ ] On invalid JSON, issue **exactly one** bounded automatic repair request that supplies only the invalid output, schema, and allowed context as needed.
-  - [ ] Re-run full structural, quote, and entailment checks after repair; a second invalid result becomes a visible failure state, never raw/unverified answer text.
-  - [ ] Persist initial output, repair status/output, validation errors, model calls, and timings with redaction/retention appropriate to document privacy.
+  - [x] Parse answer JSON strictly and classify syntax vs schema/context validation errors without executing model-provided content.
+  - [x] On invalid JSON, issue **exactly one** bounded automatic repair request that supplies only the invalid output, schema, and allowed context as needed.
+  - [x] Re-run full structural, quote, and entailment checks after repair; a second invalid result becomes a visible failure state, never raw/unverified answer text.
+  - [x] Persist initial output, repair status/output, validation errors, model calls, and timings with redaction/retention appropriate to document privacy.
+
+  **Closure notes (2026-12-18):** `classify_answer_output` separates `syntax` from `schema` violations (T01's collected-error messages feed the repair classification); repair prompt `p4-t02-json-repair-v1` (versioned, config-hashed) forbids fences, caps fabrication, treats injected text as inert, and offers a schema-valid abstain escape hatch. The single repair request echoes the invalid output capped at 4000 chars (`[truncated]` marker) + schema + same allowed context, under frozen answer-role settings and strict `response_format: json_schema` (`answer_repair_v1`). Repaired payloads receive the full P4-T03 structural + quote gate; entailment (P4-T04) layers on the same `claim_index` space. Second invalid result or transport failure → terminal `failed` with `payload=None`; display-safe fields never carry raw output (raw text is audit-record-only, redacted via `observability.redact`). Quote/context failures do NOT trigger repair (D-F07 scopes repair to JSON validity) — they surface as `unsupported` claims for the P4-T05 removal path. 25 fixture tests count calls across valid/repairable/twice-invalid/oversized/markdown-fenced/truncated/prompt-injection cases; the scripted-gateway call budget makes a third call impossible by construction. Suite 786/8. Proof: [`proof/P4/json_repair_tests.md`](proof/P4/json_repair_tests.md), [`proof/P4/repair_failure_example.json`](proof/P4/repair_failure_example.json).
+
 - **Verify:** fixture tests count calls for valid, repairable, twice-invalid, oversized, markdown-fenced, truncated, and prompt-injection outputs.
 - **Acceptance:** no case exceeds one repair; repaired output receives all checks; terminal failure is explicit and contains no displayed failed answer.
-- **Proof (planned):** [`proof/P4/json_repair_tests.md`](proof/P4/json_repair_tests.md), [`proof/P4/repair_failure_example.json`](proof/P4/repair_failure_example.json)
+- **Proof:** [`proof/P4/json_repair_tests.md`](proof/P4/json_repair_tests.md), [`proof/P4/repair_failure_example.json`](proof/P4/repair_failure_example.json)
 
 <a id="p4-t03"></a>
 ### P4-T03 — Verify structure, context IDs, and normalized quote matches
@@ -1301,7 +1304,7 @@ Update counts only from task records. A gate passes only when its checklist and 
 | [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
 | [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
 | [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 2/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P4](#p4--generation-and-verification) | 3/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |

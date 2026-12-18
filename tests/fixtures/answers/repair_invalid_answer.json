@@ -1,0 +1,16 @@
+{
+  "abstain": false,
+  "abstain_reason": null,
+  "summary": "still broken",
+  "paragraphs": [
+    [
+      {
+        "text": "The hub supports 32 channels.",
+        "type": "claim",
+        "chunk_ids": ["C1"],
+        "quote": "The hub supports 32 channels.",
+        "extra_key": 1
+      }
+    ]
+  ]
+}
