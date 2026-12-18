@@ -206,6 +206,26 @@ def _chunk_texts() -> dict[tuple[int, str], str]:
     return {(int(row[0]), str(row[1])): str(row[2]) for row in rows}
 
 
+def _block_texts() -> dict[tuple[int, int], str]:
+    """Stored block text for every gold-corpus block (P3-T08 Finding 3 quote check).
+
+    Gold quotes are stored verbatim against block text per the documented
+    convention (``packages/eval/gold/README.md``); the chunking pipeline renders
+    LaTeX tables with pipe separators, so the quote-integrity check in
+    :func:`~packages.eval.error_analysis.analyze_errors` needs the block surface
+    as well as the chunk surface.
+    """
+    with psycopg.connect(PG_DSN) as conn:
+        rows = conn.execute(
+            "SELECT p.document_id, b.id, b.text FROM blocks b "
+            "JOIN pages p ON p.id = b.page_id "
+            "JOIN documents d ON d.id = p.document_id "
+            "WHERE d.collection_id = %s ORDER BY p.document_id, b.id",
+            (COLLECTION_ID,),
+        ).fetchall()
+    return {(int(row[0]), int(row[1])): str(row[2]) for row in rows}
+
+
 def _fmt(value: float | None) -> str:
     return "null" if value is None else f"{value:.4f}"
 
@@ -270,6 +290,7 @@ def main() -> int:
     chunk_texts = _chunk_texts()
     if len(chunk_texts) != 56:
         raise SystemExit(f"expected 56 gold-corpus chunk texts, got {len(chunk_texts)}")
+    block_texts = _block_texts()
 
     plan = plan_gateway_calls(CONFIG_NAMES, n_items=len(gold_items), batch_limit=32)
     check_quota(plan, max_hosted_calls=MAX_HOSTED_CALLS)
@@ -377,7 +398,12 @@ def main() -> int:
                 if metric.page_hit is not None
             }
             errors = analyze_errors(
-                gold_items, records, chunk_texts, k=DEFAULT_K, page_hits_by_item=page_hits
+                gold_items,
+                records,
+                chunk_texts,
+                k=DEFAULT_K,
+                page_hits_by_item=page_hits,
+                block_texts=block_texts,
             )
             (RESULTS_DIR / f"errors_{name}.json").write_text(errors.to_json() + "\n", encoding="utf-8")
 

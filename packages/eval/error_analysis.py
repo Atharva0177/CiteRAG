@@ -8,7 +8,8 @@ exactly one category from a closed set:
 - ``missing_trace``       — the harness produced no record for the item (conservative miss).
 - ``empty_scope``         — the item's document scope resolved to no indexed documents.
 - ``chunk_gold_absent``   — chunk-level gold was never established (all ``chunk_ids`` null).
-- ``quote_not_in_corpus`` — a gold quote is absent from the corpus (parsing/chunking cause).
+- ``quote_not_in_corpus`` — a gold quote is absent from the document's stored data,
+  block text and chunk text alike (parsing/chunking cause).
 - ``retrieval_miss``      — the gold chunk is outside both top-40 retriever lists.
 - ``fusion_demoted``      — retrieved in a top-40 but dropped by fusion (outside fused top-30,
                             or truncated by the fused top-8 window when rerank is off).
@@ -108,14 +109,34 @@ def _normalize(text: str) -> str:
     return _WHITESPACE.sub(" ", text).strip()
 
 
-def _quote_found(document_id: int, quote: str, chunk_texts: Mapping[tuple[int, str], str]) -> bool:
-    """True when the whitespace-normalized quote is a substring of any chunk of ``document_id``."""
+def _quote_found(
+    document_id: int,
+    quote: str,
+    chunk_texts: Mapping[tuple[int, str], str],
+    block_texts: Mapping[tuple[int, int], str] | None = None,
+) -> bool:
+    """True when the whitespace-normalized quote is stored data of ``document_id``.
+
+    The gold contract (``packages/eval/gold/README.md``, "Quote conventions")
+    stores quotes verbatim against **block** text — table quotes keep the
+    parser's LaTeX cell separators (``&``), while the chunking pipeline renders
+    those tables with pipe separators. A chunk-only check therefore rejects
+    every table quote that is perfectly retrievable, which is what P3-T08
+    Finding 3 measured. Integrity is established when the quote appears in any
+    stored surface of the document: chunk text (the retrieval surface) or, when
+    supplied, block text (the provenance surface the quotes are written
+    against).
+    """
     needle = _normalize(quote)
     if not needle:
         return True  # nothing to verify
     for (doc, _chunk_id), text in chunk_texts.items():
         if doc == document_id and needle in _normalize(text):
             return True
+    if block_texts:
+        for (doc, _block_id), text in block_texts.items():
+            if doc == document_id and needle in _normalize(text):
+                return True
     return False
 
 
@@ -173,12 +194,18 @@ def analyze_errors(
     *,
     k: int = RERANK_OUTPUT_TOP_K,
     page_hits_by_item: Mapping[str, bool] | None = None,
+    block_texts: Mapping[tuple[int, int], str] | None = None,
 ) -> ErrorReport:
     """Diagnose every answerable gold item from its stage record.
 
     ``page_hits_by_item`` is optional: when supplied, an item whose gold chunk
     is in the final ``k`` but whose page span misses is reported as
     ``page_only_miss`` instead of ``success``.
+
+    ``block_texts`` is optional: when supplied, a gold quote stored verbatim
+    against block text (the documented quote convention) counts as present even
+    if the chunking pipeline rendered the block differently — see
+    :func:`_quote_found`.
     """
     counts: dict[str, int] = {category: 0 for category in CATEGORIES}
     records: list[ErrorRecord] = []
@@ -214,7 +241,9 @@ def analyze_errors(
             missing_quote_index = None
             for index, source in enumerate(sources):
                 quote = source.get("quote")
-                if quote and not _quote_found(int(source["document_id"]), str(quote), chunk_texts):
+                if quote and not _quote_found(
+                    int(source["document_id"]), str(quote), chunk_texts, block_texts
+                ):
                     missing_quote_index = index
                     break
             if missing_quote_index is not None:

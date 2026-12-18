@@ -217,6 +217,47 @@ def test_quote_match_is_whitespace_normalized():
     assert report.counts["success"] == 1
 
 
+def test_block_form_quote_passes_when_block_texts_supplied():
+    """P3-T08 Finding 3: gold quotes are stored verbatim against block text.
+
+    A table quote keeps the parser's LaTeX cell separators while the chunking
+    pipeline renders the same table with pipe separators, so the quote is
+    absent from chunk text yet perfectly valid provenance. With ``block_texts``
+    supplied the integrity check must accept the block surface; without it the
+    chunk-only verdict stands (backward compatibility).
+    """
+    gold = [
+        {
+            "id": "g-100",
+            "dataset": "test",
+            "question": "q-table",
+            "language": "en",
+            "category": "table",
+            "document_scope": [1],
+            "expected_sources": [
+                {
+                    "document_id": 1,
+                    "page_no": 1,
+                    "block_ids": [9],
+                    "chunk_ids": ["chunk-0000"],
+                    "quote": "Storage capacity & 8 litres",
+                }
+            ],
+        }
+    ]
+    records = {"g-100": rec_same("g-100", "1:chunk-0000")}
+    chunk_texts = {(1, "chunk-0000"): "Storage capacity | 8 litres rendered"}
+    block_texts = {(1, 9): "\\begin{tabular} Storage capacity & 8 litres \\end{tabular}"}
+
+    # Chunk-only check (block_texts omitted): the LaTeX-form quote is "missing".
+    report = analyze_errors(gold, records, chunk_texts)
+    assert report.records[0].category == "quote_not_in_corpus"
+
+    # With the provenance surface supplied: the quote is stored data, item scores.
+    report = analyze_errors(gold, records, chunk_texts, block_texts=block_texts)
+    assert report.records[0].category == "success"
+
+
 def test_chunk_gold_absent_when_all_chunk_ids_null():
     records = {"g-004": rec_same("g-004", "1:chunk-0009")}
     report = analyze_errors([GOLD[3]], records, TEXTS)
