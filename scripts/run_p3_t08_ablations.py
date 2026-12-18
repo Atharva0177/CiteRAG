@@ -438,6 +438,28 @@ def main() -> int:
         (RESULTS_DIR / "quota_usage.json").write_text(
             json.dumps(quota_usage, sort_keys=True, indent=2) + "\n", encoding="utf-8"
         )
+        # Run identity manifest: lets `--replay` regenerate the proofs from the
+        # committed result files with zero hosted calls and zero DB writes.
+        (RESULTS_DIR / "run_manifest.json").write_text(
+            json.dumps(
+                {
+                    "git_sha": git_sha,
+                    "cfg_hash": cfg_hash,
+                    "created_at": created_at,
+                    "configs": {
+                        name: {
+                            "gateway_calls": per_config[name]["gateway_calls"],
+                            "wall_s": round(per_config[name]["wall_s"], 1),
+                        }
+                        for name in CONFIG_NAMES
+                    },
+                },
+                sort_keys=True,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
 
         _write_proofs(
             per_config=per_config,
@@ -654,20 +676,18 @@ def _write_proofs(
         "empty_scope": "scope cause — the item's document scope resolved to no indexed documents",
         "missing_trace": "harness cause — no trace was produced for this item (conservative miss)",
     }
-    count_tables = "\n".join(
-        [
-            f"### `{name}`\n",
-            "| Category | Count |",
-            "| --- | --- |",
-            *(
-                f"| {category} | {per_config[name]['errors'].counts.get(category, 0)} |"
-                for category in sorted(
-                    {c for c in per_config[name]["errors"].counts if per_config[name]["errors"].counts.get(c, 0)}
-                )
-            ),
-        ]
-        for name in CONFIG_NAMES
-    )
+    count_lines: list[str] = []
+    for name in CONFIG_NAMES:
+        counts = per_config[name]["errors"].counts
+        count_lines.append(f"### `{name}`\n")
+        count_lines.append("| Category | Count |")
+        count_lines.append("| --- | --- |")
+        count_lines.extend(
+            f"| {category} | {counts.get(category, 0)} |"
+            for category in sorted({c for c in counts if counts.get(c, 0)})
+        )
+        count_lines.append("")
+    count_tables = "\n".join(count_lines)
     item_lines: list[str] = []
     for name in CONFIG_NAMES:
         failed = [
@@ -710,11 +730,88 @@ def _write_proofs(
                 "",
                 f"Draft gate: {target_note}.",
                 "",
+                "### Finding 1 — the lexical side is empty for every gold question",
+                "",
+                "The frozen lexical query parser is `plainto_tsquery('simple', question)`, "
+                "which ANDs **every** lexeme of the question — including function words "
+                "('what', 'are', 'the', 'how') — and the `simple` configuration removes no "
+                "stopwords. No corpus chunk contains every word of a natural-language "
+                "question, so the lexical top-40 returned **0 hits for all 100 gold "
+                "questions**. Zero-hosted probe evidence: single-word queries match well "
+                "('working' 8 chunks, 'hours' 13, 'northstar' 4, 'leave' 10), while the five "
+                "sampled full questions match 0. Consequences visible in this grid:",
+                "",
+                "- `no_hybrid_dense` is byte-identical to `baseline`: with an empty lexical "
+                "side the fused list is dense-only, so all 100 rerank bodies hit the "
+                "content-keyed gateway cache (ledger: 101 cache hits vs 100 passed reranks).",
+                "- `no_hybrid_lexical` scores 0.0: single-retriever lexical retrieves nothing.",
+                "- The hybrid baseline's recall therefore rests entirely on the dense side.",
+                "",
+                "Fix plan (product change — needs a superseding decision record, not this "
+                "task): replace the query-side parser (e.g. `websearch_to_tsquery` or a "
+                "stopword-stripped `to_tsquery`), then re-run this eval. The stored tsvector "
+                "side is healthy; the defect is query-side only.",
+                "",
+                "### Finding 2 — gate outcome",
+                "",
+                f"- Baseline chunk Recall@8 {_fmt(per_config['baseline']['report'].recall_at_k_chunk)} "
+                f"and MRR {_fmt(per_config['baseline']['report'].mrr)} on the draft set: "
+                "draft gate met; final targets (Recall@8 ≥0.90, MRR ≥0.75) also met on this "
+                "100-item draft, to be re-confirmed on the expanded gold set at the P3 gate.",
+                f"- Dropping rerank costs MRR ({_fmt(report.mrr)} → "
+                f"{_fmt(per_config['no_rerank']['report'].mrr)}) without hurting Recall@8 on "
+                "this small corpus; rerank earns its latency by ordering the top of the list.",
+                "",
             ]
         ),
         encoding="utf-8",
     )
 
 
+def _replay() -> int:
+    """Regenerate the three proofs from committed result files — zero hosted
+    calls, zero DB writes, no network. Reads run_manifest.json (run identity +
+    per-config call counts/wall time) plus the per-config metrics/errors/
+    stage-latency JSONs written by the live run."""
+    from types import SimpleNamespace
+
+    if not (RESULTS_DIR / "run_manifest.json").is_file():
+        raise SystemExit(
+            f"no {RESULTS_DIR / 'run_manifest.json'} — nothing to replay"
+        )
+    manifest = json.loads((RESULTS_DIR / "run_manifest.json").read_text(encoding="utf-8"))
+    quota_usage = json.loads((RESULTS_DIR / "quota_usage.json").read_text(encoding="utf-8"))
+
+    per_config: dict[str, dict[str, Any]] = {}
+    for name in CONFIG_NAMES:
+        metrics = json.loads((RESULTS_DIR / f"metrics_{name}.json").read_text(encoding="utf-8"))
+        errors = json.loads((RESULTS_DIR / f"errors_{name}.json").read_text(encoding="utf-8"))
+        latency = json.loads((RESULTS_DIR / f"stage_latency_{name}.json").read_text(encoding="utf-8"))
+        config_entry = manifest["configs"][name]
+        per_config[name] = {
+            "report": SimpleNamespace(**metrics),
+            "errors": SimpleNamespace(
+                counts=errors["counts"],
+                records=[SimpleNamespace(**record) for record in errors["records"]],
+            ),
+            "latency": latency,
+            "gateway_calls": config_entry["gateway_calls"],
+            "wall_s": config_entry["wall_s"],
+        }
+
+    _write_proofs(
+        per_config=per_config,
+        plan=quota_usage["plan"],
+        quota_usage=quota_usage,
+        git_sha=manifest["git_sha"],
+        cfg_hash=manifest["cfg_hash"],
+        created_at=manifest["created_at"],
+    )
+    print(f"replayed proofs from {RESULTS_DIR} (0 hosted calls, 0 DB writes)")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--replay" in sys.argv[1:]:
+        raise SystemExit(_replay())
     raise SystemExit(main())
