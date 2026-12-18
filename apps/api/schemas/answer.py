@@ -6,7 +6,8 @@ error (so P4-T02 repair can classify them):
 
 - missing/extra top-level or sentence keys (exact shape only);
 - claims without at least one chunk ID or without a quote (missing evidence);
-- connectives that carry chunk IDs or quotes (factual connectives);
+- connectives that carry chunk IDs, quotes, or chunk-ID labels inside their
+  text (factual connectives; TASKS P4-T01 step 2 "no facts, IDs, or quote");
 - quotes over 25 words (FR-GEN-3);
 - unknown sentence types;
 - malformed paragraphs (not a list of non-empty lists of well-formed sentences);
@@ -39,6 +40,9 @@ SENTENCE_TYPES = ("claim", "connective")
 _TOP_KEYS = {"abstain", "abstain_reason", "summary", "paragraphs"}
 _SENTENCE_KEYS = {"text", "type", "chunk_ids", "quote"}
 _CHUNK_ID_RE = re.compile(r"^C[1-9][0-9]*$")
+# C-label mentioned inside prose (connective text must carry no IDs, TASKS
+# P4-T01 step 2). Case-sensitive: labels are always "C1".."C8" uppercase.
+_C_LABEL_IN_TEXT_RE = re.compile(r"\bC[1-9][0-9]*\b")
 
 
 class AnswerSchemaError(ValueError):
@@ -107,6 +111,10 @@ def _check_sentence(value: object, where: str, errors: list[str]) -> AnswerSente
             errors.append(f"{where}: connective carries chunk_ids (factual connective)")
         if quote is not None:
             errors.append(f"{where}: connective carries a quote (factual connective)")
+        if _C_LABEL_IN_TEXT_RE.search(text):
+            errors.append(
+                f"{where}: connective text mentions a chunk ID (factual connective)"
+            )
 
     return AnswerSentence(
         text=text,

@@ -45,7 +45,7 @@ Exact shape (PRD §10 / D-F07): top-level keys exactly
 `{text, type, chunk_ids, quote}`. Rejected:
 
 - claim without ≥1 chunk ID or without a quote (missing evidence);
-- connective carrying chunk IDs or a quote (factual connective);
+- connective carrying chunk IDs, a quote, or a chunk-ID label inside its text (factual connective; TASKS step 2 "no facts, IDs, or quote");
 - quote > 25 words (FR-GEN-3); exactly 25 passes;
 - unknown sentence types;
 - malformed paragraphs (non-list paragraph, empty paragraph, non-dict/empty-text sentence, extra/missing keys);
@@ -56,6 +56,14 @@ All violations are collected into one `AnswerSchemaError` message so P4-T02
 repair can classify them. Quote-vs-chunk text matching and context membership
 are P4-T03 (FR-VER-1/2); this layer checks shape and evidence presence only.
 `parse_answer_output` treats model output as inert data — never executed.
+
+**Residual risk (documented, not fixable offline):** a connective whose
+*prose* states a fact without any ID/quote marker cannot be detected by shape
+checks — the prompt forbids it and the C-label-in-text rule catches the most
+likely leak, but full semantic detection of connective factuality would
+require entailment over connectives, which the D-F07 verifier contract (one
+result per claim) does not cover. Recorded here so P4-T04/T05 do not assume
+connectives are machine-audited.
 
 ## Tests
 

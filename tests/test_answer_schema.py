@@ -176,6 +176,18 @@ def test_connective_with_evidence_is_factual_and_rejected():
         validate_answer_payload(payload)
 
 
+def test_connective_text_mentioning_chunk_id_rejected():
+    # TASKS P4-T01 step 2: connectives contain no facts, IDs, or quote.
+    payload = valid_payload()
+    payload["paragraphs"][0][1]["text"] = "As shown in C3, the detail follows."
+    with pytest.raises(AnswerSchemaError):
+        validate_answer_payload(payload)
+    # a legitimate transition passes even with similar-looking words
+    payload = valid_payload()
+    payload["paragraphs"][0][1]["text"] = "The cost section covers pricing."
+    validate_answer_payload(payload)
+
+
 def test_quote_over_25_words_rejected_and_25_allowed():
     payload = valid_payload()
     payload["paragraphs"][0][0]["quote"] = " ".join(f"w{i}" for i in range(26))

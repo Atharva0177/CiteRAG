@@ -1,5 +1,5 @@
-# P4-T01 answer schema tests — 2026-12-18T10:00:52Z
-# branch: p4-t01-answer-prompt @ 04dd20c
+# P4-T01 answer schema tests — 2026-12-18T10:15:54Z
+# branch: p4-t01-answer-prompt @ 5fc16d4
 # zero hosted calls (conftest blocks network)
 
 ============================= test session starts =============================
@@ -8,27 +8,28 @@ cachedir: .pytest_cache
 rootdir: E:\RAG
 configfile: pyproject.toml
 plugins: anyio-4.15.1, platformdirs-4.14.0, cov-7.1.0
-collecting ... collected 20 items
+collecting ... collected 21 items
 
-tests/test_answer_schema.py::test_prompt_files_exist_and_are_versioned PASSED [  5%]
-tests/test_answer_schema.py::test_answer_prompt_states_grounded_contract PASSED [ 10%]
-tests/test_answer_schema.py::test_strict_prompt_is_distinct_and_versioned PASSED [ 15%]
-tests/test_answer_schema.py::test_prompt_missing_version_header_raises PASSED [ 20%]
-tests/test_answer_schema.py::test_answer_settings_trace_to_frozen_models_config PASSED [ 25%]
-tests/test_answer_schema.py::test_build_answer_body_frozen_fields PASSED [ 30%]
-tests/test_answer_schema.py::test_build_answer_body_strict_variant_uses_strict_prompt PASSED [ 35%]
-tests/test_answer_schema.py::test_valid_payload_passes PASSED            [ 40%]
-tests/test_answer_schema.py::test_claim_without_chunk_ids_rejected PASSED [ 45%]
-tests/test_answer_schema.py::test_claim_without_quote_rejected PASSED    [ 50%]
-tests/test_answer_schema.py::test_connective_with_evidence_is_factual_and_rejected PASSED [ 55%]
-tests/test_answer_schema.py::test_quote_over_25_words_rejected_and_25_allowed PASSED [ 60%]
-tests/test_answer_schema.py::test_unknown_sentence_type_rejected PASSED  [ 65%]
-tests/test_answer_schema.py::test_malformed_paragraphs_rejected PASSED   [ 70%]
-tests/test_answer_schema.py::test_unknown_and_missing_keys_rejected PASSED [ 75%]
+tests/test_answer_schema.py::test_prompt_files_exist_and_are_versioned PASSED [  4%]
+tests/test_answer_schema.py::test_answer_prompt_states_grounded_contract PASSED [  9%]
+tests/test_answer_schema.py::test_strict_prompt_is_distinct_and_versioned PASSED [ 14%]
+tests/test_answer_schema.py::test_prompt_missing_version_header_raises PASSED [ 19%]
+tests/test_answer_schema.py::test_answer_settings_trace_to_frozen_models_config PASSED [ 23%]
+tests/test_answer_schema.py::test_build_answer_body_frozen_fields PASSED [ 28%]
+tests/test_answer_schema.py::test_build_answer_body_strict_variant_uses_strict_prompt PASSED [ 33%]
+tests/test_answer_schema.py::test_valid_payload_passes PASSED            [ 38%]
+tests/test_answer_schema.py::test_claim_without_chunk_ids_rejected PASSED [ 42%]
+tests/test_answer_schema.py::test_claim_without_quote_rejected PASSED    [ 47%]
+tests/test_answer_schema.py::test_connective_with_evidence_is_factual_and_rejected PASSED [ 52%]
+tests/test_answer_schema.py::test_connective_text_mentioning_chunk_id_rejected PASSED [ 57%]
+tests/test_answer_schema.py::test_quote_over_25_words_rejected_and_25_allowed PASSED [ 61%]
+tests/test_answer_schema.py::test_unknown_sentence_type_rejected PASSED  [ 66%]
+tests/test_answer_schema.py::test_malformed_paragraphs_rejected PASSED   [ 71%]
+tests/test_answer_schema.py::test_unknown_and_missing_keys_rejected PASSED [ 76%]
 tests/test_answer_schema.py::test_unsupported_abstention_combinations_rejected PASSED [ 80%]
 tests/test_answer_schema.py::test_malformed_chunk_id_rejected PASSED     [ 85%]
 tests/test_answer_schema.py::test_parse_answer_output_accepts_valid_json PASSED [ 90%]
 tests/test_answer_schema.py::test_parse_answer_output_rejects_syntax_and_schema_errors PASSED [ 95%]
 tests/test_answer_schema.py::test_parse_answer_output_never_executes_content PASSED [100%]
 
-============================= 20 passed in 0.10s ==============================
+============================= 21 passed in 0.38s ==============================
