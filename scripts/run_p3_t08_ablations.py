@@ -339,7 +339,6 @@ def main() -> int:
         # One batched embed pass, shared across every config (quota discipline).
         # Persist vectors so retries don't re-embed (4 calls saved per attempt).
         cache_path = RESULTS_DIR / "query_vectors.json"
-        queries = [str(item["question"]) for item in gold_items]
         query_vectors_by_item: dict[str, list[float]] = {}
         if cache_path.is_file():
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
