@@ -1,0 +1,21 @@
+{
+  "abstain": false,
+  "abstain_reason": null,
+  "summary": "The Atlas Sensor Hub supports up to 32 registered sensor channels and buffers up to 30 days.",
+  "paragraphs": [
+    [
+      {
+        "text": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+        "type": "claim",
+        "chunk_ids": ["C1"],
+        "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels."
+      },
+      {
+        "text": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels.",
+        "type": "claim",
+        "chunk_ids": ["C1"],
+        "quote": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels."
+      }
+    ]
+  ]
+}
