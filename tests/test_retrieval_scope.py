@@ -258,13 +258,20 @@ def test_dense_candidates_cap_at_top40_and_pass_scope_to_store():
 def test_scope_filter_requires_collection_and_supports_doc_subset():
     base = scope_filter(collection_id=5)
     assert base["must"] == [{"key": "collection_id", "match": {"value": 5}}]
-    assert "should" not in base or not base.get("should")
+    # No doc subset: a collection-only filter, no doc-id clause at all.
+    assert all(clause["key"] != "doc_id" for clause in base["must"])
 
+    # Doc subset: the restriction is a mandatory `must` doc-id `match any`
+    # clause (Qdrant rejects the Elasticsearch `min_should_match` field and
+    # Qdrant's own `min_should` expects a struct — verified against live 1.20).
     subset = scope_filter(collection_id=5, doc_ids=[2, 9])
-    assert {"key": "collection_id", "match": {"value": 5}} in subset["must"]
-    should = subset["should"]
-    assert {"key": "doc_id", "match": {"any": [2, 9]}} in should
-    assert subset.get("min_should_match", 1) == 1
+    assert subset["must"] == [
+        {"key": "collection_id", "match": {"value": 5}},
+        {"key": "doc_id", "match": {"any": [2, 9]}},
+    ]
+    assert "should" not in subset
+    assert "min_should_match" not in subset
+    assert "min_should" not in subset
 
 
 # ---------------------------------------------------------------------------
