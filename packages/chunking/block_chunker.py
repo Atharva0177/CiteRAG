@@ -31,10 +31,13 @@ import yaml
 from packages.chunking.models import Chunk, ChunkingConfig, ChunkingResult, ParsedBlock
 from packages.chunking.tokenizer import WhitespaceProxyCounter
 
-# Observed P1-T07 mapping fallback (mirrors config/parser_classes.yaml).
+# Observed P1-T07 + P3-T08 mapping fallback (mirrors config/parser_classes.yaml;
+# tests/test_chunker.py::test_default_class_sets_mirror_parser_classes_yaml is
+# the drift guard). List-item/Caption added 2026-12-18 (D-P1-01 addendum):
+# primary-content classes observed in the gold-corpus parse.
 DEFAULT_EXCLUDED_CLASSES = frozenset({"Section-header", "Page-header", "Page-footer"})
 DEFAULT_STRUCTURED_CLASSES = frozenset({"Table", "Chart"})
-DEFAULT_INDEXABLE_CLASSES = frozenset({"Text", "Title"})
+DEFAULT_INDEXABLE_CLASSES = frozenset({"Text", "Title", "List-item", "Caption"})
 
 
 def _resolve_counter(config: ChunkingConfig) -> Any:

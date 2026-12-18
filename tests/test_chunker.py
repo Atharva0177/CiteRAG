@@ -223,6 +223,64 @@ def test_mapping_loaded_from_parser_classes_yaml():
     assert [b.block_id for b in result.excluded] == [1]
 
 
+def test_list_item_and_caption_classes_are_indexable_from_yaml():
+    # P3-T08 gold repair: List-item and Caption blocks carry primary-content
+    # facts (gold items 045/046 lodging/expense facts; item 017 test-report
+    # caption). Observed in the real gold-corpus parse; mapped indexable per
+    # parser_classes.yaml mapping rule "primary content -> indexable".
+    blocks = [
+        make_block(1, "Expense policy:", class_="Text"),
+        make_block(2, "**Lodging Cap:** Maximum $220 per night.", class_="List-item"),
+        make_block(3, "Release 2.4.1 passed all five acceptance tests.", class_="Caption"),
+    ]
+    result = chunk_blocks(
+        blocks,
+        ChunkingConfig(config_path=REPO_ROOT / "config" / "parser_classes.yaml"),
+    )
+    assert result.excluded == []
+    assert result.structured == []
+    assert len(result.chunks) == 1
+    text = result.chunks[0].text
+    assert "Lodging Cap" in text
+    assert "acceptance tests" in text
+
+
+def test_picture_class_stays_retained_only():
+    # Picture is ambiguous per mapping rule 3 (conservative retained_only):
+    # kept out of chunks with provenance, never silently discarded.
+    blocks = [make_block(1, "cluster:\nname: prod", class_="Picture")]
+    result = chunk_blocks(
+        blocks,
+        ChunkingConfig(config_path=REPO_ROOT / "config" / "parser_classes.yaml"),
+    )
+    assert result.chunks == []
+    assert [b.block_id for b in result.excluded] == [1]
+
+
+def test_default_class_sets_mirror_parser_classes_yaml():
+    # Drift guard: the production path (config_path=None -> DEFAULT_* sets)
+    # must agree with the yaml inventory the chunker is documented to follow.
+    import yaml
+
+    from packages.chunking import block_chunker as bc
+
+    data = yaml.safe_load(
+        (REPO_ROOT / "config" / "parser_classes.yaml").read_text(encoding="utf-8")
+    )
+    observed = data.get("observed_classes", {})
+    excluded = {
+        c for c, s in observed.items()
+        if (s or {}).get("chunk_behavior") == "excluded_from_index"
+    }
+    indexable = {
+        c for c, s in observed.items()
+        if (s or {}).get("chunk_behavior") == "indexable"
+    }
+    assert set(bc.DEFAULT_EXCLUDED_CLASSES) == excluded
+    structured = {c for c in indexable if c in bc.DEFAULT_STRUCTURED_CLASSES}
+    assert set(bc.DEFAULT_INDEXABLE_CLASSES) | structured == indexable
+
+
 def test_empty_input_returns_empty_result():
     result = chunk_blocks([], ChunkingConfig())
     assert result.chunks == []
