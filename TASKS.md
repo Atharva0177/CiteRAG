@@ -621,15 +621,17 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t01"></a>
 ### P4-T01 — Implement versioned grounded answer prompt and schema
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §6 Answer settings, §7.5 FR-GEN-1/3, §10 | **Depends:** P3 gate
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F07](DECISION.md#d-f07)
 - **Files:** `config/prompts/answer_v1.txt`, `config/prompts/answer_strict_v1.txt`, `apps/api/schemas/answer.py`, `apps/api/services/answer.py`, `tests/test_answer_schema.py`
 - **Steps:**
-  - [ ] Use hosted `nemotron-3.5-super-vl-120b-a12b` with reasoning off and temperature at/near 0 as supported; instruct answers only from labeled C1–C8 context and abstain on insufficiency.
-  - [ ] Require every factual sentence to be a `claim` with at least one provided chunk ID and verbatim quote ≤25 words; `connective` sentences contain no facts, IDs, or quote.
-  - [ ] Enforce exact answer JSON shape below; summary is not independently generated from unsupported prose and is composed only from verified surviving claims.
-  - [ ] Version prompt/model/config and record fallback to `llama-3.3-nemotron-super-49b-v1.5` with an eval run on any model/prompt change.
+  - [x] Use hosted `nemotron-3.5-super-vl-120b-a12b` with reasoning off and temperature at/near 0 as supported; instruct answers only from labeled C1–C8 context and abstain on insufficiency.
+  - [x] Require every factual sentence to be a `claim` with at least one provided chunk ID and verbatim quote ≤25 words; `connective` sentences contain no facts, IDs, or quote.
+  - [x] Enforce exact answer JSON shape below; summary is not independently generated from unsupported prose and is composed only from verified surviving claims.
+  - [x] Version prompt/model/config and record fallback to `llama-3.3-nemotron-super-49b-v1.5` with an eval run on any model/prompt change.
+
+  **Closure notes (2026-12-18):** prompts `p4-t01-answer-v1` / `p4-t01-answer-strict-v1` (strict variant consumed by P4-T05); settings traced from frozen `roles.answer` (temperature 0, max_tokens 512, reasoning_effort none, fallback recorded); schema validator enforces exact PRD §10 / D-F07 shape with all violations collected for P4-T02 classification; `parse_answer_output` treats output as inert data; zero hosted calls in this module (tests offline, conftest network-blocked). New `config/prompts/` files are covered by `config_hash()` automatically. Hardening (2026-12-18, same day): connective text mentioning a chunk ID (e.g. "C3") is now rejected as a factual connective, completing step-2 "no facts, IDs, or quote" at the schema layer; residual semantic risk (facts in connective prose without markers) documented in the proof. Live-probe closure (2026-12-18, approved 1 hosted call): [`proof/P4/answer_probe_response.json`](proof/P4/answer_probe_response.json) — hosted Super VL 120B returned exact-shape JSON honoring `response_format: json_schema` + temperature 0 + reasoning off (`reasoning_tokens: 0`); both claims passed the P4-T03 quote gate at ratio 100.0. Proof: [`proof/P4/answer_prompt_contract.md`](proof/P4/answer_prompt_contract.md), [`proof/P4/answer_schema_tests.log`](proof/P4/answer_schema_tests.log).
 
 ```json
 {
@@ -1297,7 +1299,7 @@ Update counts only from task records. A gate passes only when its checklist and 
 | [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
 | [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
 | [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 0/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P4](#p4--generation-and-verification) | 1/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |

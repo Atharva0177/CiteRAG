@@ -1,0 +1,68 @@
+{
+ "probe": "P4-T01 answer-compliance",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "request": {
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "reasoning_effort": "none",
+  "response_format": "json_schema"
+ },
+ "question": "How many sensor channels does the Atlas Sensor Hub support, and how long does its local buffer retain data at the default sampling interval?",
+ "context_labels": {
+  "C1": "document 4 chunk-0000",
+  "C2": "document 11 chunk-0000"
+ },
+ "hosted_calls": 1,
+ "latency_ms": 448632.022,
+ "usage": {
+  "prompt_tokens": 1764,
+  "completion_tokens": 183,
+  "total_tokens": 1947,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "schema_conformance": "PASS",
+ "claims": [
+  {
+   "claim_index": 0,
+   "status": "verified",
+   "ratio": 100.0,
+   "reason": null
+  },
+  {
+   "claim_index": 1,
+   "status": "verified",
+   "ratio": 100.0,
+   "reason": null
+  }
+ ],
+ "answer_content": {
+  "abstain": false,
+  "abstain_reason": null,
+  "summary": "The Atlas Sensor Hub supports up to 32 registered sensor channels, and its local buffer retains up to 30 days of data at the default sampling interval for 32 channels.",
+  "paragraphs": [
+   [
+    {
+     "text": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+     "type": "claim",
+     "chunk_ids": [
+      "C1"
+     ],
+     "quote": "Each hub supports up to 32 registered sensor channels."
+    },
+    {
+     "text": "The local buffer retains up to 30 days of data at the default sampling interval for 32 channels.",
+     "type": "claim",
+     "chunk_ids": [
+      "C1"
+     ],
+     "quote": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels."
+    }
+   ]
+  ]
+ }
+}
