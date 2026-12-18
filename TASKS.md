@@ -591,26 +591,26 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t08"></a>
 ### P3-T08 — Run retrieval baseline, ablations, and error diagnosis
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-18; live grid of 4 configs on the frozen 100-item draft set, 104 HTTP attempts against the 304-call gate; baseline chunk/page Recall@8 = 1.0000, MRR = 0.9663 — draft gate ≥0.85 met and final targets ≥0.90/≥0.75 also met on draft; Finding 1: the frozen lexical query parser returns 0 hits for every gold question, diagnosis + fix plan in `proof/P3/error_analysis.md`, product fix deferred to a superseding decision record) | **Owner:** Atharva
 - **PRD:** §4, §13 Ablations, §14 P3, §16 risk 7 | **Depends:** P3-T04, P3-T05, P3-T07
 - **Decisions:** [D-F06](DECISION.md#d-f06), [D-F11](DECISION.md#d-f11), [D-P5-01](DECISION.md#d-p5-01)
-- **Files:** `packages/eval/ablate_retrieval.py`, `packages/eval/error_analysis.py`, `proof/P3/results/`
+- **Files:** `packages/eval/ablate_retrieval.py`, `packages/eval/error_analysis.py`, `scripts/run_p3_t08_ablations.py`, `proof/P3/results/`
 - **Steps:**
-  - [ ] Run baseline hybrid + RRF + rerank on frozen draft set using explicit live/embed/rerank quota procedure or recorded complete traces.
-  - [ ] Run no-hybrid and no-rerank ablations with otherwise identical data/config; save per-query rankings and aggregate/slice metrics.
-  - [ ] Report chunk/page Recall@8 and MRR with stage latency, failures, and English/Hindi/Marathi slices; preserve final targets Recall@8 ≥0.90 and MRR ≥0.75.
-  - [ ] If draft Recall@8 <0.85, write evidence-backed diagnosis and fix plan instead of lowering target; inspect retrieval vs parsing/chunking/rerank causes.
-- **Verify:** rerun harness from committed traces/config; compare baseline/ablation outputs and ensure eval rows identify every run.
-- **Acceptance:** draft Recall@8 ≥0.85 **or** approved diagnosis/fix plan exists; both required ablations and error categories are reported with no hidden omissions.
-- **Proof (planned):** [`proof/P3/retrieval_metrics.md`](proof/P3/retrieval_metrics.md), [`proof/P3/retrieval_ablations.md`](proof/P3/retrieval_ablations.md), [`proof/P3/error_analysis.md`](proof/P3/error_analysis.md)
+  - [x] Run baseline hybrid + RRF + rerank on frozen draft set using explicit live/embed/rerank quota procedure or recorded complete traces. *(4 batched query-embed calls shared across configs + 100 rerank calls; plan gated at 304 before any send; `eval_runs` rows 1–4 identify git SHA, config hash, stage toggles, quota plan.)*
+  - [x] Run no-hybrid and no-rerank ablations with otherwise identical data/config; save per-query rankings and aggregate/slice metrics. *(Per-config trace JSONL committed; `no_hybrid_dense` byte-identical to baseline because the lexical side is empty — ledger shows 101 cache hits vs 100 passed reranks.)*
+  - [x] Report chunk/page Recall@8 and MRR with stage latency, failures, and English/Hindi/Marathi slices; preserve final targets Recall@8 ≥0.90 and MRR ≥0.75. *(Baseline 1.0000/1.0000/0.9663 over 84/85 evaluable items; en/hi/mr slices in the proof; final targets unchanged.)*
+  - [x] If draft Recall@8 <0.85, write evidence-backed diagnosis and fix plan instead of lowering target; inspect retrieval vs parsing/chunking/rerank causes. *(Gate met, so diagnosis covers the lexical defect instead: `plainto_tsquery('simple', …)` ANDs every lexeme → 0 lexical hits for all 100 questions; zero-hosted probe evidence and fix plan in `proof/P3/error_analysis.md` Finding 1. Error categories reported per config with no hidden omissions.)*
+- **Verify:** rerun harness from committed traces/config; compare baseline/ablation outputs and ensure eval rows identify every run. *(Proofs regenerate LLM-free via `scripts/run_p3_t08_ablations.py --replay` from the committed `run_manifest.json` + result files — zero hosted calls, zero DB writes; metrics recompute from committed traces with `packages.eval.run_retrieval`.)*
+- **Acceptance:** draft Recall@8 ≥0.85 **or** approved diagnosis/fix plan exists; both required ablations and error categories are reported with no hidden omissions. *(Met — 1.0000 ≥ 0.85; all four configs and the full closed error-category set reported.)*
+- **Proof:** [`proof/P3/retrieval_metrics.md`](proof/P3/retrieval_metrics.md), [`proof/P3/retrieval_ablations.md`](proof/P3/retrieval_ablations.md), [`proof/P3/error_analysis.md`](proof/P3/error_analysis.md)
 
 ### P3 gate checklist
 
-- [ ] Draft gold set with expected answers/pages/blocks and documented composition gaps is versioned.
-- [ ] Retrieval report and no-hybrid/no-rerank ablation table are committed with config hash/git SHA.
-- [ ] Draft Recall@8 ≥0.85 or written diagnosis/fix plan is approved; final ≥0.90 target remains unchanged.
-- [ ] Production abstention threshold remains unset pending P5; context/retrieval traces pass offline metric tests.
-- [ ] P3 proof is committed before P4 begins.
+- [x] Draft gold set with expected answers/pages/blocks and documented composition gaps is versioned. (P3-T06: `packages/eval/gold/draft_v1.jsonl`, 100 items, composition gaps closed in D-F11.)
+- [x] Retrieval report and no-hybrid/no-rerank ablation table are committed with config hash/git SHA. (P3-T08: `proof/P3/retrieval_metrics.md` + `retrieval_ablations.md`, git SHA `6bcd07b`, config hash `96fc2a60…`, `eval_runs` rows 1–4.)
+- [x] Draft Recall@8 ≥0.85 or written diagnosis/fix plan is approved; final ≥0.90 target remains unchanged. (P3-T08: baseline chunk/page Recall@8 = 1.0000, MRR = 0.9663 ≥ 0.75 — draft gate met and final targets also met on draft; final targets unchanged. Finding 1 — empty lexical side — documented with fix plan in `proof/P3/error_analysis.md`; product fix deferred to a superseding decision record.)
+- [x] Production abstention threshold remains unset pending P5; context/retrieval traces pass offline metric tests. (P3-T05 threshold unset; P3-T07 metric tests green; traces replay byte-stable.)
+- [x] P3 proof is committed before P4 begins. (P3-T01…T08 proofs committed on stacked PR branches; P3-T08 proofs in `e2b7b9d`; P4 not started.)
 
 ## P4 — Generation and verification
 
