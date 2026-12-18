@@ -31,7 +31,7 @@ import json
 import math
 import time
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -126,6 +126,8 @@ class ConfigRunResult:
     traces_by_item: dict[str, list[dict[str, Any]]]
     report: Any  # MetricsReport
     gateway_calls: int
+    # Per-item QueryRun objects (stage membership) for error diagnosis.
+    runs_by_item: dict[str, QueryRun] = field(default_factory=dict)
 
 
 # --------------------------------------------------------------------------
@@ -398,6 +400,7 @@ def run_config(
     """
     config = CONFIGS[config_name]
     traces_by_item: dict[str, list[dict[str, Any]]] = {}
+    runs_by_item: dict[str, QueryRun] = {}
     gateway_calls = 0
     for item in gold_items:
         item_id = str(item["id"])
@@ -406,6 +409,7 @@ def run_config(
         vector = query_vectors_by_item.get(item_id) if query_vectors_by_item else None
         run = run_query(query, config=config, deps=deps, query_vector=vector, doc_ids=doc_ids)
         traces_by_item[item_id] = run.final
+        runs_by_item[item_id] = run
         gateway_calls += run.gateway_calls
 
     if traces_path is not None:
@@ -417,7 +421,11 @@ def run_config(
 
     report = compute_metrics(gold_items, traces_by_item, k=k)
     return ConfigRunResult(
-        config=config_name, traces_by_item=traces_by_item, report=report, gateway_calls=gateway_calls
+        config=config_name,
+        traces_by_item=traces_by_item,
+        report=report,
+        gateway_calls=gateway_calls,
+        runs_by_item=runs_by_item,
     )
 
 
