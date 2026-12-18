@@ -83,6 +83,7 @@ from packages.eval.ablate_retrieval import (  # noqa: E402
     check_quota,
     plan_gateway_calls,
     run_config,
+    run_query,
 )
 from packages.eval.error_analysis import analyze_errors, records_from_query_runs  # noqa: E402
 from packages.eval.retrieval_metrics import DEFAULT_K, report_to_json  # noqa: E402
@@ -315,10 +316,46 @@ def main() -> int:
         print(f"migrations applied: {applied or 'none'}")
 
         # One batched embed pass, shared across every config (quota discipline).
+        # Persist vectors so retries don't re-embed (4 calls saved per attempt).
+        cache_path = RESULTS_DIR / "query_vectors.json"
         queries = [str(item["question"]) for item in gold_items]
-        vectors = batch_embed_queries(queries, gateway, batch_limit=batch_limit)
-        query_vectors_by_item = {str(item["id"]): vector for item, vector in zip(gold_items, vectors)}
-        print(f"embedded {len(vectors)} queries in {plan['embed_batch_calls']} batched calls")
+        query_vectors_by_item: dict[str, list[float]] = {}
+        if cache_path.is_file():
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            if cached.get("model") == EXPECTED_MODELS["embed"] and len(cached.get("vectors", {})) == len(gold_items):
+                query_vectors_by_item = {k: [float(x) for x in v] for k, v in cached["vectors"].items()}
+                print(f"loaded {len(query_vectors_by_item)} cached query vectors from {cache_path}")
+
+        if len(query_vectors_by_item) < len(gold_items):
+            # Embed only missing items (retry efficiency).
+            missing = [item for item in gold_items if str(item["id"]) not in query_vectors_by_item]
+            missing_queries = [str(item["question"]) for item in missing]
+            vectors = batch_embed_queries(missing_queries, gateway, batch_limit=batch_limit)
+            for item, vector in zip(missing, vectors):
+                query_vectors_by_item[str(item["id"])] = vector
+            cache_path.write_text(
+                json.dumps(
+                    {"model": EXPECTED_MODELS["embed"], "vectors": query_vectors_by_item},
+                    sort_keys=True,
+                ),
+                encoding="utf-8",
+            )
+            print(f"embedded {len(missing)} queries in {plan['embed_batch_calls']} batched calls (cached)")
+
+        # Pre-flight rerank probe: one real call before spending 300.
+        probe_item = gold_items[0]
+        probe_query = str(probe_item["question"])
+        probe_vector = query_vectors_by_item[str(probe_item["id"])]
+        probe_doc_ids = probe_item.get("document_scope") or None
+        probe_run = run_query(
+            probe_query,
+            config=CONFIGS["baseline"],
+            deps=deps,
+            query_vector=probe_vector,
+            doc_ids=probe_doc_ids,
+        )
+        if probe_run.gateway_calls > 0:
+            print(f"rerank probe passed: {probe_run.gateway_calls} call, {len(probe_run.final)} results")
 
         for name in CONFIG_NAMES:
             started = time.perf_counter()
