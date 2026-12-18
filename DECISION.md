@@ -6,7 +6,7 @@
 
 **Register status:** Active planning baseline
 
-**Decision snapshot:** 11 accepted PRD-fixed records; 12 open evidence-gated records; no resolved or superseded records at initialization.
+**Decision snapshot:** 12 accepted PRD-fixed records (D-F06 superseded by D-F12 on 2026-12-18); 12 open evidence-gated records.
 
 ## 1. Purpose and authority
 
@@ -210,7 +210,7 @@ Start in double-pass mode. Use `guarded` merge if duplicate table hypotheses pol
 <a id="d-f06"></a>
 ### D-F06 — Hybrid retrieval, rerank, abstention, and context assembly
 
-**Status:** accepted
+**Status:** superseded — by [D-F12](#d-f12) on 2026-12-18 (P3-T08 Finding 1: the as-built query side fed the raw question to `plainto_tsquery('simple', q)`, AND-joining function words the `simple` configuration does not strip, and returned zero lexical hits for 100/100 gold questions). D-F12 restates this contract unchanged and specifies the query-side parser. This record is retained as history.
 
 **Owner:** Atharva
 
@@ -442,6 +442,33 @@ Enforce these proof gates in order:
 **Fallback / reversal trigger:** P3 allows diagnosis/fix instead of meeting draft recall; P5 allows individually explained misses or evidence-backed recalibration under D-P5-03. Other gates have no silent waiver. Failed release/load/highlight/privacy checks block completion. Any target change outside P5 or without evidence is invalid and must be reversed.
 
 **Evidence / proof / config:** Requirements evidence is PRD §§4 and 13–15. Planned, not existing: [`proof/P0/`](proof/P0/), [`proof/P1/`](proof/P1/), [`proof/P2/`](proof/P2/), [`proof/P3/`](proof/P3/), [`proof/P4/`](proof/P4/), [`proof/P5/baseline.md`](proof/P5/baseline.md), [`proof/P6/`](proof/P6/), [`proof/P7/`](proof/P7/), and [versioned config](config/).
+
+<a id="d-f12"></a>
+### D-F12 — Hybrid retrieval contract with a specified query-side lexical parser
+
+**Status:** accepted
+
+**Supersedes:** [D-F06](#d-f06) (2026-12-18). Trigger: P3-T08 Finding 1 — the lexical arm returned zero hits for every gold question, which the `no_hybrid_lexical` ablation exposed at score 0.0.
+
+**Owner:** Atharva
+
+**PRD references:** [PRD §7.3–7.4](PRD.md#73-indexing), [§11](PRD.md#11-quota-and-rate-limits), [§14 P3](PRD.md#p3-retrieval), [§16 risk: multilingual quality](PRD.md#16-risks).
+
+**Affected tasks:** `P2-T05`, `P2-T06`, `P2-T07`, `P3-T01`, `P3-T02`, `P3-T03`, `P3-T04`, `P3-T05`, `P3-T06`, `P3-T07`, `P3-T08`, `P5-T02`, `P5-T03`, `P5-T05`, `P5-T07`, `P7-T06` (the D-F06 list; the parser specification itself binds `P3-T02` and `P3-T08`).
+
+**Decision:** This record restates the [D-F06](#d-f06) contract unchanged — conditional standalone-query rewrite retaining the original for display; dense **top 40** and lexical **top 40**, both collection/document-scoped; PostgreSQL lexical search on a `tsvector` with the **`simple` configuration**; Reciprocal Rank Fusion with constant **60**; rerank the top **30** merged candidates and keep the top **8**; calibrated abstention gate; **C1–C8** context labels with `continues_from`-only neighbors under a configurable token budget; persisted candidates, scores, model IDs, and traces — and adds the query-side parser D-F06 left unspecified:
+
+- Lexemes are extracted in Python as Unicode word characters without underscore **plus the Devanagari block U+0900–U+097F**, so matras (combining marks excluded from `\w`) never split a word mid-lexeme — matching PostgreSQL's `simple` parser, which keeps them inside the lexeme.
+- Lexemes are lowercased, deduplicated, and filtered against the versioned stopword list in `apps/api/services/retrieval/lexical.py` (English, Hindi, Marathi); an all-stopword query keeps every lexeme rather than matching nothing; a query with no lexemes at all returns no results without touching the index.
+- The surviving content lexemes are quoted and **OR-joined** into `to_tsquery('simple', ...)`; quoting makes operator injection impossible by construction. Raw questions are never passed to `plainto_tsquery`.
+
+**Rationale:** `plainto_tsquery('simple', q)` AND-joins every lexeme, and `simple` strips no stopwords, so any natural-language question containing a function word matched nothing — measured at 0/100 gold questions before the fix and 100/100 after. OR-joining content lexemes preserves exact-match coverage and leaves precision to RRF and rerank, which the frozen `30 → 8` contract already bounds.
+
+**Consequences:** The fixed D-F06 values (40/40, `simple`, RRF 60, 30→8) are unchanged; only the query construction is specified. The stopword list and tokenizer live in versioned code, not configuration drift. Lexical hit rates change from the P3-T08 committed run, so the ablation grid is re-run and the proofs regenerated before this record's eval attachment is complete.
+
+**Fallback / reversal trigger:** If P5 measures a precision regression attributable to OR-joined lexical recall, recalibrate the stopword list or lexeme weighting with a documented eval run (config hash/git SHA). Reverting to whole-question AND semantics is not available: it is measured to return zero results for natural-language questions.
+
+**Evidence / proof / config:** Observed: P3-T08 Finding 1 ([proof/P3/error_analysis.md](proof/P3/error_analysis.md)) — pre-fix probe 0/100 gold questions produced any lexical match; post-fix probe 100/100 matched, with the gold chunk inside the lexical top-40 for every sampled item. Tests: [tests/test_retrieval_scope.py](tests/test_retrieval_scope.py) (parser builder and psycopg SQL assertions). Implementation: [apps/api/services/retrieval/lexical.py](apps/api/services/retrieval/lexical.py). Approval basis: Atharva, "fix all the issues listed", 2026-12-18. Eval run / config hash / git SHA: **pending** — the re-run of the ablation grid attaches them in the §7 history row.
 
 ## 5. Evidence-gated decisions
 
@@ -835,6 +862,7 @@ No resolved or superseded implementation history exists at initialization. The a
 
 | Date | Record | Resolution / supersession and rationale | Resolving task / gate | Observed proof and config | Eval run / config hash / git SHA |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | D-F06 superseded by D-F12 | P3-T08 Finding 1: the as-built lexical query side passed raw questions to `plainto_tsquery('simple', q)`, AND-joining function words the `simple` configuration does not strip; 0/100 gold questions produced any lexical hit and the `no_hybrid_lexical` ablation scored 0.0, exposing the defect. D-F12 restates the D-F06 contract unchanged (dense/lexical 40/40, `simple` tsvector, RRF 60, rerank 30→8, abstention, C1–C8 context) and specifies the query-side parser: Devanagari-aware lexeme extraction, versioned stopword filtering, quoted OR-joined `to_tsquery`. Post-fix probe: 100/100 questions match; gold chunk inside lexical top-40 for every sampled item. | P3-T08 fix on branch `p3-t08-retrieval-baseline`; approval basis Atharva "fix all the issues listed", 2026-12-18 | [Finding 1](proof/P3/error_analysis.md), [tests/test_retrieval_scope.py](tests/test_retrieval_scope.py), [apps/api/services/retrieval/lexical.py](apps/api/services/retrieval/lexical.py) | Pending — the quota-approved ablation re-run attaches the eval run id, config hash, and git SHA. |
 | 2026-12-03 | D-F03, D-F08; D-P0-02 evidence only | Atharva approved a verifier-only PRD amendment from Ultra to `mistralai/mistral-large-4-1t-a52b`; Ultra remains the P5 judge and Lightning remains the slow/rate-limited verifier fallback. The authorized live procedure ran on 2026-12-05: all five current primaries passed strict validation with zero retries/fallbacks. D-P0-02 remains open; no P5 evaluation or terms resolution is claimed. | P0-T04, `done`; P0 gate unresolved | [Approved design](docs/superpowers/specs/2026-12-03-p0-t04-mistral-verifier-design.md), [current Mistral proof](proof/P0/mistral_hosted_smoke.md), [independent verification](proof/P0/mistral_live_verification.log), and [immutable original Ultra proof](proof/P0/hosted_smoke.md). Proof commit `c955c31d1769e3c684f8f8916e39830bb87dea7f`; byte-preservation fix `06374e8733d17a344656ba4db2cf9553a47d79c7`; [remote CI passed](https://github.com/Atharva0177/CiteRAG/actions/runs/47512035192). Final `config/models.yaml` remains planned. | Initial P0 selection, not a subsequent post-freeze model change; no P5 eval run. Config hash not yet frozen. Runtime git SHA `df3a87b529abc78e2c7dc8918dda7f4421357531`, working tree dirty. |
 
 ### Superseding a decision
