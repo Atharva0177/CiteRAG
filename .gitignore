@@ -25,3 +25,6 @@ test-results/
 # Editor and OS files
 .DS_Store
 Thumbs.db
+
+# Regenerable eval caches (re-embeddable with a few hosted calls)
+proof/P3/results/query_vectors.json

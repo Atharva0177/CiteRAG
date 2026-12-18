@@ -575,7 +575,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t07"></a>
 ### P3-T07 — Build LLM-free retrieval metrics and trace harness
 
-- **Status:** `complete` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §4 Recall@8/MRR, §8 `trace_json`/`eval_runs`, §13 Metrics/Method | **Depends:** P3-T03, P3-T06
 - **Decisions:** [D-F10](DECISION.md#d-f10), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/retrieval_metrics.py`, `packages/eval/run_retrieval.py`, `apps/api/migrations/0007_eval_runs.sql`, `tests/test_retrieval_metrics.py`
@@ -591,26 +591,28 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p3-t08"></a>
 ### P3-T08 — Run retrieval baseline, ablations, and error diagnosis
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-18; live grid of 4 configs on the frozen 100-item draft set — original run 104 HTTP attempts against the 304-call gate (`eval_runs` rows 1–4); post-fix re-run rows 5–8; final quota-approved re-run after the chunker class-mapping repair wrote `eval_runs` rows 9–12, created 2026-12-18T09:31:43Z, spending 222 hosted rerank HTTP attempts + 79 rerank cache hits + 2 re-embed calls (docs 4/11 changed chunks) + 0 query-embed calls (cached vectors), within the 304-call gate; baseline chunk/page Recall@8 = 1.0000, MRR = 0.9549 — draft gate ≥0.85 met and final targets ≥0.90/≥0.75 also met on draft; Finding 1: the as-built lexical query parser (`plainto_tsquery('simple', q)` AND-joining every lexeme) returns 0 hits for every gold question — fixed 2026-12-18 with the stopword-filtered, Devanagari-aware OR-joined `to_tsquery` in `apps/api/services/retrieval/lexical.py`, superseding record D-F12 (D-F06 status `superseded`); Finding 3 gold-quote defect repaired: quote integrity now checks the documented block-provenance surface as well as chunks (`packages/eval/error_analysis.py`), items 045/046 restored answerable and item 017 chunk-gold established after the chunker repair below; error analysis on the final run: success 85, unanswerable 15, zero findings in every other category; chunker class-mapping gap fixed the same day under the D-P1-01 addendum: `List-item`/`Caption` indexable, `Picture` retained_only, `parser_classes.yaml` schema_version 3) | **Owner:** Atharva
 - **PRD:** §4, §13 Ablations, §14 P3, §16 risk 7 | **Depends:** P3-T04, P3-T05, P3-T07
 - **Decisions:** [D-F06](DECISION.md#d-f06), [D-F11](DECISION.md#d-f11), [D-P5-01](DECISION.md#d-p5-01)
-- **Files:** `packages/eval/ablate_retrieval.py`, `packages/eval/error_analysis.py`, `proof/P3/results/`
+- **Files:** `packages/eval/ablate_retrieval.py`, `packages/eval/error_analysis.py`, `scripts/run_p3_t08_ablations.py`, `proof/P3/results/`
 - **Steps:**
-  - [ ] Run baseline hybrid + RRF + rerank on frozen draft set using explicit live/embed/rerank quota procedure or recorded complete traces.
-  - [ ] Run no-hybrid and no-rerank ablations with otherwise identical data/config; save per-query rankings and aggregate/slice metrics.
-  - [ ] Report chunk/page Recall@8 and MRR with stage latency, failures, and English/Hindi/Marathi slices; preserve final targets Recall@8 ≥0.90 and MRR ≥0.75.
-  - [ ] If draft Recall@8 <0.85, write evidence-backed diagnosis and fix plan instead of lowering target; inspect retrieval vs parsing/chunking/rerank causes.
-- **Verify:** rerun harness from committed traces/config; compare baseline/ablation outputs and ensure eval rows identify every run.
-- **Acceptance:** draft Recall@8 ≥0.85 **or** approved diagnosis/fix plan exists; both required ablations and error categories are reported with no hidden omissions.
-- **Proof (planned):** [`proof/P3/retrieval_metrics.md`](proof/P3/retrieval_metrics.md), [`proof/P3/retrieval_ablations.md`](proof/P3/retrieval_ablations.md), [`proof/P3/error_analysis.md`](proof/P3/error_analysis.md)
+  - [x] Run baseline hybrid + RRF + rerank on frozen draft set using explicit live/embed/rerank quota procedure or recorded complete traces. *(4 batched query-embed calls shared across configs + 100 rerank calls; plan gated at 304 before any send; `eval_runs` rows 1–4 identify git SHA, config hash, stage toggles, quota plan.)*
+  - [x] Run no-hybrid and no-rerank ablations with otherwise identical data/config; save per-query rankings and aggregate/slice metrics. *(Per-config trace JSONL committed. Original run: `no_hybrid_dense` byte-identical to baseline because the lexical side was empty — a symptom of Finding 1, not of the ablation design. Post-fix re-runs: the dense ablation differs from baseline and the lexical ablation produces real hits (final run rows 9–12: MRR 0.9725 dense-ablation / 0.9667 lexical-ablation vs baseline 0.9549; deltas traced to one-to-two rank-1/rank-2 rerank swaps — see the MRR anomaly note below).)*
+  - [x] Report chunk/page Recall@8 and MRR with stage latency, failures, and English/Hindi/Marathi slices; preserve final targets Recall@8 ≥0.90 and MRR ≥0.75. *(Final re-run baseline 1.0000/1.0000/0.9549 over the 100-item draft set (85 answerable, 15 unanswerable); en/hi/mr slices in the proof; final targets unchanged.)*
+  - [x] If draft Recall@8 <0.85, write evidence-backed diagnosis and fix plan instead of lowering target; inspect retrieval vs parsing/chunking/rerank causes. *(Gate met, so diagnosis covers the lexical defect instead: `plainto_tsquery('simple', …)` ANDs every lexeme → 0 lexical hits for all 100 questions; zero-hosted probe evidence and fix plan in `proof/P3/error_analysis.md` Finding 1. Error categories reported per config with no hidden omissions.)*
+- **Verify:** rerun harness from committed traces/config; compare baseline/ablation outputs and ensure eval rows identify every run. *(Proofs regenerate LLM-free via `scripts/run_p3_t08_ablations.py --replay` from the committed `run_manifest.json` + result files — zero hosted calls, zero DB writes; metrics recompute from committed traces with `packages.eval.run_retrieval`.)*
+- **Acceptance:** draft Recall@8 ≥0.85 **or** approved diagnosis/fix plan exists; both required ablations and error categories are reported with no hidden omissions. *(Met — 1.0000 ≥ 0.85; all four configs and the full closed error-category set reported.)*
+- **Proof:** [`proof/P3/retrieval_metrics.md`](proof/P3/retrieval_metrics.md), [`proof/P3/retrieval_ablations.md`](proof/P3/retrieval_ablations.md), [`proof/P3/error_analysis.md`](proof/P3/error_analysis.md)
+- **MRR anomaly note (2026-12-18, investigated — no defect):** ablation MRRs occasionally exceed baseline by ~0.01 (runs 5–8: lexical-only 0.9715 vs baseline 0.9654; runs 9–12: dense-only 0.9725 vs baseline 0.9549). Trace analysis of both grids: the entire delta comes from 1–2 items where the gold chunk holds rrf_rank 1 in both configs but the reranker places it 2nd in one candidate set and 1st in the other (score margins ≤0.002, sometimes identical scores in a different fusion composition — e.g. `gold-draft-v1-032`, `gold-draft-v1-067`, `gold-draft-v1-062`). Recall@8 = 1.0000 in every config/item, so no gold chunk is ever lost. Rank-swap noise at the top of the list, not a fusion or rerank defect; no change made.
+- **Follow-up finding (2026-12-18, FIXED same day — recorded under the [D-P1-01](DECISION.md#d-p1-01) addendum):** the P2 chunker excluded parser classes never observed in the P0/P1 evidence (`List-item`, `Caption`, `Picture`) from the index; measured on the gold corpus: 3 `List-item` blocks (doc 11 — the lodging-cap and expense-deadline facts behind gold items 045/046), 1 `Caption` (doc 4, block 110 — gold item 017), 1 `Picture` (doc 12, block 344). Fix: all three classes observed in the real P3 gold-corpus parse and mapped per `parser_classes.yaml` mapping rules — `List-item`/`Caption` → indexable (rule 2, primary content), `Picture` → retained_only (rule 3, ambiguous; the one observed instance is a parser mislabel of embedded config text, noted as parser-quality follow-up); yaml schema_version 2→3, chunker DEFAULT sets updated with a drift-guard test. Docs 4/11 re-chunked (no chunk-id shifts; 2 changed chunks), re-embedded (2 hosted calls), re-landed; `audit_index` PASS with 0 failures. Gold items 045/046 restored answerable, item 017 chunk-gold established (`chunk_ids: ["chunk-0000"]`); validator OK. Final grid rows 9–12 regenerate all proofs on the repaired corpus and gold set.
 
 ### P3 gate checklist
 
-- [ ] Draft gold set with expected answers/pages/blocks and documented composition gaps is versioned.
-- [ ] Retrieval report and no-hybrid/no-rerank ablation table are committed with config hash/git SHA.
-- [ ] Draft Recall@8 ≥0.85 or written diagnosis/fix plan is approved; final ≥0.90 target remains unchanged.
-- [ ] Production abstention threshold remains unset pending P5; context/retrieval traces pass offline metric tests.
-- [ ] P3 proof is committed before P4 begins.
+- [x] Draft gold set with expected answers/pages/blocks and documented composition gaps is versioned. (P3-T06: `packages/eval/gold/draft_v1.jsonl`, 100 items, composition gaps closed in D-F11.)
+- [x] Retrieval report and no-hybrid/no-rerank ablation table are committed with config hash/git SHA. (P3-T08: `proof/P3/retrieval_metrics.md` + `retrieval_ablations.md`, final post-repair re-run git SHA `adca97b`, config hash `1b859aab…`, `eval_runs` rows 9–12; earlier rows 1–8 retained in DB history.)
+- [x] Draft Recall@8 ≥0.85 or written diagnosis/fix plan is approved; final ≥0.90 target remains unchanged. (P3-T08: final re-run baseline chunk/page Recall@8 = 1.0000, MRR = 0.9549 ≥ 0.75 — draft gate met and final targets also met on draft; final targets unchanged. Finding 1 — empty lexical side — documented with fix plan in `proof/P3/error_analysis.md`; product fix applied and recorded as superseding decision D-F12 on 2026-12-18.)
+- [x] Production abstention threshold remains unset pending P5; context/retrieval traces pass offline metric tests. (P3-T05 threshold unset; P3-T07 metric tests green; traces replay byte-stable.)
+- [x] P3 proof is committed before P4 begins. (P3-T01…T08 proofs committed on stacked PR branches; P3-T08 proofs in `e2b7b9d`; P4 not started.)
 
 ## P4 — Generation and verification
 
@@ -1291,15 +1293,15 @@ Update counts only from task records. A gate passes only when its checklist and 
 
 | Phase | Core progress | Optional | Gate status | Unlock dependency | Gate proof summary |
 | --- | ---: | ---: | --- | --- | --- |
-| [P0](#p0--environment-and-smoke-tests) | 0/8 done | — | `not_started` | Planning approved | Smoke report, three raw outputs/overlays, limits table, model config |
-| [P1](#p1--ingestion-and-parsing) | 0/8 done | — | locked | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
-| [P2](#p2--chunking-and-indexing) | 0/8 done | — | locked | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
-| [P3](#p3--retrieval) | 0/8 done | — | locked | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 0/8 done | — | locked | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P0](#p0--environment-and-smoke-tests) | 8/8 done | — | `passed` | Planning approved | Smoke report, three raw outputs/overlays, limits table, model config |
+| [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
+| [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
+| [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
+| [P4](#p4--generation-and-verification) | 0/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |
-| **Total** | **0/61 done** | **0/1** | — | — | — |
+| **Total** | **32/61 done** | **0/1** | — | — | — |
 
 ### Cross-phase critical path
 

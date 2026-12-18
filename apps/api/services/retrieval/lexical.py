@@ -5,10 +5,20 @@ one collection and an optional doc_ids subset, over the migration-0005
 tsvector column built with the `simple` configuration so Hindi/Marathi
 (Devanagari) tokens survive verbatim (FR-IDX-3). Ranking is deterministic:
 ts_rank descending, then document_id, then chunk_id.
+
+Query-side parser (D-F06 amendment, P3-T08 Finding 1): the question is
+tokenized into `simple`-compatible lexemes, filtered against a small
+curated en/hi/mr stopword list, and OR-joined into a quoted tsquery. The
+frozen `plainto_tsquery` form ANDed every lexeme — including function
+words — and the `simple` configuration strips no stopwords, so natural-
+language questions matched zero chunks. OR semantics let ts_rank reward
+chunks that carry more of the question's content words; the stored tsvector
+side is unchanged.
 """
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Protocol
@@ -36,11 +46,73 @@ class LexicalRepository(Protocol):
     ) -> list[LexicalHit]: ...
 
 
+# Curated function-word list for the query-side parser (P3-T08 Finding 1).
+# Deliberately small and versioned with the code: the `simple` configuration
+# ships no stopwords, and an over-broad list would strip content words from
+# domain questions. Expand via a superseding decision record with eval
+# evidence, not by ad-hoc edits.
+_STOPWORDS = frozenset(
+    """
+    a an the and or but if then else when while of to in on at by for with
+    without from into onto over under about above below between during
+    before after is are was were be been being do does did done doing have
+    has had having will would shall should can could may might must not no
+    nor so than too very just s t what which who whom how why where does
+    है हैं था थी थे कर का की के को में से पर यह वह हम आप और या तो भी ही
+    नहीं हाँ काफ़ी रहा रहे कैसे करें
+    आहे आहेत था ती थी थे चा ची चे मध्ये व हा ही हे आम्ही तुम्ही आणि किंवा
+    तर सुद्धा नाही होय कसे करा का
+    """.split()
+)
+
+# `simple`-compatible lexeme tokenization: Unicode word characters without
+# underscore (letters, digits), PLUS the Devanagari block explicitly — Python's
+# \w excludes combining marks (matras, U+0900-U+097F), but PostgreSQL's
+# `simple` parser keeps them inside the word lexeme ('मैट्रिक्स' is one lexeme),
+# so the query side must not split mid-word. Punctuation and whitespace split.
+# Other scripts' marks are out of scope for the current en/hi/mr product.
+_TOKEN_RE = re.compile(r"(?:[^\W_]|[ऀ-ॿ])+")
+
+
+def build_lexical_tsquery(query: str) -> str | None:
+    """Build an OR-joined quoted `simple` tsquery from a question's lexemes.
+
+    Returns ``None`` when the query has no tokens at all (the caller treats
+    that as an empty search). Function words are dropped against
+    :data:`_STOPWORDS`; an all-stopword query keeps every token rather than
+    matching nothing. Tokens are quoted, so tsquery operators inside a
+    lexeme can never alter the query structure (tokens cannot contain quotes
+    or operators by construction).
+    """
+
+    tokens = _TOKEN_RE.findall(query)
+    if not tokens:
+        return None
+    content: list[str] = []
+    seen: set[str] = set()
+    for token in tokens:
+        lowered = token.lower()
+        if lowered in _STOPWORDS or lowered in seen:
+            continue
+        seen.add(lowered)
+        content.append(lowered)
+    if not content:
+        content = []
+        seen = set()
+        for token in tokens:
+            lowered = token.lower()
+            if lowered in seen:
+                continue
+            seen.add(lowered)
+            content.append(lowered)
+    return " | ".join(f"'{token}'" for token in content)
+
+
 _LEXICAL_SQL_BASE = (
     "SELECT c.chunk_id, c.document_id, d.collection_id, ts_rank(c.tsv, q.ts) AS rank, "
     "c.page_start, c.page_end, c.section_path, c.chunk_type "
     "FROM chunks c JOIN documents d ON d.id = c.document_id, "
-    "plainto_tsquery('simple', %s) AS q(ts) "
+    "to_tsquery('simple', %s::text) AS q(ts) "
     "WHERE d.collection_id = %s AND d.status = 'indexed' AND c.tsv @@ q.ts"
 )
 _LEXICAL_DOC_IDS_CLAUSE = " AND c.document_id = ANY(%s::bigint[])"
@@ -64,10 +136,11 @@ class PsycopgLexicalRepository:
     def search_scoped(
         self, *, collection_id: int, doc_ids: Sequence[int] | None, query: str, limit: int
     ) -> list[LexicalHit]:
-        if not query.strip():
+        tsquery = build_lexical_tsquery(query)
+        if tsquery is None:
             return []
         sql = _LEXICAL_SQL_BASE
-        params: list = [query, collection_id]
+        params: list = [tsquery, collection_id]
         if doc_ids is not None:
             sql += _LEXICAL_DOC_IDS_CLAUSE
             params.append([int(value) for value in doc_ids])
@@ -126,4 +199,10 @@ def lexical_candidates(
     ]
 
 
-__all__ = ["LexicalHit", "LexicalRepository", "PsycopgLexicalRepository", "lexical_candidates"]
+__all__ = [
+    "LexicalHit",
+    "LexicalRepository",
+    "PsycopgLexicalRepository",
+    "build_lexical_tsquery",
+    "lexical_candidates",
+]

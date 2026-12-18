@@ -469,6 +469,44 @@ def test_vector_ref_is_deterministic_and_model_scoped():
     assert refs_a == refs_b  # stable across reingestion
 
 
+def test_identical_text_chunks_get_distinct_refs_and_share_one_cache_entry():
+    # Regression: byte-identical chunk text within one document (table
+    # continuation parts at a split boundary) used to share a single
+    # content-level vector_ref, so the second Qdrant upsert silently
+    # overwrote the first point. Per-chunk refs keep both retrievable while
+    # embed dedup still spends one call for the identical text.
+    repo = InMemoryChunkRepo()
+    gateway = StubGateway()
+    items = [
+        EmbedChunkInput(
+            chunk_id=chunk_id,
+            text="identical boundary text",
+            embed_text="identical boundary text",
+            token_count=3,
+            block_ids=[100],
+            page_start=1,
+            page_end=1,
+        )
+        for chunk_id in ("table-part-05-0", "table-part-05-1")
+    ]
+    summary = run_embedding(repo=repo, gateway=gateway, document_id=9, items=items)
+    assert summary["embedded"] == 2
+    assert summary["failed"] == 0
+    assert len(gateway.calls) == 1
+    rows = {row.chunk_id: row for row in repo.list_chunks(document_id=9)}
+    assert rows["table-part-05-0"].vector_ref != rows["table-part-05-1"].vector_ref
+    assert len(repo.cache) == 1  # one cache entry per (text, model)
+
+    # Reingestion: both chunks are cache hits, refs stay stable.
+    gateway2 = StubGateway()
+    summary2 = run_embedding(repo=repo, gateway=gateway2, document_id=9, items=items)
+    assert summary2["cache_hits"] == 2
+    assert len(gateway2.calls) == 0
+    rows2 = {row.chunk_id: row for row in repo.list_chunks(document_id=9)}
+    assert rows2["table-part-05-0"].vector_ref == rows["table-part-05-0"].vector_ref
+    assert rows2["table-part-05-1"].vector_ref == rows["table-part-05-1"].vector_ref
+
+
 # ---------------------------------------------------------------------------
 # Batching, oversize, empty text
 # ---------------------------------------------------------------------------

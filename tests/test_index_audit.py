@@ -81,7 +81,10 @@ def _row(**overrides) -> ChunkAuditRow:
     if fields["vector_ref"] is _UNSET:
         from apps.worker.tasks.embed import vector_ref_for
 
-        fields["vector_ref"] = vector_ref_for(fields["embed_model"], fields["embed_sha256"])
+        fields["vector_ref"] = vector_ref_for(
+            fields["embed_model"], fields["embed_sha256"],
+            fields["document_id"], fields["chunk_id"],
+        )
     return ChunkAuditRow(**fields)
 
 
@@ -184,15 +187,30 @@ def test_duplicates_flags_cross_document_vector_ref():
 
 
 def test_duplicates_flags_shared_vector_ref_within_document():
-    # Two chunks of ONE document with identical embed text share a vector_ref
-    # (frozen table fixtures 03/04: the boundary-exact table is textually the
-    # first part of its split sibling). The vector store keys points by ref,
-    # so the second upsert would silently overwrite the first — a duplicate
-    # vector the audit must fail, in-document or cross-document.
+    # Refs are per-chunk, so a shared ref can only mean corruption or legacy
+    # text-level data (the pre-fix scheme keyed refs on the content hash and
+    # identical-text chunks shared one). Either way the store keys points by
+    # ref, so the second upsert would silently overwrite the first — the audit
+    # must fail, in-document or cross-document.
     row_a = _row(id=1, chunk_id="chunk-0000")
-    row_b = _row(id=2, chunk_id="chunk-0001")
+    row_b = _row(id=2, chunk_id="chunk-0001", vector_ref=row_a.vector_ref)
     findings = _findings_fail(audit_duplicates([row_a, row_b], [_cache(row_a)]))
     assert any("vector_ref" in f.detail for f in findings)
+
+
+def test_identical_text_within_document_gets_distinct_refs_and_passes():
+    # Regression for the gold-corpus collision: two chunks of ONE document
+    # with byte-identical embed text (table continuation parts at a split
+    # boundary). Per-chunk refs keep both independently retrievable; the
+    # duplicate and payload audits must pass.
+    row_a = _row(id=1, chunk_id="chunk-0000", text="delta epsilon zeta",
+                 embed_text="delta epsilon zeta")
+    row_b = _row(id=2, chunk_id="chunk-0001", text="delta epsilon zeta",
+                 embed_text="delta epsilon zeta")
+    assert row_a.vector_ref != row_b.vector_ref
+    cache = _cache(row_a)  # one cache row serves both (text+model keyed)
+    assert _findings_fail(audit_duplicates([row_a, row_b], [cache])) == []
+    assert _findings_fail(audit_vector_payload([row_a, row_b], [cache])) == []
 
 
 def test_duplicates_flags_duplicate_cache_rows():
@@ -202,15 +220,17 @@ def test_duplicates_flags_duplicate_cache_rows():
 
 
 def test_duplicates_clean_passes():
-    # Same natural chunk_id in two documents with different text: distinct
-    # rows and distinct vector refs — legitimate, not duplicates. (Identical
-    # text across documents is NOT legitimate here: vector_ref doubles as the
-    # Qdrant point id, so a shared ref would let one document's upsert
-    # overwrite the other's point — the strict rule above catches that.)
+    # Same natural chunk_id in two documents with identical text: distinct
+    # rows and distinct per-chunk vector refs — legitimate, not duplicates.
+    # (Pre-fix, refs were content-level, so this shape shared one Qdrant point
+    # id; per-chunk refs keep every chunk independently retrievable while the
+    # embed cache still deduplicates the identical text into one call.)
     row_a = _row(id=1, chunk_id="chunk-0000")
-    row_b = _row(id=2, document_id=2, chunk_id="chunk-0000", text="delta epsilon zeta",
-                 embed_text="delta epsilon zeta")
-    assert _findings_fail(audit_duplicates([row_a, row_b], [_cache(row_a), _cache(row_b)])) == []
+    row_b = _row(id=2, document_id=2, chunk_id="chunk-0000", text="alpha beta gamma",
+                 embed_text="alpha beta gamma")
+    assert row_a.vector_ref != row_b.vector_ref
+    # One cache row per (text, model) serves both chunks — as the PK enforces.
+    assert _findings_fail(audit_duplicates([row_a, row_b], [_cache(row_a)])) == []
 
 
 # -- vector payload ------------------------------------------------------------
@@ -520,7 +540,7 @@ def test_audit_cli_passes_clean_and_fails_on_unmapped_provenance():
             digest = sha256_text(normalize_embed_text("alpha beta gamma"))
             from apps.worker.tasks.embed import vector_ref_for
 
-            ref = vector_ref_for(MODEL, digest)
+            ref = vector_ref_for(MODEL, digest, ids["document"], "chunk-0000")
             ids["digest"] = digest
             ids["chunk"] = conn.execute(
                 "INSERT INTO chunks (document_id, chunk_id, chunk_type, text, embed_text, "

@@ -2,8 +2,9 @@
 
 The request body follows the contract measured in P0-T05/P0-T08 and frozen in
 ``config/models.yaml`` (model, ``query.text``, ``passages[].text``,
-``truncate: NONE``); the response ``rankings`` are validated strictly — the
-observed model must match, indices must be unique and cover every input, and
+``truncate: NONE``); the response ``rankings`` are validated strictly — an
+observed model, when supplied, must match (the live rerank route has been
+measured not to echo it), indices must be unique and cover every input, and
 logits must be non-increasing. The rerank role has no named fallback (D-F10),
 so any failure raises ``RetrievalError`` instead of silently degrading.
 
@@ -92,7 +93,8 @@ def build_rerank_body(
 def _validate_rankings(body: Any, expected_count: int, *, expected_model: str) -> list[dict[str, Any]]:
     if not isinstance(body, dict):
         raise RetrievalError("rerank response body must be an object")
-    if body.get("model") != expected_model:
+    observed = body.get("model")
+    if observed is not None and observed != expected_model:
         raise RetrievalError("rerank response model differs from the approved contract")
     rankings = body.get("rankings")
     if not isinstance(rankings, list):

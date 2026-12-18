@@ -181,18 +181,23 @@ def scope_filter(collection_id: int, doc_ids: Sequence[int] | None = None) -> di
     """Collection-scoped search filter (P3-T02, FR-RET-2).
 
     The collection match is mandatory — a filter without it cannot be built.
-    An optional ``doc_ids`` subset narrows the search with a should-any
-    clause; ``None`` means the whole (caller-authorized) collection.
+    An optional ``doc_ids`` subset narrows the search with a mandatory
+    doc-id ``match any`` clause; ``None`` means the whole (caller-authorized)
+    collection.
+
+    The doc-id restriction is a ``must`` clause: an allow-list is exactly
+    "doc_id must be one of these", and Qdrant enforces every ``must``. The
+    earlier ``should`` + ``min_should_match`` form was rejected by the live
+    Qdrant 1.20 server — ``min_should_match`` is not a Qdrant filter field
+    (it is the Elasticsearch name), and Qdrant's ``min_should`` expects a
+    struct, not an integer — so a scoped dense search returned HTTP 400.
     """
     must = [{"key": "collection_id", "match": {"value": collection_id}}]
     if doc_ids is None:
         return {"must": must}
     ids = [int(value) for value in doc_ids]
-    return {
-        "must": must,
-        "should": [{"key": "doc_id", "match": {"any": ids}}],
-        "min_should_match": 1,
-    }
+    must.append({"key": "doc_id", "match": {"any": ids}})
+    return {"must": must}
 
 
 class QdrantStore:

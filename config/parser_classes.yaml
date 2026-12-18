@@ -8,9 +8,11 @@
 #       parse_columns_2.json, parse_columns_3.json, parse_headers_footers.json,
 #       parse_mixed_dense.json, parse_multilingual_en_hi.json
 
-schema_version: 2
+schema_version: 3
 
-# Observed classes from P0+P1 parse evidence (10 samples, 49 total blocks).
+# Observed classes from P0+P1 parse evidence (10 samples, 49 total blocks)
+# plus the P3-T08 gold-corpus parse (List-item, Caption, Picture; see the
+# p3_addendum under verification and D-P1-01).
 observed_classes:
   Section-header:
     observed: true
@@ -124,6 +126,48 @@ observed_classes:
       headers (structural), titles carry semantic meaning and are
       indexed. Maps to indexable per FR-CHK-1.
 
+  List-item:
+    observed: true
+    evidence:
+      P3:
+        gold_corpus: "3 blocks (doc 11 — travel-expense facts behind gold items 045/046)"
+    total_blocks: 3
+    chunk_behavior: indexable
+    rationale: >
+      List items are primary content (mapping rule 2): each observed block
+      carries a retrievable fact (lodging caps, per diem, submission
+      deadline). First observed in the P3-T08 gold-corpus parse; absent
+      from the P0/P1 ten-sample evidence. Packed into text chunks like
+      Text. Recorded under D-P1-01 addendum 2026-12-18.
+
+  Caption:
+    observed: true
+    evidence:
+      P3:
+        gold_corpus: "1 block (doc 4 — test-report caption behind gold item 017)"
+    total_blocks: 1
+    chunk_behavior: indexable
+    rationale: >
+      Captions carry primary-content facts (mapping rule 2), consistent
+      with FR-CHK-4/5 caption handling for charts. First observed in the
+      P3-T08 gold-corpus parse. Packed into text chunks like Text.
+      Recorded under D-P1-01 addendum 2026-12-18.
+
+  Picture:
+    observed: true
+    evidence:
+      P3:
+        gold_corpus: "1 block (doc 12 — parser labeled a block whose text is embedded configuration data as Picture)"
+    total_blocks: 1
+    chunk_behavior: retained_only
+    rationale: >
+      Ambiguous class (mapping rule 3): the single observed instance
+      carries embedded configuration text, but image blocks are not
+      primary content per rule 2, and no gold item depends on the block.
+      Conservative retained_only keeps it with provenance; the parser
+      mislabeling is noted as a parser-quality follow-up. Recorded under
+      D-P1-01 addendum 2026-12-18.
+
 # Classes NOT observed in P0/P1-T07 evidence.
 # These are documented as "not observed" per D-P1-01, which forbids
 # inventing class inventories from assumed labels.
@@ -191,3 +235,10 @@ verification:
   classes_observed: 7
   classes_not_observed: 1
   review_status: "P1-T07 ten-page review complete; D-P1-01 evidence-ready"
+  p3_addendum: >
+    2026-12-18: List-item, Caption, and Picture observed in the P3-T08
+    gold-corpus parse (13 documents, real Nemotron-3.5-Parse output) —
+    not invented labels, per D-P1-01 mapping rules. List-item and Caption
+    map indexable (rule 2, primary content); Picture maps retained_only
+    (rule 3, ambiguous). schema_version bumped 2 -> 3. Chunk regression
+    and eval re-run attached (D-P1-01 fallback requirement).

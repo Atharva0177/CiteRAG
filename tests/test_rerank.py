@@ -181,6 +181,31 @@ def test_malformed_rankings_raise_retrieval_error(body):
         rerank_mod.rerank_candidates(QUERY, gateway=one_shot, fused=fused, texts=["a", "b"])
 
 
+def test_absent_response_model_is_accepted_as_measured_live():
+    """The live rerank route has been measured not to echo ``model``.
+
+    P0-T05 run4 (proof/P0/t05_run4/model_responses/rerank.json) observed
+    ``observed_model: null`` with the warning ``response model not supplied``;
+    the validator must accept an absent model field while still rejecting a
+    wrong one (the parametrized case above).
+    """
+    fused = [make_fused("c1"), make_fused("c2")]
+    body = {"rankings": [{"index": 1, "logit": -0.5}, {"index": 0, "logit": -1.5}]}
+
+    class OneShot(FakeGateway):
+        def call(self, role, request_body):
+            self.calls.append((role, request_body))
+            return SimpleNamespace(
+                ok=True, status_code=200, body=body, attempts=1, cache_hit=False,
+                latency_ms=1.0, error=None, fallback=None,
+            )
+
+    one_shot = OneShot()
+    outcome = rerank_mod.rerank_candidates(QUERY, gateway=one_shot, fused=fused, texts=["a", "b"])
+    assert [c.chunk_id for c in outcome.candidates] == ["c2", "c1"]
+    assert outcome.model == EXPECTED_MODELS["rerank"]
+
+
 def test_outcome_records_model_latency_and_call_count():
     fused = [make_fused("c1")]
     gw = FakeGateway(descending_rankings(1), latency_ms=42.0)

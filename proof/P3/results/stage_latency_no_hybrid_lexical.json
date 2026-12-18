@@ -1,0 +1,37 @@
+{
+  "dense_search": {
+    "active_runs": 0,
+    "max_ms": 0.0,
+    "mean_ms": 0.0,
+    "p50_ms": 0.0,
+    "p95_ms": 0.0
+  },
+  "embed": {
+    "active_runs": 0,
+    "max_ms": 0.0,
+    "mean_ms": 0.0,
+    "p50_ms": 0.0,
+    "p95_ms": 0.0
+  },
+  "fuse": {
+    "active_runs": 100,
+    "max_ms": 0.058,
+    "mean_ms": 0.032,
+    "p50_ms": 0.03,
+    "p95_ms": 0.046
+  },
+  "lexical": {
+    "active_runs": 100,
+    "max_ms": 137.451,
+    "mean_ms": 34.528,
+    "p50_ms": 23.424,
+    "p95_ms": 130.807
+  },
+  "rerank": {
+    "active_runs": 100,
+    "max_ms": 4552.42,
+    "mean_ms": 449.047,
+    "p50_ms": 387.184,
+    "p95_ms": 1177.366
+  }
+}

@@ -258,13 +258,20 @@ def test_dense_candidates_cap_at_top40_and_pass_scope_to_store():
 def test_scope_filter_requires_collection_and_supports_doc_subset():
     base = scope_filter(collection_id=5)
     assert base["must"] == [{"key": "collection_id", "match": {"value": 5}}]
-    assert "should" not in base or not base.get("should")
+    # No doc subset: a collection-only filter, no doc-id clause at all.
+    assert all(clause["key"] != "doc_id" for clause in base["must"])
 
+    # Doc subset: the restriction is a mandatory `must` doc-id `match any`
+    # clause (Qdrant rejects the Elasticsearch `min_should_match` field and
+    # Qdrant's own `min_should` expects a struct — verified against live 1.20).
     subset = scope_filter(collection_id=5, doc_ids=[2, 9])
-    assert {"key": "collection_id", "match": {"value": 5}} in subset["must"]
-    should = subset["should"]
-    assert {"key": "doc_id", "match": {"any": [2, 9]}} in should
-    assert subset.get("min_should_match", 1) == 1
+    assert subset["must"] == [
+        {"key": "collection_id", "match": {"value": 5}},
+        {"key": "doc_id", "match": {"any": [2, 9]}},
+    ]
+    assert "should" not in subset
+    assert "min_should_match" not in subset
+    assert "min_should" not in subset
 
 
 # ---------------------------------------------------------------------------
@@ -393,6 +400,69 @@ def test_retrieve_trace_records_scope_and_model():
     assert result.trace["gateway_calls"] == 1
     assert result.trace["dense_top_k"] == 40
     assert result.trace["lexical_top_k"] == 40
+
+
+# ---------------------------------------------------------------------------
+# Query-side lexical parser (P3-T08 Finding 1: OR-joined content lexemes)
+# ---------------------------------------------------------------------------
+
+
+def test_build_lexical_tsquery_or_joins_content_words():
+    tsquery = lexical_mod.build_lexical_tsquery(
+        "What are the working hours at Northstar?"
+    )
+    assert tsquery == "'working' | 'hours' | 'northstar'"
+
+
+def test_build_lexical_tsquery_keeps_devanagari_and_digits():
+    tsquery = lexical_mod.build_lexical_tsquery("मैट्रिक्स कार्य तेज़ कैसे करें X200-RO")
+    assert "'मैट्रिक्स'" in tsquery
+    assert "'कार्य'" in tsquery
+    # Hyphen splits into two lexemes; digits survive.
+    assert "'x200'" in tsquery and "'ro'" in tsquery
+
+
+def test_build_lexical_tsquery_deduplicates_and_lowercases():
+    tsquery = lexical_mod.build_lexical_tsquery("Hours hours HOURS of work")
+    assert tsquery == "'hours' | 'work'"
+
+
+def test_build_lexical_tsquery_all_stopwords_keeps_everything():
+    # Never produce an empty tsquery from a non-empty question.
+    tsquery = lexical_mod.build_lexical_tsquery("what is the")
+    assert tsquery == "'what' | 'is' | 'the'"
+
+
+def test_build_lexical_tsquery_no_tokens_is_none():
+    assert lexical_mod.build_lexical_tsquery("   ...  !!  ") is None
+
+
+def test_psycopg_lexical_repo_passes_built_tsquery():
+    # The production repository sends the OR-joined tsquery (not the raw
+    # question) to to_tsquery('simple', ...); capture the parameters via a
+    # recording connection double.
+    captured: dict = {}
+
+    class RecordingConn:
+        def execute(self, sql, params):
+            captured["sql"] = sql
+            captured["params"] = params
+            return _EmptyCursor()
+
+        def close(self):
+            pass
+
+    class _EmptyCursor:
+        def fetchall(self):
+            return []
+
+    repo = lexical_mod.PsycopgLexicalRepository(
+        "postgresql://unused", connect=lambda: RecordingConn()
+    )
+    repo.search_scoped(collection_id=1, doc_ids=None, query="Working hours?", limit=40)
+    assert "to_tsquery('simple', %s::text)" in captured["sql"]
+    assert "plainto_tsquery" not in captured["sql"]
+    assert captured["params"][0] == "'working' | 'hours'"
 
 
 # ---------------------------------------------------------------------------
