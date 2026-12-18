@@ -1,0 +1,1 @@
+"""P4 verification package: structural/quote gates (T03), entailment (T04), policy (T05)."""

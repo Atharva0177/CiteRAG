@@ -668,15 +668,17 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t03"></a>
 ### P4-T03 — Verify structure, context IDs, and normalized quote matches
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.5 FR-GEN-3, §7.6 FR-VER-1–2, §15 | **Depends:** P4-T01
 - **Decisions:** [D-F07](DECISION.md#d-f07), [D-F08](DECISION.md#d-f08), [D-P5-02](DECISION.md#d-p5-02)
 - **Files:** `apps/api/verifier/structural.py`, `apps/api/verifier/quotes.py`, `config/verification.yaml`, `tests/test_quote_matcher.py`
 - **Steps:**
-  - [ ] Require valid JSON, valid claim/connective fields, and every cited chunk ID to be present in provided C1–C8 context; reject hallucinated IDs.
-  - [ ] Enforce ≤25 words per quote and compare against the cited chunk text, never against a different chunk or generated answer.
-  - [ ] Normalize both sides using Unicode **NFKC**, whitespace, and case; use fuzzy partial ratio at configured threshold, initial/default **92**, pending P5 calibration.
-  - [ ] Mark failed quotes unsupported with reason; test Unicode compatibility, whitespace/case variants, transposed text, empty quotes, multilingual text, and threshold boundaries.
+  - [x] Require valid JSON, valid claim/connective fields, and every cited chunk ID to be present in provided C1–C8 context; reject hallucinated IDs.
+  - [x] Enforce ≤25 words per quote and compare against the cited chunk text, never against a different chunk or generated answer.
+  - [x] Normalize both sides using Unicode **NFKC**, whitespace, and case; use fuzzy partial ratio at configured threshold, initial/default **92**, pending P5 calibration.
+  - [x] Mark failed quotes unsupported with reason; test Unicode compatibility, whitespace/case variants, transposed text, empty quotes, multilingual text, and threshold boundaries.
+
+  **Closure notes (2026-12-18):** stdlib difflib has no `partial_ratio` (fuzzywuzzy/thefuzz API) — implemented explicitly in `verifier/quotes.py` (shorter-against-any-window max ratio, autojunk off, real_quick_ratio prune). `config/verification.yaml` carries the provisional-92 statement required by D-P5-02; loader rejects out-of-range thresholds. Claim indexing is claims-only document order (shared claim_index space for T04/T05). 19 offline tests incl. independent ratio recalculation on boundary fixtures; `quote_failures.jsonl` byte-stable. Suite 761 passed / 8 skipped; ruff clean. Zero hosted calls. Proof: [`proof/P4/quote_matcher_tests.md`](proof/P4/quote_matcher_tests.md), [`proof/P4/quote_failures.jsonl`](proof/P4/quote_failures.jsonl).
 - **Verify:** `pytest tests/test_quote_matcher.py`; independently calculate normalized inputs/ratios on boundary fixtures and assert failed claims cannot pass downstream.
 - **Acceptance:** structural/quote failures are deterministic and audited; threshold 92 is identified as provisional until D-P5-02 resolution; no failed quote is displayed as supported.
 - **Proof (planned):** [`proof/P4/quote_matcher_tests.md`](proof/P4/quote_matcher_tests.md), [`proof/P4/quote_failures.jsonl`](proof/P4/quote_failures.jsonl)
@@ -1299,7 +1301,7 @@ Update counts only from task records. A gate passes only when its checklist and 
 | [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
 | [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
 | [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 1/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P4](#p4--generation-and-verification) | 2/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |
