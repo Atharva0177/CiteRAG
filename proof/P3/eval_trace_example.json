@@ -1,0 +1,151 @@
+{
+  "note": "P3-T07 example: 3 gold items (2 traced, 1 unanswerable) with stored rerank traces. Replay: run_retrieval.py reads the JSONL equivalent of 'traces' (one {item_id, candidates} record per line) plus a gold JSONL.",
+  "k": 8,
+  "items": [
+    {
+      "id": "gold-draft-v1-001",
+      "dataset": "draft_v1",
+      "question": "What are the standard working hours?",
+      "language": "en",
+      "category": "factoid",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_no": 1,
+          "block_ids": [
+            9
+          ],
+          "chunk_ids": [
+            "chunk-0000"
+          ],
+          "quote": "Standard working hours are 9:30 a.m. to 6:00 p.m."
+        }
+      ]
+    },
+    {
+      "id": "gold-draft-v1-002",
+      "dataset": "draft_v1",
+      "question": "What is the X200-R service credit percentage?",
+      "language": "hi",
+      "category": "table",
+      "expected_sources": [
+        {
+          "document_id": 2,
+          "page_no": 3,
+          "block_ids": [
+            41
+          ],
+          "chunk_ids": [
+            "t-1"
+          ],
+          "quote": "Service credits table row: X200-R 15%"
+        }
+      ]
+    },
+    {
+      "id": "gold-draft-v1-003",
+      "dataset": "draft_v1",
+      "question": "What is the CEO's middle name?",
+      "language": "en",
+      "category": "unanswerable",
+      "expected_sources": []
+    }
+  ],
+  "traces": {
+    "gold-draft-v1-001": [
+      {
+        "chunk_id": "c-a",
+        "document_id": 1,
+        "page_start": 1,
+        "page_end": 1,
+        "rerank_rank": 1
+      },
+      {
+        "chunk_id": "c-b",
+        "document_id": 1,
+        "page_start": 2,
+        "page_end": 2,
+        "rerank_rank": 2
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "document_id": 1,
+        "page_start": 1,
+        "page_end": 1,
+        "rerank_rank": 3
+      },
+      {
+        "chunk_id": "c-d",
+        "document_id": 1,
+        "page_start": 2,
+        "page_end": 2,
+        "rerank_rank": 4
+      },
+      {
+        "chunk_id": "c-e",
+        "document_id": 1,
+        "page_start": 4,
+        "page_end": 4,
+        "rerank_rank": 5
+      },
+      {
+        "chunk_id": "c-f",
+        "document_id": 1,
+        "page_start": 5,
+        "page_end": 5,
+        "rerank_rank": 6
+      },
+      {
+        "chunk_id": "c-g",
+        "document_id": 1,
+        "page_start": 6,
+        "page_end": 6,
+        "rerank_rank": 7
+      },
+      {
+        "chunk_id": "c-h",
+        "document_id": 1,
+        "page_start": 7,
+        "page_end": 7,
+        "rerank_rank": 8
+      }
+    ],
+    "gold-draft-v1-002": [
+      {
+        "chunk_id": "x-1",
+        "document_id": 2,
+        "page_start": 1,
+        "page_end": 1,
+        "rerank_rank": 1
+      },
+      {
+        "chunk_id": "x-2",
+        "document_id": 2,
+        "page_start": 1,
+        "page_end": 1,
+        "rerank_rank": 2
+      },
+      {
+        "chunk_id": "x-3",
+        "document_id": 2,
+        "page_start": 2,
+        "page_end": 2,
+        "rerank_rank": 3
+      },
+      {
+        "chunk_id": "x-4",
+        "document_id": 2,
+        "page_start": 4,
+        "page_end": 4,
+        "rerank_rank": 4
+      },
+      {
+        "chunk_id": "x-5",
+        "document_id": 2,
+        "page_start": 5,
+        "page_end": 5,
+        "rerank_rank": 5
+      }
+    ]
+  }
+}

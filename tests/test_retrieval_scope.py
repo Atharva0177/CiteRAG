@@ -409,7 +409,9 @@ def test_pg_lexical_collection_scope_ties_multilingual_and_cascade():
 
     migrate.down(PG_DSN, all=True)
     try:
-        assert migrate.up(PG_DSN)[-1].startswith("0006_conversations")
+        applied = migrate.up(PG_DSN)
+        assert "0006_conversations" in applied
+        assert applied[-1].startswith("0007_eval_runs")
         repo = PsycopgRepository(PG_DSN)
         owner = repo.dev_user_id(email="p3-t02-owner@dev.local")
         c1 = repo.create_collection(user_id=owner, name="p3-t02-one", confidential=False)
