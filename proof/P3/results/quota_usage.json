@@ -1,14 +1,11 @@
 {
-  "created_at": "2026-12-18T07:10:04.746498+00:00",
+  "created_at": "2026-12-18T08:31:35.963506+00:00",
   "embed_model": "nvidia/nemotron-3.5-embed-8b",
-  "http_attempts": 104,
+  "http_attempts": 223,
   "ledger": {
-    "embed": {
-      "passed": 4
-    },
     "rerank": {
-      "cache_hit": 101,
-      "passed": 100
+      "cache_hit": 78,
+      "passed": 223
     }
   },
   "max_hosted_calls": 304,
@@ -18,5 +15,5 @@
     "total_hosted_calls": 304
   },
   "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
-  "total_wall_s": 246.3
+  "total_wall_s": 182.5
 }
