@@ -725,18 +725,20 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t06"></a>
 ### P4-T06 — Resolve surviving claims to page and block bboxes
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.6 FR-VER-5, §7.2 FR-CHK-8, §8–9 | **Depends:** P4-T05, P2-T06
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F08](DECISION.md#d-f08)
 - **Files:** `apps/api/verifier/citations.py`, `apps/api/routers/documents.py`, `apps/api/schemas/citations.py`, `tests/test_citation_resolution.py`
 - **Steps:**
-  - [ ] For each surviving claim, search only blocks inside its cited chunk and select the block best matching the normalized quote.
-  - [ ] Return document ID, page number, block ID/order, PDF bbox, source chunk, quote, and verdict; handle multiple citations per claim independently.
-  - [ ] If no single block matches uniquely, return **all blocks of the chunk** rather than guessing a region; preserve multi-page table/continuation mappings.
-  - [ ] Implement `GET /documents/{id}/pages/{n}/blocks` and original-file endpoint `GET /documents/{id}/file` with scope checks and correct content disposition.
+  - [x] For each surviving claim, search only blocks inside its cited chunk and select the block best matching the normalized quote.
+  - [x] Return document ID, page number, block ID/order, PDF bbox, source chunk, quote, and verdict; handle multiple citations per claim independently.
+  - [x] If no single block matches uniquely, return **all blocks of the chunk** rather than guessing a region; preserve multi-page table/continuation mappings.
+  - [x] Implement `GET /documents/{id}/pages/{n}/blocks` and original-file endpoint `GET /documents/{id}/file` with scope checks and correct content disposition.
+
+  **Closure notes (2026-12-18):** pure offline `resolve_citations(claims, chunk_sources, *, threshold=None)` — chunk provenance injected (chunk_blocks members joined with blocks/pages), so blocks outside the cited chunk are structurally invisible and "no block outside the chunk is selected" holds by construction. Scoring reuses the frozen P4-T03 machinery (`normalize_text` + `partial_ratio`, threshold from `config/verification.yaml`, default 92 provisional under D-P5-02). Unique block at/above threshold → `single_block` (document id, page, block id/order, `bbox_pdf`+`bbox_px`, chunk, quote, verdict); otherwise `all_chunk_blocks` — every block of the chunk with its own page, carrying `page_start`/`page_end`/`continues_from` so multi-page table/continuation mappings survive; cited chunk missing from provenance → honest `chunk_unavailable`, never guessed. Deterministic ((page_no, order_idx) visit order, claim/citation order results); malformed bboxes pass through as stored. Endpoints (both dev-identity scope-checked, 404 otherwise): `GET /documents/{id}/pages/{n}/blocks` (ordered blocks with all three bbox forms + text + table HTML for FR-UI-6) and `GET /documents/{id}/file` (original from the non-web-public storage root, deterministic sorted sha-glob pick, `attachment` disposition with the sanitized filename — viewer renders from a blob URL, browser never navigates to stored uploads). `schemas/citations.py` adds the endpoint models plus the `CitationResolutionOut` chip payload contract T07 will emit (UI reads resolutions, never audit records). 19 offline tests: exact/fuzzy single-block, ambiguous tie + below-threshold + empty-quote fallbacks, threshold override, multi-page table continuation, out-of-chunk isolation, multi-citation independence, unknown chunk, malformed bboxes, verdict passthrough + determinism, endpoint 200/404/scope/disposition/bytes cases. Suite 860 passed / 8 skipped; ruff clean; zero hosted calls. Proof: [`proof/P4/citation_resolution_tests.md`](proof/P4/citation_resolution_tests.md), [`proof/P4/citation_regions.json`](proof/P4/citation_regions.json).
 - **Verify:** fixtures cover exact/partial/multiple/no block match, tables across pages, excluded blocks, malformed bboxes, and unauthorized document access.
 - **Acceptance:** every displayed citation resolves to correct source page/bbox or all-chunk-blocks fallback; no block outside cited chunk is selected.
-- **Proof (planned):** [`proof/P4/citation_resolution_tests.md`](proof/P4/citation_resolution_tests.md), [`proof/P4/citation_regions.json`](proof/P4/citation_regions.json)
+- **Proof:** [`proof/P4/citation_resolution_tests.md`](proof/P4/citation_resolution_tests.md), [`proof/P4/citation_regions.json`](proof/P4/citation_regions.json)
 
 <a id="p4-t07"></a>
 ### P4-T07 — Orchestrate POST /chat with SSE and complete traces
@@ -1308,7 +1310,7 @@ Update counts only from task records. A gate passes only when its checklist and 
 | [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
 | [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
 | [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 5/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P4](#p4--generation-and-verification) | 6/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |

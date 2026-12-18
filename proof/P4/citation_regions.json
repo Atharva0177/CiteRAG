@@ -1,0 +1,415 @@
+{
+  "examples": [
+    {
+      "example": "exact_match_single_block",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": 100.0,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 2,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 1,
+              "page_no": 1
+            }
+          ],
+          "chunk_id": "C1",
+          "claim_index": 0,
+          "continues_from": null,
+          "document_id": 7,
+          "match": "single_block",
+          "page_end": 1,
+          "page_number": 1,
+          "page_start": 1,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": null,
+          "verdict": "supported"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    },
+    {
+      "example": "fuzzy_match_single_block",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": 98.46153846153847,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 2,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 1,
+              "page_no": 1
+            }
+          ],
+          "chunk_id": "C1",
+          "claim_index": 0,
+          "continues_from": null,
+          "document_id": 7,
+          "match": "single_block",
+          "page_end": 1,
+          "page_number": 1,
+          "page_start": 1,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channel.",
+          "reason": null,
+          "verdict": "supported"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    },
+    {
+      "example": "ambiguous_tie_all_chunk_blocks",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": 100.0,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 51,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 0,
+              "page_no": 2
+            },
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 52,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 0,
+              "page_no": 3
+            }
+          ],
+          "chunk_id": "C5",
+          "claim_index": 0,
+          "continues_from": "C4",
+          "document_id": 7,
+          "match": "all_chunk_blocks",
+          "page_end": 3,
+          "page_number": null,
+          "page_start": 2,
+          "quote": "Continued.",
+          "reason": "2 blocks tie at the top score 100.0; no unique region, returning all chunk blocks",
+          "verdict": "supported"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    },
+    {
+      "example": "no_match_below_threshold_all_chunk_blocks",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": 46.15384615384615,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 1,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 0,
+              "page_no": 1
+            },
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 2,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 1,
+              "page_no": 1
+            },
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 3,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 2,
+              "page_no": 1
+            }
+          ],
+          "chunk_id": "C1",
+          "claim_index": 0,
+          "continues_from": null,
+          "document_id": 7,
+          "match": "all_chunk_blocks",
+          "page_end": 1,
+          "page_number": null,
+          "page_start": 1,
+          "quote": "The hub flies to the moon.",
+          "reason": "best block score 46.2 below threshold 92",
+          "verdict": "partial"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    },
+    {
+      "example": "multi_page_table_continuation_single_block",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": 100.0,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 92,
+              "class_": "Table",
+              "html": "<table><tr><td>channels</td><td>32</td></tr></table>",
+              "order_idx": 0,
+              "page_no": 4
+            }
+          ],
+          "chunk_id": "C9",
+          "claim_index": 0,
+          "continues_from": "C8",
+          "document_id": 7,
+          "match": "single_block",
+          "page_end": 4,
+          "page_number": 4,
+          "page_start": 3,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": null,
+          "verdict": "supported"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    },
+    {
+      "example": "blocks_outside_cited_chunk_never_selected",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": 53.333333333333336,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 1,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 0,
+              "page_no": 1
+            }
+          ],
+          "chunk_id": "C1",
+          "claim_index": 0,
+          "continues_from": null,
+          "document_id": 7,
+          "match": "all_chunk_blocks",
+          "page_end": 1,
+          "page_number": null,
+          "page_start": 1,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": "best block score 53.3 below threshold 92",
+          "verdict": "supported"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    },
+    {
+      "example": "unknown_chunk_honest_unavailable",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": null,
+          "blocks": [],
+          "chunk_id": "C404",
+          "claim_index": 0,
+          "continues_from": null,
+          "document_id": null,
+          "match": "chunk_unavailable",
+          "page_end": null,
+          "page_number": null,
+          "page_start": null,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": "chunk 'C404' not found in the document provenance for this answer",
+          "verdict": "supported"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    },
+    {
+      "example": "multi_citation_independent",
+      "hosted_calls": "none (pure resolver, offline)",
+      "resolutions": [
+        {
+          "best_score": 100.0,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 92,
+              "class_": "Table",
+              "html": "<table><tr><td>channels</td><td>32</td></tr></table>",
+              "order_idx": 0,
+              "page_no": 4
+            }
+          ],
+          "chunk_id": "C9",
+          "claim_index": 1,
+          "continues_from": "C8",
+          "document_id": 7,
+          "match": "single_block",
+          "page_end": 4,
+          "page_number": 4,
+          "page_start": 3,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": null,
+          "verdict": "partial"
+        },
+        {
+          "best_score": 100.0,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                10.0,
+                20.0,
+                300.0,
+                80.0
+              ],
+              "bbox_px": [
+                20.0,
+                40.0,
+                600.0,
+                160.0
+              ],
+              "block_id": 2,
+              "class_": "Paragraph",
+              "html": null,
+              "order_idx": 1,
+              "page_no": 1
+            }
+          ],
+          "chunk_id": "C1",
+          "claim_index": 1,
+          "continues_from": null,
+          "document_id": 7,
+          "match": "single_block",
+          "page_end": 1,
+          "page_number": 1,
+          "page_start": 1,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": null,
+          "verdict": "partial"
+        }
+      ],
+      "threshold": "config/verification.yaml (92 provisional)"
+    }
+  ],
+  "generated_at": "2026-12-18T12:00:00.000Z",
+  "generated_by": "Temp/citerag_t06_proof.py (deterministic; zero hosted calls)",
+  "task": "P4-T06"
+}
