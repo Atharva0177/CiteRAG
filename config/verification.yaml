@@ -1,0 +1,12 @@
+schema_version: 1
+frozen_at: "2026-12-18"
+frozen_by: P4-T03
+quote_matching:
+  # FR-VER-2: a claim's quote must fuzzy-match at or above this partial ratio
+  # against the NORMALIZED (Unicode NFKC, whitespace, case) text of the cited
+  # chunk — never a different chunk and never generated answer prose.
+  # PROVISIONAL: D-P5-02 keeps the calibration open until the P5 gate; the
+  # default 92 is not final and any change is an eval-run-triggering change.
+  partial_ratio_threshold: 92
+  max_quote_words: 25
+  calibration: "provisional until D-P5-02 calibration at the P5 gate (FR-VER-2 default 92)"
