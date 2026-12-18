@@ -1,0 +1,391 @@
+{
+  "examples": [
+    {
+      "audit": {
+        "attempts": [
+          {
+            "all_removed": false,
+            "answer_status": "ok",
+            "attempt": 1,
+            "outcome": "answer",
+            "over_threshold": true,
+            "prompt_version": "p4-t01-answer-v1",
+            "removed": [
+              {
+                "chunk_ids": [
+                  "C2"
+                ],
+                "claim_index": 1,
+                "reason": "verifier note: claim 1 contradicts context",
+                "status": "unsupported",
+                "text": "Claim number 1 mentions [REDACTED] about the hub."
+              },
+              {
+                "chunk_ids": [
+                  "C2"
+                ],
+                "claim_index": 3,
+                "reason": "verifier note: claim 3 contradicts context",
+                "status": "unsupported",
+                "text": "Claim number 3 about the hub."
+              }
+            ],
+            "removed_count": 2,
+            "repair_status": "not_needed",
+            "total_claims": 5,
+            "verifier_status": "ok"
+          },
+          {
+            "all_removed": false,
+            "answer_status": "ok",
+            "attempt": 2,
+            "outcome": "answer",
+            "over_threshold": false,
+            "prompt_version": "p4-t01-answer-strict-v1",
+            "removed": [],
+            "removed_count": 0,
+            "repair_status": "not_needed",
+            "total_claims": 3,
+            "verifier_status": "ok"
+          }
+        ],
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error": null,
+        "outcome": "answer",
+        "refusal_reason": null,
+        "regenerations": 1,
+        "schema_version": 1,
+        "task": "P4-T05"
+      },
+      "display": {
+        "paragraphs": [
+          [
+            {
+              "badge": null,
+              "chunk_ids": [
+                "C1"
+              ],
+              "paragraph_index": 0,
+              "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+              "sentence_index": 0,
+              "text": "Claim number 0 about the hub.",
+              "type": "claim"
+            },
+            {
+              "badge": null,
+              "chunk_ids": [
+                "C2"
+              ],
+              "paragraph_index": 0,
+              "quote": "The buffer retains up to 30 days of data at the default sampling interval",
+              "sentence_index": 1,
+              "text": "Claim number 1 about the hub.",
+              "type": "claim"
+            },
+            {
+              "badge": null,
+              "chunk_ids": [
+                "C1"
+              ],
+              "paragraph_index": 0,
+              "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+              "sentence_index": 2,
+              "text": "Claim number 2 about the hub.",
+              "type": "claim"
+            }
+          ]
+        ],
+        "partial_count": 0,
+        "refusal_reason": null,
+        "refused": false,
+        "removed": [],
+        "removed_count": 0,
+        "summary": "strict summary",
+        "total_claims": 3
+      },
+      "error": null,
+      "example": "over_threshold_regenerates_once_with_strict_prompt",
+      "gateway_roles": [
+        "answer",
+        "verify",
+        "answer",
+        "verify"
+      ],
+      "hosted_calls": "scripted (zero live)",
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 1
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "all_removed": true,
+            "answer_status": "ok",
+            "attempt": 1,
+            "outcome": "refusal",
+            "over_threshold": true,
+            "prompt_version": "p4-t01-answer-v1",
+            "removed": [
+              {
+                "chunk_ids": [
+                  "C1"
+                ],
+                "claim_index": 0,
+                "reason": "verifier note: claim 0 contradicts context",
+                "status": "unsupported",
+                "text": "Claim number 0 about the hub."
+              },
+              {
+                "chunk_ids": [
+                  "C2"
+                ],
+                "claim_index": 1,
+                "reason": "verifier note: claim 1 contradicts context",
+                "status": "unsupported",
+                "text": "Claim number 1 about the hub."
+              }
+            ],
+            "removed_count": 2,
+            "repair_status": "not_needed",
+            "total_claims": 2,
+            "verifier_status": "ok"
+          }
+        ],
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error": null,
+        "outcome": "refusal",
+        "refusal_reason": "verification removed all 2 factual claims; the context cannot support a grounded answer",
+        "regenerations": 0,
+        "schema_version": 1,
+        "task": "P4-T05"
+      },
+      "display": {
+        "paragraphs": [],
+        "partial_count": 0,
+        "refusal_reason": "verification removed all 2 factual claims; the context cannot support a grounded answer",
+        "refused": true,
+        "removed": [
+          {
+            "chunk_ids": [
+              "C1"
+            ],
+            "claim_index": 0,
+            "reason": "verifier note: claim 0 contradicts context",
+            "status": "unsupported",
+            "text": "Claim number 0 about the hub."
+          },
+          {
+            "chunk_ids": [
+              "C2"
+            ],
+            "claim_index": 1,
+            "reason": "verifier note: claim 1 contradicts context",
+            "status": "unsupported",
+            "text": "Claim number 1 about the hub."
+          }
+        ],
+        "removed_count": 2,
+        "summary": null,
+        "total_claims": 2
+      },
+      "error": null,
+      "example": "all_removed_is_final_refusal_without_regeneration",
+      "gateway_roles": [
+        "answer",
+        "verify"
+      ],
+      "hosted_calls": "scripted (zero live)",
+      "outcome": "refusal",
+      "refusal_reason": "verification removed all 2 factual claims; the context cannot support a grounded answer",
+      "regenerations": 0
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "all_removed": false,
+            "answer_status": "ok",
+            "attempt": 1,
+            "outcome": "refusal",
+            "over_threshold": false,
+            "prompt_version": "p4-t01-answer-v1",
+            "removed": [],
+            "removed_count": 0,
+            "repair_status": "not_needed",
+            "total_claims": 0,
+            "verifier_status": "ok"
+          }
+        ],
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error": null,
+        "outcome": "refusal",
+        "refusal_reason": "the context does not describe the hub's range",
+        "regenerations": 0,
+        "schema_version": 1,
+        "task": "P4-T05"
+      },
+      "display": {
+        "paragraphs": [],
+        "partial_count": 0,
+        "refusal_reason": "the context does not describe the hub's range",
+        "refused": true,
+        "removed": [],
+        "removed_count": 0,
+        "summary": null,
+        "total_claims": 0
+      },
+      "error": null,
+      "example": "model_abstain_is_refusal",
+      "gateway_roles": [
+        "answer"
+      ],
+      "hosted_calls": "scripted (zero live)",
+      "outcome": "refusal",
+      "refusal_reason": "the context does not describe the hub's range",
+      "regenerations": 0
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "all_removed": false,
+            "answer_status": "ok",
+            "attempt": 1,
+            "outcome": "answer",
+            "over_threshold": false,
+            "prompt_version": "p4-t01-answer-v1",
+            "removed": [
+              {
+                "chunk_ids": [
+                  "C1"
+                ],
+                "claim_index": 0,
+                "reason": "verifier note: claim 0 contradicts context",
+                "status": "unsupported",
+                "text": "Claim number 0 about the hub."
+              }
+            ],
+            "removed_count": 1,
+            "repair_status": "not_needed",
+            "total_claims": 4,
+            "verifier_status": "ok"
+          }
+        ],
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error": null,
+        "outcome": "answer",
+        "refusal_reason": null,
+        "regenerations": 0,
+        "schema_version": 1,
+        "task": "P4-T05"
+      },
+      "display": {
+        "paragraphs": [
+          [
+            {
+              "badge": null,
+              "chunk_ids": [
+                "C2"
+              ],
+              "paragraph_index": 0,
+              "quote": "The buffer retains up to 30 days of data at the default sampling interval",
+              "sentence_index": 1,
+              "text": "Claim number 1 about the hub.",
+              "type": "claim"
+            },
+            {
+              "badge": "partial",
+              "chunk_ids": [
+                "C1"
+              ],
+              "paragraph_index": 0,
+              "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+              "sentence_index": 2,
+              "text": "Claim number 2 about the hub.",
+              "type": "claim"
+            },
+            {
+              "badge": null,
+              "chunk_ids": [
+                "C2"
+              ],
+              "paragraph_index": 0,
+              "quote": "The buffer retains up to 30 days of data at the default sampling interval",
+              "sentence_index": 3,
+              "text": "Claim number 3 about the hub.",
+              "type": "claim"
+            }
+          ]
+        ],
+        "partial_count": 1,
+        "refusal_reason": null,
+        "refused": false,
+        "removed": [
+          {
+            "chunk_ids": [
+              "C1"
+            ],
+            "claim_index": 0,
+            "reason": "verifier note: claim 0 contradicts context",
+            "status": "unsupported",
+            "text": "Claim number 0 about the hub."
+          }
+        ],
+        "removed_count": 1,
+        "summary": "Claim number 1 about the hub. Claim number 2 about the hub. Claim number 3 about the hub.",
+        "total_claims": 4
+      },
+      "error": null,
+      "example": "partial_badge_kept_sub_threshold_removal",
+      "gateway_roles": [
+        "answer",
+        "verify"
+      ],
+      "hosted_calls": "scripted (zero live)",
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "all_removed": null,
+            "answer_status": "ok",
+            "attempt": 1,
+            "outcome": "failure",
+            "over_threshold": null,
+            "prompt_version": "p4-t01-answer-v1",
+            "removed": [],
+            "removed_count": null,
+            "repair_status": "not_needed",
+            "total_claims": null,
+            "verifier_status": "unavailable"
+          }
+        ],
+        "created_at": "2026-12-18T12:00:00.000Z",
+        "error": "verifier_unavailable: {'kind': 'timeout', 'message': 'upstream timeout'}",
+        "outcome": "failure",
+        "refusal_reason": null,
+        "regenerations": 0,
+        "schema_version": 1,
+        "task": "P4-T05"
+      },
+      "error": "verifier_unavailable: {'kind': 'timeout', 'message': 'upstream timeout'}",
+      "example": "verifier_transport_failure_is_honest_failure",
+      "gateway_roles": [
+        "answer",
+        "verify"
+      ],
+      "hosted_calls": "scripted (zero live)",
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0
+    }
+  ],
+  "generated_at": "2026-12-18T12:00:00.000Z",
+  "generated_by": "Temp/citerag_t05_proof.py (deterministic; zero hosted calls)",
+  "secret_planted": "one claim text carries a planted secret; audit redaction must mask it (it does — the literal appears nowhere in this file)",
+  "task": "P4-T05"
+}
