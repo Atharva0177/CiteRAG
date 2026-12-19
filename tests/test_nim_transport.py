@@ -8,7 +8,8 @@ import pytest
 
 from apps.api.config import Settings
 from apps.api.hosted_calls import HostedCallError
-from apps.api.nim_gateway.contracts import ROLE_NAMES, load_contracts
+from apps.api.nim_gateway.contracts import EXPECTED_ROUTES, ROLE_NAMES, load_contracts
+from apps.api.nim_gateway.roles import RequestSpec
 from apps.api.nim_gateway.smoke_inputs import build_smoke_requests
 from apps.api.nim_gateway.transport import (
     LIVE_REASON,
@@ -110,12 +111,12 @@ def test_live_sender_builds_auth_internally_and_filters_response_headers():
     sender.close()
 
 
-def test_live_sender_accepts_exact_mistral_verifier_contract():
+def test_live_sender_accepts_exact_qwen_verifier_contract():
     request = build_smoke_requests(load_contracts())["verify"]
 
     def verify_handler(http_request):
         assert http_request.url == httpx.URL(request.url)
-        assert json.loads(http_request.content)["model"] == "z-ai/glm-5.3-flash"
+        assert json.loads(http_request.content)["model"] == "qwen/qwen4-35b-a3b"
         return httpx.Response(
             200,
             json={
@@ -129,7 +130,7 @@ def test_live_sender_accepts_exact_mistral_verifier_contract():
     result = sender.send(request)
 
     assert result.status_code == 200
-    assert result.body["model"] == "z-ai/glm-5.3-flash"
+    assert result.body["model"] == "qwen/qwen4-35b-a3b"
     sender.close()
 
 
@@ -236,6 +237,58 @@ def test_route_model_and_method_escape_never_reaches_handler(changes):
     sender = HttpxSender(settings(), transport=httpx.MockTransport(handler))
     with pytest.raises(TransportFailure) as failure:
         sender.send(replace(embed_request(), **changes))
+    assert failure.value.kind == "contract_mismatch"
+    assert calls == 0
+    sender.close()
+
+
+def test_approved_fallback_model_reaches_handler_for_its_role():
+    # D-F03 named fallbacks share the role's route; the transport contract
+    # must approve them. Live run 4 (2026-12-19): the gateway's Lightning
+    # verify fallback was rejected as contract_mismatch before any HTTP,
+    # killing the designed resilience path.
+    seen = []
+
+    def handler(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"ok": True})
+
+    sender = HttpxSender(settings(), transport=httpx.MockTransport(handler))
+    for role, model in (
+        ("answer", "llama-3.3-nemotron-super-49b-v1.5"),
+        ("verify", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    ):
+        request = RequestSpec(
+            role=role,
+            model=model,
+            method="POST",
+            url=EXPECTED_ROUTES[role],
+            body={"model": model, "messages": [{"role": "user", "content": "hi"}], "max_tokens": 64},
+        )
+        response = sender.send(request)
+        assert response.status_code == 200
+    assert len(seen) == 2
+    sender.close()
+
+
+def test_fallback_model_under_wrong_role_never_reaches_handler():
+    calls = 0
+
+    def handler(request):
+        nonlocal calls
+        calls += 1
+        return httpx.Response(200, json={})
+
+    sender = HttpxSender(settings(), transport=httpx.MockTransport(handler))
+    request = RequestSpec(
+        role="verify",
+        model="llama-3.3-nemotron-super-49b-v1.5",  # approved for answer only
+        method="POST",
+        url=EXPECTED_ROUTES["verify"],
+        body={"model": "llama-3.3-nemotron-super-49b-v1.5"},
+    )
+    with pytest.raises(TransportFailure) as failure:
+        sender.send(request)
     assert failure.value.kind == "contract_mismatch"
     assert calls == 0
     sender.close()

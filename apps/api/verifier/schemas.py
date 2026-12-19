@@ -1,8 +1,9 @@
 """P4-T04: strict verifier-output contract (FR-VER-3, D-F08 stage 3) — offline.
 
 Pure validator for the batched entailment verifier's JSON output. The frozen
-``roles.verify`` endpoint (GLM 5.3-flash) lists no ``response_format``/
-``json_schema`` control, so — unlike the answer role — the exact shape is
+``roles.verify`` contract keeps verifier JSON prompted (Qwen4-35B-A3B lists
+``response_format``/``json_schema``, but the D-P4-02 stage-1 probe validated
+the prompted shape), so — unlike the answer role — the exact shape is
 enforced here instead of by the provider:
 
 - root must be exactly ``{"results": [...]}`` — no extra keys;

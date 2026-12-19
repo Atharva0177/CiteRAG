@@ -60,18 +60,18 @@ roles:
       reasoning_values: [none, low, high]
       structured_output: json_schema
   verify:
-    model: z-ai/glm-5.3-flash  # hosted catalog id; build page slug is glm-5-3-flash
+    model: qwen/qwen4-35b-a3b  # hosted catalog id (build page slug qwen4-35b-a3b)
     method: POST
     url: https://integrate.api.nvidia.com/v1/chat/completions
-    documented_version: GLM-5.3-Flash (replaces deprecating Mistral Large 4 per Atharva 2026-12-14)
+    documented_version: Qwen4-35B-A3B (replaces z-ai/glm-5.3-flash per measured latency, Atharva 2026-12-19; D-P4-02)
     sources:
-      overview_url: https://build.nvidia.com/z-ai/glm-5-3-flash
-      api_reference_url: https://build.nvidia.com/z-ai/glm-5-3-flash/apireference
-      accessed_on: "2026-12-14"
+      overview_url: https://build.nvidia.com/qwen/qwen4-35b-a3b
+      api_reference_url: https://build.nvidia.com/qwen/qwen4-35b-a3b/apireference
+      accessed_on: "2026-12-19"
       overview_updated_at: null
-      api_reference_updated_at: "2026-12-14T00:00:00.000Z"
-    request: {max_tokens: 2048, reasoning_effort: high}
+      api_reference_updated_at: "2026-12-19T00:00:00.000Z"  # access-date convention; the page exposes no stable update timestamp
+    request: {max_tokens: 2048, enable_thinking: false}  # D-P4-02 (2026-12-19): GLM measured 527s (high) and 4x180s read timeouts (low); qwen stage-1 probe 1.2s schema-PASS; thinking off; API default true and reasoning tokens count against max_tokens
     controls:
-      reasoning_field: reasoning_effort
-      reasoning_values: [low, high, max]
-      structured_output: overview_only_no_api_reference_field
+      reasoning_field: chat_template_kwargs.enable_thinking
+      reasoning_values: [false, true]
+      structured_output: json_schema

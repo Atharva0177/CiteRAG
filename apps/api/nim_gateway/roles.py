@@ -314,7 +314,7 @@ def build_verify_request(contract: ModelContract, claims: Sequence[str]) -> Requ
             "model": contract.model,
             "messages": messages,
             "max_tokens": contract.request["max_tokens"],
-            "reasoning_effort": contract.request["reasoning_effort"],
+            "chat_template_kwargs": {"enable_thinking": contract.request["enable_thinking"]},
             "stream": False,
         },
     )

@@ -2,10 +2,13 @@
 
 One batched verify call per answer carries **all** claims that survived the
 structural + quote gate (P4-T03) together, judged by the frozen
-``roles.verify`` settings — ``z-ai/glm-5.3-flash`` (the documented 2026-12-14
-switch from the TASKS title's "Mistral Large 4"; see ``switched_from`` in
-``config/models.yaml``). The endpoint lists no ``response_format``, so the
-exact verifier JSON is enforced offline by ``apps/api/verifier/schemas.py``.
+``roles.verify`` settings — ``qwen/qwen4-35b-a3b`` (the measured-latency
+2026-12-19 switch from ``z-ai/glm-5.3-flash``, D-P4-02; itself the
+documented switch from the TASKS title's "Mistral Large 4"; see
+``switched_from`` in ``config/models.yaml``). Verifier JSON stays prompted
+(Qwen lists ``response_format`` but the stage-1 probe validated the
+prompted shape), so the exact shape is enforced offline by
+``apps/api/verifier/schemas.py``.
 
 Contract notes:
 
@@ -110,7 +113,7 @@ class VerifySettings:
 
     model: str
     max_tokens: int
-    reasoning_effort: Any
+    enable_thinking: bool
     fallback_model: str | None
     fallback_claim_batch_size: int
 
@@ -191,10 +194,13 @@ def load_verify_settings(path: Path | str = DEFAULT_MODELS_PATH) -> VerifySettin
             raise VerifyConfigError(
                 "roles.verify.fallback.claim_batch_size must be an integer >= 1"
             )
+        thinking_raw = request["enable_thinking"]
+        if not isinstance(thinking_raw, bool):
+            raise VerifyConfigError("roles.verify.request.enable_thinking must be a boolean")
         return VerifySettings(
             model=str(role["model"]),
             max_tokens=int(request["max_tokens"]),
-            reasoning_effort=request["reasoning_effort"],
+            enable_thinking=thinking_raw,
             fallback_model=str(fallback["model"]) if fallback.get("model") else None,
             fallback_claim_batch_size=int(batch_raw),
         )
@@ -210,7 +216,7 @@ def verify_config_identity(prompt_version: str, settings: VerifySettings) -> dic
         "prompt_version": prompt_version,
         "model": settings.model,
         "max_tokens": settings.max_tokens,
-        "reasoning_effort": settings.reasoning_effort,
+        "enable_thinking": settings.enable_thinking,
         "fallback_model": settings.fallback_model,
         "fallback_claim_batch_size": settings.fallback_claim_batch_size,
     }
@@ -278,7 +284,7 @@ def build_verify_body(
             {"role": "user", "content": user_content},
         ],
         "max_tokens": settings.max_tokens,
-        "reasoning_effort": settings.reasoning_effort,
+        "chat_template_kwargs": {"enable_thinking": settings.enable_thinking},
         "stream": False,
     }
 

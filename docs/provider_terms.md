@@ -45,7 +45,7 @@ P0-T06 60-call burst in `proof/P0/`.
 | 40 RPM / 1,000-credit figures remain **unconfirmed third-party claims** | PRD §11; no official source found 2026-12-14 |
 | Embed hard cap 65,536 chars/input; token ceiling ≥10,241; rerank capacity ≥31 | `proof/P0/t05_run4/model_limits.md` |
 
-## 4. Endpoint status per role (2026-12-14)
+## 4. Endpoint status per role (2026-12-14; verify row updated 2026-12-19)
 
 | Role | Model | Status |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ P0-T06 60-call burst in `proof/P0/`.
 | embed | nvidia/nemotron-3.5-embed-8b | available (observed 200; modelcard live) |
 | rerank | nvidia/nemotron-3.5-rerank-8b | available (observed 200; modelcard live) |
 | answer | nvidia/nemotron-3.5-super-vl-120b-a12b | available (observed 200); fallback llama-3.3-nemotron-super-49b-v1.5 retained for 404/410 |
-| verify | z-ai/glm-5.3-flash (hosted catalog id) | switched 2026-12-14 (Mistral Large 4 deprecating per Atharva; kimi-k3.1-pro returned 503 Overloaded once, then replaced); mistral observed 200 with latency up to 134.8 s; GLM live smoke 2026-12-14 authorized: HTTP 200, exact model match, 2 attempts under frozen retry policy, fallback not triggered (`proof/P0/glm_verify_smoke/`). Fallback nemotron-3.5-lightning-30b-a3b for timeout/429 |
+| verify | qwen/qwen4-35b-a3b (hosted catalog id) | switched 2026-12-19 from z-ai/glm-5.3-flash (GLM measured verify latency: 526.8 s at high, 4×180 s read timeouts at low — D-P4-01/D-P4-02); GLM live smoke 2026-12-14 remained HTTP 200 (`proof/P0/glm_verify_smoke/`); Qwen stage-1 probe 2026-12-19 authorized: HTTP 200, 1.2 s, schema-PASS (`proof/P4/verify_probe_qwen_stage1.json`). Fallback nemotron-3.5-lightning-30b-a3b for timeout/429 |
 
 No early-access/withdrawal notices were visible on the model cards accessed 2026-12-14; §2/§15
 mean availability can change without notice, so the named fallbacks in

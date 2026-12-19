@@ -47,12 +47,12 @@ roles:
     status: active
     fallback: {model: llama-3.3-nemotron-super-49b-v1.5, trigger: "HTTP 404/410 change or withdrawal"}
   verify:
-    model: z-ai/glm-5.3-flash  # hosted catalog id (build page slug glm-5-3-flash)
+    model: qwen/qwen4-35b-a3b  # hosted catalog id (build page slug qwen4-35b-a3b)
     url: https://integrate.api.nvidia.com/v1/chat/completions
-    request: {max_tokens: 2048, reasoning_effort: high}
+    request: {max_tokens: 2048, enable_thinking: false}  # 2026-12-19 D-P4-02: GLM measured 527s (run 3, high) and 4x180s read timeouts (run 4, low); qwen stage-1 probe 1.2s, schema-PASS, verdict matched; thinking off (API default true; reasoning tokens count against max_tokens)
     status: active
-    switched_from: mistralai/mistral-large-4-1t-a52b (deprecating; Atharva 2026-12-14; kimi-k3.1-pro tried then replaced same day)
-    note: GLM ChatCompletionRequest additionalProperties=false; temperature 0..1 supported; API reference lists no response_format/json_schema (overview labels structured output supported); reasoning_effort low/high/max (overview default max); context 1048576 tokens
+    switched_from: z-ai/glm-5.3-flash (measured verify latency; Atharva 2026-12-19; D-P4-02; before that mistral-large-4-1t-a52b deprecating 2026-12-14)
+    note: Qwen4-35B-A3B API reference lists response_format (text/json_object/json_schema) and chat_template_kwargs.enable_thinking (default true); no reasoning_effort parameter; max_tokens default 1024 includes reasoning tokens; context 1048576 tokens; page exposes no stable update timestamp (access-date convention)
     fallback: {model: nvidia/nemotron-3.5-lightning-30b-a3b, trigger: "timeout or HTTP 429; lower claim batch size", claim_batch_size: 2}  # claim_batch_size added P4-T04 (one bounded retry round at this size after the gateway's Lightning fallback also fails)
 gateway:
   live_reason_required: true

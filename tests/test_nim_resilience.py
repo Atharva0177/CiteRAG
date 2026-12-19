@@ -21,7 +21,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from apps.api.nim_gateway.contracts import EXPECTED_ROUTES
+from apps.api.nim_gateway.contracts import EXPECTED_ROUTES, FALLBACK_MODELS, request_contract_violation
 from apps.api.nim_gateway.rate_limit import CallLedger
 from apps.api.nim_gateway.resilience import (
     CallResult,
@@ -29,6 +29,7 @@ from apps.api.nim_gateway.resilience import (
     HostedCallGateway,
     load_gateway_controls,
 )
+from apps.api.nim_gateway.roles import RequestSpec
 from apps.api.nim_gateway.transport import TransportFailure, TransportResponse
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,32 @@ class ScriptedSender:
         finally:
             with self._lock:
                 self._in_flight -= 1
+
+
+class ContractCheckingSender:
+    """Scripted sender that first applies the real transport contract validation.
+
+    The offline suite's ScriptedSender bypasses HttpxSender's pre-HTTP checks,
+    which is how the live 2026-12-19 fallback-contract bug stayed invisible:
+    D-F03 fallback RequestSpecs carry the fallback model, which the transport
+    contract rejected as contract_mismatch before any HTTP was sent.
+    """
+
+    def __init__(self, script: list) -> None:
+        self.script = list(script)
+        self.calls: list = []
+
+    def send(self, request) -> TransportResponse:
+        violation = request_contract_violation(request)
+        if violation is not None:
+            raise TransportFailure("contract_mismatch", violation)
+        self.calls.append(request)
+        if not self.script:
+            raise AssertionError("sender script exhausted")
+        step = self.script.pop(0)
+        if isinstance(step, Exception):
+            raise step
+        return step
 
 
 def make_gateway(sender, controls=None, *, secrets=(), delays=None) -> HostedCallGateway:
@@ -402,6 +429,49 @@ def test_verify_timeout_exhaustion_falls_back_to_lightning():
     assert result.fallback is not None and result.fallback["executed"] is True
     assert result.fallback["fallback_model"] == VERIFY_FALLBACK
     assert len(sender.calls) == 5  # 4 bounded attempts + 1 fallback call
+
+
+def test_fallback_requests_survive_real_transport_contract_validation():
+    """Regression: D-F03 fallbacks must pass the same contract HttpxSender enforces.
+
+    Live run 4 (2026-12-19): glm-5.3-flash verify timed out 4x180s, the
+    Lightning fallback was rejected in 0.047ms as contract_mismatch, and the
+    bounded retry round died the same way. ScriptedSender cannot catch this
+    class of bug; this sender validates every request first.
+    """
+    timeouts = [TransportFailure("timeout", "Hosted request timed out")] * 4
+    fallback_body = {
+        "model": VERIFY_FALLBACK,
+        "choices": [{"message": {"content": "verified"}}],
+        "usage": {"total_tokens": 7},
+    }
+    sender = ContractCheckingSender([*timeouts, ok_response(fallback_body, VERIFY_FALLBACK)])
+    gateway = make_gateway(sender)
+    result = gateway.call("verify", {"messages": [{"role": "user", "content": "check claims"}]})
+    assert result.ok
+    assert result.fallback is not None and result.fallback["executed"] is True
+    assert result.fallback["fallback_model"] == VERIFY_FALLBACK
+    assert len(sender.calls) == 5
+
+
+def test_frozen_fallback_models_are_contract_approved():
+    controls = load_gateway_controls(MODELS_YAML)
+    assert controls.answer_fallback_model in FALLBACK_MODELS["answer"]
+    assert controls.verify_fallback_model in FALLBACK_MODELS["verify"]
+
+
+def test_contract_rejects_fallback_model_under_wrong_role():
+    # Lightning is approved for verify only; the same model under answer must fail.
+    violation = request_contract_violation(
+        RequestSpec(
+            role="answer",
+            model=VERIFY_FALLBACK,
+            method="POST",
+            url=EXPECTED_ROUTES["answer"],
+            body={"model": VERIFY_FALLBACK},
+        )
+    )
+    assert violation is not None
 
 
 def test_fallback_failure_is_reported_with_audit_never_silent():
