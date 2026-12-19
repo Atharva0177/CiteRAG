@@ -1,4 +1,8 @@
-"""POST /collections/{id}/documents + GET /documents/{id} (P1-T02 upload, P1-T06 status).
+"""Document routes: upload, status, and the P4-T06 viewer surface.
+
+POST /collections/{id}/documents + GET /documents/{id} (P1-T02 upload,
+P1-T06 status), plus GET /documents/{id}/pages/{n}/blocks (blocks with
+bboxes) and GET /documents/{id}/file (original for the PDF viewer).
 
 D-P1-03 selection for P1-T02: collection-scoped duplicates are REJECTED with 409
 and `existing_document_id` (PRD FR-ING-1 "reject or link"; reject chosen because
@@ -16,16 +20,26 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from apps.api.config import Settings
 from apps.api.db.repository import Repository
 from apps.api.routers.collections import _dev_user
+from apps.api.schemas.citations import CitationBlockOut, PageBlocksOut
 from apps.api.schemas.documents import DocumentStatusOut, PageStatusOut
 from apps.api.services.storage import UploadRejected, store_original, validate_upload
 from apps.worker.observability import new_trace_id
 
 router = APIRouter(tags=["documents"])  # default; factories build fresh routers
+
+# P4-T06 viewer endpoints: extension -> media type for the stored original.
+_FILE_MEDIA_TYPES = {
+    ".pdf": "application/pdf",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+}
 
 
 class DocumentOut(BaseModel):
@@ -100,6 +114,60 @@ def create_router(settings: Settings, repo: Repository, *, storage_root: Path) -
                 )
                 for p in pages
             ],
+        )
+
+    @router.get("/documents/{document_id}/pages/{page_no}/blocks", response_model=PageBlocksOut)
+    def get_page_blocks(document_id: int, page_no: int) -> PageBlocksOut:
+        """P4-T06 (FR-CHK-8): the page's parse blocks with bboxes, in order.
+
+        Scope-checked like every document route (dev identity -> collection
+        ownership). Rows come from ``list_document_blocks`` whose tuple shape
+        is (block_id, page_id, page_no, order_idx, class, text, html,
+        bbox_norm, bbox_px, bbox_pdf).
+        """
+        user_id = _dev_user(repo, settings)
+        doc = repo.get_document(document_id=document_id, user_id=user_id)
+        if doc is None:
+            raise HTTPException(status_code=404, detail="document not found")
+        pages = repo.list_pages(document_id=document_id)
+        if not any(p.page_no == page_no for p in pages):
+            raise HTTPException(status_code=404, detail="page not found")
+        blocks = [
+            CitationBlockOut(
+                block_id=row[0], page_no=row[2], order_idx=row[3], **{"class": row[4]},
+                text=row[5], html=row[6], bbox_norm=row[7], bbox_px=row[8], bbox_pdf=row[9],
+            )
+            for row in repo.list_document_blocks(document_id=document_id)
+            if row[2] == page_no
+        ]
+        blocks.sort(key=lambda b: b.order_idx)
+        return PageBlocksOut(document_id=document_id, page_no=page_no, blocks=blocks)
+
+    @router.get("/documents/{document_id}/file")
+    def get_document_file(document_id: int) -> FileResponse:
+        """P4-T06: the stored original file for the PDF viewer.
+
+        Scope-checked; served from the non-web-public storage root
+        (``uploads/<sha[:2]>/<sha><ext>``). Content disposition is
+        ``attachment`` with the sanitized upload filename — the viewer fetches
+        bytes and renders them from a blob URL, so the browser never navigates
+        to (or auto-executes plugin content from) a stored upload.
+        """
+        user_id = _dev_user(repo, settings)
+        doc = repo.get_document(document_id=document_id, user_id=user_id)
+        if doc is None:
+            raise HTTPException(status_code=404, detail="document not found")
+        directory = storage_root / "uploads" / doc.sha256[:2]
+        candidates = sorted(directory.glob(f"{doc.sha256}.*")) if directory.is_dir() else []
+        if not candidates:
+            raise HTTPException(status_code=404, detail="original file not found in storage")
+        path = candidates[0]  # deterministic: sha-prefixed names, sorted
+        media_type = _FILE_MEDIA_TYPES.get(path.suffix.lower(), "application/octet-stream")
+        return FileResponse(
+            path,
+            media_type=media_type,
+            filename=doc.filename,
+            content_disposition_type="attachment",
         )
 
     return router
