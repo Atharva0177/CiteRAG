@@ -498,6 +498,9 @@ def stream_chat(
             "budget_tokens": assembled.budget_tokens,
             "used_tokens": assembled.used_tokens,
             "chunks": len(assembled.chunks),
+            # P4-T08: label -> stored chunk id, so recorded citation chips
+            # (which cite C1..Cn labels) resolve to exact gold identities.
+            "labels": dict(assembled.trace.get("labels") or {}),
         }
 
         # -- stages: answering + verifying (P4-T02..T05 pipeline) ------------

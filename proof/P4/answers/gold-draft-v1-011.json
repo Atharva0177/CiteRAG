@@ -1,0 +1,451 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 98.1651376146789,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              69.17102166748046,
+              204.4476596184914,
+              523.7829773254394,
+              393.07796943933823
+            ],
+            "bbox_px": [
+              144.2042,
+              426.222,
+              1091.9559,
+              819.4688
+            ],
+            "block_id": 78,
+            "class": "Table",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 3
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 3,
+        "page_start": 3,
+        "quote": "E04 | High TDS in purified water (above 150 ppm) | Replace RO membrane. Check if input TDS exceeds 2,000 ppm.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "E04 | High TDS in purified water (above 150 ppm) | Replace RO membrane. Check if input TDS exceeds 2,000 ppm.",
+          "text": "Error code E04 on the AquaPure X200 means high TDS in purified water above 150 ppm; the user should replace the RO membrane and check if input TDS exceeds 2,000 ppm.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Error code E04 on the AquaPure X200 means high TDS in purified water above 150 ppm; the user should replace the RO membrane and check if input TDS exceeds 2,000 ppm."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 27,
+  "created_at": "2026-12-19T14:24:58.422Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "E04 means high TDS in purified water (above 150 ppm). The recommended action is to replace the RO membrane and check if input TDS exceeds 2,000 ppm.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          78
+        ],
+        "chunk_ids": [
+          "table-part-78-0"
+        ],
+        "document_id": 3,
+        "page_no": 3,
+        "quote": "High TDS in purified water (above 150 ppm)"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-011",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What does error code E04 mean on the AquaPure X200 and what should the user do?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.043433666229248
+    },
+    "citations": [
+      {
+        "best_score": 98.1651376146789,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              69.17102166748046,
+              204.4476596184914,
+              523.7829773254394,
+              393.07796943933823
+            ],
+            "bbox_px": [
+              144.2042,
+              426.222,
+              1091.9559,
+              819.4688
+            ],
+            "block_id": 78,
+            "class": "Table",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 3
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 3,
+        "page_start": 3,
+        "quote": "E04 | High TDS in purified water (above 150 ppm) | Replace RO membrane. Check if input TDS exceeds 2,000 ppm.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-78-0",
+        "C2": "chunk-0000",
+        "C3": "table-part-64-0",
+        "C4": "table-part-65-0",
+        "C5": "table-part-69-0",
+        "C6": "table-part-342-0",
+        "C7": "table-part-109-0",
+        "C8": "table-part-94-0"
+      },
+      "used_tokens": 1292
+    },
+    "conversation_id": 27,
+    "created_at": "2026-12-19T14:24:43.853Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1947.559,
+      "reranking": 9933.055,
+      "retrieving": 988.759,
+      "rewriting": 28.756,
+      "total": 14526.637,
+      "verifying": 1197.424
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:24:55.089Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 9926.998,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 1,
+        "dense_score": 0.4614457,
+        "document_id": 3,
+        "lexical_rank": 2,
+        "lexical_score": 0.019540515,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 1,
+        "rerank_score": -2.043433666229248
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.4506463,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.03136132,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5570948123931885
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 3,
+        "dense_score": 0.303697,
+        "document_id": 3,
+        "lexical_rank": 7,
+        "lexical_score": 0.008684673,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.882014751434326
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 4,
+        "dense_score": 0.303697,
+        "document_id": 3,
+        "lexical_rank": 8,
+        "lexical_score": 0.008684673,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.882014751434326
+      },
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 5,
+        "dense_score": 0.17940411,
+        "document_id": 3,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2693800926208496
+      },
+      {
+        "chunk_id": "table-part-342-0",
+        "dense_rank": 6,
+        "dense_score": 0.17734101,
+        "document_id": 12,
+        "lexical_rank": 3,
+        "lexical_score": 0.017369347,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6918060779571533
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 8,
+        "dense_score": 0.08454247,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.77504825592041
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 22,
+        "dense_score": 0.037612658,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.788942337036133
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What does error code E04 mean on the AquaPure X200 and what should the user do?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What does error code E04 mean on the AquaPure X200 and what should the user do?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "42141c4f7cc44da5bf8c48ae3d959c20"
+  },
+  "trace_id": "42141c4f7cc44da5bf8c48ae3d959c20",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1116.78,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The claim accurately reproduces the E04 entry from C1, including the meaning (high TDS above 150 ppm) and recommended actions (replace RO membrane, check if input TDS exceeds 2,000 ppm).",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:24:57.036Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The claim accurately reproduces the E04 entry from C1, including the meaning (high TDS above 150 ppm) and recommended actions (replace RO membrane, check if input TDS exceeds 2,000 ppm).\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

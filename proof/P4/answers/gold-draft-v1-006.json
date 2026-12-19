@@ -1,0 +1,277 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 19,
+  "created_at": "2026-12-19T14:22:47.241Z",
+  "error": "paragraphs[0][0]: quote has 32 words (max 25)",
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2 days per month. Up to 10 unused days may be carried forward to the next year, and carried-forward days must be used by 31 March, after which they expire without encashment.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          37
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-draft-v1-006",
+  "language": "en",
+  "outcome": "failure",
+  "question": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.5364742279052734
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-42-0",
+        "C3": "table-part-317-0",
+        "C4": "table-part-12-0",
+        "C5": "chunk-0000",
+        "C6": "table-part-4-0",
+        "C7": "chunk-0001",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 2582
+    },
+    "conversation_id": 19,
+    "created_at": "2026-12-19T14:22:39.683Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "paragraphs[0][0]: quote has 32 words (max 25)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 5053.393,
+      "reranking": 1063.39,
+      "retrieving": 780.263,
+      "rewriting": 26.314,
+      "total": 7519.22
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-19T14:22:42.149Z",
+      "error": "paragraphs[0][0]: quote has 32 words (max 25)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1056.505,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.55617166,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.075899825,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.5364742279052734
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 5,
+        "dense_score": 0.3610372,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.020813059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.4992668628692627
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 4,
+        "dense_score": 0.37988904,
+        "document_id": 11,
+        "lexical_rank": 13,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.5858893394470215
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 3,
+        "dense_score": 0.38675618,
+        "document_id": 1,
+        "lexical_rank": 7,
+        "lexical_score": 0.016496778,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.7375502586364746
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.3903435,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.038278244,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.0237555503845215
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 11,
+        "dense_score": 0.15648857,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.1115293502807617
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 9,
+        "dense_score": 0.21977165,
+        "document_id": 2,
+        "lexical_rank": 4,
+        "lexical_score": 0.029552009,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.121961832046509
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.32430294,
+        "document_id": 11,
+        "lexical_rank": 2,
+        "lexical_score": 0.040297125,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.2913057804107666
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "b4b35c87a85e43eb826301ec2dbd6dbc"
+  },
+  "trace_id": "b4b35c87a85e43eb826301ec2dbd6dbc",
+  "verifier_records": []
+}

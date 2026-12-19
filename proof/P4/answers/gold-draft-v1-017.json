@@ -1,0 +1,451 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              60.479998291015626,
+              554.1120519536561,
+              496.4598284912109,
+              566.5640081773339
+            ],
+            "bbox_px": [
+              126.0856,
+              1155.1843999999999,
+              1034.994,
+              1181.1436
+            ],
+            "block_id": 110,
+            "class": "Caption",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Release 2.4.1 passed all five acceptance tests on hardware revision C. The test report is QA-ASH-2026-014.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Release 2.4.1 passed all five acceptance tests on hardware revision C. The test report is QA-ASH-2026-014.",
+          "text": "The acceptance test report QA-ASH-2026-014 confirms that Atlas Sensor Hub release 2.4.1 passed all five acceptance tests on hardware revision C.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The acceptance test report QA-ASH-2026-014 confirms that Atlas Sensor Hub release 2.4.1 passed all five acceptance tests on hardware revision C."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 11,
+  "created_at": "2026-12-19T14:21:34.194Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Release 2.4.1 passed all five acceptance tests on hardware revision C, and the test report is QA-ASH-2026-014.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          110
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 4,
+        "page_no": 2,
+        "quote": "Release 2.4.1 passed all five acceptance tests on hardware revision C."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-017",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Which acceptance test report confirms that Atlas Sensor Hub release 2.4.1 passed its acceptance tests?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.1300008296966553
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              60.479998291015626,
+              554.1120519536561,
+              496.4598284912109,
+              566.5640081773339
+            ],
+            "bbox_px": [
+              126.0856,
+              1155.1843999999999,
+              1034.994,
+              1181.1436
+            ],
+            "block_id": 110,
+            "class": "Caption",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Release 2.4.1 passed all five acceptance tests on hardware revision C. The test report is QA-ASH-2026-014.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-109-0",
+        "C3": "table-part-88-0",
+        "C4": "chunk-0000",
+        "C5": "chunk-0000",
+        "C6": "table-part-94-0",
+        "C7": "table-part-284-0",
+        "C8": "table-part-116-0"
+      },
+      "used_tokens": 2299
+    },
+    "conversation_id": 11,
+    "created_at": "2026-12-19T14:20:49.800Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2699.253,
+      "reranking": 4601.2,
+      "retrieving": 838.91,
+      "rewriting": 31714.635,
+      "total": 44352.433,
+      "verifying": 3773.552
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:21:27.336Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 4596.466,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.46752232,
+        "document_id": 4,
+        "lexical_rank": 1,
+        "lexical_score": 0.061398376,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.1300008296966553
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 2,
+        "dense_score": 0.4521867,
+        "document_id": 4,
+        "lexical_rank": 7,
+        "lexical_score": 0.0172246,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.849449634552002
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 3,
+        "dense_score": 0.36194053,
+        "document_id": 4,
+        "lexical_rank": 18,
+        "lexical_score": 0.012158542,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.8793838024139404
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.20688379,
+        "document_id": 10,
+        "lexical_rank": 2,
+        "lexical_score": 0.035462417,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.413013458251953
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.24825487,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.031859882,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.509854316711426
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 8,
+        "dense_score": 0.15334621,
+        "document_id": 4,
+        "lexical_rank": 13,
+        "lexical_score": 0.013171754,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6165921688079834
+      },
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 10,
+        "dense_score": 0.13127038,
+        "document_id": 10,
+        "lexical_rank": 21,
+        "lexical_score": 0.012158542,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.656712055206299
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 6,
+        "dense_score": 0.18014768,
+        "document_id": 5,
+        "lexical_rank": 36,
+        "lexical_score": 0.004052847,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6729912757873535
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 31692.789,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Which acceptance test report confirms that Atlas Sensor Hub release 2.4.1 passed its acceptance tests?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Which acceptance test report confirms that Atlas Sensor Hub release 2.4.1 passed its acceptance tests?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "42814fa7fcae499ea72e9eb709222e34"
+  },
+  "trace_id": "42814fa7fcae499ea72e9eb709222e34",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 3213.564,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C1 explicitly states that Release 2.4.1 passed all five acceptance tests on hardware revision C and the test report is QA-ASH-2026-014.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:21:30.036Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C1 explicitly states that Release 2.4.1 passed all five acceptance tests on hardware revision C and the test report is QA-ASH-2026-014.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

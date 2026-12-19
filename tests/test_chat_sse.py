@@ -790,6 +790,9 @@ def test_turn_persists_rewrite_user_row_and_full_assistant_trace():
     assert "dense_score" in retrieved and "lexical_score" in retrieved
     assert "page_start" in retrieved and "page_end" in retrieved
     assert trace["abstention"]["answerable"] is True
+    # P4-T08: the label map makes citation chips resolvable to stored chunks
+    # in recorded traces (chips cite C1..Cn labels, not database chunk ids).
+    assert trace["context"]["labels"] == {"C1": CHUNK_ID}
     assert len(trace["citations"]) == 1
     assert trace["created_at"]
 

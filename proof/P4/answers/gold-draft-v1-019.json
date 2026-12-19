@@ -1,0 +1,288 @@
+{
+  "answer_json": null,
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 21,
+  "created_at": "2026-12-19T14:23:18.127Z",
+  "error": "paragraphs[0][0]: quote has 45 words (max 25)",
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The ingestion service connection pool had been increased from 40 to 120 connections per worker during a capacity tuning deployment. With six workers active, the theoretical maximum became 720 connections, exceeding the database proxy's per-service limit of 600. The excess connections caused queueing and intermittent connection acquisition timeouts, and automatic retries amplified demand during peak ingestion.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          130
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 5,
+        "page_no": 2,
+        "quote": "The ingestion service connection pool had been increased from 40 to 120 connections per worker during a capacity tuning deployment."
+      },
+      {
+        "block_ids": [
+          131
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 5,
+        "page_no": 2,
+        "quote": "The excess connections caused queueing and intermittent connection acquisition timeouts."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-019",
+  "language": "en",
+  "outcome": "failure",
+  "question": "What was the technical root cause of incident INC-2026-071?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.8893115520477295
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-116-0",
+        "C3": "table-part-117-0",
+        "C4": "table-part-125-0",
+        "C5": "table-part-137-0",
+        "C6": "table-part-342-0",
+        "C7": "chunk-0000",
+        "C8": "table-part-88-0"
+      },
+      "used_tokens": 1687
+    },
+    "conversation_id": 21,
+    "created_at": "2026-12-19T14:22:58.639Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "paragraphs[0][0]: quote has 45 words (max 25)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 14816.142,
+      "reranking": 3315.967,
+      "retrieving": 823.59,
+      "rewriting": 30.151,
+      "total": 19443.012
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-19T14:23:03.266Z",
+      "error": "paragraphs[0][0]: quote has 45 words (max 25)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 3311.113,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.38651037,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.049620844,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.8893115520477295
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 1,
+        "dense_score": 0.420103,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.03908103,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5044500827789307
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 2,
+        "dense_score": 0.420103,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.03908103,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.5044500827789307
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 4,
+        "dense_score": 0.24783531,
+        "document_id": 5,
+        "lexical_rank": 10,
+        "lexical_score": 0.0108558405,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.7340919971466064
+      },
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 6,
+        "dense_score": 0.14240842,
+        "document_id": 5,
+        "lexical_rank": 9,
+        "lexical_score": 0.012710984,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.0185465812683105
+      },
+      {
+        "chunk_id": "table-part-342-0",
+        "dense_rank": 10,
+        "dense_score": 0.11898433,
+        "document_id": 12,
+        "lexical_rank": 7,
+        "lexical_score": 0.017369347,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.223559856414795
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.17850639,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.050282236,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.281717300415039
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 7,
+        "dense_score": 0.13437223,
+        "document_id": 4,
+        "lexical_rank": 19,
+        "lexical_score": 0.008684673,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.365489959716797
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What was the technical root cause of incident INC-2026-071?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What was the technical root cause of incident INC-2026-071?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "cc118cb0507c42bf8673193aee205e35"
+  },
+  "trace_id": "cc118cb0507c42bf8673193aee205e35",
+  "verifier_records": []
+}

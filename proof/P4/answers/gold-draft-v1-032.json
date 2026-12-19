@@ -1,0 +1,462 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 97.43589743589743,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.34374314849853,
+              405.3246366550039,
+              532.4519755056763,
+              534.3319512226655
+            ],
+            "bbox_px": [
+              127.886291,
+              845.000024,
+              1110.028583,
+              1113.94786
+            ],
+            "block_id": 211,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "■25,001–■1,00,000 | Department head + Finance | At least two comparable quotes",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "■25,001–■1,00,000 | Department head + Finance | At least two comparable quotes",
+          "text": "A purchase of INR 72,000 falls within the INR 25,001–INR 1,00,000 band, requiring department head and Finance approval plus at least two comparable quotes.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "A purchase of INR 72,000 falls within the INR 25,001–INR 1,00,000 band, requiring department head and Finance approval plus at least two comparable quotes."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 29,
+  "created_at": "2026-12-19T14:25:21.464Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "A purchase of INR 72,000 falls in the INR 25,001-1,00,000 band and requires department head plus Finance approval, with at least two comparable quotes. Example B in the policy confirms a INR 72,000 software renewal requires department-head and Finance approval plus two comparable quotes.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          211
+        ],
+        "chunk_ids": [
+          "table-part-211-0"
+        ],
+        "document_id": 8,
+        "page_no": 1,
+        "quote": "Department head + Finance & At least two comparable quotes"
+      },
+      {
+        "block_ids": [
+          230
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 8,
+        "page_no": 2,
+        "quote": "A ■72,000 software renewal requires department-head and Finance approval plus two comparable quotes."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-032",
+  "language": "en",
+  "outcome": "answer",
+  "question": "According to the purchase approval matrix, what approvals are required for a purchase of INR 72,000?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.2216014862060547
+    },
+    "citations": [
+      {
+        "best_score": 97.43589743589743,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.34374314849853,
+              405.3246366550039,
+              532.4519755056763,
+              534.3319512226655
+            ],
+            "bbox_px": [
+              127.886291,
+              845.000024,
+              1110.028583,
+              1113.94786
+            ],
+            "block_id": 211,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "■25,001–■1,00,000 | Department head + Finance | At least two comparable quotes",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-211-0",
+        "C2": "table-part-212-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-206-0",
+        "C5": "table-part-4-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-27-0",
+        "C8": "table-part-28-0"
+      },
+      "used_tokens": 1609
+    },
+    "conversation_id": 29,
+    "created_at": "2026-12-19T14:25:09.727Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1739.538,
+      "reranking": 7277.371,
+      "retrieving": 846.79,
+      "rewriting": 22.473,
+      "total": 11586.829,
+      "verifying": 1227.677
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:25:18.278Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 7271.051,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 1,
+        "dense_score": 0.61172366,
+        "document_id": 8,
+        "lexical_rank": 3,
+        "lexical_score": 0.032589775,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.2216014862060547
+      },
+      {
+        "chunk_id": "table-part-212-0",
+        "dense_rank": 2,
+        "dense_score": 0.61172366,
+        "document_id": 8,
+        "lexical_rank": 4,
+        "lexical_score": 0.032589775,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.2216014862060547
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.35464144,
+        "document_id": 8,
+        "lexical_rank": 1,
+        "lexical_score": 0.043536052,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.508512020111084
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 6,
+        "dense_score": 0.13534078,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.985689878463745
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 18,
+        "dense_score": 0.11610454,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.242532730102539
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.19694257,
+        "document_id": 1,
+        "lexical_rank": 5,
+        "lexical_score": 0.018517384,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.264460563659668
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 12,
+        "dense_score": 0.12516284,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.447380781173706
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 13,
+        "dense_score": 0.12516284,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.447380781173706
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "According to the purchase approval matrix, what approvals are required for a purchase of INR 72,000?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "According to the purchase approval matrix, what approvals are required for a purchase of INR 72,000?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ef79cbf43b1f41f5aa224d6e51afc290"
+  },
+  "trace_id": "ef79cbf43b1f41f5aa224d6e51afc290",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1206.856,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "INR 72,000 falls within the cited band, and the quote exactly matches the claimed approval level and additional control.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:25:20.018Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"INR 72,000 falls within the cited band, and the quote exactly matches the claimed approval level and additional control.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
