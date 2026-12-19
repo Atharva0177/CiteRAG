@@ -869,8 +869,8 @@ def test_router_streams_sse_wire_format_with_answer_last():
     assert response.headers.get("x-accel-buffering") == "no"
 
     lines = response.text.splitlines()
-    event_lines = [l.split(": ", 1)[1] for l in lines if l.startswith("event: ")]
-    data_lines = [l[len("data: "):] for l in lines if l.startswith("data: ")]
+    event_lines = [line.split(": ", 1)[1] for line in lines if line.startswith("event: ")]
+    data_lines = [line[len("data: "):] for line in lines if line.startswith("data: ")]
     assert event_lines == [
         "rewriting",
         "retrieving",

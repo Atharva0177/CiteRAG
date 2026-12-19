@@ -22,7 +22,7 @@ from fastapi.responses import StreamingResponse
 from apps.api.config import Settings
 from apps.api.db.repository import Repository
 from apps.api.identity import get_development_identity
-from apps.api.schemas.events import ChatRequest, SSE_MEDIA_TYPE, sse_format
+from apps.api.schemas.events import SSE_MEDIA_TYPE, ChatRequest, sse_format
 from apps.api.services.chat_orchestrator import ChatServices, stream_chat
 
 _SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
