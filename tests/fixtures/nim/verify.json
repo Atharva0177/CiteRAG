@@ -18,7 +18,7 @@
         }
       ],
       "max_tokens": 2048,
-      "reasoning_effort": "high",
+      "reasoning_effort": "low",
       "stream": false
     }
   },

@@ -172,7 +172,7 @@ def test_settings_trace_frozen_verify_role():
     settings = load_verify_settings()
     assert settings.model == "z-ai/glm-5.3-flash"
     assert settings.max_tokens == 2048
-    assert settings.reasoning_effort == "high"
+    assert settings.reasoning_effort == "low"
     assert settings.fallback_model == FALLBACK_MODEL
     assert settings.fallback_claim_batch_size == 2
 
@@ -203,7 +203,7 @@ def test_config_identity_traces_every_frozen_field():
         "prompt_version": "p4-t04-verify-v1",
         "model": "z-ai/glm-5.3-flash",
         "max_tokens": 2048,
-        "reasoning_effort": "high",
+        "reasoning_effort": "low",
         "fallback_model": FALLBACK_MODEL,
         "fallback_claim_batch_size": 2,
     }
@@ -221,7 +221,7 @@ def test_body_contract_matches_frozen_p0_verify_wire_format():
     assert set(body) == {"model", "messages", "max_tokens", "reasoning_effort", "stream"}
     assert body["model"] == "z-ai/glm-5.3-flash"
     assert body["max_tokens"] == 2048
-    assert body["reasoning_effort"] == "high"
+    assert body["reasoning_effort"] == "low"
     assert body["stream"] is False
     system, user = body["messages"]
     assert system["role"] == "system"

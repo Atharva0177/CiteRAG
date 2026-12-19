@@ -49,7 +49,7 @@ roles:
   verify:
     model: z-ai/glm-5.3-flash  # hosted catalog id (build page slug glm-5-3-flash)
     url: https://integrate.api.nvidia.com/v1/chat/completions
-    request: {max_tokens: 2048, reasoning_effort: high}
+    request: {max_tokens: 2048, reasoning_effort: low}  # 2026-12-19 D-P4-01: high measured 527s (run 3) and 4x180s read timeouts (run 4) on one-claim batches; low is a documented value (reasoning_values low/high/max)
     status: active
     switched_from: mistralai/mistral-large-4-1t-a52b (deprecating; Atharva 2026-12-14; kimi-k3.1-pro tried then replaced same day)
     note: GLM ChatCompletionRequest additionalProperties=false; temperature 0..1 supported; API reference lists no response_format/json_schema (overview labels structured output supported); reasoning_effort low/high/max (overview default max); context 1048576 tokens

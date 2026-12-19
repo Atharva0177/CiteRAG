@@ -50,6 +50,10 @@ def verify(report_path: Path, responses_dir: Path) -> dict[str, Any]:
                 expected_body = {
                     **expected.body,
                     "model": ORIGINAL_VERIFY_MODEL,
+                    # The recorded P0-T04-era value; the current contract's
+                    # effort is pinned by D-P4-01 (2026-12-19). Evidence is
+                    # immutable, so the historical branch pins what was sent.
+                    "reasoning_effort": "high",
                     "messages": [
                         {**expected.body["messages"][0], "content": ORIGINAL_LIVE_VERIFY_PROMPT},
                         expected.body["messages"][1],

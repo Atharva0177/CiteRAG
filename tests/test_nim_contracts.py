@@ -35,7 +35,7 @@ def test_exact_current_provider_contracts():
     assert verify.source.accessed_on == "2026-12-14"
     assert verify.source.overview_updated_at is None
     assert verify.source.api_reference_updated_at == "2026-12-14T00:00:00.000Z"
-    assert dict(verify.request) == {"max_tokens": 2048, "reasoning_effort": "high"}
+    assert dict(verify.request) == {"max_tokens": 2048, "reasoning_effort": "low"}
     assert dict(verify.controls) == {
         "reasoning_field": "reasoning_effort",
         "reasoning_values": ["low", "high", "max"],

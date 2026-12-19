@@ -822,6 +822,29 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** No baseline outcome or target change is asserted. Planned: [`proof/P5/baseline.md`](proof/P5/baseline.md), [P5 eval/error/ablation artifacts](proof/P5/), [P7 final evaluation and release audit](proof/P7/), and [versioned config](config/).
 
+<a id="d-p4-01"></a>
+### D-P4-01 — Verify reasoning effort under measured live latency
+
+**Status:** accepted (Atharva approval 2026-12-19; latency re-measured at the `P4-T08` gate)
+
+**Owner:** Atharva
+
+**PRD references:** [PRD §6](PRD.md#6-model-stack), [§11](PRD.md#11-quota-and-rate-limits).
+
+**Affected tasks:** `P4-T04`, `P4-T08`.
+
+**Decision:** Set `roles.verify` generation settings to `reasoning_effort: low` (from `high`) in [`config/models.yaml`](config/models.yaml) and the mirrored contract request in [contracts.yaml](apps/api/nim_gateway/contracts.yaml). Model (`z-ai/glm-5.3-flash`) and `max_tokens: 2048` are unchanged; reasoning stays on, satisfying D-F03's qualitative verify setting, and `low` is a documented value in the contract's `reasoning_values: [low, high, max]` (API reference accessed 2026-12-14) — no invented value. The PRD-named Lightning fallback with lower claim batch size remains the response to verify slowness/rate limiting. This record also documents the fix that makes that fallback reachable: the gateway transport contract now approves the D-F03-named fallback models on their role's route (previously every fallback request was rejected as `contract_mismatch` before any HTTP).
+
+**Evidence:** Live end-to-end runs 2026-12-19 (conversations 3 and 4; trace ids `bc3f2ba1ce9c4ae0a793d385216c4b24` and `2b58c4a611444bd283f012d7833ea500`): one-claim verify batches at `high` took 526.8s once (HTTP 200) and 4×180s read timeouts per call twice (724.6s each, fail-closed `unavailable`) — persisted verifier records in PostgreSQL messages 5 and 7. The run-4 fallback audit shows the Lightning attempt rejected in 0.047ms as `contract_mismatch`, and the offline suite missed it because its `ScriptedSender` bypassed transport validation; the regression tests now validate every request through the real contract check.
+
+**Rationale:** `high` effort on a one-claim entailment batch produced multi-minute, intermittent hard failures — an unreliable primary judge for the `P4-T08` recorded-answer gate (30 answers). `low` is documented, keeps reasoning on per D-F03, and the fixed fallback path bounds the worst case.
+
+**Consequences:** Verify latency and verdict quality at `low` are not yet measured; `P4-T08` re-measures both and any further change follows the same change-control rules (model or settings changes attach measured evidence and config hash/git SHA). The transport contract change is additive (approved fallback models only); all non-approved model/route/method escapes remain rejected.
+
+**Fallback / reversal trigger:** If `low` degrades verdict quality or remains too slow, revert to `high` or act on the "Verify too slow or rate limited" matrix row (Lightning fallback, lower claim batch size); record the reversal with measured evidence.
+
+**Evidence / proof / config:** Live-run verifier records (PostgreSQL messages 5/7, trace ids above); [`config/models.yaml`](config/models.yaml); [contracts.yaml](apps/api/nim_gateway/contracts.yaml); planned: [P4-T08 recorded answers and latency/verdict evidence](proof/P4/).
+
 ## 6. Fallback and change-control matrix
 
 This matrix is an operational index, not permission to bypass the detailed records or gates. All config/model/prompt/threshold/chunking changes also follow §2 and the resolved-history rules.
@@ -832,7 +855,7 @@ This matrix is an operational index, not permission to bypass the detailed recor
 | Duplicate table hypotheses pollute index | Use `guarded` merge; single-pass remains the fast fallback. | P1 quality/VRAM/throughput evidence; P5 single/double ablation. | [D-F04](#d-f04), [D-P1-02](#d-p1-02) |
 | Parse page fails | Retry twice, mark only that page failed, preserve document/job resumability. Parse outage pauses jobs. | P1 retry/failure/outage/restart proof and visible page status. | [D-F04](#d-f04), [D-F10](#d-f10) |
 | Super VL changes or is withdrawn | Use llama-3.3-nemotron-super-49b-v1.5. | Initial P0 activation uses availability smoke/config evidence; subsequent changes require an eval run with config hash/git SHA. | [D-F03](#d-f03), [D-P0-02](#d-p0-02) |
-| Verify too slow or rate limited | Use Lightning with a lower claim batch size; retain every verification/policy check. | P0/P4 recorded behavior, latency/audit output, eval on model change. | [D-F03](#d-f03), [D-F08](#d-f08) |
+| Verify too slow or rate limited | Use Lightning with a lower claim batch size; retain every verification/policy check. Generation effort and the fallback-contract fix are recorded in D-P4-01. | P0/P4 recorded behavior, latency/audit output, eval on model change. | [D-F03](#d-f03), [D-F08](#d-f08), [D-P4-01](#d-p4-01) |
 | Hosted 429/5xx or model circuit opens | Apply measured per-model token bucket, exponential backoff with jitter, circuit breaker, and approved fallback. | P0 60-call ledger/settings; offline fixtures for ordinary tests; P7 controlled load report. | [D-P0-06](#d-p0-06) |
 | Embedding dimension unknown/incompatible with pgvector | Keep Qdrant default. Use pgvector only when measured dimension fits and P0 explicitly selects the simplification. | First response/dimension and store rationale; P2 payload/filter/provenance proof; migration/eval on later change. | [D-P0-03](#d-p0-03), [D-F09](#d-f09) |
 | Embedding tokenizer unavailable | Use a documented proxy and an evidence-backed safe maximum below the measured input limit. | P0 tokenizer/limit evidence; P2 histogram and no-over-limit gate. Never invent an input flag. | [D-P0-04](#d-p0-04), [D-F05](#d-f05) |
