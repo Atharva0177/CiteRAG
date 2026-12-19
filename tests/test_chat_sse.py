@@ -376,17 +376,51 @@ def lexical_hits() -> list[lexical_mod.LexicalHit]:
     ]
 
 
+# Stale vector-store/lexical hits: chunk_id no longer present in PostgreSQL
+# (leftover points from an earlier indexing run). They carry no text the
+# orchestrator could ground or rerank.
+def stale_dense_hit() -> SearchHit:
+    return SearchHit(
+        score=0.7,
+        payload=VectorPayload(
+            chunk_id="chunk-stale",
+            doc_id=DOC_ID,
+            collection_id=COLLECTION_ID,
+            page_start=1,
+            page_end=1,
+            section_path=None,
+            chunk_type="table",
+            lang="en",
+        ),
+    )
+
+
+def stale_lexical_hit() -> lexical_mod.LexicalHit:
+    return lexical_mod.LexicalHit(
+        chunk_id="chunk-stale",
+        document_id=DOC_ID,
+        collection_id=COLLECTION_ID,
+        rank=0.6,
+        page_start=1,
+        page_end=1,
+        section_path=None,
+        chunk_type="table",
+    )
+
+
 def make_services(
     gateway: Any,
     *,
     chunk_repo: FakeChunkRepo | None = None,
     indexed: list[int] | None = None,
     secrets: tuple[str, ...] = (),
+    dense: list[SearchHit] | None = None,
+    lexical: list[lexical_mod.LexicalHit] | None = None,
 ) -> ChatServices:
     return ChatServices(
         gateway=gateway,
-        vector_store=FakeScopedStore(dense_hits()),
-        lexical_repo=FakeLexicalRepo(lexical_hits()),
+        vector_store=FakeScopedStore(dense if dense is not None else dense_hits()),
+        lexical_repo=FakeLexicalRepo(lexical if lexical is not None else lexical_hits()),
         scope_repo=FakeScopeRepo(indexed if indexed is not None else [DOC_ID]),
         chunk_repo=chunk_repo if chunk_repo is not None else FakeChunkRepo(),
         secrets=secrets,
@@ -559,6 +593,46 @@ def test_below_threshold_abstention_refuses_before_generation():
     assert gateway.count("answer") == 0
     assert gateway.count("verify") == 0
     assert_no_answer_text(events)
+
+
+def test_stale_dense_candidate_dropped_before_rerank():
+    """A fused candidate with no stored chunk text never reaches the gateway."""
+    gateway = happy_gateway()
+    repo = make_repo()
+    services = make_services(gateway, dense=dense_hits() + [stale_dense_hit()])
+    events = run_stream(gateway=gateway, repo=repo, services=services)
+    assert event_names(events) == [
+        "rewriting", "retrieving", "reranking", "answering", "verifying", "answer",
+    ]
+    rerank_bodies = [body for role, body in gateway.calls if role == "rerank"]
+    assert len(rerank_bodies) == 1
+    passages = rerank_bodies[0]["passages"]
+    assert len(passages) == 1, "the ungrounded stale candidate must not be scored"
+    assert passages[0]["text"] == TEXT_A
+    trace = repo.messages[-1].trace_json
+    assert trace["outcome"] == "answer"
+    assert trace["query_trace"]["fused_count"] == 2
+    assert trace["query_trace"]["rerank_input_count"] == 1
+    assert [row["chunk_id"] for row in trace["retrieved"]] == [CHUNK_ID]
+
+
+def test_all_stale_candidates_refuse_without_rerank_calls():
+    """Fusion non-empty but nothing grounded: honest refusal, zero hosted calls."""
+    gateway = happy_gateway()
+    repo = make_repo()
+    services = make_services(
+        gateway, dense=[stale_dense_hit()], lexical=[stale_lexical_hit()]
+    )
+    events = run_stream(gateway=gateway, repo=repo, services=services)
+    assert event_names(events) == ["rewriting", "retrieving", "refusal"]
+    # The only hosted call may be the retrieval embed; nothing may be spent
+    # scoring, generating, or verifying ungroundable candidates.
+    assert [role for role, _ in gateway.calls] == ["embed"]
+    assert_no_answer_text(events)
+    trace = repo.messages[-1].trace_json
+    assert trace["outcome"] == "refusal"
+    assert trace["abstention"]["answerable"] is False
+    assert trace["abstention"]["reason"] == "no_candidates"
 
 
 def test_confidential_collection_refuses_with_zero_calls_and_no_rows():

@@ -385,26 +385,37 @@ def stream_chat(
         trace["doc_ids_effective"] = list(retrieval.trace.get("doc_ids") or []) or None
         fused = rrf_fuse(retrieval.dense, retrieval.lexical)
 
-        # -- stage: reranking (only when fusion produced candidates) ---------
+        # -- stage: reranking (only for grounded fusion candidates) ----------
         outcome = None
         stored_by_key: dict[tuple[int, str], Any] = {}
         if fused:
-            stage_started = time.perf_counter()
-            yield {"event": "reranking", "data": {"trace_id": trace_id, "stage": "reranking"}}
             for document_id in sorted({candidate.document_id for candidate in fused}):
                 for stored in services.chunk_repo.list_chunks(document_id=document_id):
                     stored_by_key[(stored.document_id, stored.chunk_id)] = stored
-            texts = [
-                (stored_by_key.get((c.document_id, c.chunk_id)).text
-                 if (c.document_id, c.chunk_id) in stored_by_key else "")
-                for c in fused
-            ]
-            outcome = rerank_candidates(
-                standalone, gateway=gateway, fused=fused, texts=texts
-            )
-            latency["reranking"] = _ms(stage_started)
-            trace["models"]["rerank"] = outcome.model
-            trace["query_trace"] = build_query_trace(retrieval, fused, outcome)
+            # Ground every candidate before reranking: a vector-store point whose
+            # chunk_id no longer exists in PostgreSQL (stale index leftover) has
+            # no text to score, and the rerank contract rejects empty passages
+            # (min_length=1 -> HTTP 400). Ungrounded candidates are dropped
+            # instead of sent blank; the trace keeps fused_count versus
+            # rerank_input_count so the drop stays visible.
+            grounded = []
+            texts = []
+            for candidate in fused:
+                stored = stored_by_key.get((candidate.document_id, candidate.chunk_id))
+                if stored is not None and stored.text.strip():
+                    grounded.append(candidate)
+                    texts.append(stored.text)
+            if grounded:
+                stage_started = time.perf_counter()
+                yield {"event": "reranking", "data": {"trace_id": trace_id, "stage": "reranking"}}
+                outcome = rerank_candidates(
+                    standalone, gateway=gateway, fused=grounded, texts=texts
+                )
+                latency["reranking"] = _ms(stage_started)
+                trace["models"]["rerank"] = outcome.model
+                trace["query_trace"] = build_query_trace(retrieval, fused, outcome)
+            else:
+                trace["query_trace"] = dict(retrieval.trace)
         else:
             trace["query_trace"] = dict(retrieval.trace)
 
