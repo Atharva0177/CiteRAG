@@ -12,7 +12,7 @@ import yaml
 
 from apps.api.config import Settings
 from apps.api.hosted_calls import HostedCallError, assert_hosted_call_allowed
-from apps.api.nim_gateway.contracts import EXPECTED_MODELS, EXPECTED_ROUTES, ROLE_NAMES
+from apps.api.nim_gateway.contracts import ROLE_NAMES, request_contract_violation
 from apps.api.nim_gateway.roles import RequestSpec
 from apps.api.observability import redact
 
@@ -105,14 +105,12 @@ class HttpxSender:
 
     def send(self, request: RequestSpec) -> TransportResponse:
         assert_live_reason(self._settings, expected_reason=self._expected_reason)
-        if (
-            request.role not in ROLE_NAMES
-            or request.model != EXPECTED_MODELS[request.role]
-            or request.method != "POST"
-            or request.url != EXPECTED_ROUTES[request.role]
-            or request.body.get("model") != request.model
-        ):
-            raise TransportFailure("contract_mismatch", "Request differs from the approved role/model/route contract")
+        violation = request_contract_violation(request)
+        if violation is not None:
+            raise TransportFailure(
+                "contract_mismatch",
+                f"Request differs from the approved role/model/route contract: {violation}",
+            )
         content = _json_bytes(request.body)
         try:
             response = self._client.request(

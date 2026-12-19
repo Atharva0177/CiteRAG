@@ -29,6 +29,44 @@ EXPECTED_ROUTES = {
     "answer": "https://integrate.api.nvidia.com/v1/chat/completions",
     "verify": "https://integrate.api.nvidia.com/v1/chat/completions",
 }
+# PRD-named fallback models per role (D-F03, DECISION.md decision table; the
+# frozen config/models.yaml ``roles.*.fallback.model`` values are pinned to
+# this table by a consistency test). The gateway executes these on the role's
+# own route when the primary fails, so the transport contract must approve
+# them; every other model stays rejected for that role. Provenance: the verify
+# fallback (Lightning-30b) is source-backed in contracts.yaml as the rewrite
+# model on the same chat/completions route; the answer fallback is the PRD's
+# documented Super-VL change/withdrawal replacement (D-F03).
+FALLBACK_MODELS: Mapping[str, frozenset[str]] = MappingProxyType(
+    {
+        "answer": frozenset({"llama-3.3-nemotron-super-49b-v1.5"}),
+        "verify": frozenset({"nvidia/nemotron-3.5-lightning-30b-a3b"}),
+    }
+)
+
+
+def request_contract_violation(request: Any) -> str | None:
+    """Return why a RequestSpec deviates from the approved contract, or None.
+
+    Approved models for a role are ``EXPECTED_MODELS[role]`` plus that role's
+    ``FALLBACK_MODELS`` entries (the D-F03 fallback path). Shared by
+    ``HttpxSender.send`` (pre-HTTP enforcement) and offline tests that must
+    exercise the real validation instead of a stub sender.
+    """
+    role = getattr(request, "role", None)
+    if role not in ROLE_NAMES:
+        return f"unknown role {role!r}"
+    if request.model != EXPECTED_MODELS[role] and request.model not in FALLBACK_MODELS.get(
+        role, frozenset()
+    ):
+        return "model differs from the approved role contract (including named fallbacks)"
+    if request.method != "POST":
+        return "method must be POST"
+    if request.url != EXPECTED_ROUTES[role]:
+        return "url differs from the approved route"
+    if request.body.get("model") != request.model:
+        return "body model differs from the request model"
+    return None
 REQUEST_KEYS = {
     "embed": {"input_type", "modality", "encoding_format", "truncate"},
     "rerank": {"truncate"},
