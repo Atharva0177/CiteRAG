@@ -1,0 +1,288 @@
+{
+  "answer_json": null,
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 7,
+  "created_at": "2026-12-19T14:20:06.455Z",
+  "error": "invalid JSON in answer output: Unterminated string starting at: line 1 column 1947 (char 1946)",
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Northstar Analytics: employees may work remotely up to three days per week with manager approval, with Tuesday and Thursday as default in-office days for the Pune office. Aetheris Systems: a 3-2 hybrid model requiring on-site work Tuesdays, Wednesdays, and Thursdays, with Mondays and Fridays as flexible remote workdays.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          10
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "Employees may work remotely up to three days per week with manager approval."
+      },
+      {
+        "block_ids": [
+          313
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "are required to work on-site on Tuesdays, Wednesdays, and Thursdays."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-083",
+  "language": "en",
+  "outcome": "failure",
+  "question": "How do Northstar Analytics and Aetheris Systems each structure remote and hybrid work?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.5497055053710938
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-27-0",
+        "C4": "table-part-28-0",
+        "C5": "chunk-0000",
+        "C6": "chunk-0000",
+        "C7": "chunk-0000",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 4141
+    },
+    "conversation_id": 7,
+    "created_at": "2026-12-19T14:19:51.011Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "invalid JSON in answer output: Unterminated string starting at: line 1 column 1947 (char 1946)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 9207.208,
+      "reranking": 4603.708,
+      "retrieving": 830.006,
+      "rewriting": 132.845,
+      "total": 15195.156
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-19T14:19:56.999Z",
+      "error": "invalid JSON in answer output: Unterminated string starting at: line 1 column 1947 (char 1946)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 4598.744,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.38527644,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.04371821,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.5497055053710938
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.36943352,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.02870767,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.687772274017334
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 7,
+        "dense_score": 0.19641477,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.27702260017395
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 8,
+        "dense_score": 0.19641477,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.27702260017395
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.3151378,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.028966598,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.425297737121582
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.27342996,
+        "document_id": 13,
+        "lexical_rank": 8,
+        "lexical_score": 0.013509491,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.470616340637207
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.2365089,
+        "document_id": 8,
+        "lexical_rank": 4,
+        "lexical_score": 0.020264236,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.504659652709961
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.23764625,
+        "document_id": 10,
+        "lexical_rank": 6,
+        "lexical_score": 0.015198178,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.7127771377563477
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How do Northstar Analytics and Aetheris Systems each structure remote and hybrid work?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How do Northstar Analytics and Aetheris Systems each structure remote and hybrid work?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "9b46ec720e5a4df6bb3d07758f801e76"
+  },
+  "trace_id": "9b46ec720e5a4df6bb3d07758f801e76",
+  "verifier_records": []
+}

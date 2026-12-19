@@ -1,0 +1,277 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 10,
+  "created_at": "2026-12-19T14:20:49.780Z",
+  "error": "paragraphs[0][0]: quote has 33 words (max 25)",
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The display shows a FILTER warning icon when 90 percent of a filter life is consumed. After replacing any filter, press and hold the RESET button for 5 seconds until the icon clears. If water usage is high (above 40 litres per day), filters may need replacing earlier.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          72
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 3,
+        "page_no": 2,
+        "quote": "press and hold the RESET button for 5 seconds until the icon clears"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-013",
+  "language": "en",
+  "outcome": "failure",
+  "question": "When does the AquaPure X200 show the FILTER warning icon, and how is it cleared after replacing a filter?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.819245457649231
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-64-0",
+        "C3": "table-part-65-0",
+        "C4": "table-part-69-0",
+        "C5": "table-part-78-0",
+        "C6": "table-part-88-0",
+        "C7": "table-part-109-0",
+        "C8": "table-part-94-0"
+      },
+      "used_tokens": 1256
+    },
+    "conversation_id": 10,
+    "created_at": "2026-12-19T14:20:29.822Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "paragraphs[0][0]: quote has 33 words (max 25)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 7768.623,
+      "reranking": 10370.919,
+      "retrieving": 781.748,
+      "rewriting": 504.174,
+      "total": 19905.266
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-19T14:20:41.958Z",
+      "error": "paragraphs[0][0]: quote has 33 words (max 25)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 10363.88,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.46440637,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.057920065,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.819245457649231
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 2,
+        "dense_score": 0.33642495,
+        "document_id": 3,
+        "lexical_rank": 8,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.0652382373809814
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 3,
+        "dense_score": 0.33642495,
+        "document_id": 3,
+        "lexical_rank": 9,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.0652382373809814
+      },
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 4,
+        "dense_score": 0.336303,
+        "document_id": 3,
+        "lexical_rank": 5,
+        "lexical_score": 0.008443432,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.0687975883483887
+      },
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 5,
+        "dense_score": 0.294523,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.013509491,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 5,
+        "rerank_score": -3.0690298080444336
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 12,
+        "dense_score": 0.04961667,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.9084300994873047
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 9,
+        "dense_score": 0.059739746,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.9161765575408936
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 11,
+        "dense_score": 0.05054196,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.9328725337982178
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 480.621,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "When does the AquaPure X200 show the FILTER warning icon, and how is it cleared after replacing a filter?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "When does the AquaPure X200 show the FILTER warning icon, and how is it cleared after replacing a filter?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "404bebab941b49b6a0b138eec321993d"
+  },
+  "trace_id": "404bebab941b49b6a0b138eec321993d",
+  "verifier_records": []
+}

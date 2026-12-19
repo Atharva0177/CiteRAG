@@ -1,0 +1,542 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 97.95918367346938,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.34374314849853,
+              424.9911553528732,
+              532.4519755056763,
+              534.4085139264732
+            ],
+            "bbox_px": [
+              127.886291,
+              885.999774,
+              1110.028583,
+              1114.107474
+            ],
+            "block_id": 27,
+            "class": "Table",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Expense reimbursement | finance@northstar.example",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.95918367346938,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              434.4723103991315,
+              532.4740007019043,
+              525.1696672175406
+            ],
+            "bbox_px": [
+              128.4435,
+              905.7656,
+              1110.0745,
+              1094.8468
+            ],
+            "block_id": 28,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Expense reimbursement | finance@northstar.example",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Expense reimbursement | finance@northstar.example",
+          "text": "Expense reimbursement should be sent to finance@northstar.example.",
+          "type": "claim"
+        }
+      ],
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 1,
+          "quote": "Expense reimbursement | finance@northstar.example",
+          "text": "Expense reimbursement should be sent to finance@northstar.example.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Expense reimbursement should be sent to finance@northstar.example."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 31,
+  "created_at": "2026-12-19T14:25:42.494Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "finance@northstar.example",
+    "expected_sources": [
+      {
+        "block_ids": [
+          27
+        ],
+        "chunk_ids": [
+          "table-part-27-0"
+        ],
+        "document_id": 1,
+        "page_no": 2,
+        "quote": "Expense reimbursement & finance@northstar.example"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-062",
+  "language": "hi",
+  "outcome": "answer",
+  "question": "खर्चे की वापसी (expense reimbursement) के लिए कौन-सा ईमेल पता इस्तेमाल करना चाहिए?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.4595165252685547
+    },
+    "citations": [
+      {
+        "best_score": 97.95918367346938,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.34374314849853,
+              424.9911553528732,
+              532.4519755056763,
+              534.4085139264732
+            ],
+            "bbox_px": [
+              127.886291,
+              885.999774,
+              1110.028583,
+              1114.107474
+            ],
+            "block_id": 27,
+            "class": "Table",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Expense reimbursement | finance@northstar.example",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.95918367346938,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              434.4723103991315,
+              532.4740007019043,
+              525.1696672175406
+            ],
+            "bbox_px": [
+              128.4435,
+              905.7656,
+              1110.0745,
+              1094.8468
+            ],
+            "block_id": 28,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Expense reimbursement | finance@northstar.example",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-27-0",
+        "C2": "table-part-28-0",
+        "C3": "chunk-0001",
+        "C4": "chunk-0000",
+        "C5": "chunk-0000",
+        "C6": "table-part-206-0",
+        "C7": "chunk-0000",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 3169
+    },
+    "conversation_id": 31,
+    "created_at": "2026-12-19T14:25:33.016Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2461.409,
+      "reranking": 3397.146,
+      "retrieving": 769.547,
+      "rewriting": 810.954,
+      "total": 9438.546,
+      "verifying": 1548.007
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:25:38.377Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 3392.38,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 1,
+        "dense_score": 0.2686988,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -2.4595165252685547
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 2,
+        "dense_score": 0.2686988,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.4595165252685547
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 6,
+        "dense_score": 0.12899241,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.0583832263946533
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.15090974,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.1760857105255127
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.1949489,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3196616172790527
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 8,
+        "dense_score": 0.090355664,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.3472323417663574
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 16,
+        "dense_score": 0.06409295,
+        "document_id": 2,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.427549362182617
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.15543398,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.4562501907348633
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 783.642,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "खर्चे की वापसी (expense reimbursement) के लिए कौन-सा ईमेल पता इस्तेमाल करना चाहिए?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "खर्चे की वापसी के लिए ईमेल पता क्या है?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "0a397bc0e83c4c56852d2ec12d58b93a"
+  },
+  "trace_id": "0a397bc0e83c4c56852d2ec12d58b93a",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1528.213,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly lists expense reimbursement with the contact finance@northstar.example.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C2 explicitly lists expense reimbursement with the contact finance@northstar.example.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:25:40.838Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 explicitly lists expense reimbursement with the contact finance@northstar.example.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C2 explicitly lists expense reimbursement with the contact finance@northstar.example.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

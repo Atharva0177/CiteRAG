@@ -1,0 +1,277 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 12,
+  "created_at": "2026-12-19T14:21:40.345Z",
+  "error": "paragraphs[0][0]: quote has 27 words (max 25)",
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency; the backlog was then drained in sequence. Support confirmed that buffered readings had synchronized.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          134
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 5,
+        "page_no": 2,
+        "quote": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-020",
+  "language": "en",
+  "outcome": "failure",
+  "question": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.3844215869903564
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-125-0",
+        "C3": "table-part-116-0",
+        "C4": "table-part-117-0",
+        "C5": "table-part-137-0",
+        "C6": "table-part-284-0",
+        "C7": "chunk-0000",
+        "C8": "table-part-275-0"
+      },
+      "used_tokens": 1737
+    },
+    "conversation_id": 12,
+    "created_at": "2026-12-19T14:21:34.212Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "paragraphs[0][0]: quote has 27 words (max 25)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 2626.274,
+      "reranking": 2355.444,
+      "retrieving": 796.925,
+      "rewriting": 31.89,
+      "total": 6094.268
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-19T14:21:37.680Z",
+      "error": "paragraphs[0][0]: quote has 27 words (max 25)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 2350.473,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.3316213,
+        "document_id": 5,
+        "lexical_rank": 1,
+        "lexical_score": 0.04531801,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.3844215869903564
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 4,
+        "dense_score": 0.30955872,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.02659681,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.6341640949249268
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 1,
+        "dense_score": 0.38058046,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.0420570373535156
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 2,
+        "dense_score": 0.38058046,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.0420570373535156
+      },
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 5,
+        "dense_score": 0.24865356,
+        "document_id": 5,
+        "lexical_rank": 8,
+        "lexical_score": 0.011122111,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.191340446472168
+      },
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 12,
+        "dense_score": 0.118898876,
+        "document_id": 10,
+        "lexical_rank": 26,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.666384696960449
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.20003748,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.01929992,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6713407039642334
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 9,
+        "dense_score": 0.1416895,
+        "document_id": 10,
+        "lexical_rank": 24,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6938021183013916
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ecf9354b1a4c46e2ab433fac27841e5a"
+  },
+  "trace_id": "ecf9354b1a4c46e2ab433fac27841e5a",
+  "verifier_records": []
+}

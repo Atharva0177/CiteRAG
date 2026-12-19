@@ -1,0 +1,1125 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 97.14285714285714,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              327.3686599076338,
+              532.4740007019043,
+              486.3835062775715
+            ],
+            "bbox_px": [
+              128.4435,
+              682.4814,
+              1110.0745,
+              1013.9873999999999
+            ],
+            "block_id": 137,
+            "class": "Table",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Add connection-budget review to deployment checklist | Engineering Operations | 11 Nov 2026 | In progress",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 50.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              123.22204376220704,
+              59.8198707772623,
+              470.86297882080083,
+              82.78868191958665
+            ],
+            "bbox_px": [
+              256.887,
+              124.70939999999999,
+              981.6310000000001,
+              172.5936
+            ],
+            "block_id": 113,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              112.80472122192383,
+              90.69735681840896,
+              480.74455334472657,
+              103.2334478814358
+            ],
+            "bbox_px": [
+              235.1695,
+              189.08120000000002,
+              1002.2316,
+              215.2158
+            ],
+            "block_id": 114,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              310.2892875197516,
+              526.6998276367189,
+              348.40236974492717
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              646.8752000000001,
+              1098.0368,
+              726.3314
+            ],
+            "block_id": 119,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              354.29180849936927,
+              503.4245527038574,
+              380.5418783763114
+            ],
+            "bbox_px": [
+              124.8446,
+              738.6093999999999,
+              1049.5137,
+              793.3342
+            ],
+            "block_id": 120,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              416.719859296456,
+              516.818253112793,
+              442.38098529795394
+            ],
+            "bbox_px": [
+              124.8446,
+              868.7562,
+              1077.4361999999999,
+              922.2532000000001
+            ],
+            "block_id": 122,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              448.9435027671894,
+              524.3782528991699,
+              474.6046287686873
+            ],
+            "bbox_px": [
+              124.8446,
+              935.9344,
+              1093.1969,
+              989.4314
+            ],
+            "block_id": 123,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              695.4585820602675,
+              504.61510385131834,
+              721.0355732224162
+            ],
+            "bbox_px": [
+              124.8446,
+              1449.8564,
+              1051.9957,
+              1503.1779999999999
+            ],
+            "block_id": 126,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.1414019470216,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1134.3981,
+              1700.5030000000002
+            ],
+            "block_id": 129,
+            "class": "Text",
+            "html": null,
+            "order_idx": 16,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              57.21169075743793,
+              526.6998276367189,
+              95.99785169740687
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              119.272,
+              1098.0368,
+              200.13139999999999
+            ],
+            "block_id": 130,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              101.88729045184903,
+              533.6645518493652,
+              140.00037267702456
+            ],
+            "bbox_px": [
+              124.8446,
+              212.4094,
+              1112.5565,
+              291.8656
+            ],
+            "block_id": 131,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              147.2359688610535,
+              533.0692762756347,
+              172.224016147758
+            ],
+            "bbox_px": [
+              124.8446,
+              306.95,
+              1111.3155,
+              359.0438
+            ],
+            "block_id": 132,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.9909409433468,
+              531.9382526855469,
+              247.18815800787152
+            ],
+            "bbox_px": [
+              124.8446,
+              435.6936,
+              1108.9576,
+              515.3252
+            ],
+            "block_id": 134,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              253.75067547710705,
+              531.3429771118164,
+              292.536836417076
+            ],
+            "bbox_px": [
+              124.8446,
+              529.0064,
+              1107.7166,
+              609.8658
+            ],
+            "block_id": 135,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              499.5926760553918,
+              526.1045520629883,
+              525.8427459323339
+            ],
+            "bbox_px": [
+              124.8446,
+              1041.5252,
+              1096.7958,
+              1096.25
+            ],
+            "block_id": 138,
+            "class": "Text",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              58.69417156982421,
+              562.0207268524784,
+              524.9140009155274,
+              600.1338090776541
+            ],
+            "bbox_px": [
+              122.36259999999999,
+              1171.672,
+              1094.3138000000001,
+              1251.1282
+            ],
+            "block_id": 140,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Add connection-budget review to deployment checklist | Engineering Operations | 11 Nov 2026 | In progress",
+        "reason": "best block score 50.0 below threshold 92",
+        "verdict": "supported"
+      },
+      {
+        "best_score": 33.33333333333333,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              35.0164903491211,
+              127.11343933391167,
+              533.7151502731323,
+              276.30806725501395
+            ],
+            "bbox_px": [
+              73.000584,
+              264.999582,
+              1112.661985,
+              576.032894
+            ],
+            "block_id": 116,
+            "class": "Table",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Add connection-budget review to deployment checklist | Engineering Operations | 11 Nov 2026 | In progress",
+        "reason": "best block score 33.3 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "claim_index": 0,
+          "quote": "Add connection-budget review to deployment checklist | Engineering Operations | 11 Nov 2026 | In progress",
+          "text": "The corrective action still in progress when the INC-2026-071 report was approved was adding the connection-budget review to the deployment checklist, owned by Engineering Operations.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The corrective action still in progress when the INC-2026-071 report was approved was adding the connection-budget review to the deployment checklist, owned by Engineering Operations."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 32,
+  "created_at": "2026-12-19T14:25:54.164Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Add connection-budget review to deployment checklist, owned by Engineering Operations, due 11 Nov 2026, status In progress.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          137
+        ],
+        "chunk_ids": [
+          "table-part-137-0"
+        ],
+        "document_id": 5,
+        "page_no": 2,
+        "quote": "Add connection-budget review to deployment checklist & Engineering Operations & 11 Nov 2026 & In progress"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-066",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Which corrective action was still in progress when the INC-2026-071 report was approved, and who owns it?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.6137146949768066
+    },
+    "citations": [
+      {
+        "best_score": 97.14285714285714,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              327.3686599076338,
+              532.4740007019043,
+              486.3835062775715
+            ],
+            "bbox_px": [
+              128.4435,
+              682.4814,
+              1110.0745,
+              1013.9873999999999
+            ],
+            "block_id": 137,
+            "class": "Table",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Add connection-budget review to deployment checklist | Engineering Operations | 11 Nov 2026 | In progress",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 50.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              123.22204376220704,
+              59.8198707772623,
+              470.86297882080083,
+              82.78868191958665
+            ],
+            "bbox_px": [
+              256.887,
+              124.70939999999999,
+              981.6310000000001,
+              172.5936
+            ],
+            "block_id": 113,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              112.80472122192383,
+              90.69735681840896,
+              480.74455334472657,
+              103.2334478814358
+            ],
+            "bbox_px": [
+              235.1695,
+              189.08120000000002,
+              1002.2316,
+              215.2158
+            ],
+            "block_id": 114,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              310.2892875197516,
+              526.6998276367189,
+              348.40236974492717
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              646.8752000000001,
+              1098.0368,
+              726.3314
+            ],
+            "block_id": 119,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              354.29180849936927,
+              503.4245527038574,
+              380.5418783763114
+            ],
+            "bbox_px": [
+              124.8446,
+              738.6093999999999,
+              1049.5137,
+              793.3342
+            ],
+            "block_id": 120,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              416.719859296456,
+              516.818253112793,
+              442.38098529795394
+            ],
+            "bbox_px": [
+              124.8446,
+              868.7562,
+              1077.4361999999999,
+              922.2532000000001
+            ],
+            "block_id": 122,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              448.9435027671894,
+              524.3782528991699,
+              474.6046287686873
+            ],
+            "bbox_px": [
+              124.8446,
+              935.9344,
+              1093.1969,
+              989.4314
+            ],
+            "block_id": 123,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              695.4585820602675,
+              504.61510385131834,
+              721.0355732224162
+            ],
+            "bbox_px": [
+              124.8446,
+              1449.8564,
+              1051.9957,
+              1503.1779999999999
+            ],
+            "block_id": 126,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.1414019470216,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1134.3981,
+              1700.5030000000002
+            ],
+            "block_id": 129,
+            "class": "Text",
+            "html": null,
+            "order_idx": 16,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              57.21169075743793,
+              526.6998276367189,
+              95.99785169740687
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              119.272,
+              1098.0368,
+              200.13139999999999
+            ],
+            "block_id": 130,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              101.88729045184903,
+              533.6645518493652,
+              140.00037267702456
+            ],
+            "bbox_px": [
+              124.8446,
+              212.4094,
+              1112.5565,
+              291.8656
+            ],
+            "block_id": 131,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              147.2359688610535,
+              533.0692762756347,
+              172.224016147758
+            ],
+            "bbox_px": [
+              124.8446,
+              306.95,
+              1111.3155,
+              359.0438
+            ],
+            "block_id": 132,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.9909409433468,
+              531.9382526855469,
+              247.18815800787152
+            ],
+            "bbox_px": [
+              124.8446,
+              435.6936,
+              1108.9576,
+              515.3252
+            ],
+            "block_id": 134,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              253.75067547710705,
+              531.3429771118164,
+              292.536836417076
+            ],
+            "bbox_px": [
+              124.8446,
+              529.0064,
+              1107.7166,
+              609.8658
+            ],
+            "block_id": 135,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              499.5926760553918,
+              526.1045520629883,
+              525.8427459323339
+            ],
+            "bbox_px": [
+              124.8446,
+              1041.5252,
+              1096.7958,
+              1096.25
+            ],
+            "block_id": 138,
+            "class": "Text",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              58.69417156982421,
+              562.0207268524784,
+              524.9140009155274,
+              600.1338090776541
+            ],
+            "bbox_px": [
+              122.36259999999999,
+              1171.672,
+              1094.3138000000001,
+              1251.1282
+            ],
+            "block_id": 140,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Add connection-budget review to deployment checklist | Engineering Operations | 11 Nov 2026 | In progress",
+        "reason": "best block score 50.0 below threshold 92",
+        "verdict": "supported"
+      },
+      {
+        "best_score": 33.33333333333333,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              35.0164903491211,
+              127.11343933391167,
+              533.7151502731323,
+              276.30806725501395
+            ],
+            "bbox_px": [
+              73.000584,
+              264.999582,
+              1112.661985,
+              576.032894
+            ],
+            "block_id": 116,
+            "class": "Table",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Add connection-budget review to deployment checklist | Engineering Operations | 11 Nov 2026 | In progress",
+        "reason": "best block score 33.3 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-137-0",
+        "C2": "chunk-0000",
+        "C3": "table-part-116-0",
+        "C4": "table-part-117-0",
+        "C5": "table-part-296-0",
+        "C6": "table-part-206-0",
+        "C7": "table-part-4-0",
+        "C8": "table-part-125-0"
+      },
+      "used_tokens": 965
+    },
+    "conversation_id": 32,
+    "created_at": "2026-12-19T14:25:42.515Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1596.905,
+      "reranking": 5809.661,
+      "retrieving": 806.947,
+      "rewriting": 555.016,
+      "total": 11495.417,
+      "verifying": 1662.861
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:25:50.203Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 5803.917,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 3,
+        "dense_score": 0.3255441,
+        "document_id": 5,
+        "lexical_rank": 8,
+        "lexical_score": 0.01914203,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -2.6137146949768066
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.3219493,
+        "document_id": 5,
+        "lexical_rank": 1,
+        "lexical_score": 0.035922967,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.757473945617676
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 1,
+        "dense_score": 0.37189817,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.029014705,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.8284401893615723
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 2,
+        "dense_score": 0.37189817,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.029014705,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.8284401893615723
+      },
+      {
+        "chunk_id": "table-part-296-0",
+        "dense_rank": 18,
+        "dense_score": 0.080835626,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.579568386077881
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 7,
+        "dense_score": 0.16129261,
+        "document_id": 8,
+        "lexical_rank": 22,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6145408153533936
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 5,
+        "dense_score": 0.1707609,
+        "document_id": 1,
+        "lexical_rank": 19,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6178410053253174
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 8,
+        "dense_score": 0.1526456,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.637053966522217
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 531.406,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Which corrective action was still in progress when the INC-2026-071 report was approved, and who owns it?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Which corrective action was still in progress when the INC-2026-071 report was approved, and who owns it?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "5b251718c56044909b473b4503abe1db"
+  },
+  "trace_id": "5b251718c56044909b473b4503abe1db",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1604.693,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 shows the action 'Add connection-budget review to deployment checklist' as In progress owned by Engineering Operations, and C2 confirms 'The deployment checklist change remained open at the time this report was approved.'",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:25:51.799Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 shows the action 'Add connection-budget review to deployment checklist' as In progress owned by Engineering Operations, and C2 confirms 'The deployment checklist change remained open at the time this report was approved.'\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

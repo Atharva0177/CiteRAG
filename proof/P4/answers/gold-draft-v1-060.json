@@ -1,0 +1,562 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              524.9140009155274,
+              95.32477298261348
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1094.3138000000001,
+              198.7282
+            ],
+            "block_id": 302,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 3
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 3,
+        "page_start": 1,
+        "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.9909409433468,
+              533.6645518493652,
+              247.18815800787152
+            ],
+            "bbox_px": [
+              124.8446,
+              435.6936,
+              1112.5565,
+              515.3252
+            ],
+            "block_id": 104,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The cloud API version is 3.2; older devices on API 3.0 are supported until 30 September 2027.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates",
+          "text": "The Project Northstar migration plan retains cloud API version 3.2 during migration to avoid requiring simultaneous device updates.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 1,
+          "quote": "The cloud API version is 3.2; older devices on API 3.0 are supported until 30 September 2027.",
+          "text": "The Atlas Sensor Hub specification states that the cloud API version is 3.2 and that older devices on API 3.0 are supported until 30 September 2027.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Project Northstar migration plan retains cloud API version 3.2 during migration to avoid requiring simultaneous device updates, and the Atlas Sensor Hub specification states that the cloud API version is 3.2 while older devices on API 3.0 are supported until 30 September 2027."
+  },
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 6,
+  "created_at": "2026-12-19T14:19:50.981Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The Atlas Sensor Hub specification states the cloud API version is 3.2 and that older devices on API 3.0 are supported until 30 September 2027. The Project Northstar migration plan retains cloud API version 3.2 during migration (decision D-014) to avoid requiring simultaneous device updates, and its scope includes Atlas Sensor Hub devices using cloud API version 3.2.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          104
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 4,
+        "page_no": 2,
+        "quote": "The cloud API version is 3.2; older devices on API 3.0 are supported until 30 September 2027."
+      },
+      {
+        "block_ids": [
+          302
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 10,
+        "page_no": 3,
+        "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates"
+      },
+      {
+        "block_ids": [
+          281
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 10,
+        "page_no": 1,
+        "quote": "The migration includes Atlas Sensor Hub devices using cloud API version 3.2."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-060",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How do the Atlas Sensor Hub specification and the Project Northstar migration plan each treat cloud API version 3.2?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.1414544582366943
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              524.9140009155274,
+              95.32477298261348
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1094.3138000000001,
+              198.7282
+            ],
+            "block_id": 302,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 3
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 3,
+        "page_start": 1,
+        "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.9909409433468,
+              533.6645518493652,
+              247.18815800787152
+            ],
+            "bbox_px": [
+              124.8446,
+              435.6936,
+              1112.5565,
+              515.3252
+            ],
+            "block_id": 104,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The cloud API version is 3.2; older devices on API 3.0 are supported until 30 September 2027.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-88-0",
+        "C4": "table-part-296-0",
+        "C5": "table-part-109-0",
+        "C6": "table-part-94-0",
+        "C7": "table-part-284-0",
+        "C8": "table-part-275-0"
+      },
+      "used_tokens": 1820
+    },
+    "conversation_id": 6,
+    "created_at": "2026-12-19T14:19:35.453Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3074.59,
+      "reranking": 7614.573,
+      "retrieving": 966.565,
+      "rewriting": 27.17,
+      "total": 15480.822,
+      "verifying": 2415.181
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:19:44.562Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 7609.83,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.49303967,
+        "document_id": 10,
+        "lexical_rank": 1,
+        "lexical_score": 0.06263358,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.1414544582366943
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.49705818,
+        "document_id": 4,
+        "lexical_rank": 2,
+        "lexical_score": 0.05236391,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.2996726036071777
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 3,
+        "dense_score": 0.34546536,
+        "document_id": 4,
+        "lexical_rank": 6,
+        "lexical_score": 0.016211389,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.981386661529541
+      },
+      {
+        "chunk_id": "table-part-296-0",
+        "dense_rank": 7,
+        "dense_score": 0.21940944,
+        "document_id": 10,
+        "lexical_rank": 26,
+        "lexical_score": 0.009118906,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.477933645248413
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 5,
+        "dense_score": 0.22877865,
+        "document_id": 4,
+        "lexical_rank": 15,
+        "lexical_score": 0.012158542,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.508592367172241
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 12,
+        "dense_score": 0.16817357,
+        "document_id": 4,
+        "lexical_rank": 23,
+        "lexical_score": 0.009118906,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.620889902114868
+      },
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 4,
+        "dense_score": 0.23101968,
+        "document_id": 10,
+        "lexical_rank": 33,
+        "lexical_score": 0.005066059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6356379985809326
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 9,
+        "dense_score": 0.18740821,
+        "document_id": 10,
+        "lexical_rank": 9,
+        "lexical_score": 0.014184966,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6553988456726074
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How do the Atlas Sensor Hub specification and the Project Northstar migration plan each treat cloud API version 3.2?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How do the Atlas Sensor Hub specification and the Project Northstar migration plan each treat cloud API version 3.2?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "a0d4457a6f304429a93b41b060db2e56"
+  },
+  "trace_id": "a0d4457a6f304429a93b41b060db2e56",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1553.173,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 Decision D-014 explicitly states cloud API version 3.2 is retained during migration to avoid requiring simultaneous device updates.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C2 verbatim confirms cloud API version is 3.2 and older devices on API 3.0 are supported until 30 September 2027.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:19:47.637Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 Decision D-014 explicitly states cloud API version 3.2 is retained during migration to avoid requiring simultaneous device updates.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C2 verbatim confirms cloud API version is 3.2 and older devices on API 3.0 are supported until 30 September 2027.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
