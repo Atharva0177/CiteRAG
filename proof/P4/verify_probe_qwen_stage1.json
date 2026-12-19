@@ -1,0 +1,44 @@
+{
+ "probe": "stage 1 qwen verify-validation",
+ "approved": "Atharva 2026-12-19",
+ "model": "qwen/qwen4-35b-a3b",
+ "hosted_calls_budget": 1,
+ "control_mapping": "reasoning_effort removed; chat_template_kwargs.enable_thinking=false; stream=false",
+ "payload": "run 3 exact one-claim batch (conv 3, trace bc3f2ba1ce9c4ae0a793d385216c4b24); C1 = document 6 chunk-0000",
+ "baseline_high_glm": {
+  "latency_ms": 526844.62,
+  "status_code": 200
+ },
+ "wall_s": 1.2354746999990311,
+ "status_code": 200,
+ "created_at_utc": "2026-12-19T11:28:40Z",
+ "usage": {
+  "prompt_tokens": 1192,
+  "completion_tokens": 51,
+  "total_tokens": 1243,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "content": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C1 explicitly states the same figures: 640 MW commissioned, total portfolio of 3.2 GW.\"}]}",
+ "reasoning_content_present": false,
+ "finish_reason": "stop",
+ "verdict_keywords_seen": {
+  "supported": true,
+  "partial": false,
+  "unsupported": false
+ },
+ "json_parse": "PASS",
+ "parsed": {
+  "results": [
+   {
+    "claim_index": 0,
+    "verdict": "supported",
+    "reason": "The context in C1 explicitly states the same figures: 640 MW commissioned, total portfolio of 3.2 GW."
+   }
+  ]
+ }
+}

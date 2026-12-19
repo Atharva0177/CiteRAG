@@ -11,7 +11,7 @@ measured constants in `apps/api/nim_gateway/capabilities.py`.
   responses, P0-T05) exceeds pgvector `vector` (2000) and `halfvec` (4000), so the
   allowed pgvector simplification is not taken. Evidence: `proof/P0/t05_run4/model_limits.md`.
 
-## Hosted roles (all observed HTTP 200, P0-T04/T05/T06)
+## Hosted roles (all observed HTTP 200, P0-T04/T05/T06; verify re-observed 2026-12-19 stage-1 probe)
 
 | Role | Model | URL | Request controls | Fallback |
 | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ measured constants in `apps/api/nim_gateway/capabilities.py`.
 | embed | nvidia/nemotron-3.5-embed-8b | integrate.api.nvidia.com/v1/embeddings | input_type, modality, encoding_format float, truncate NONE | — |
 | rerank | nvidia/nemotron-3.5-rerank-8b | ai.api.nvidia.com/v1/retrieval/.../reranking | truncate NONE | — |
 | answer | nvidia/nemotron-3.5-super-vl-120b-a12b | integrate.api.nvidia.com/v1/chat/completions | temp 0, max_tokens 512, reasoning_effort none | llama-3.3-nemotron-super-49b-v1.5 on 404/410 |
-| verify | z-ai/glm-5.3-flash (hosted catalog id; build slug glm-5-3-flash; switched 2026-12-14 from deprecating mistral-large-4-1t-a52b via kimi-k3.1-pro; source build.nvidia.com/z-ai/glm-5-3-flash accessed 2026-12-14) | integrate.api.nvidia.com/v1/chat/completions | max_tokens 2048, reasoning_effort high (GLM enum low/high/max, overview default max; temperature supported; API reference has no response_format/json_schema) | nemotron-3.5-lightning-30b-a3b on timeout/429 |
+| verify | qwen/qwen4-35b-a3b (hosted catalog id; build slug qwen4-35b-a3b; switched 2026-12-19 from z-ai/glm-5.3-flash per measured latency, D-P4-02; source build.nvidia.com/qwen/qwen4-35b-a3b accessed 2026-12-19) | integrate.api.nvidia.com/v1/chat/completions | max_tokens 2048, enable_thinking false (API default true; reasoning tokens count against max_tokens; response_format json_schema documented but verifier JSON stays prompted, D-P4-02) | nemotron-3.5-lightning-30b-a3b on timeout/429 |
 
 ## Measured limits
 

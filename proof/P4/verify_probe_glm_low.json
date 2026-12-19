@@ -1,0 +1,35 @@
+{
+ "probe": "D-P4-01 verify reasoning_effort low latency",
+ "approved": "Atharva 2026-12-19",
+ "hosted_calls_budget": 1,
+ "model": "z-ai/glm-5.3-flash",
+ "reasoning_effort": "low",
+ "max_tokens": 2048,
+ "prompt_version": "p4-t04-verify-v1",
+ "payload": "run 3 exact one-claim batch (conv 3, trace bc3f2ba1ce9c4ae0a793d385216c4b24); C1 = document 6 chunk-0000",
+ "baseline_high": {
+  "latency_ms": 526844.62,
+  "status_code": 200,
+  "trace": "bc3f2ba1ce9c4ae0a793d385216c4b24"
+ },
+ "result": {
+  "ok": false,
+  "latency_ms": 180167.21,
+  "wall_s": 180.25033419999818,
+  "attempts": 1,
+  "status_code": null,
+  "error": {
+   "kind": "contract_mismatch",
+   "message": "hosted call failed: contract_mismatch"
+  },
+  "fallback": {
+   "triggered": true,
+   "fallback_model": "",
+   "reason": "GLM timed out or was rate limited; Lightning with lower claim batch size (D-F03)",
+   "executed": true,
+   "latency_ms": 0.272
+  },
+  "usage": null
+ },
+ "created_at_utc": "2026-12-19T11:23:26Z"
+}
