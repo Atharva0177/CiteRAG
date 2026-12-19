@@ -11,7 +11,9 @@ import json
 import pytest
 
 from packages.eval.run_answer_draft import (
+    _refusal_mechanism,
     build_record,
+    main,
     removed_claim_lines,
     run_corpus,
     select_corpus_items,
@@ -354,3 +356,101 @@ def test_run_corpus_surfaces_audit_violations(tmp_path):
     )
     assert summary["violations"]
     assert any(v["violation"] == "unsupported_displayed" for v in summary["violations"])
+
+
+# ---------------------------------------------------------------------------
+# Refusal mechanism classification (live corpus found mislabels: a refusal
+# with zero verified claims is the answerer's own abstain=true, not a
+# removal-policy refusal)
+# ---------------------------------------------------------------------------
+
+
+def refusal_record(*, pipeline: dict | None) -> dict:
+    record = build_record(
+        gold_item("gold-draft-v1-053", "unanswerable", answerable="unanswerable"),
+        terminal={"event": "refusal",
+                  "data": {"trace_id": "t" * 32, "message_id": 12,
+                           "reason": "The context does not support a grounded answer."}},
+        assistant_message=fake_message(12, answer=False),
+        collection_id=1,
+        conversation_id=2,
+        config_hash="c" * 64,
+        git_sha="s" * 40,
+        created_at="2026-12-19T00:00:00.000Z",
+    )
+    record["trace"]["pipeline"] = pipeline
+    return record
+
+
+def test_refusal_mechanism_retrieval_abstention():
+    record = refusal_record(pipeline=None)
+    assert _refusal_mechanism(record).startswith("retrieval abstention")
+
+
+def test_refusal_mechanism_all_removed_is_model_insufficiency():
+    record = refusal_record(pipeline={"regenerations": 0, "attempts": [
+        {"attempt": 1, "outcome": "refusal", "total_claims": 1, "removed_count": 1,
+         "all_removed": True, "removed": []},
+    ]})
+    assert "all claims removed" in _refusal_mechanism(record)
+    assert "model insufficiency" in _refusal_mechanism(record)
+
+
+def test_refusal_mechanism_zero_claims_is_model_abstention():
+    # The live corpus's six abstain refusals: the answer payload carried
+    # abstain=true with zero claims, so nothing ever reached the verifier.
+    record = refusal_record(pipeline={"regenerations": 0, "attempts": [
+        {"attempt": 1, "outcome": "refusal", "total_claims": 0, "removed_count": 0,
+         "all_removed": False, "removed": []},
+    ]})
+    assert "model abstention" in _refusal_mechanism(record)
+    assert "removal-policy" not in _refusal_mechanism(record)
+
+
+def test_refusal_mechanism_fallback_is_removal_policy():
+    record = refusal_record(pipeline={"regenerations": 1, "attempts": [
+        {"attempt": 1, "outcome": "refusal", "total_claims": 2, "removed_count": 1,
+         "all_removed": False, "removed": []},
+        {"attempt": 2, "outcome": "refusal", "total_claims": 2, "removed_count": 2,
+         "all_removed": False, "removed": []},
+    ]})
+    assert _refusal_mechanism(record) == "removal-policy refusal"
+
+
+# ---------------------------------------------------------------------------
+# Quota-free report re-render
+# ---------------------------------------------------------------------------
+
+
+def test_re_render_rebuilds_reports_from_corpus_jsonl(tmp_path):
+    refusal = refusal_record(pipeline={"regenerations": 0, "attempts": [
+        {"attempt": 1, "outcome": "refusal", "total_claims": 0, "removed_count": 0,
+         "all_removed": False, "removed": []},
+    ]})
+    answer = build_record(
+        gold_item("gold-draft-v1-001"),
+        terminal={"event": "answer", "data": {"trace_id": "t" * 32, "message_id": 11}},
+        assistant_message=fake_message(),
+        collection_id=1,
+        conversation_id=2,
+        config_hash="c" * 64,
+        git_sha="s" * 40,
+        created_at="2026-12-19T00:00:00.000Z",
+    )
+    (tmp_path / "corpus.jsonl").write_text(
+        "\n".join(
+            json.dumps(r, ensure_ascii=False, sort_keys=True) for r in (answer, refusal)
+        ) + "\n",
+        encoding="utf-8",
+    )
+    rc = main(["--re-render", "--out-dir", str(tmp_path)])
+    assert rc == 0
+    refusals_md = (tmp_path / "refusals.md").read_text(encoding="utf-8")
+    assert "model abstention" in refusals_md
+    metrics = json.loads((tmp_path / "draft_metrics.json").read_text(encoding="utf-8"))
+    assert metrics["counts"]["records"] == 2
+    # Re-render never touches the network and needs no --live/--collection-id.
+
+
+def test_re_render_without_corpus_fails(tmp_path):
+    assert main(["--re-render", "--out-dir", str(tmp_path)]) == 2

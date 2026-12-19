@@ -320,7 +320,9 @@ def test_coverage_lists_missing_expected_chunks():
     ]
     report = citation_coverage(records)
     assert report["coverage"] == 0.5
-    assert report["missing"] == [(DOC_ID, CHUNK_B)]
+    # Missing entries carry the item id so two items missing the same gold
+    # chunk are distinguishable in the report (draft_metrics.md).
+    assert report["missing"] == [("gold-draft-v1-001", DOC_ID, CHUNK_B)]
 
 
 def test_coverage_none_without_answer_records():

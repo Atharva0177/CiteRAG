@@ -129,7 +129,9 @@ def unsupported_claim_rate(records: list[dict[str, Any]]) -> dict[str, Any]:
 def citation_coverage(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Gold expected chunks actually cited by the final display (per item)."""
     expected_total = covered_total = 0
-    missing: list[tuple[int, str]] = []
+    # Missing entries carry the item id: two items can miss the same gold
+    # chunk, and the report must attribute each miss to its item.
+    missing: list[tuple[Any, int, str]] = []
     for record in _answer_records(records):
         gold = gold_identities(record)
         cited = {
@@ -139,7 +141,9 @@ def citation_coverage(records: list[dict[str, Any]]) -> dict[str, Any]:
         }
         expected_total += len(gold)
         covered_total += len(gold & cited)
-        missing.extend(sorted(gold - cited))
+        missing.extend(
+            sorted((record.get("item_id"), document_id, chunk_id) for document_id, chunk_id in gold - cited)
+        )
     return {
         "coverage": (covered_total / expected_total) if expected_total else None,
         "expected": expected_total,

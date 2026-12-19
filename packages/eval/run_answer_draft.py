@@ -22,7 +22,8 @@ Safety: without ``--live`` the runner is a dry run (selection printed, no
 artifacts written, zero hosted calls). ``--live`` requires explicit
 ``--collection-id`` and ``--user-id``, enforces the hosted-call guard
 (:mod:`apps.api.hosted_calls`), and spends real quota — one run per selected
-item, roughly 4-7 hosted calls each.
+item, roughly 4-7 hosted calls each. ``--re-render`` rebuilds reports and
+metrics from an existing ``corpus.jsonl`` with zero hosted calls.
 
 The measurement contract lives in :mod:`packages.eval.citation_metrics`;
 selection, record assembly, and artifact writing are pure functions so the
@@ -254,13 +255,25 @@ def write_records(records: Sequence[dict[str, Any]], out_dir: Path | str) -> Non
 
 
 def _refusal_mechanism(record: dict[str, Any]) -> str:
+    """Classify one refusal by the mechanism the recorded trace shows.
+
+    - no pipeline row: the abstention gate refused before the answer stage;
+    - any attempt ``all_removed``: the verifier removed every claim;
+    - every attempt with zero claims and nothing removed: the answerer's own
+      abstention (the payload carried ``abstain=true``, so no claim ever
+      reached the verifier);
+    - otherwise: the removal-policy path refused after partial removals.
+    """
     trace = record.get("trace") or {}
     pipeline = trace.get("pipeline")
     if not pipeline:
         return "retrieval abstention (refused before the answer pipeline ran)"
-    for attempt in pipeline.get("attempts") or []:
+    attempts = pipeline.get("attempts") or []
+    for attempt in attempts:
         if attempt.get("all_removed"):
             return "all claims removed by the verifier (model insufficiency)"
+    if attempts and all(int(a.get("total_claims") or 0) == 0 for a in attempts):
+        return "model abstention (answerer returned abstain=true; context judged insufficient)"
     return "removal-policy refusal"
 
 
@@ -351,7 +364,10 @@ def write_reports(
     ]
     if coverage["missing"]:
         metric_lines += ["Missing expected citations (item-level gold chunks not cited):", ""]
-        metric_lines += [f"- `{document_id}` / `{chunk_id}`" for document_id, chunk_id in coverage["missing"]]
+        metric_lines += [
+            f"- {item_id}: document `{document_id}` / chunk `{chunk_id}`"
+            for item_id, document_id, chunk_id in coverage["missing"]
+        ]
         metric_lines.append("")
     if violations:
         metric_lines += ["## Audit violations", ""]
@@ -477,10 +493,36 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--config", default=str(DEFAULT_CONFIG_DIR))
     parser.add_argument("--live", action="store_true",
                         help="REQUIRED for hosted calls; without it this is a dry run")
+    parser.add_argument("--re-render", action="store_true",
+                        help="rebuild reports/metrics from an existing corpus.jsonl "
+                             "(pure functions over recorded rows; zero hosted calls)")
     parser.add_argument("--env-file", default=None, help="optional .env to read silently")
     parser.add_argument("--collection-id", type=int, default=None)
     parser.add_argument("--user-id", type=int, default=None)
     args = parser.parse_args(argv)
+
+    if args.re_render:
+        # Pure re-render over recorded rows: metrics + audit + reports, zero
+        # hosted calls, no --live/--collection-id required.
+        corpus_path = Path(args.out_dir) / "corpus.jsonl"
+        if not corpus_path.exists():
+            print(f"--re-render: no corpus.jsonl under {args.out_dir}", file=sys.stderr)
+            return 2
+        records = [
+            json.loads(line)
+            for line in corpus_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        violations = audit_corpus(records)
+        metrics = measure(records)
+        write_reports(records, args.out_dir, metrics, violations)
+        counts = metrics["counts"]
+        print(f"re-rendered: {counts['records']} records ({counts['answers']} answers, "
+              f"{counts['refusals']} refusals, {counts['failures']} failures) "
+              f"from {corpus_path}")
+        for violation in violations:
+            print(f"  {json.dumps(violation, ensure_ascii=False, sort_keys=True)}")
+        return 2 if violations else 0
 
     gold_items = load_gold_items(args.gold)
     selection = select_corpus_items(
