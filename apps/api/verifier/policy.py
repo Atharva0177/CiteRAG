@@ -71,6 +71,7 @@ class DisplaySentence:
     chunk_ids: tuple[str, ...]
     quote: str | None
     badge: str | None  # "partial" for retained partial claims, else None
+    claim_index: int | None = None  # enumerate_claims document order (P4-T07)
 
 
 @dataclass(frozen=True)
@@ -138,6 +139,7 @@ def _display_from(
                     chunk_ids=sentence.chunk_ids,
                     quote=sentence.quote,
                     badge=badge,
+                    claim_index=index,
                 ))
             else:
                 # Connectives carry no facts (P4-T01) and are never removed.

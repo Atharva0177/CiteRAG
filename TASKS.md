@@ -743,18 +743,20 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t07"></a>
 ### P4-T07 — Orchestrate POST /chat with SSE and complete traces
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-2, §8–9, §12 Observability | **Depends:** P4-T02, P4-T06, P3-T01, P3-T04, P3-T05
 - **Decisions:** [D-F08](DECISION.md#d-f08), [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
 - **Files:** `apps/api/routers/chat.py`, `apps/api/services/chat_orchestrator.py`, `apps/api/schemas/events.py`, `tests/test_chat_sse.py`
 - **Steps:**
-  - [ ] Implement `POST /chat` body `collection_id`, `conversation_id`, `question`, optional `doc_ids`; validate ownership/scope and confidential hosted-query rules.
-  - [ ] Stream status events `rewriting`, `retrieving`, `reranking`, `answering`, `verifying`, then final `answer` event; stream refusal/failure states without answer text.
-  - [ ] Never emit answer tokens or unverified claims; release only final verified summary/details/citations after all policies and citation resolution pass.
-  - [ ] Persist messages, original/rewritten query, answer/verifier JSON, and `trace_json` with per-stage latency, call counts, model IDs, retrieved chunk IDs/scores, and trace ID.
+  - [x] Implement `POST /chat` body `collection_id`, `conversation_id`, `question`, optional `doc_ids`; validate ownership/scope and confidential hosted-query rules.
+  - [x] Stream status events `rewriting`, `retrieving`, `reranking`, `answering`, `verifying`, then final `answer` event; stream refusal/failure states without answer text.
+  - [x] Never emit answer tokens or unverified claims; release only final verified summary/details/citations after all policies and citation resolution pass.
+  - [x] Persist messages, original/rewritten query, answer/verifier JSON, and `trace_json` with per-stage latency, call counts, model IDs, retrieved chunk IDs/scores, and trace ID.
+
+  **Closure notes (2026-12-19):** `stream_chat` (chat_orchestrator.py) drives one turn end to end and yields `{event, data}` frames; `routers/chat.py` renders them via `sse_format` (`event:` + single-line deterministic JSON `data:`) into a `StreamingResponse` (`text/event-stream`, `no-cache`, `X-Accel-Buffering: no`). Order: `rewriting → retrieving → reranking → answering → verifying`, then exactly one terminal event, always last — `answer` only after the removal policy **and** citation resolution passed, `refusal`/`failure` never carrying answer text; no token streaming (status frames carry only `{trace_id, stage, attempt}`). `reranking` is emitted only when fusion produced candidates (empty scope refuses after `retrieving` with zero hosted calls — the query is never embedded). Confidential collections refuse before any processing or hosted call (privacy policy / D-F10) and persist nothing. Abstention gate: frozen NULL threshold = disabled (D-P5-01) with an explicit override param for calibrated runs. Pipeline reuse without duplication: `regenerate.py` refactored additively into `iter_pipeline_events` (generator yielding `{stage, attempt}` per stage, `PipelineDecision` as the `StopIteration` value; additive `verifier_records` + `gateway_calls`), `generate_verified_answer` a thin wrapper — all P4-T05 tests unchanged; `DisplaySentence.claim_index` additive; new `ChunkRepository.list_chunk_blocks` (chunk → ordered block provenance) feeds `resolve_citations`, whose `CitationResolutionOut` chips (single_block/all_chunk_blocks/chunk_unavailable, bbox_pdf/bbox_px, "class" key) are the first production consumer. Persistence (PRD §8): user row (original question + `rewritten_query`) written after the rewrite stage so it survives a mid-pipeline disconnect; assistant row at the terminal event with `answer_json`/`verifier_json`/`trace_json` (content `""` = nothing displayed, `messages.content` is NOT NULL); disconnect persists an honest `disconnected` trace. Trace: trace id, five model IDs, per-role + total call counts (transparent counting gateway proxy — correct in production), per-stage latency, retrieved chunk IDs with dense/lexical/rerank ranks+scores+pages, abstention + rewrite decisions, query trace, context budget, pipeline audit, citations — redacted via `observability.redact`. Scope/ownership: 404-never-403 before streaming; malformed body 422; no `chat_services` injected → one honest `failure` (`chat_services_not_configured`). 21 offline tests (event order, wire format, no premature text, partial badge, all-removed refusal, empty scope, below-threshold, confidential, verifier/generation/rerank failure, strict regeneration ×2 rounds, persistence + rewrite, redaction, disconnect, provenance degradation, 422/404s). Suite 879 passed / 8 skipped; ruff clean; zero hosted calls.
 - **Verify:** SSE integration tests assert event order, disconnect/retry behavior, malformed request, retrieval abstention, repair failure, verifier failure, and no premature answer event.
 - **Acceptance:** answer event is last and verified; all required trace fields are durable; no token streaming or unverified failure answer reaches clients.
-- **Proof (planned):** [`proof/P4/sse_event_contract.md`](proof/P4/sse_event_contract.md), [`proof/P4/chat_trace_example.json`](proof/P4/chat_trace_example.json)
+- **Proof:** [`proof/P4/sse_event_contract.md`](proof/P4/sse_event_contract.md), [`proof/P4/chat_trace_example.json`](proof/P4/chat_trace_example.json)
 
 <a id="p4-t08"></a>
 ### P4-T08 — Record answer/verifier corpus and measure draft quality
@@ -1310,7 +1312,7 @@ Update counts only from task records. A gate passes only when its checklist and 
 | [P1](#p1--ingestion-and-parsing) | 8/8 done | — | `passed` | P0 gate | Ten overlays/JSON, concurrency/VRAM table, retry/manual review |
 | [P2](#p2--chunking-and-indexing) | 8/8 done | — | `passed` | P1 gate | Three chunk dumps, histogram, ten tables, quota/provenance/zero-call |
 | [P3](#p3--retrieval) | 8/8 done | — | `passed` | P2 gate | Draft gold, metrics, hybrid/rerank ablations, draft Recall gate |
-| [P4](#p4--generation-and-verification) | 6/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
+| [P4](#p4--generation-and-verification) | 7/8 done | — | `unlocked` | P3 gate | Thirty answers, all removals, five refusals, draft quality |
 | [P5](#p5--evaluation-and-tuning) | 0/7 done | — | locked | P4 gate | Baseline/eval rows, all ablations/calibration, worst 15, target decisions |
 | [P6](#p6--web-ui) | 0/7 done | — | locked | P5 gate | Five use-case recordings, click-position test, 20/20 highlights |
 | [P7](#p7--hardening-and-release) | 0/7 done | 0/1 | locked | P6 gate | Clean setup, 8-QPM load, final eval, README-only release |

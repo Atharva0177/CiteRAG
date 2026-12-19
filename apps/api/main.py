@@ -1,4 +1,5 @@
-"""FastAPI application factory (P1-T02 collections + upload; P3-T01 conversations).
+"""FastAPI application factory (P1-T02 collections + upload; P3-T01 conversations;
+P4-T07 SSE chat).
 
 Production wiring uses PsycopgRepository(DATABASE_URL); tests inject a fake
 repository and a tmp storage root. No hosted calls exist on these routes.
@@ -13,17 +14,25 @@ from fastapi import FastAPI
 
 from apps.api.config import Settings, load_settings
 from apps.api.db.repository import PsycopgRepository, Repository
-from apps.api.routers import collections, conversations, documents
+from apps.api.routers import chat, collections, conversations, documents
+from apps.api.services.chat_orchestrator import ChatServices
 
 DEFAULT_STORAGE_ROOT = Path("storage")
 
 
-def create_app(settings: Settings, repo: Repository, *, storage_root: Path = DEFAULT_STORAGE_ROOT) -> FastAPI:
+def create_app(
+    settings: Settings,
+    repo: Repository,
+    *,
+    storage_root: Path = DEFAULT_STORAGE_ROOT,
+    chat_services: ChatServices | None = None,
+) -> FastAPI:
     app = FastAPI(title="citerag", version="0.1.0")
     app.state.repo = repo
     app.include_router(collections.create_router(settings, repo))
     app.include_router(conversations.create_router(settings, repo))
     app.include_router(documents.create_router(settings, repo, storage_root=storage_root))
+    app.include_router(chat.create_router(settings, repo, services=chat_services))
     return app
 
 

@@ -14,6 +14,7 @@ overwritten, and identical re-puts are idempotent no-ops.
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -77,6 +78,10 @@ class ChunkRepository(Protocol):
     ) -> None: ...
 
     def list_document_blocks(self, *, document_id: int) -> list[tuple]: ...
+
+    def list_chunk_blocks(
+        self, *, document_id: int, chunk_ids: Sequence[str]
+    ) -> list[tuple]: ...
 
     def link_continuations(self, *, document_id: int, links: list[tuple[str, str]]) -> None: ...
 
@@ -271,6 +276,32 @@ class PsycopgChunkRepository:
                 "FROM blocks b JOIN pages p ON p.id = b.page_id "
                 "WHERE p.document_id = %s ORDER BY p.page_no, b.order_idx",
                 (document_id,),
+            ).fetchall()
+            return [tuple(row) for row in rows]
+
+    def list_chunk_blocks(
+        self, *, document_id: int, chunk_ids: Sequence[str]
+    ) -> list[tuple]:
+        """Ordered block provenance for the given chunks (P4-T06/T07):
+        (chunk_id, block_id, page_no, order_idx, class, text, html,
+        bbox_norm, bbox_px, bbox_pdf), joined through chunk_blocks/blocks/
+        pages. Empty when a chunk has no stored provenance (resolution then
+        degrades honestly instead of guessing a highlight).
+        """
+
+        if not chunk_ids:
+            return []
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT c.chunk_id, cb.block_id, p.page_no, b.order_idx, b.class, b.text, "
+                "b.html, b.bbox_norm, b.bbox_px, b.bbox_pdf "
+                "FROM chunk_blocks cb "
+                "JOIN chunks c ON c.id = cb.chunk_id "
+                "JOIN blocks b ON b.id = cb.block_id "
+                "JOIN pages p ON p.id = b.page_id "
+                "WHERE c.document_id = %s AND c.chunk_id = ANY(%s) "
+                "ORDER BY c.chunk_id, p.page_no, b.order_idx",
+                (document_id, list(chunk_ids)),
             ).fetchall()
             return [tuple(row) for row in rows]
 

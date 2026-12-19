@@ -1,0 +1,417 @@
+{
+  "generated_by": "real offline stream_chat run (tests/test_chat_sse.py fakes); latency_ms values are measured, all other fields deterministic",
+  "persisted_assistant_message": {
+    "answer_json": {
+      "citations": [
+        {
+          "best_score": 100.0,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                [
+                  10.5,
+                  20.5,
+                  60.5,
+                  35.5
+                ]
+              ],
+              "bbox_px": [
+                [
+                  10.0,
+                  20.0,
+                  60.0,
+                  35.0
+                ]
+              ],
+              "block_id": 1,
+              "class": "Paragraph",
+              "html": null,
+              "order_idx": 0,
+              "page_no": 1
+            }
+          ],
+          "chunk_id": "C1",
+          "claim_index": 0,
+          "continues_from": null,
+          "document_id": 10,
+          "match": "single_block",
+          "page_end": 1,
+          "page_number": 1,
+          "page_start": 1,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": null,
+          "verdict": "supported"
+        }
+      ],
+      "outcome": "answer",
+      "paragraphs": [
+        [
+          {
+            "badge": null,
+            "chunk_ids": [
+              "C1"
+            ],
+            "claim_index": 0,
+            "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+            "text": "The hub supports 32 channels.",
+            "type": "claim"
+          }
+        ]
+      ],
+      "summary": "The hub supports 32 channels."
+    },
+    "content": "The hub supports 32 channels.",
+    "role": "assistant",
+    "trace_json": {
+      "abstention": {
+        "answerable": true,
+        "gate_enabled": false,
+        "reason": "gate_disabled_uninitialized",
+        "threshold": null,
+        "threshold_version": "uncalibrated",
+        "top_score": 0.9
+      },
+      "citations": [
+        {
+          "best_score": 100.0,
+          "blocks": [
+            {
+              "bbox_pdf": [
+                [
+                  10.5,
+                  20.5,
+                  60.5,
+                  35.5
+                ]
+              ],
+              "bbox_px": [
+                [
+                  10.0,
+                  20.0,
+                  60.0,
+                  35.0
+                ]
+              ],
+              "block_id": 1,
+              "class": "Paragraph",
+              "html": null,
+              "order_idx": 0,
+              "page_no": 1
+            }
+          ],
+          "chunk_id": "C1",
+          "claim_index": 0,
+          "continues_from": null,
+          "document_id": 10,
+          "match": "single_block",
+          "page_end": 1,
+          "page_number": 1,
+          "page_start": 1,
+          "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+          "reason": null,
+          "verdict": "supported"
+        }
+      ],
+      "collection_id": 1,
+      "context": {
+        "budget_tokens": 8000,
+        "chunks": 1,
+        "used_tokens": 11
+      },
+      "conversation_id": 1,
+      "created_at": "2026-12-19T06:11:24.369Z",
+      "doc_ids_effective": [
+        10
+      ],
+      "doc_ids_requested": null,
+      "gateway_calls": {
+        "answer": 1,
+        "embed": 1,
+        "rerank": 1,
+        "rewrite": 0,
+        "total": 4,
+        "verify": 1
+      },
+      "latency_ms": {
+        "answering": 7.335,
+        "reranking": 6.165,
+        "retrieving": 7.167,
+        "rewriting": 5.63,
+        "total": 39.975,
+        "verifying": 7.069
+      },
+      "models": {
+        "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "embed": "nvidia/nemotron-3.5-embed-8b",
+        "rerank": "nvidia/nemotron-3.5-rerank-8b",
+        "rewrite": null,
+        "verify": "z-ai/glm-5.3-flash"
+      },
+      "outcome": "answer",
+      "pipeline": {
+        "attempts": [
+          {
+            "all_removed": false,
+            "answer_status": "ok",
+            "attempt": 1,
+            "outcome": "answer",
+            "over_threshold": false,
+            "prompt_version": "p4-t01-answer-v1",
+            "removed": [],
+            "removed_count": 0,
+            "repair_status": "not_needed",
+            "total_claims": 1,
+            "verifier_status": "ok"
+          }
+        ],
+        "created_at": "2026-12-19T06:11:24.393Z",
+        "error": null,
+        "gateway_calls": 2,
+        "outcome": "answer",
+        "refusal_reason": null,
+        "regenerations": 0,
+        "schema_version": 1,
+        "task": "P4-T05"
+      },
+      "query_trace": {
+        "candidates_top_k": 30,
+        "collection_id": 1,
+        "dense_top_k": 40,
+        "doc_ids": [
+          10
+        ],
+        "embed_model": "nvidia/nemotron-3.5-embed-8b",
+        "fused_count": 1,
+        "gateway_calls": 1,
+        "lexical_top_k": 40,
+        "rerank_gateway_calls": 1,
+        "rerank_input_count": 1,
+        "rerank_latency_ms": 5.0,
+        "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+        "rerank_output_top_k": 8,
+        "rrf_k": 60,
+        "total_gateway_calls": 2
+      },
+      "retrieved": [
+        {
+          "chunk_id": "chunk-a",
+          "dense_rank": 1,
+          "dense_score": 0.8,
+          "document_id": 10,
+          "lexical_rank": 1,
+          "lexical_score": 0.7,
+          "page_end": 1,
+          "page_start": 1,
+          "rerank_rank": 1,
+          "rerank_score": 0.9
+        }
+      ],
+      "rewrite": {
+        "gateway_calls": 0,
+        "latency_ms": null,
+        "model": null,
+        "original_question": "How many sensor channels does the Atlas hub support?",
+        "performed": false,
+        "prompt_version": "p3-t01-rewrite-v1",
+        "standalone_query": "How many sensor channels does the Atlas hub support?",
+        "status": "not_needed",
+        "trigger": null
+      },
+      "schema_version": 1,
+      "task": "P4-T07",
+      "trace_id": "trace-t07-proof"
+    },
+    "verifier_json": [
+      {
+        "batch_outputs": [],
+        "calls": [
+          {
+            "error": null,
+            "latency_ms": 5.0,
+            "ok": true,
+            "phase": "batch",
+            "status_code": 200
+          }
+        ],
+        "claims": [
+          {
+            "claim_index": 0,
+            "quote_ok": true,
+            "quote_reason": null,
+            "reason": "verifier note: claim 0 matches context",
+            "stage": "entailment",
+            "status": "supported",
+            "verdict": "supported"
+          }
+        ],
+        "config_identity": {
+          "fallback_claim_batch_size": 2,
+          "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "max_tokens": 2048,
+          "model": "z-ai/glm-5.3-flash",
+          "prompt_version": "p4-t04-verify-v1",
+          "reasoning_effort": "high"
+        },
+        "created_at": "2026-12-19T06:11:24.401Z",
+        "error_message": null,
+        "fallback": null,
+        "fallback_rounds": [],
+        "gateway_calls": 1,
+        "model": "z-ai/glm-5.3-flash",
+        "prompt_version": "p4-t04-verify-v1",
+        "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"verifier note: claim 0 matches context\"}]}",
+        "schema_version": 1,
+        "status": "ok",
+        "task": "P4-T04",
+        "verdicts": [
+          "supported",
+          "partial",
+          "unsupported"
+        ],
+        "verifier_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "claim_index": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "supported",
+                      "partial",
+                      "unsupported"
+                    ]
+                  }
+                },
+                "required": [
+                  "claim_index",
+                  "verdict",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "results"
+          ],
+          "type": "object"
+        }
+      }
+    ]
+  },
+  "persisted_user_message": {
+    "content": "How many sensor channels does the Atlas hub support?",
+    "rewritten_query": null,
+    "role": "user"
+  },
+  "sse_frames": [
+    {
+      "data": {
+        "stage": "rewriting",
+        "trace_id": "trace-t07-proof"
+      },
+      "event": "rewriting"
+    },
+    {
+      "data": {
+        "stage": "retrieving",
+        "trace_id": "trace-t07-proof"
+      },
+      "event": "retrieving"
+    },
+    {
+      "data": {
+        "stage": "reranking",
+        "trace_id": "trace-t07-proof"
+      },
+      "event": "reranking"
+    },
+    {
+      "data": {
+        "attempt": 1,
+        "stage": "answering",
+        "trace_id": "trace-t07-proof"
+      },
+      "event": "answering"
+    },
+    {
+      "data": {
+        "attempt": 1,
+        "stage": "verifying",
+        "trace_id": "trace-t07-proof"
+      },
+      "event": "verifying"
+    },
+    {
+      "data": {
+        "citations": [
+          {
+            "best_score": 100.0,
+            "blocks": [
+              {
+                "bbox_pdf": [
+                  [
+                    10.5,
+                    20.5,
+                    60.5,
+                    35.5
+                  ]
+                ],
+                "bbox_px": [
+                  [
+                    10.0,
+                    20.0,
+                    60.0,
+                    35.0
+                  ]
+                ],
+                "block_id": 1,
+                "class": "Paragraph",
+                "html": null,
+                "order_idx": 0,
+                "page_no": 1
+              }
+            ],
+            "chunk_id": "C1",
+            "claim_index": 0,
+            "continues_from": null,
+            "document_id": 10,
+            "match": "single_block",
+            "page_end": 1,
+            "page_number": 1,
+            "page_start": 1,
+            "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+            "reason": null,
+            "verdict": "supported"
+          }
+        ],
+        "message_id": 2,
+        "paragraphs": [
+          [
+            {
+              "badge": null,
+              "chunk_ids": [
+                "C1"
+              ],
+              "claim_index": 0,
+              "quote": "The Atlas Sensor Hub supports up to 32 registered sensor channels.",
+              "text": "The hub supports 32 channels.",
+              "type": "claim"
+            }
+          ]
+        ],
+        "summary": "The hub supports 32 channels.",
+        "trace_id": "trace-t07-proof"
+      },
+      "event": "answer"
+    }
+  ]
+}
