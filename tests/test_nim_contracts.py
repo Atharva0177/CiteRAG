@@ -18,7 +18,7 @@ def test_exact_current_provider_contracts():
         "rerank": "nvidia/nemotron-3.5-rerank-8b",
         "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
         "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "verify": "z-ai/glm-5.3-flash",
+        "verify": "qwen/qwen4-35b-a3b",
     }
     assert catalog.for_role("rerank").url == (
         "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
@@ -27,19 +27,19 @@ def test_exact_current_provider_contracts():
         catalog.for_role(role).source.accessed_on == "2026-12-01" for role in ROLE_NAMES if role != "verify"
     )
     verify = catalog.for_role("verify")
-    assert verify.documented_version.startswith("GLM-5.3-Flash")
-    assert verify.source.overview_url == "https://build.nvidia.com/z-ai/glm-5-3-flash"
+    assert verify.documented_version.startswith("Qwen4-35B-A3B")
+    assert verify.source.overview_url == "https://build.nvidia.com/qwen/qwen4-35b-a3b"
     assert verify.source.api_reference_url == (
-        "https://build.nvidia.com/z-ai/glm-5-3-flash/apireference"
+        "https://build.nvidia.com/qwen/qwen4-35b-a3b/apireference"
     )
-    assert verify.source.accessed_on == "2026-12-14"
+    assert verify.source.accessed_on == "2026-12-19"
     assert verify.source.overview_updated_at is None
-    assert verify.source.api_reference_updated_at == "2026-12-14T00:00:00.000Z"
-    assert dict(verify.request) == {"max_tokens": 2048, "reasoning_effort": "low"}
+    assert verify.source.api_reference_updated_at == "2026-12-19T00:00:00.000Z"
+    assert dict(verify.request) == {"max_tokens": 2048, "enable_thinking": False}
     assert dict(verify.controls) == {
-        "reasoning_field": "reasoning_effort",
-        "reasoning_values": ["low", "high", "max"],
-        "structured_output": "overview_only_no_api_reference_field",
+        "reasoning_field": "chat_template_kwargs.enable_thinking",
+        "reasoning_values": [False, True],
+        "structured_output": "json_schema",
     }
 
 

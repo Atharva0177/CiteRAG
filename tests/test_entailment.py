@@ -2,7 +2,8 @@
 
 One batched verify call per answer carries every claim that survived the
 structural + quote gate (P4-T03), with the frozen ``roles.verify`` settings
-(GLM 5.3-flash — the documented switch from the TASKS title's "Mistral Large
+(Qwen4-35B-A3B — the measured-latency switch from GLM 5.3-flash recorded in
+D-P4-02, itself the documented switch from the TASKS title's "Mistral Large
 4"). Invalid verifier output is terminal (no repair budget for the verifier);
 transport failures follow the gateway's Lightning fallback, and a failed
 fallback triggers one bounded module-level retry round at the configured
@@ -170,9 +171,9 @@ def test_prompt_missing_version_header_raises(tmp_path):
 
 def test_settings_trace_frozen_verify_role():
     settings = load_verify_settings()
-    assert settings.model == "z-ai/glm-5.3-flash"
+    assert settings.model == "qwen/qwen4-35b-a3b"
     assert settings.max_tokens == 2048
-    assert settings.reasoning_effort == "low"
+    assert settings.enable_thinking is False
     assert settings.fallback_model == FALLBACK_MODEL
     assert settings.fallback_claim_batch_size == 2
 
@@ -195,15 +196,24 @@ def test_settings_reject_invalid_batch_size(tmp_path):
         load_verify_settings(path)
 
 
+def test_settings_reject_non_boolean_enable_thinking(tmp_path):
+    raw = yaml.safe_load(Path("config/models.yaml").read_text(encoding="utf-8"))
+    raw["roles"]["verify"]["request"]["enable_thinking"] = "false"
+    path = tmp_path / "models.yaml"
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    with pytest.raises(VerifyConfigError):
+        load_verify_settings(path)
+
+
 def test_config_identity_traces_every_frozen_field():
     prompt = load_verify_prompt()
     settings = load_verify_settings()
     identity = verify_config_identity(prompt.version, settings)
     assert identity == {
         "prompt_version": "p4-t04-verify-v1",
-        "model": "z-ai/glm-5.3-flash",
+        "model": "qwen/qwen4-35b-a3b",
         "max_tokens": 2048,
-        "reasoning_effort": "low",
+        "enable_thinking": False,
         "fallback_model": FALLBACK_MODEL,
         "fallback_claim_batch_size": 2,
     }
@@ -218,10 +228,10 @@ def test_body_contract_matches_frozen_p0_verify_wire_format():
     body = build_verify_body(
         claim_results, prompt=load_verify_prompt(), settings=load_verify_settings()
     )
-    assert set(body) == {"model", "messages", "max_tokens", "reasoning_effort", "stream"}
-    assert body["model"] == "z-ai/glm-5.3-flash"
+    assert set(body) == {"model", "messages", "max_tokens", "chat_template_kwargs", "stream"}
+    assert body["model"] == "qwen/qwen4-35b-a3b"
     assert body["max_tokens"] == 2048
-    assert body["reasoning_effort"] == "low"
+    assert body["chat_template_kwargs"] == {"enable_thinking": False}
     assert body["stream"] is False
     system, user = body["messages"]
     assert system["role"] == "system"
@@ -315,7 +325,7 @@ def test_normal_path_makes_one_batched_call_with_all_claims():
     # Persisted audit: model, raw output, latency, no fallback.
     record = decision.record
     assert record["task"] == "P4-T04"
-    assert record["model"] == "z-ai/glm-5.3-flash"
+    assert record["model"] == "qwen/qwen4-35b-a3b"
     assert record["prompt_version"] == "p4-t04-verify-v1"
     assert "claim_index" in record["raw_output"]
     assert record["fallback"] is None

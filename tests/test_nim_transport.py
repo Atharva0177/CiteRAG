@@ -111,12 +111,12 @@ def test_live_sender_builds_auth_internally_and_filters_response_headers():
     sender.close()
 
 
-def test_live_sender_accepts_exact_mistral_verifier_contract():
+def test_live_sender_accepts_exact_qwen_verifier_contract():
     request = build_smoke_requests(load_contracts())["verify"]
 
     def verify_handler(http_request):
         assert http_request.url == httpx.URL(request.url)
-        assert json.loads(http_request.content)["model"] == "z-ai/glm-5.3-flash"
+        assert json.loads(http_request.content)["model"] == "qwen/qwen4-35b-a3b"
         return httpx.Response(
             200,
             json={
@@ -130,7 +130,7 @@ def test_live_sender_accepts_exact_mistral_verifier_contract():
     result = sender.send(request)
 
     assert result.status_code == 200
-    assert result.body["model"] == "z-ai/glm-5.3-flash"
+    assert result.body["model"] == "qwen/qwen4-35b-a3b"
     sender.close()
 
 

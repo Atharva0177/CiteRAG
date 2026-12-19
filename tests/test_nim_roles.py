@@ -158,7 +158,7 @@ def test_answer_rejects_non_json_and_schema_mismatch_without_repair():
         validate_answer_response(chat_response(json.dumps(invalid)))
 
 
-def test_mistral_verify_batches_two_claims_with_reasoning_and_no_structured_output_field():
+def test_verify_batches_two_claims_with_thinking_off_and_prompted_json():
     request = build_verify_request(
         load_contracts().for_role("verify"),
         ["A GPU accelerates parallel math.", "A GPU stores every document."],
@@ -174,18 +174,18 @@ def test_mistral_verify_batches_two_claims_with_reasoning_and_no_structured_outp
 
     assert "0. A GPU accelerates parallel math." in request.body["messages"][1]["content"]
     assert "1. A GPU stores every document." in request.body["messages"][1]["content"]
-    assert request.model == "z-ai/glm-5.3-flash"
-    assert request.body["reasoning_effort"] == "low"
+    assert request.model == "qwen/qwen4-35b-a3b"
+    assert request.body["chat_template_kwargs"] == {"enable_thinking": False}
     assert request.body["max_tokens"] == 2048
     assert request.body["stream"] is False
-    assert set(request.body) == {"model", "messages", "max_tokens", "reasoning_effort", "stream"}
+    assert set(request.body) == {"model", "messages", "max_tokens", "chat_template_kwargs", "stream"}
     for unsupported in (
         "response_format",
         "json_schema",
         "reasoning_budget",
         "temperature",
         "top_p",
-        "chat_template_kwargs",
+        "reasoning_effort",
         "tools",
         "frequency_penalty",
         "presence_penalty",

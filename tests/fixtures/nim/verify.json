@@ -2,11 +2,11 @@
   "schema_version": 1,
   "role": "verify",
   "request": {
-    "model": "z-ai/glm-5.3-flash",
+    "model": "qwen/qwen4-35b-a3b",
     "method": "POST",
     "url": "https://integrate.api.nvidia.com/v1/chat/completions",
     "body": {
-      "model": "z-ai/glm-5.3-flash",
+      "model": "qwen/qwen4-35b-a3b",
       "messages": [
         {
           "role": "system",
@@ -18,7 +18,9 @@
         }
       ],
       "max_tokens": 2048,
-      "reasoning_effort": "low",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
       "stream": false
     }
   },
@@ -29,7 +31,7 @@
       "x-request-id": "fixture-verify"
     },
     "body": {
-      "model": "z-ai/glm-5.3-flash",
+      "model": "qwen/qwen4-35b-a3b",
       "choices": [
         {
           "finish_reason": "stop",

@@ -47,12 +47,16 @@ def verify(report_path: Path, responses_dir: Path) -> dict[str, Any]:
             expected_body = expected.body
             if historical_ultra and role == "verify":
                 expected_model = ORIGINAL_VERIFY_MODEL
+                # The recorded P0-T04-era body; evidence is immutable, so this
+                # branch pins what was sent then. The current contract (Qwen,
+                # D-P4-02) nests thinking under chat_template_kwargs, a key
+                # that never existed in the recorded evidence.
+                historical = {
+                    key: value for key, value in expected.body.items() if key != "chat_template_kwargs"
+                }
                 expected_body = {
-                    **expected.body,
+                    **historical,
                     "model": ORIGINAL_VERIFY_MODEL,
-                    # The recorded P0-T04-era value; the current contract's
-                    # effort is pinned by D-P4-01 (2026-12-19). Evidence is
-                    # immutable, so the historical branch pins what was sent.
                     "reasoning_effort": "high",
                     "messages": [
                         {**expected.body["messages"][0], "content": ORIGINAL_LIVE_VERIFY_PROMPT},

@@ -20,7 +20,7 @@ EXPECTED_MODELS = {
     "rerank": "nvidia/nemotron-3.5-rerank-8b",
     "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "verify": "z-ai/glm-5.3-flash",
+    "verify": "qwen/qwen4-35b-a3b",
 }
 EXPECTED_ROUTES = {
     "embed": "https://integrate.api.nvidia.com/v1/embeddings",
@@ -72,7 +72,7 @@ REQUEST_KEYS = {
     "rerank": {"truncate"},
     "rewrite": {"temperature", "max_tokens", "enable_thinking"},
     "answer": {"temperature", "max_tokens", "reasoning_effort"},
-    "verify": {"max_tokens", "reasoning_effort"},
+    "verify": {"max_tokens", "enable_thinking"},
 }
 CONTROL_KEYS = {"reasoning_field", "reasoning_values", "reasoning_budget", "structured_output"}
 SOURCE_KEYS = {

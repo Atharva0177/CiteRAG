@@ -95,7 +95,7 @@ def test_invalid_verify_content_preserves_envelope_metadata_without_passing():
     assert "[REDACTED]" in value["usage"]["provider_note"]
     assert result.outcome == "failed"
     assert result.error["kind"] == "schema_mismatch"
-    assert value["observed_model"] == "z-ai/glm-5.3-flash"
+    assert value["observed_model"] == "qwen/qwen4-35b-a3b"
     assert value["finish_reason"] == "stop"
     assert value["usage"]["completion_tokens_details"]["reasoning_tokens"] == 4
     assert value["reasoning"] == {
@@ -106,7 +106,7 @@ def test_invalid_verify_content_preserves_envelope_metadata_without_passing():
     assert result.fallback["triggered"] is False
 
 
-def test_glm_timeout_records_lightning_fallback_without_executing_it():
+def test_verify_timeout_records_lightning_fallback_without_executing_it():
     sender = MixedSender({"verify": TransportFailure("timeout", "Hosted request timed out")})
     results = run_primary_roles(load_contracts(), sender)
 
@@ -115,7 +115,7 @@ def test_glm_timeout_records_lightning_fallback_without_executing_it():
     assert results[4].fallback["triggered"] is True
     assert results[4].fallback["fallback_model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
     assert results[4].fallback["reason"] == (
-        "GLM 5.3 Flash timed out or was rate limited; review Lightning with a lower claim batch size"
+        "Qwen4-35B-A3B timed out or was rate limited; review Lightning with a lower claim batch size"
     )
     assert results[4].fallback["executed"] is False
 

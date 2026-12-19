@@ -171,15 +171,14 @@ def write_live_report(
             ),
             "",
             (
-                "GLM-5.3-Flash (verify) API reference schema `ChatCompletionRequest` declares "
-                "`additionalProperties: false`; its properties include `temperature` (0..1, default `0.5`), "
-                "`max_tokens` (default `1024`), `stream`, `top_p`, `stop`, penalties, and `seed`, and declares "
-                "neither `response_format` nor `json_schema`, so verifier JSON was prompted and manually validated "
-                "without Markdown-fence stripping, array-to-object conversion, or repair. The overview documents "
-                "`reasoning_effort` enum `[low, high, max]` with default `max` and a 1,048,576-token context "
-                "window; this procedure explicitly sent `reasoning_effort: high`. `max_tokens=2048` includes "
-                "reasoning and final answer tokens and is a smoke-only overall cap, not a dedicated reasoning "
-                "budget."
+                "Qwen4-35B-A3B (verify) API reference lists `response_format` (`text`, `json_object`, "
+                "`json_schema`) and a `chat_template_kwargs.enable_thinking` switch (default `true`); "
+                "`max_tokens` defaults to `1024` and counts reasoning tokens against the cap, with a "
+                "1,048,576-token combined context window. This procedure sends `enable_thinking: false` "
+                "and keeps verifier JSON prompted and manually validated without Markdown-fence "
+                "stripping, array-to-object conversion, or repair: the prompted shape is what the "
+                "D-P4-02 stage-1 probe validated (HTTP 200, 1.2 s, schema-PASS). `max_tokens=2048` is "
+                "a smoke-only overall cap, not a dedicated reasoning budget."
             ),
             "",
             "## Offline check output",
