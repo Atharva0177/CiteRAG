@@ -13,18 +13,27 @@ call goes through the injected gateway):
    the same structural, quote, and entailment checks to the second attempt.
    There is no third attempt, ever.
 
+P4-T07 exposes the same pipeline as ``iter_pipeline_events``: a generator
+that yields ``{"stage": "answering"|"verifying", "attempt": n}`` before each
+stage and returns the ``PipelineDecision`` as its ``StopIteration`` value,
+so the SSE chat route can interleave honest progress events without ever
+duplicating the policy logic. ``generate_verified_answer`` is a thin wrapper
+over it — the P4-T05 public API and behaviour are unchanged.
+
 Honesty rules: pipeline-level failures (answer generation failure, verifier
 invalid output/unavailable, no gateway) surface as a ``failure`` outcome
 with ``display=None`` — nothing unverifiable displays, and a refusal never
 carries a factual summary or a connective-only explanation. The audit
 carries every attempt: prompt/repair/verifier statuses, removal counts, and
 each removed claim with its reason (the P4 gate's removal list), redacted.
+``verifier_records`` carries the redacted entailment record of every attempt
+that ran the verifier (audit persistence for the chat trace), one per round.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -43,6 +52,7 @@ from apps.api.verifier.policy import DisplayAnswer, apply_removal_policy
 __all__ = [
     "PipelineDecision",
     "generate_verified_answer",
+    "iter_pipeline_events",
     "append_pipeline_record",
 ]
 
@@ -54,7 +64,9 @@ class PipelineDecision:
     ``outcome`` is ``answer`` (display the ``display`` payload), ``refusal``
     (clear refusal, ``refusal_reason``), or ``failure`` (honest pipeline
     failure, ``error`` set, nothing displayed). ``regenerations`` counts the
-    one permitted strict regeneration round (0 or 1).
+    one permitted strict regeneration round (0 or 1). Additive P4-T07
+    fields: ``verifier_records`` (redacted entailment records per attempt
+    that ran the verifier) and ``gateway_calls`` (total hosted calls spent).
     """
 
     outcome: str
@@ -63,6 +75,8 @@ class PipelineDecision:
     error: str | None
     regenerations: int
     audit: dict[str, Any] = field(default_factory=dict)
+    verifier_records: tuple[dict[str, Any], ...] = ()
+    gateway_calls: int = 0
 
 
 def _chunks_by_label(context: Sequence[Any]) -> tuple[list[str], dict[str, str]]:
@@ -116,7 +130,7 @@ def _attempt_audit(
     return entry
 
 
-def generate_verified_answer(
+def iter_pipeline_events(
     question: str,
     context: Sequence[Any],
     *,
@@ -128,17 +142,26 @@ def generate_verified_answer(
     clock: Callable[[], datetime] | None = None,
     secrets: tuple[str, ...] = (),
     claim_batch_size: int | None = None,
-) -> PipelineDecision:
-    """Run the full verified-answer pipeline with at most one regeneration."""
+) -> Iterator[dict[str, Any]]:
+    """Stream the pipeline, yielding one event per stage before it runs.
+
+    Yields ``{"stage": "answering"|"verifying", "attempt": 1|2}`` immediately
+    before each stage executes; the ``StopIteration`` value is the
+    ``PipelineDecision`` (at most one regeneration round, ever).
+    """
     clock = clock or (lambda: datetime.now(UTC))
     created_at = clock().isoformat(timespec="milliseconds").replace("+00:00", "Z")
     labels, by_label = _chunks_by_label(context)
 
     attempts: list[dict[str, Any]] = []
+    verifier_records: list[dict[str, Any]] = []
+    pipeline_calls = 0
 
     for attempt in (1, 2):
         strict = attempt == 2
         regenerations = 1 if strict else 0  # the one permitted round, counted once
+
+        yield {"stage": "answering", "attempt": attempt}
         repair = answer_with_repair(
             question,
             context,
@@ -150,6 +173,7 @@ def generate_verified_answer(
             secrets=secrets,
             strict=strict,
         )
+        pipeline_calls += int(getattr(repair, "gateway_calls", 0) or 0)
         if repair.status != "ok" or repair.payload is None:
             entry = _attempt_audit(attempt=attempt, repair=repair, entail=None, policy=None)
             entry["outcome"] = "failure"
@@ -161,8 +185,11 @@ def generate_verified_answer(
                 attempts=attempts,
                 created_at=created_at,
                 secrets=secrets,
+                verifier_records=verifier_records,
+                gateway_calls=pipeline_calls,
             )
 
+        yield {"stage": "verifying", "attempt": attempt}
         entail = verify_entailment(
             repair.payload,
             context_labels=labels,
@@ -173,6 +200,8 @@ def generate_verified_answer(
             secrets=secrets,
             claim_batch_size=claim_batch_size,
         )
+        pipeline_calls += int(getattr(entail, "gateway_calls", 0) or 0)
+        verifier_records.append(entail.record)
         if entail.status != "ok":
             entry = _attempt_audit(attempt=attempt, repair=repair, entail=entail, policy=None)
             entry["outcome"] = "failure"
@@ -185,6 +214,8 @@ def generate_verified_answer(
                 attempts=attempts,
                 created_at=created_at,
                 secrets=secrets,
+                verifier_records=verifier_records,
+                gateway_calls=pipeline_calls,
             )
 
         policy = apply_removal_policy(repair.payload, entail.entailments)
@@ -208,6 +239,8 @@ def generate_verified_answer(
                     created_at=created_at,
                     secrets=secrets,
                 ),
+                verifier_records=tuple(verifier_records),
+                gateway_calls=pipeline_calls,
             )
 
         if policy.over_threshold and attempt == 1:
@@ -230,15 +263,52 @@ def generate_verified_answer(
                 created_at=created_at,
                 secrets=secrets,
             ),
+            verifier_records=tuple(verifier_records),
+            gateway_calls=pipeline_calls,
         )
 
     # Unreachable: attempt 2 returns in every branch above.
     raise AssertionError("pipeline exited without a decision")
 
 
+def generate_verified_answer(
+    question: str,
+    context: Sequence[Any],
+    *,
+    gateway: Any = None,
+    prompt_path: Path | str = DEFAULT_PROMPT_PATH,
+    strict_prompt_path: Path | str = DEFAULT_STRICT_PROMPT_PATH,
+    repair_prompt_path: Path | str = DEFAULT_REPAIR_PROMPT_PATH,
+    models_path: Path | str = DEFAULT_MODELS_PATH,
+    clock: Callable[[], datetime] | None = None,
+    secrets: tuple[str, ...] = (),
+    claim_batch_size: int | None = None,
+) -> PipelineDecision:
+    """Run the full verified-answer pipeline with at most one regeneration."""
+    events = iter_pipeline_events(
+        question,
+        context,
+        gateway=gateway,
+        prompt_path=prompt_path,
+        strict_prompt_path=strict_prompt_path,
+        repair_prompt_path=repair_prompt_path,
+        models_path=models_path,
+        clock=clock,
+        secrets=secrets,
+        claim_batch_size=claim_batch_size,
+    )
+    while True:
+        try:
+            next(events)
+        except StopIteration as stop:
+            return stop.value
+
+
 def _failure(
     *, error: str, regenerations: int, attempts: list[dict[str, Any]],
     created_at: str, secrets: tuple[str, ...],
+    verifier_records: list[dict[str, Any]] | None = None,
+    gateway_calls: int = 0,
 ) -> PipelineDecision:
     return PipelineDecision(
         outcome="failure",
@@ -255,6 +325,8 @@ def _failure(
             created_at=created_at,
             secrets=secrets,
         ),
+        verifier_records=tuple(verifier_records or ()),
+        gateway_calls=gateway_calls,
     )
 
 
