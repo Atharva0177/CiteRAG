@@ -285,6 +285,11 @@ def test_pipeline_clean_answer_makes_two_calls_no_regeneration():
     assert [role for role, _ in gateway.calls] == ["answer", "verify"]
     assert result.display.summary == "original summary"
     assert result.display.refused is False
+    # P4-T08 item 083: attempt audit carries the answer-call finish metadata.
+    answer_call = result.audit["attempts"][0]["answer_calls"][0]
+    assert answer_call["phase"] == "initial"
+    assert answer_call["finish_reason"] is None
+    assert answer_call["output_chars"] == len(answer_json(specs))
 
 
 def test_all_removed_is_a_refusal_without_regeneration():

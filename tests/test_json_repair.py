@@ -41,10 +41,13 @@ def fixture(name: str) -> str:
 
 
 def chat_result(content: str, *, ok: bool = True, error: dict | None = None,
-               latency_ms: float = 12.5) -> CallResult:
+               latency_ms: float = 12.5, finish_reason: str | None = None) -> CallResult:
     body = None
     if ok:
-        body = {"choices": [{"message": {"content": content}}],
+        choice: dict = {"message": {"content": content}}
+        if finish_reason is not None:
+            choice["finish_reason"] = finish_reason
+        body = {"choices": [choice],
                 "usage": {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30}}
     return CallResult(
         ok=ok,
@@ -127,9 +130,12 @@ def test_classify_missing_content():
 
 def test_repair_prompt_is_versioned():
     prompt = load_repair_prompt()
-    assert prompt.version == "p4-t02-json-repair-v1"
+    # v2 (D-P4-03): the repair contract must permit the one reword that fixes
+    # over-length quotes — shortening to a verbatim prefix of the original.
+    assert prompt.version == "p4-t02-json-repair-v2"
     assert prompt.template
     assert "#" not in prompt.template.splitlines()[0]
+    assert "25 words" in prompt.template  # shortening permission is in the prompt
 
 
 def test_build_repair_body_contract():
@@ -158,6 +164,43 @@ def test_build_repair_body_contract():
     assert "Invalid output" in user
     assert "abstain" in user  # schema surfaced for repair
     assert CHUNK_C1 in user  # allowed context supplied for quote repair
+
+
+def test_build_repair_body_schema_variant_permits_quote_shortening():
+    # D-P4-03: a schema violation (e.g. quote > 25 words) is fixed by one
+    # permitted reword — shortening to a verbatim prefix. The repair request
+    # must say so, or the repair is contractually forbidden from succeeding
+    # (live P4-T08: 8/9 failures were exactly this deadlock).
+    from apps.api.services.answer import load_answer_settings
+
+    settings = load_answer_settings()
+    prompt = load_repair_prompt()
+    body = build_repair_body(
+        fixture("long_quote_answer.json"),
+        repair_prompt=prompt,
+        settings=settings,
+        context=CONTEXT,
+        kind="schema",
+        message="paragraphs[0][0]: quote has 28 words (max 25)",
+    )
+    user = body["messages"][1]["content"]
+    assert "25 words" in user
+    assert "verbatim prefix" in user
+    # The concrete validation errors are handed to the repair model.
+    assert "quote has 28 words (max 25)" in user
+
+
+def test_build_repair_body_syntax_variant_is_unchanged():
+    from apps.api.services.answer import load_answer_settings
+
+    settings = load_answer_settings()
+    prompt = load_repair_prompt()
+    body = build_repair_body(
+        fixture("truncated_answer.json"), repair_prompt=prompt, settings=settings, context=CONTEXT
+    )
+    user = body["messages"][1]["content"]
+    assert "Fix only the JSON syntax" in user
+    assert "verbatim prefix" not in user  # syntax repair gets no reword license
 
 
 def test_repair_body_echo_is_bounded():
@@ -215,6 +258,52 @@ def test_schema_error_gets_exactly_one_repair():
     assert decision.status == "ok"
     assert decision.error_kind == "schema"
     assert decision.repair_status == "repaired"
+
+
+def test_long_quote_schema_error_repairs_with_shortening_permission():
+    # The P4-T08 live failure mode end-to-end: an answer whose claim quote
+    # exceeds 25 words must reach the repair with the explicit shortening
+    # permission, and a prefix-shortened repair then passes the full gate.
+    gw = ScriptedGateway(
+        chat_result(fixture("long_quote_answer.json")),
+        chat_result(fixture("repair_valid_answer.json")),
+    )
+    decision = answer_with_repair(QUESTION, CONTEXT, gateway=gw, clock=fixed_clock())
+    assert len(gw.calls) == 2
+    repair_user = gw.calls[1]["body"]["messages"][1]["content"]
+    assert "25 words" in repair_user
+    assert "verbatim prefix" in repair_user
+    assert "quote has 28 words (max 25)" in repair_user
+    assert decision.status == "ok"
+    assert decision.error_kind == "schema"
+    assert decision.repair_status == "repaired"
+    assert [c.status for c in decision.claim_results] == ["verified", "verified"]
+
+
+def test_call_audit_captures_finish_reason_and_output_chars():
+    # P4-T08 item 083: a truncated answer (finish_reason "length") must be
+    # diagnosable from the persisted record — the raw output is audit-only.
+    truncated = fixture("long_quote_answer.json")
+    gw = ScriptedGateway(
+        chat_result(truncated, finish_reason="length"),
+        chat_result(fixture("repair_valid_answer.json"), finish_reason="stop"),
+    )
+    decision = answer_with_repair(QUESTION, CONTEXT, gateway=gw, clock=fixed_clock())
+    initial, repair = decision.record["calls"]
+    assert initial["phase"] == "initial"
+    assert initial["finish_reason"] == "length"
+    assert initial["output_chars"] == len(truncated)
+    assert repair["phase"] == "repair"
+    assert repair["finish_reason"] == "stop"
+    assert repair["output_chars"] > 0
+
+
+def test_call_audit_defaults_finish_reason_to_none():
+    gw = ScriptedGateway(chat_result(fixture("valid_answer.json")))
+    decision = answer_with_repair(QUESTION, CONTEXT, gateway=gw, clock=fixed_clock())
+    call = decision.record["calls"][0]
+    assert call["finish_reason"] is None
+    assert call["output_chars"] == len(fixture("valid_answer.json"))
 
 
 def test_twice_invalid_is_visible_failure_never_a_third_call():
@@ -401,7 +490,7 @@ def test_record_captures_outputs_errors_calls_and_timing():
     assert len(record["calls"]) == 2
     assert all(c["latency_ms"] == 12.5 for c in record["calls"])
     assert record["prompt_version"].startswith("p4-t01-answer")
-    assert record["repair_prompt_version"] == "p4-t02-json-repair-v1"
+    assert record["repair_prompt_version"] == "p4-t02-json-repair-v2"
     assert record["created_at"].startswith("2026-12-18T12:00:00")
     # JSON-serializable and deterministic key order.
     text = json.dumps(record, sort_keys=True)
