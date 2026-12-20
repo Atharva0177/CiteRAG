@@ -6,8 +6,11 @@ Runs the P3-T08 harness (:mod:`packages.eval.ablate_retrieval`) over the frozen
 - corpus: the 13 landed gold documents (collection id 1) in Qdrant
   ``citerag_gold_chunks`` (landed zero-hosted by ``scripts/land_gold_index.py``)
   and the PostgreSQL lexical/tsv index;
-- hosted calls: real NIM query embeddings (batched once, shared across every
-  config) and real rerank calls (one per item per reranking config);
+- embed calls: **local** NVFP4 vLLM endpoint (D-P4-04; batched once, shared
+  across every config, zero hosted quota). Originally this driver embedded
+  through the hosted NIM endpoint; the withdrawn hosted embed role is now
+  routed locally by ``EmbedRoutingGateway``;
+- hosted calls: real rerank calls only (one per item per reranking config);
 - outputs: per-config trace JSONL, metrics JSON, error-analysis JSON and stage
   latency JSON under ``proof/P3/results/``, one ``eval_runs`` row per config
   (config hash + git SHA + metrics identity), and the three P3 proofs.
@@ -44,8 +47,11 @@ QDRANT_URL = os.environ.get("CITERAG_QDRANT_URL", "http://127.0.0.1:6333")
 COLLECTION = "citerag_gold_chunks"
 COLLECTION_ID = 1
 CONFIG_NAMES = ["baseline", "no_rerank", "no_hybrid_dense", "no_hybrid_lexical"]
-PROOF_DIR = REPO_ROOT / "proof" / "P3"
-RESULTS_DIR = PROOF_DIR / "results"
+# D-P4-04: output dirs are env-redirectable so a rerun under the local embed
+# model writes fresh artifacts instead of overwriting the committed P3
+# baseline proofs. Defaults preserve the original P3-T08 locations.
+PROOF_DIR = Path(os.environ.get("CITERAG_ABLATION_PROOF", str(REPO_ROOT / "proof" / "P3")))
+RESULTS_DIR = Path(os.environ.get("CITERAG_ABLATION_RESULTS", str(PROOF_DIR / "results")))
 LIVE_SETTINGS = REPO_ROOT / "storage" / "p3-t08-live.yaml"
 LIVE_SETTINGS_DEFAULT = (
     "environment: development\n"
@@ -70,6 +76,11 @@ from apps.api.db import migrate  # noqa: E402
 from apps.api.hosted_calls import HostedCallError  # noqa: E402
 from apps.api.nim_gateway.capabilities import NATIVE_EMBED_DIMENSION  # noqa: E402
 from apps.api.nim_gateway.contracts import EXPECTED_MODELS  # noqa: E402
+from apps.api.nim_gateway.local_embed import (  # noqa: E402
+    LOCAL_EMBED_MODEL,
+    EmbedRoutingGateway,
+    LocalEmbedGateway,
+)
 from apps.api.nim_gateway.rate_limit import CallLedger  # noqa: E402
 from apps.api.nim_gateway.resilience import HostedCallGateway, load_gateway_controls  # noqa: E402
 from apps.api.nim_gateway.transport import HttpxSender  # noqa: E402
@@ -310,9 +321,13 @@ def main() -> int:
 
     ledger = CallLedger()
     sender = CountingSender(HttpxSender(settings, expected_reason=LIVE_REASON))
-    gateway = HostedCallGateway(
+    hosted_gateway = HostedCallGateway(
         sender, controls=controls, secrets=(settings.nim_api_key,), ledger=ledger
     )
+    # D-P4-04: query embeddings go to the local NVFP4 endpoint (zero quota);
+    # rerank stays hosted and gated by the plan below.
+    local_embed = LocalEmbedGateway()
+    gateway = EmbedRoutingGateway(hosted=hosted_gateway, local_embed=local_embed)
     store = QdrantStore(QDRANT_URL, dimension=NATIVE_EMBED_DIMENSION, timeout=120.0)
     store.ensure_collection(COLLECTION)  # validates dimension; collection already landed
 
@@ -342,7 +357,7 @@ def main() -> int:
         query_vectors_by_item: dict[str, list[float]] = {}
         if cache_path.is_file():
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
-            if cached.get("model") == EXPECTED_MODELS["embed"] and len(cached.get("vectors", {})) == len(gold_items):
+            if cached.get("model") == LOCAL_EMBED_MODEL and len(cached.get("vectors", {})) == len(gold_items):
                 query_vectors_by_item = {k: [float(x) for x in v] for k, v in cached["vectors"].items()}
                 print(f"loaded {len(query_vectors_by_item)} cached query vectors from {cache_path}")
 
@@ -355,7 +370,7 @@ def main() -> int:
                 query_vectors_by_item[str(item["id"])] = vector
             cache_path.write_text(
                 json.dumps(
-                    {"model": EXPECTED_MODELS["embed"], "vectors": query_vectors_by_item},
+                    {"model": LOCAL_EMBED_MODEL, "vectors": query_vectors_by_item},
                     sort_keys=True,
                 ),
                 encoding="utf-8",
@@ -457,7 +472,7 @@ def main() -> int:
             "ledger": _ledger_summary(ledger),
             "total_wall_s": round(total_wall, 1),
             "created_at": created_at,
-            "embed_model": EXPECTED_MODELS["embed"],
+            "embed_model": LOCAL_EMBED_MODEL,
             "rerank_model": EXPECTED_MODELS["rerank"],
         }
         (RESULTS_DIR / "quota_usage.json").write_text(
@@ -498,6 +513,7 @@ def main() -> int:
         return 0
     finally:
         sender.close()
+        local_embed.close()
 
 
 def _write_proofs(
@@ -523,7 +539,8 @@ def _write_proofs(
         f"{report.unanswerable_total} unanswerable excluded from every denominator).",
         f"- Corpus: 13 documents / 56 chunks, collection id {COLLECTION_ID}, Qdrant "
         f"`{COLLECTION}` (4096-dim, Cosine), PG lexical index (tsvector `simple`).",
-        f"- Models: embed `{EXPECTED_MODELS['embed']}`, rerank `{EXPECTED_MODELS['rerank']}`.",
+        f"- Models: embed `{LOCAL_EMBED_MODEL}` (local NVFP4 vLLM, D-P4-04; zero hosted "
+        f"embed calls), rerank `{EXPECTED_MODELS['rerank']}`.",
         f"- Run timestamp (UTC): {created_at}.",
         f"- Quota: {json.dumps(plan, sort_keys=True)} (gated at "
         f"{MAX_HOSTED_CALLS} before any send); HTTP attempts "
