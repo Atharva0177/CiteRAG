@@ -37,6 +37,7 @@ from apps.api.config import Settings
 from apps.api.db.repository import Repository
 from apps.api.model_config import load_retrieval
 from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.observability import redact
 from apps.api.privacy import PrivacyPolicyError, load_privacy_policy
 from apps.api.schemas.citations import CitationResolutionOut
@@ -127,6 +128,7 @@ def default_chat_services(settings: Settings) -> ChatServices:
     import os
 
     from apps.api.nim_gateway.capabilities import NATIVE_EMBED_DIMENSION
+    from apps.api.nim_gateway.local_embed import EmbedRoutingGateway, LocalEmbedGateway
     from apps.api.nim_gateway.resilience import HostedCallGateway
     from apps.api.nim_gateway.transport import HttpxSender
     from apps.api.repositories.chunks import PsycopgChunkRepository
@@ -138,9 +140,14 @@ def default_chat_services(settings: Settings) -> ChatServices:
     if not dsn:
         raise RuntimeError("DATABASE_URL is required to build production chat services")
     secrets = (settings.nim_api_key,) if settings.nim_api_key else ()
-    gateway = HostedCallGateway(
-        HttpxSender(settings),
-        secrets=secrets,
+    # Embed routes to the local NVFP4 vLLM endpoint (hosted embed withdrawn,
+    # DECISION.md embed-local record); every other role stays hosted.
+    gateway = EmbedRoutingGateway(
+        hosted=HostedCallGateway(
+            HttpxSender(settings),
+            secrets=secrets,
+        ),
+        local_embed=LocalEmbedGateway(),
     )
     return ChatServices(
         gateway=gateway,
@@ -294,7 +301,7 @@ def stream_chat(
         "outcome": "failure",
         "models": {
             "rewrite": None,
-            "embed": EXPECTED_MODELS["embed"],
+            "embed": LOCAL_EMBED_MODEL,
             "rerank": None,
             "answer": EXPECTED_MODELS["answer"],
             "verify": EXPECTED_MODELS["verify"],

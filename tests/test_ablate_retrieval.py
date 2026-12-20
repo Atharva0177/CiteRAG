@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.repositories.vector_store import SearchHit, VectorPayload
 from apps.api.services.retrieval.lexical import LexicalHit
 from apps.api.services.retrieval.rerank import load_rerank_request
@@ -449,4 +450,4 @@ def test_query_run_stage_facts_recorded():
     assert set(run.stage_ms) >= {"embed", "dense_search", "lexical", "fuse", "rerank"}
     assert all(value >= 0.0 for value in run.stage_ms.values())
     assert run.trace["collection_id"] == 1
-    assert run.trace["embed_model"] == EXPECTED_MODELS["embed"]
+    assert run.trace["embed_model"] == LOCAL_EMBED_MODEL

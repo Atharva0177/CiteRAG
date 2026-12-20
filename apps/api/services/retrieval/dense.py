@@ -16,7 +16,7 @@ from typing import Any
 
 import yaml
 
-from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.services.retrieval import DENSE_TOP_K, RetrievalCandidate, RetrievalError
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -31,7 +31,11 @@ def load_embed_request(models_path: Path | str = DEFAULT_MODELS_PATH) -> dict[st
     try:
         raw = yaml.safe_load(Path(models_path).read_text(encoding="utf-8"))
         request = raw["embed"]["request"]
-        return {"model": EXPECTED_MODELS["embed"], **{key: request[key] for key in _EMBED_FLAG_KEYS}}
+        # Model identity is the locally served NVFP4 embed model (the hosted
+        # endpoint was withdrawn; DECISION.md embed-local record). The request
+        # flags stay frozen in config/models.yaml and are ignored by the
+        # local adapter except input_type.
+        return {"model": LOCAL_EMBED_MODEL, **{key: request[key] for key in _EMBED_FLAG_KEYS}}
     except (OSError, yaml.YAMLError, KeyError, TypeError) as exc:
         raise RetrievalError(f"cannot load embed request flags from {models_path}: {exc}") from exc
 

@@ -39,7 +39,7 @@ from apps.api.db.models import (
     StoredChunk,
 )
 from apps.api.main import create_app
-from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.nim_gateway.resilience import CallResult
 from apps.api.repositories.vector_store import SearchHit, VectorPayload
 from apps.api.schemas.events import ChatRequest
@@ -138,7 +138,7 @@ def chat_result(content: str | None) -> CallResult:
 
 def embed_result() -> CallResult:
     return call_result(
-        {"model": EXPECTED_MODELS["embed"], "data": [{"index": 0, "embedding": list(EMBED_VECTOR)}]}
+        {"model": LOCAL_EMBED_MODEL, "data": [{"index": 0, "embedding": list(EMBED_VECTOR)}]}
     )
 
 
@@ -213,7 +213,7 @@ def stored_chunk_a() -> StoredChunk:
         continues_from=None,
         html=None,
         embed_sha256="ab" * 32,
-        embed_model=EXPECTED_MODELS["embed"],
+        embed_model=LOCAL_EMBED_MODEL,
         vector_dim=4096,
         vector_ref="qdrant:101",
         embed_status="ready",
@@ -771,7 +771,7 @@ def test_turn_persists_rewrite_user_row_and_full_assistant_trace():
     assert trace["collection_id"] == COLLECTION_ID
     assert trace["conversation_id"] == 1
     assert set(trace["models"]) == {"rewrite", "embed", "rerank", "answer", "verify"}
-    assert trace["models"]["embed"] == EXPECTED_MODELS["embed"]
+    assert trace["models"]["embed"] == LOCAL_EMBED_MODEL
     assert trace["models"]["rewrite"]
     assert set(trace["gateway_calls"]) >= {"rewrite", "embed", "rerank", "answer", "verify", "total"}
     assert trace["gateway_calls"]["total"] == sum(
