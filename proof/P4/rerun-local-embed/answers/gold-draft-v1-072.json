@@ -1,0 +1,308 @@
+{
+  "answer_json": null,
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 132,
+  "created_at": "2026-12-21T06:54:33.316Z",
+  "error": "paragraphs[0][0]: quote has 39 words (max 25)",
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Shifted schedules between 8:00 a.m. and 8:00 p.m. local time must cover core collaboration hours of 11:00 a.m. to 3:00 p.m.; the default in-office days for the Pune office are Tuesday and Thursday.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          9
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "agree on a shifted schedule between 8:00 a.m. and 8:00 p.m. local time, provided core collaboration hours of 11:00"
+      },
+      {
+        "block_ids": [
+          10
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "Pune office are Tuesday and Thursday."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-072",
+  "language": "en",
+  "outcome": "failure",
+  "question": "What core collaboration hours must shifted schedules cover at Northstar Analytics, and what are the default in-office days for the Pune office?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.698622226715088
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-27-0",
+        "C3": "table-part-28-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-4-0",
+        "C6": "chunk-0000",
+        "C7": "chunk-0000",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 3691
+    },
+    "conversation_id": 132,
+    "created_at": "2026-12-21T06:54:25.435Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "paragraphs[0][0]: quote has 39 words (max 25)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 5819.824,
+      "reranking": 1260.6,
+      "retrieving": 230.672,
+      "rewriting": 26.883,
+      "total": 7832.984
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3603.031,
+              "ok": true,
+              "output_chars": 730,
+              "phase": "initial",
+              "status_code": 200
+            },
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2209.736,
+              "ok": true,
+              "output_chars": 657,
+              "phase": "repair",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-21T06:54:27.448Z",
+      "error": "paragraphs[0][0]: quote has 39 words (max 25)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1253.78,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.46393785,
+        "document_id": 1,
+        "lexical_rank": 1,
+        "lexical_score": 0.057688337,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.698622226715088
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 6,
+        "dense_score": 0.2228757,
+        "document_id": 1,
+        "lexical_rank": 18,
+        "lexical_score": 0.005066059,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -3.4152848720550537
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 7,
+        "dense_score": 0.2228757,
+        "document_id": 1,
+        "lexical_rank": 19,
+        "lexical_score": 0.005066059,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.4152848720550537
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.38791212,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.043101817,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.513853073120117
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 19,
+        "dense_score": 0.11213662,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.5941994190216064
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.30932832,
+        "document_id": 11,
+        "lexical_rank": 3,
+        "lexical_score": 0.031434897,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6029319763183594
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.24365106,
+        "document_id": 8,
+        "lexical_rank": 4,
+        "lexical_score": 0.017344216,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6394593715667725
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.26630715,
+        "document_id": 10,
+        "lexical_rank": 12,
+        "lexical_score": 0.011398633,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.7333149909973145
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What core collaboration hours must shifted schedules cover at Northstar Analytics, and what are the default in-office days for the Pune office?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What core collaboration hours must shifted schedules cover at Northstar Analytics, and what are the default in-office days for the Pune office?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "592b6ddbc4894cb69b19a90c30fceafc"
+  },
+  "trace_id": "592b6ddbc4894cb69b19a90c30fceafc",
+  "verifier_records": []
+}

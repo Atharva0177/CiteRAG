@@ -1,0 +1,297 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 128,
+  "created_at": "2026-12-21T06:53:57.283Z",
+  "error": "paragraphs[0][0]: quote has 33 words (max 25)",
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Hybrid employees must be in the office at least 3 days per week, and Tuesday and Thursday are mandatory anchor days for all teams. Fully remote arrangements require approval from a Vice President and are granted only for roles marked remote-eligible in the job description.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          47
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 2,
+        "quote": "Fully remote arrangements require approval from a Vice President and are granted only for roles marked \"remote-eligible\" in the job description."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-draft-v1-007",
+  "language": "en",
+  "outcome": "failure",
+  "question": "What are the in-office requirements for hybrid employees at Northwind Technologies, and who approves fully remote arrangements?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.015871047973633
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-4-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-27-0",
+        "C5": "table-part-28-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-206-0",
+        "C8": "chunk-0001"
+      },
+      "used_tokens": 2438
+    },
+    "conversation_id": 128,
+    "created_at": "2026-12-21T06:53:50.882Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "paragraphs[0][0]: quote has 33 words (max 25)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 4254.027,
+      "reranking": 1271.571,
+      "retrieving": 292.642,
+      "rewriting": 27.14,
+      "total": 6354.362
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2396.971,
+              "ok": true,
+              "output_chars": 759,
+              "phase": "initial",
+              "status_code": 200
+            },
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1850.735,
+              "ok": true,
+              "output_chars": 759,
+              "phase": "repair",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-21T06:53:52.982Z",
+      "error": "paragraphs[0][0]: quote has 33 words (max 25)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1264.693,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.52914435,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.061488725,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.015871047973633
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 13,
+        "dense_score": 0.15197685,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.139876365661621
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.3941852,
+        "document_id": 11,
+        "lexical_rank": 2,
+        "lexical_score": 0.031019483,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.2261393070220947
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 5,
+        "dense_score": 0.2743029,
+        "document_id": 1,
+        "lexical_rank": 6,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.2675580978393555
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 6,
+        "dense_score": 0.2743029,
+        "document_id": 1,
+        "lexical_rank": 7,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.2675580978393555
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.4252088,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.023924412,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.3055367469787598
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 21,
+        "dense_score": 0.08802104,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.492861032485962
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 11,
+        "dense_score": 0.17436235,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.0075990884,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.577089309692383
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What are the in-office requirements for hybrid employees at Northwind Technologies, and who approves fully remote arrangements?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What are the in-office requirements for hybrid employees at Northwind Technologies, and who approves fully remote arrangements?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "a64f55963e754433b940803e127f18f2"
+  },
+  "trace_id": "a64f55963e754433b940803e127f18f2",
+  "verifier_records": []
+}

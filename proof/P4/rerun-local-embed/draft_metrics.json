@@ -1,0 +1,120 @@
+{
+  "audit_violations": [],
+  "citation_coverage": {
+    "coverage": 1.0,
+    "covered": 28,
+    "expected": 28,
+    "missing": []
+  },
+  "citation_precision": {
+    "displayed": 39,
+    "matched": 32,
+    "per_record": [
+      {
+        "item_id": "gold-draft-v1-060",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-013",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-017",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-020",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-042",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-043",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-001",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-003",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-004",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-005",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-019",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-024",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-073",
+        "matched": 4
+      },
+      {
+        "item_id": "gold-draft-v1-010",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-011",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-030",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-032",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-033",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-062",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-066",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-067",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-068",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-056",
+        "matched": 0
+      }
+    ],
+    "precision": 0.8205128205128205
+  },
+  "counts": {
+    "answers": 23,
+    "failures": 5,
+    "records": 36,
+    "refusals": 8
+  },
+  "unsupported_claim_rate": {
+    "claims": 37,
+    "rate": 0.0,
+    "unavailable": 1,
+    "unsupported": 0
+  }
+}
