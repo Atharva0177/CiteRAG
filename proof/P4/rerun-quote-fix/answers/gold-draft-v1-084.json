@@ -1,0 +1,618 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              57.88476947223132,
+              528.4261268005372,
+              94.6516942678201
+            ],
+            "bbox_px": [
+              128.4435,
+              120.6752,
+              1101.6357,
+              197.32500000000002
+            ],
+            "block_id": 221,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Domestic travel meal reimbursement is capped at ■900 per day. Local app-based taxi rides expected to exceed ■1,500 require manager pre-approval.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Domestic travel meal reimbursement is capped at ■900 per day. Local app-based taxi rides expected to exceed ■1,500 require manager pre-approval.",
+          "text": "The Finance and Procurement Policy states domestic travel meal reimbursement is capped at ■900 per day and local app-based taxi rides expected to exceed ■1,500 require manager pre-approval.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Finance and Procurement Policy states domestic travel meal reimbursement is capped at ■900 per day and local app-based taxi rides expected to exceed ■1,500 require manager pre-approval."
+  },
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 152,
+  "created_at": "2026-12-21T08:02:00.471Z",
+  "error": null,
+  "git_sha": "c78d3441d68ed58caf9529e1aa242f358ac7d9b5",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Yes. Both cap meal reimbursement during domestic travel at 900 rupees per day, and both require manager approval or pre-approval for taxi rides expected to exceed 1,500 rupees. (The stored text renders the rupee sign as the glyph U+25A0 before the amounts.)",
+    "expected_sources": [
+      {
+        "block_ids": [
+          17
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 2,
+        "quote": "Meal reimbursement during approved domestic travel is capped at ■900 per day."
+      },
+      {
+        "block_ids": [
+          221
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 8,
+        "page_no": 2,
+        "quote": "Domestic travel meal reimbursement is capped at ■900 per day."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-084",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Do the Northstar Analytics employee handbook and the finance and procurement policy state the same domestic meal cap and taxi pre-approval threshold?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.1801445484161377
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              57.88476947223132,
+              528.4261268005372,
+              94.6516942678201
+            ],
+            "bbox_px": [
+              128.4435,
+              120.6752,
+              1101.6357,
+              197.32500000000002
+            ],
+            "block_id": 221,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Domestic travel meal reimbursement is capped at ■900 per day. Local app-based taxi rides expected to exceed ■1,500 require manager pre-approval.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-27-0",
+        "C4": "table-part-28-0",
+        "C5": "table-part-206-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-211-0",
+        "C8": "table-part-212-0"
+      },
+      "used_tokens": 2336
+    },
+    "conversation_id": 152,
+    "created_at": "2026-12-21T08:01:39.078Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 6,
+      "verify": 2
+    },
+    "latency_ms": {
+      "answering": 12809.933,
+      "reranking": 1144.091,
+      "retrieving": 404.092,
+      "rewriting": 25.088,
+      "total": 21315.155,
+      "verifying": 5822.222
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 4724.005,
+              "ok": true,
+              "output_chars": 1359,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": true,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [
+            {
+              "chunk_ids": [
+                "C2"
+              ],
+              "claim_index": 0,
+              "reason": "quote match 65.0 below threshold 92",
+              "status": "unsupported",
+              "text": "The Northstar Analytics Employee Handbook states that domestic travel meal reimbursement is capped at ■900 per day and app-based taxi travel requires manager approval for any single ride expected to exceed ■1,500."
+            }
+          ],
+          "removed_count": 1,
+          "repair_status": "quote_shortened",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        },
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 4225.291,
+              "ok": true,
+              "output_chars": 1079,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 2,
+          "outcome": "answer",
+          "over_threshold": true,
+          "prompt_version": "p4-t01-answer-strict-v1",
+          "removed": [
+            {
+              "chunk_ids": [
+                "C2"
+              ],
+              "claim_index": 1,
+              "reason": "quote match 65.0 below threshold 92",
+              "status": "unsupported",
+              "text": "The Employee Handbook states meal reimbursement during approved domestic travel is capped at ■900 per day and app-based taxi travel requires manager approval for any single ride expected to exceed ■1,500."
+            }
+          ],
+          "removed_count": 1,
+          "repair_status": "quote_shortened",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T08:01:41.188Z",
+      "error": null,
+      "gateway_calls": 4,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 1,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1139.255,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.574643,
+        "document_id": 8,
+        "lexical_rank": 1,
+        "lexical_score": 0.05673736,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.1801445484161377
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.48433304,
+        "document_id": 1,
+        "lexical_rank": 2,
+        "lexical_score": 0.048305925,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.3426036834716797
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 5,
+        "dense_score": 0.28491807,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.246281385421753
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 6,
+        "dense_score": 0.28491807,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.246281385421753
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 10,
+        "dense_score": 0.18408257,
+        "document_id": 8,
+        "lexical_rank": 15,
+        "lexical_score": 0.0037995444,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3787589073181152
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.30476403,
+        "document_id": 11,
+        "lexical_rank": 3,
+        "lexical_score": 0.033668183,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.3865745067596436
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 7,
+        "dense_score": 0.25986803,
+        "document_id": 8,
+        "lexical_rank": 6,
+        "lexical_score": 0.008971146,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.4420840740203857
+      },
+      {
+        "chunk_id": "table-part-212-0",
+        "dense_rank": 8,
+        "dense_score": 0.25986803,
+        "document_id": 8,
+        "lexical_rank": 7,
+        "lexical_score": 0.008971146,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.4420840740203857
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Do the Northstar Analytics employee handbook and the finance and procurement policy state the same domestic meal cap and taxi pre-approval threshold?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Do the Northstar Analytics employee handbook and the finance and procurement policy state the same domestic meal cap and taxi pre-approval threshold?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "d5430b736a8c45a09ef33d853506c6c4"
+  },
+  "trace_id": "d5430b736a8c45a09ef33d853506c6c4",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1044.701,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": false,
+          "quote_reason": "quote match 65.0 below threshold 92",
+          "reason": "quote match 65.0 below threshold 92",
+          "stage": "quote",
+          "status": "unsupported",
+          "verdict": null
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The cited chunk C1 contains the exact quoted text about the ■900 daily meal cap and the ■1,500 taxi pre-approval threshold.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T08:01:47.833Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"The cited chunk C1 contains the exact quoted text about the ■900 daily meal cap and the ■1,500 taxi pre-approval threshold.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 919.648,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The cited chunk C1 contains the exact same statement about meal caps at ₹900/day and taxi pre-approval at ₹1,500.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": false,
+          "quote_reason": "quote match 65.0 below threshold 92",
+          "reason": "quote match 65.0 below threshold 92",
+          "stage": "quote",
+          "status": "unsupported",
+          "verdict": null
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T08:01:56.966Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The cited chunk C1 contains the exact same statement about meal caps at ₹900/day and taxi pre-approval at ₹1,500.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

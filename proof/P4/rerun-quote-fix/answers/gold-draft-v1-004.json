@@ -1,0 +1,462 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              177.44037618740677,
+              524.3782528991699,
+              215.5534584125823
+            ],
+            "bbox_px": [
+              124.8446,
+              369.9186,
+              1093.1969,
+              449.3748
+            ],
+            "block_id": 20,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Employees must report lost devices, suspected phishing, or accidental disclosure of company information to security@northstar.example within one hour of discovery.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Employees must report lost devices, suspected phishing, or accidental disclosure of company information to security@northstar.example within one hour of discovery.",
+          "text": "Employees must report lost devices, suspected phishing, or accidental disclosure of company information to security@northstar.example within one hour of discovery.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Employees must report lost devices, suspected phishing, or accidental disclosure of company information to security@northstar.example within one hour of discovery."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 161,
+  "created_at": "2026-12-21T08:03:14.507Z",
+  "error": null,
+  "git_sha": "c78d3441d68ed58caf9529e1aa242f358ac7d9b5",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Lost devices, suspected phishing, or accidental disclosure of company information must be reported to security@northstar.example within one hour of discovery.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          20
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 2,
+        "quote": "Employees must report lost devices, suspected phishing, or accidental disclosure of company information to security@northstar.example within one hour of discovery."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-draft-v1-004",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How quickly must an employee report a lost device or suspected phishing?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.3189964294433594
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              177.44037618740677,
+              524.3782528991699,
+              215.5534584125823
+            ],
+            "bbox_px": [
+              124.8446,
+              369.9186,
+              1093.1969,
+              449.3748
+            ],
+            "block_id": 20,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Employees must report lost devices, suspected phishing, or accidental disclosure of company information to security@northstar.example within one hour of discovery.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-27-0",
+        "C3": "table-part-28-0",
+        "C4": "table-part-4-0",
+        "C5": "table-part-206-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-250-0",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 2346
+    },
+    "conversation_id": 161,
+    "created_at": "2026-12-21T08:03:05.031Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 4743.491,
+      "reranking": 1018.829,
+      "retrieving": 670.185,
+      "rewriting": 21.646,
+      "total": 9435.876,
+      "verifying": 2053.683
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3919.826,
+              "ok": true,
+              "output_chars": 629,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T08:03:07.189Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1014.03,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.35709202,
+        "document_id": 1,
+        "lexical_rank": 1,
+        "lexical_score": 0.058621544,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.3189964294433594
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 2,
+        "dense_score": 0.26113617,
+        "document_id": 1,
+        "lexical_rank": 9,
+        "lexical_score": 0.008684673,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -3.0510525703430176
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 3,
+        "dense_score": 0.26113617,
+        "document_id": 1,
+        "lexical_rank": 10,
+        "lexical_score": 0.008684673,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.0510525703430176
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 14,
+        "dense_score": 0.12187891,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.0710318088531494
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 23,
+        "dense_score": 0.08581486,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.298952341079712
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.24559087,
+        "document_id": 11,
+        "lexical_rank": 8,
+        "lexical_score": 0.0108558405,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.376363754272461
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 15,
+        "dense_score": 0.11681932,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.4057488441467285
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.2237316,
+        "document_id": 2,
+        "lexical_rank": 11,
+        "lexical_score": 0.008684673,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.43342924118042
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How quickly must an employee report a lost device or suspected phishing?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How quickly must an employee report a lost device or suspected phishing?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "231332d8956e4aeab2a20db41fde4170"
+  },
+  "trace_id": "231332d8956e4aeab2a20db41fde4170",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1239.518,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The claim is a verbatim quote from C1 and accurately reflects the policy.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T08:03:11.932Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The claim is a verbatim quote from C1 and accurately reflects the policy.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

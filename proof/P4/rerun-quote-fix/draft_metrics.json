@@ -1,0 +1,156 @@
+{
+  "audit_violations": [],
+  "citation_coverage": {
+    "coverage": 0.9117647058823529,
+    "covered": 31,
+    "expected": 34,
+    "missing": [
+      [
+        "gold-draft-v1-084",
+        1,
+        "chunk-0000"
+      ],
+      [
+        "gold-draft-v1-032",
+        8,
+        "chunk-0000"
+      ],
+      [
+        "gold-draft-v1-033",
+        8,
+        "chunk-0000"
+      ]
+    ]
+  },
+  "citation_precision": {
+    "displayed": 45,
+    "matched": 36,
+    "per_record": [
+      {
+        "item_id": "gold-draft-v1-060",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-083",
+        "matched": 3
+      },
+      {
+        "item_id": "gold-draft-v1-084",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-013",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-017",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-020",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-042",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-043",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-001",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-003",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-004",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-005",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-006",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-007",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-019",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-072",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-073",
+        "matched": 3
+      },
+      {
+        "item_id": "gold-draft-v1-010",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-011",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-030",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-draft-v1-032",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-033",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-062",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-066",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-067",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-068",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-draft-v1-056",
+        "matched": 0
+      },
+      {
+        "item_id": "gold-draft-v1-058",
+        "matched": 0
+      }
+    ],
+    "precision": 0.8
+  },
+  "counts": {
+    "answers": 28,
+    "failures": 0,
+    "records": 36,
+    "refusals": 8
+  },
+  "unsupported_claim_rate": {
+    "claims": 46,
+    "rate": 0.0,
+    "unavailable": 4,
+    "unsupported": 0
+  }
+}
