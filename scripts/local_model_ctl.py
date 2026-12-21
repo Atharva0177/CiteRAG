@@ -54,8 +54,10 @@ WSL_DISTRO = "Ubuntu-24.04"
 HEALTH_TIMEOUT_S = 1500.0
 POLL_INTERVAL_S = 5.0
 # The detached wsl.exe launch can take several seconds to spawn the WSL-side
-# process; fail-fast must not fire inside this window.
-SPAWN_GRACE_S = 60.0
+# process — and a cold WSL VM boot (after an idle shutdown) measured over
+# five minutes before the server process appeared. Fail-fast must not fire
+# inside this window.
+SPAWN_GRACE_S = 300.0
 DETACHED = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
 
 
@@ -116,7 +118,10 @@ def start(role: str) -> int:
         # The WSL-side spawn can lag several seconds behind the detached
         # wsl.exe launch, so a single miss proves nothing: require a grace
         # window plus three consecutive misses before declaring death.
-        if subprocess.run(
+        # pgrep exit codes: 0 = match, 1 = ran fine but no match (a real
+        # miss), 2+ = pgrep/wsl/VM error — transient during a cold WSL boot,
+        # so only exit 1 counts toward fail-fast.
+        probe = subprocess.run(
             [
                 "wsl.exe",
                 "-d",
@@ -127,12 +132,13 @@ def start(role: str) -> int:
                 f"start_{role}.sh|{config['model_name']}",
             ],
             capture_output=True,
-        ).returncode != 0:
+        )
+        if probe.returncode == 1:
             misses += 1
             if misses >= 3 and time.monotonic() > started + SPAWN_GRACE_S:
                 print(f"{role}: server process exited during startup — see {config['log']}", file=sys.stderr)
                 return 1
-        else:
+        elif probe.returncode == 0:
             misses = 0
     print(f"{role}: not healthy after {HEALTH_TIMEOUT_S:.0f}s — see {config['log']}", file=sys.stderr)
     return 1
