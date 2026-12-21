@@ -9,14 +9,14 @@ to a loopback vLLM server inside WSL2:
     rerank  port 8002  scripts/start_rerank.sh  (storage/rerank-service/venv, vllm 0.34.0)
 
 Commands:
-    ensure <role>   start if not healthy; poll /health until ready (default 600s)
+    ensure <role>   start if not healthy; poll /health until ready (default 1500s)
     stop <role>     kill the server (no-op if not running)
     status <role>   print running|stopped + exit code (0 running, 1 stopped)
 
 Runners call ``ensure`` at start and ``stop`` in a finally block. Servers are
-memory-tuned (gpu-mem-util 0.4) so embed+rerank can coexist when both are
-needed (e.g. the P4-T08 corpus re-run); the rerank-inclusive grid only needs
-rerank up (query vectors are cached).
+memory-tuned to coexist on the 12GB GPU (embed 0.45/1024ctx ≈ 5.5GB budget,
+rerank 0.4/4096ctx ≈ 5.7GB weights-dominated; D-P4-05 measured); the
+rerank-inclusive grid only needs rerank up (query vectors are cached).
 
 Stdlib only. Run from the repo root with the cv conda env python.
 """
@@ -53,6 +53,9 @@ WSL_DISTRO = "Ubuntu-24.04"
 # so the wait window must clear that with headroom.
 HEALTH_TIMEOUT_S = 1500.0
 POLL_INTERVAL_S = 5.0
+# The detached wsl.exe launch can take several seconds to spawn the WSL-side
+# process; fail-fast must not fire inside this window.
+SPAWN_GRACE_S = 60.0
 DETACHED = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
 
 
@@ -98,7 +101,9 @@ def start(role: str) -> int:
         creationflags=DETACHED,
     )
     print(f"{role}: starting (log {config['log']}), waiting for /health ...")
-    deadline = time.monotonic() + HEALTH_TIMEOUT_S
+    started = time.monotonic()
+    deadline = started + HEALTH_TIMEOUT_S
+    misses = 0
     while time.monotonic() < deadline:
         time.sleep(POLL_INTERVAL_S)
         if is_running(role):
@@ -108,6 +113,9 @@ def start(role: str) -> int:
         # Match BOTH the script phase (bash start_<role>.sh, incl. template
         # generation) and the served phase (vllm cmdline carries the served
         # model name) — pgrep on --port alone false-negatives during startup.
+        # The WSL-side spawn can lag several seconds behind the detached
+        # wsl.exe launch, so a single miss proves nothing: require a grace
+        # window plus three consecutive misses before declaring death.
         if subprocess.run(
             [
                 "wsl.exe",
@@ -120,8 +128,12 @@ def start(role: str) -> int:
             ],
             capture_output=True,
         ).returncode != 0:
-            print(f"{role}: server process exited during startup — see {config['log']}", file=sys.stderr)
-            return 1
+            misses += 1
+            if misses >= 3 and time.monotonic() > started + SPAWN_GRACE_S:
+                print(f"{role}: server process exited during startup — see {config['log']}", file=sys.stderr)
+                return 1
+        else:
+            misses = 0
     print(f"{role}: not healthy after {HEALTH_TIMEOUT_S:.0f}s — see {config['log']}", file=sys.stderr)
     return 1
 
