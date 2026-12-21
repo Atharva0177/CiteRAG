@@ -27,6 +27,7 @@ the claim statuses produced here.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -35,7 +36,12 @@ from typing import Any
 
 from apps.api.nim_gateway.roles import ANSWER_SCHEMA
 from apps.api.observability import redact
-from apps.api.schemas.answer import AnswerPayload, AnswerSchemaError, validate_answer_payload
+from apps.api.schemas.answer import (
+    MAX_QUOTE_WORDS,
+    AnswerPayload,
+    AnswerSchemaError,
+    validate_answer_payload,
+)
 from apps.api.services.answer import (
     answer_config_identity,
     build_answer_body,
@@ -53,6 +59,7 @@ __all__ = [
     "build_repair_body",
     "answer_with_repair",
     "append_repair_record",
+    "shorten_overlength_quotes",
 ]
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -65,6 +72,7 @@ DEFAULT_MODELS_PATH = REPO_ROOT / "config" / "models.yaml"
 # attempt). The echo is capped; the schema and allowed context are not.
 MAX_ECHO_CHARS = 4000
 _TRUNCATION_MARKER = "...[truncated]"
+_WORD_RE = re.compile(r"\S+")
 
 
 @dataclass(frozen=True)
@@ -191,6 +199,49 @@ def build_repair_body(
     }
 
 
+def shorten_overlength_quotes(content: str | None) -> str | None:
+    """Apply D-P4-03's one permitted reword deterministically, in code.
+
+    Every claim quote longer than ``MAX_QUOTE_WORDS`` is truncated to its
+    verbatim prefix — a byte-exact slice through the end of the 25th word, so
+    internal whitespace, punctuation, and the quote's substring relationship
+    to the source chunk all survive. Returns the re-serialized JSON, or
+    ``None`` when the content does not parse, is not a JSON object, or
+    carries no over-length claim quote. Nothing here invents, rewords, or
+    reorders content: the model's own words, verbatim, cut at a word
+    boundary. The 2026-12-21 corpus re-run showed the repair model sometimes
+    ignores the shortening permission outright, which is why this path exists.
+    """
+    if content is None:
+        return None
+    try:
+        parsed = json.loads(content)
+    except (json.JSONDecodeError, TypeError):
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    paragraphs = parsed.get("paragraphs")
+    if not isinstance(paragraphs, list):
+        return None
+    changed = False
+    for paragraph in paragraphs:
+        if not isinstance(paragraph, list):
+            continue
+        for sentence in paragraph:
+            if not isinstance(sentence, dict) or sentence.get("type") != "claim":
+                continue
+            quote = sentence.get("quote")
+            if not isinstance(quote, str):
+                continue
+            words = list(_WORD_RE.finditer(quote))
+            if len(words) > MAX_QUOTE_WORDS:
+                sentence["quote"] = quote[: words[MAX_QUOTE_WORDS - 1].end()]
+                changed = True
+    if not changed:
+        return None
+    return json.dumps(parsed, ensure_ascii=False)
+
+
 def _extract_content(result_body: Any) -> str | None:
     """Pull assistant text out of an OpenAI-shaped chat body, or None."""
     if not isinstance(result_body, dict):
@@ -287,9 +338,13 @@ def answer_with_repair(
     and the response_format schema is named ``answer_strict_v1`` for traceability.
 
     Flow: initial answer call → classify. ``ok`` runs the P4-T03 structural +
-    quote gate and returns. ``syntax``/``schema`` spend the single repair call
-    (invalid output + schema + allowed context), then re-classify and re-run the
-    gate on the repaired payload. A second invalid result, or any transport
+    quote gate and returns. A ``schema`` violation is first offered a
+    deterministic fix — ``shorten_overlength_quotes`` applies D-P4-03's one
+    permitted reword (verbatim-prefix truncation) in code, with no gateway
+    call, and returns as ``quote_shortened`` when that fully validates.
+    Remaining ``syntax``/``schema`` failures spend the single repair call
+    (invalid output + schema + allowed context), then re-classify and re-run
+    the gate on the repaired payload. A second invalid result, or any transport
     failure, is a terminal visible failure with ``payload=None`` — the failed
     answer text is never displayed.
     """
@@ -387,6 +442,36 @@ def answer_with_repair(
             created_at=created_at,
             secrets=secrets,
         )
+    if kind == "schema":
+        # D-P4-03's one permitted reword, applied in code before spending the
+        # repair call: the 2026-12-21 corpus re-run showed the repair model
+        # sometimes ignores the shortening instruction outright (items
+        # 084/006/007 returned character-identical repairs). Truncate
+        # over-length quotes to their verbatim prefix; only fall through to
+        # the model repair when the payload still fails for other reasons.
+        shortened = shorten_overlength_quotes(initial_output)
+        if shortened is not None:
+            short_kind, short_payload, _short_message = classify_answer_output(shortened)
+            if short_kind == "ok" and short_payload is not None:
+                claim_results = _verify(short_payload, context)
+                return _ok(
+                    payload=short_payload,
+                    claim_results=claim_results,
+                    repair_attempted=False,
+                    repair_status="quote_shortened",
+                    error_kind="schema",
+                    error_message=message,
+                    repair_error_kind=None,
+                    repair_error_message=None,
+                    initial_output=initial_output,
+                    repair_output=shortened,
+                    calls=calls,
+                    answer_prompt=answer_prompt,
+                    repair_prompt=repair_prompt,
+                    settings=settings,
+                    created_at=created_at,
+                    secrets=secrets,
+                )
     if kind == "no_content":
         return _terminal(
             status="failed",

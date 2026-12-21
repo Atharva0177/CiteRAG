@@ -871,7 +871,7 @@ Enforce these proof gates in order:
 <a id="d-p4-03"></a>
 ### D-P4-03 — Repair may shorten an over-length quote to its verbatim prefix
 
-**Status:** accepted (Atharva instruction "fix all the issues" 2026-12-20; live re-run verification pending quota approval)
+**Status:** accepted (Atharva instruction "fix all the issues" 2026-12-20; live re-run 2026-12-21 executed — see amendment; deterministic application approved by Atharva 2026-12-21)
 
 **Owner:** Atharva
 
@@ -885,7 +885,9 @@ Enforce these proof gates in order:
 
 **Rationale:** The 25-word quote limit is a grounding control (short quotes are verifiable); the repair deadlock meant the single repair budget was spent on a request that forbade the fix. Prefix shortening is the minimal edit: the result stays verbatim, stays a prefix of what the model actually produced, and is re-verified by the full gate — it cannot introduce new grounding risk beyond what the original quote carried.
 
-**Consequences:** The mandatory live eval re-run for this prompt change is pending explicit quota approval (selective re-run of the 9 failed items, or the full 36-item corpus for uniform provenance); until it runs, the `P4-T08` gate metrics still reflect repair prompt v1 and the failure count above. `finish_reason`/`output_chars` are additive record fields; historical records keep the shape they were written with.
+**Amendment 2026-12-21 (deterministic application of the permitted reword):** The 2026-12-21 local-model corpus re-run (run notes in TASKS.md P4-T08) showed the model-repair path unreliable for this fix: the 5 remaining failures were all quote-length violations and 3 of them (items 084/006/007) returned repair outputs **character-identical** to the initial output — the repair model ignored the shortening permission entirely despite the v2 prompt. Atharva approved the deterministic fix with a full-corpus re-run. `answer_with_repair` now applies the same permitted reword in code **before** spending the repair call: `shorten_overlength_quotes` truncates each over-length claim quote to its verbatim prefix — a byte-exact slice through the end of the 25th word, no rewording, no whitespace normalization, and the substring relationship to the source chunk preserved — then returns `repair_status: "quote_shortened"` with `repair_attempted: false` and no extra gateway call. When shortening alone cannot fully validate the payload (other schema violations remain), the bounded model-repair path is unchanged. The repair prompt and its version are untouched; the config hash is unchanged at `5c3f1c0e…` (no config file edited). Offline: `tests/test_json_repair.py` 30 → 33 tests (deterministic end-to-end with no repair call, byte-exact prefix preservation across whitespace, no-op cases, mixed-violation output still spending the model repair).
+
+**Consequences:** The mandatory live eval re-run for this prompt change ran 2026-12-21 through the local embed+rerank route (23 answers / 8 refusals / 5 quote-length failures, coverage 1.0, precision 0.8205, 73 hosted calls); the deterministic-application amendment's verification is the follow-up full-corpus re-run (quota approved 2026-12-21). `finish_reason`/`output_chars` are additive record fields; historical records keep the shape they were written with. `quote_shortened` is a new `repair_status` value; the only consumer (`regenerate.py`) persists it verbatim.
 
 **Fallback / reversal trigger:** If the live re-run shows repaired prefix-quotes failing the quote gate or degrading answer quality, revert to repair prompt v1 semantics and record the reversal with measured evidence and a new config hash.
 
