@@ -7,7 +7,6 @@ Zero hosted quota (loopback). Verifies:
 4. batch-32 acceptance (the frozen worker batch limit)
 """
 
-import json
 import math
 import sys
 
