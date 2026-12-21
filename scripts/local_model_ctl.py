@@ -49,7 +49,9 @@ ROLES = {
 }
 
 WSL_DISTRO = "Ubuntu-24.04"
-HEALTH_TIMEOUT_S = 600.0
+# First boot measured at ~690s (5GB NVFP4 load + FlashInfer kernel build),
+# so the wait window must clear that with headroom.
+HEALTH_TIMEOUT_S = 1500.0
 POLL_INTERVAL_S = 5.0
 DETACHED = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
 
@@ -76,16 +78,25 @@ def start(role: str) -> int:
         print(f"{role}: already running on port {config['port']}")
         return 0
     config["log"].parent.mkdir(parents=True, exist_ok=True)
-    log = open(config["log"], "ab")
-    try:
-        subprocess.Popen(
-            ["wsl.exe", "-d", WSL_DISTRO, "--", "bash", config["script"]],
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            creationflags=DETACHED,
-        )
-    finally:
-        log.close()
+    # Redirect INSIDE WSL: wsl.exe allocates its own PTY when launched
+    # detached, so a Python-side stdout handle never sees the server output.
+    wsl_log = str(config["log"]).replace("\\", "/")
+    if wsl_log[1:2] == ":":
+        wsl_log = "/mnt/" + wsl_log[0:1].lower() + wsl_log[2:]
+    subprocess.Popen(
+        [
+            "wsl.exe",
+            "-d",
+            WSL_DISTRO,
+            "--",
+            "bash",
+            "-lc",
+            f"exec bash {config['script']} >> {wsl_log} 2>&1",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=DETACHED,
+    )
     print(f"{role}: starting (log {config['log']}), waiting for /health ...")
     deadline = time.monotonic() + HEALTH_TIMEOUT_S
     while time.monotonic() < deadline:
@@ -93,9 +104,20 @@ def start(role: str) -> int:
         if is_running(role):
             print(f"{role}: ready on port {config['port']}")
             return 0
-        # fail fast if the WSL side died (bad venv path, OOM, missing model)
+        # fail fast if the WSL side died (bad venv path, OOM, missing model).
+        # Match BOTH the script phase (bash start_<role>.sh, incl. template
+        # generation) and the served phase (vllm cmdline carries the served
+        # model name) — pgrep on --port alone false-negatives during startup.
         if subprocess.run(
-            ["wsl.exe", "-d", WSL_DISTRO, "--", "pgrep", "-f", f"--port {config['port']}"],
+            [
+                "wsl.exe",
+                "-d",
+                WSL_DISTRO,
+                "--",
+                "pgrep",
+                "-f",
+                f"start_{role}.sh|{config['model_name']}",
+            ],
             capture_output=True,
         ).returncode != 0:
             print(f"{role}: server process exited during startup — see {config['log']}", file=sys.stderr)

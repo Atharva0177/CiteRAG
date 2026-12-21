@@ -1,0 +1,50 @@
+{
+  "model": "nemotron-3.5-rerank-8b-local",
+  "checks": {
+    "health": {
+      "status": 200
+    },
+    "ordering": {
+      "ok": true,
+      "latency_ms": 287.9,
+      "model_echoed": "nvidia/nemotron-3.5-rerank-8b",
+      "top_index": 1,
+      "top_logit": -0.8746482133865356,
+      "bottom_logit": -3.5973775386810303,
+      "relevant_wins": true,
+      "logits": [
+        -0.8746482133865356,
+        -3.5973775386810303
+      ]
+    },
+    "determinism": {
+      "identical": true,
+      "max_abs_diff": 0.0
+    },
+    "batch30": {
+      "ok": true,
+      "latency_ms": 116.4,
+      "count": 30,
+      "non_increasing": true,
+      "unique_indices": 30
+    },
+    "classify_crosscheck": {
+      "rerank_logits": [
+        -0.8746482133865356,
+        -3.5973775386810303,
+        -2.7663726806640625
+      ],
+      "classify_logits": [
+        -0.8746482133865356,
+        -3.5973775386810303,
+        -2.7663726806640625
+      ],
+      "max_abs_diff": 0.0,
+      "same_order": true
+    },
+    "gpu_mib": {
+      "before": 5646,
+      "after": 5692
+    }
+  }
+}
