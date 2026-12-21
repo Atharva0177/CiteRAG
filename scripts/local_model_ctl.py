@@ -77,32 +77,66 @@ def _wsl(args: list[str]) -> int:
     return subprocess.call(["wsl.exe", "-d", WSL_DISTRO, "--", *args])
 
 
+def _server_process_alive(role: str) -> bool:
+    """True when the WSL-side script or vllm process for ``role`` exists.
+
+    Match BOTH the script phase (bash start_<role>.sh, incl. template
+    generation) and the served phase (vllm cmdline carries the served model
+    name) — pgrep on --port alone false-negatives during startup. Exit code
+    0 = alive; anything else (1 = no match, 2+ = pgrep/wsl/VM error) is
+    treated as "not confirmed alive" so callers stay conservative.
+    """
+    config = ROLES[role]
+    return (
+        subprocess.run(
+            [
+                "wsl.exe",
+                "-d",
+                WSL_DISTRO,
+                "--",
+                "pgrep",
+                "-f",
+                f"start_{role}.sh|{config['model_name']}",
+            ],
+            capture_output=True,
+        ).returncode
+        == 0
+    )
+
+
 def start(role: str) -> int:
     config = ROLES[role]
     if is_running(role):
         print(f"{role}: already running on port {config['port']}")
         return 0
     config["log"].parent.mkdir(parents=True, exist_ok=True)
-    # Redirect INSIDE WSL: wsl.exe allocates its own PTY when launched
-    # detached, so a Python-side stdout handle never sees the server output.
-    wsl_log = str(config["log"]).replace("\\", "/")
-    if wsl_log[1:2] == ":":
-        wsl_log = "/mnt/" + wsl_log[0:1].lower() + wsl_log[2:]
-    subprocess.Popen(
-        [
-            "wsl.exe",
-            "-d",
-            WSL_DISTRO,
-            "--",
-            "bash",
-            "-lc",
-            f"exec bash {config['script']} >> {wsl_log} 2>&1",
-        ],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        creationflags=DETACHED,
-    )
-    print(f"{role}: starting (log {config['log']}), waiting for /health ...")
+    if _server_process_alive(role):
+        # A previous launch is still starting (the 2026-12-21 incident:
+        # ensure re-launched a second vllm for the same port; the duplicate
+        # grabbed GPU memory and starved the next server's engine init).
+        # Poll health instead of spawning another copy.
+        print(f"{role}: server process already starting — waiting for /health ...")
+    else:
+        # Redirect INSIDE WSL: wsl.exe allocates its own PTY when launched
+        # detached, so a Python-side stdout handle never sees the server output.
+        wsl_log = str(config["log"]).replace("\\", "/")
+        if wsl_log[1:2] == ":":
+            wsl_log = "/mnt/" + wsl_log[0:1].lower() + wsl_log[2:]
+        subprocess.Popen(
+            [
+                "wsl.exe",
+                "-d",
+                WSL_DISTRO,
+                "--",
+                "bash",
+                "-lc",
+                f"exec bash {config['script']} >> {wsl_log} 2>&1",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=DETACHED,
+        )
+        print(f"{role}: starting (log {config['log']}), waiting for /health ...")
     started = time.monotonic()
     deadline = started + HEALTH_TIMEOUT_S
     misses = 0
