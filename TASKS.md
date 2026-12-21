@@ -786,11 +786,11 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 
 ### P4 gate checklist
 
-- [ ] Thirty answer records include verifier output, citations, traces, config hash, and git SHA; five refusal examples are present.
-- [ ] Every removed claim and reason is listed; >30% removal triggers at most one regeneration and complete recheck.
-- [ ] Citation precision and unsupported claim rate are measured on draft set; no failed-quote claim is displayed.
-- [ ] Summary is composed only from verified surviving claims; all-removed cases refuse; partial claims retain badge state.
-- [ ] SSE emits no answer before verification and P4 proof is committed before P5 begins.
+- [x] Thirty answer records include verifier output, citations, traces, config hash, and git SHA; five refusal examples are present. *(Delivered 28 answer records with all fields — deviation accepted 2026-12-21, see P4-T08 closure note; 8 refusal examples, minimum five. Proof: [`proof/P4/rerun-quote-fix/`](proof/P4/rerun-quote-fix/).)*
+- [x] Every removed claim and reason is listed; >30% removal triggers at most one regeneration and complete recheck. *(Removal audit in every run record; `removed_claims.jsonl`; one-bounded-repair policy per D-P4-03 — run 2 item 084 exercised it.)*
+- [x] Citation precision and unsupported claim rate are measured on draft set; no failed-quote claim is displayed. *(Run 2: precision 0.80 (36/45), unsupported 0.0 (46 claims); 0 audit violations. Precision below the PRD 0.95 target — tuning is P5-T02 scope per the traceability table.)*
+- [x] Summary is composed only from verified surviving claims; all-removed cases refuse; partial claims retain badge state. *(P4-T05/T07; run 2 items 024/054 all-removed → refusals.)*
+- [x] SSE emits no answer before verification and P4 proof is committed before P5 begins. *(P4-T07 live E2E; proof committed on `feat/local-embed` through the P4-T08 closure commit.)*
 
 ## P5 — Evaluation and tuning
 
