@@ -39,6 +39,7 @@ from typing import Any
 
 import httpx
 
+from apps.api.nim_gateway.local_rerank import LocalRerankGateway
 from apps.api.nim_gateway.resilience import CallResult
 
 LOCAL_EMBED_URL = "http://127.0.0.1:8001/v2/embed"
@@ -211,17 +212,30 @@ class LocalEmbedGateway:
 class EmbedRoutingGateway:
     """Send the embed role to the local adapter; every other role to hosted.
 
+    When ``local_rerank`` is wired (D-P4-05), the rerank role also goes local
+    instead of to the withdrawn hosted rerank endpoint; every other role
+    (rewrite, verify, answer) still goes hosted.
+
     Attribute access delegates to the hosted gateway (ledger, controls, ...),
     so existing wrappers like ``_CountingGateway`` keep working unchanged.
     """
 
-    def __init__(self, *, hosted: Any, local_embed: LocalEmbedGateway) -> None:
+    def __init__(
+        self,
+        *,
+        hosted: Any,
+        local_embed: LocalEmbedGateway,
+        local_rerank: LocalRerankGateway | None = None,
+    ) -> None:
         self._hosted = hosted
         self._local = local_embed
+        self._local_rerank = local_rerank
 
     def call(self, role: str, body: Any) -> CallResult:
         if role == "embed":
             return self._local.call(role, body)
+        if role == "rerank" and self._local_rerank is not None:
+            return self._local_rerank.call(role, body)
         return self._hosted.call(role, body)
 
     def __getattr__(self, name: str) -> Any:

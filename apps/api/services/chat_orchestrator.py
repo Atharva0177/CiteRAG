@@ -129,6 +129,7 @@ def default_chat_services(settings: Settings) -> ChatServices:
 
     from apps.api.nim_gateway.capabilities import NATIVE_EMBED_DIMENSION
     from apps.api.nim_gateway.local_embed import EmbedRoutingGateway, LocalEmbedGateway
+    from apps.api.nim_gateway.local_rerank import LocalRerankGateway
     from apps.api.nim_gateway.resilience import HostedCallGateway
     from apps.api.nim_gateway.transport import HttpxSender
     from apps.api.repositories.chunks import PsycopgChunkRepository
@@ -140,14 +141,16 @@ def default_chat_services(settings: Settings) -> ChatServices:
     if not dsn:
         raise RuntimeError("DATABASE_URL is required to build production chat services")
     secrets = (settings.nim_api_key,) if settings.nim_api_key else ()
-    # Embed routes to the local NVFP4 vLLM endpoint (hosted embed withdrawn,
-    # DECISION.md embed-local record); every other role stays hosted.
+    # Embed and rerank route to the local NVFP4 vLLM endpoints (both hosted
+    # endpoints withdrawn, DECISION.md D-P4-04/D-P4-05); every other role
+    # (rewrite, verify, answer) stays hosted.
     gateway = EmbedRoutingGateway(
         hosted=HostedCallGateway(
             HttpxSender(settings),
             secrets=secrets,
         ),
         local_embed=LocalEmbedGateway(),
+        local_rerank=LocalRerankGateway(),
     )
     return ChatServices(
         gateway=gateway,
