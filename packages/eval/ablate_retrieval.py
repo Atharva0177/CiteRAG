@@ -35,7 +35,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.services.retrieval import DENSE_TOP_K, LEXICAL_TOP_K, RetrievalCandidate, RetrievalError
 from apps.api.services.retrieval.dense import DEFAULT_MODELS_PATH, embed_query, load_embed_request
 from apps.api.services.retrieval.lexical import lexical_candidates
@@ -192,7 +192,7 @@ def run_query(
         "collection_id": deps.collection_id,
         "collection_name": deps.collection_name,
         "doc_ids": effective,
-        "embed_model": EXPECTED_MODELS["embed"],
+        "embed_model": LOCAL_EMBED_MODEL,
         "config": config.name,
         "dense_top_k": DENSE_TOP_K,
         "lexical_top_k": LEXICAL_TOP_K,

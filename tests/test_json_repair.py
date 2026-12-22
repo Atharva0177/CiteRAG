@@ -22,6 +22,7 @@ from apps.api.services.json_repair import (
     build_repair_body,
     classify_answer_output,
     load_repair_prompt,
+    shorten_overlength_quotes,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures" / "answers"
@@ -260,30 +261,95 @@ def test_schema_error_gets_exactly_one_repair():
     assert decision.repair_status == "repaired"
 
 
-def test_long_quote_schema_error_repairs_with_shortening_permission():
-    # The P4-T08 live failure mode end-to-end: an answer whose claim quote
-    # exceeds 25 words must reach the repair with the explicit shortening
-    # permission, and a prefix-shortened repair then passes the full gate.
+def test_long_quote_is_shortened_deterministically_without_repair_call():
+    # D-P4-03 follow-up (P4-T08 corpus re-run 2026-12-21): the repair model
+    # sometimes ignores the shortening permission outright (items 084/006/007
+    # returned character-identical repairs), so the one permitted reword is
+    # applied in code — a verbatim prefix slice — and no repair call is spent.
+    long_quote = fixture("long_quote_answer.json")
+    gw = ScriptedGateway(chat_result(long_quote))
+    decision = answer_with_repair(QUESTION, CONTEXT, gateway=gw, clock=fixed_clock())
+    assert len(gw.calls) == 1
+    assert decision.status == "ok"
+    assert decision.repair_attempted is False
+    assert decision.repair_status == "quote_shortened"
+    assert decision.error_kind == "schema"
+    assert "quote has 28 words (max 25)" in (decision.error_message or "")
+    payload = decision.payload
+    assert payload is not None
+    quote = payload.paragraphs[0][0].quote
+    original = json.loads(long_quote)["paragraphs"][0][0]["quote"]
+    assert len(quote.split()) == 25
+    assert original.startswith(quote)  # verbatim prefix, byte-exact slice
+    assert [c.status for c in decision.claim_results] == ["verified"]
+
+
+def test_shorten_overlength_quotes_preserves_bytes_and_word_boundary():
+    # The prefix must be a byte-exact slice (internal double spaces and the
+    # newline survive) ending at a word boundary — never a re-joined rewrite.
+    words = [f"w{i}" for i in range(30)]
+    quote = "alpha  beta\ngamma " + " ".join(words)
+    content = json.dumps(
+        {
+            "abstain": False,
+            "abstain_reason": None,
+            "summary": "s.",
+            "paragraphs": [
+                [{"text": "t.", "type": "claim", "chunk_ids": ["C1"], "quote": quote}]
+            ],
+        },
+        ensure_ascii=False,
+    )
+    shortened_text = shorten_overlength_quotes(content)
+    assert shortened_text is not None
+    shortened_quote = json.loads(shortened_text)["paragraphs"][0][0]["quote"]
+    assert len(shortened_quote.split()) == 25
+    assert quote.startswith(shortened_quote)
+    assert shortened_quote.endswith(words[21])  # cut after the 25th word
+    assert "alpha  beta\ngamma" in shortened_quote  # original whitespace kept
+
+
+def test_shorten_overlength_quotes_noop_cases():
+    assert shorten_overlength_quotes(None) is None
+    assert shorten_overlength_quotes("not json at all") is None
+    assert shorten_overlength_quotes(json.dumps([1, 2])) is None
+    # A valid payload with no over-length quote is returned unchanged (None).
+    assert shorten_overlength_quotes(fixture("valid_answer.json")) is None
+
+
+def test_schema_error_beyond_quotes_still_uses_model_repair():
+    # An over-length quote PLUS a connective carrying chunk IDs: shortening
+    # alone cannot validate, so the bounded model repair still runs (the
+    # D-P4-03 schema-repair path stays intact for anything else).
+    long_words = "w " * 27  # 27-word quote
+    bad = {
+        "abstain": False,
+        "abstain_reason": None,
+        "summary": "s.",
+        "paragraphs": [
+            [
+                {"text": "t.", "type": "claim", "chunk_ids": ["C1"], "quote": long_words.strip()},
+                {"text": "and more.", "type": "connective", "chunk_ids": ["C1"], "quote": None},
+            ]
+        ],
+    }
     gw = ScriptedGateway(
-        chat_result(fixture("long_quote_answer.json")),
+        chat_result(json.dumps(bad)),
         chat_result(fixture("repair_valid_answer.json")),
     )
     decision = answer_with_repair(QUESTION, CONTEXT, gateway=gw, clock=fixed_clock())
     assert len(gw.calls) == 2
-    repair_user = gw.calls[1]["body"]["messages"][1]["content"]
-    assert "25 words" in repair_user
-    assert "verbatim prefix" in repair_user
-    assert "quote has 28 words (max 25)" in repair_user
     assert decision.status == "ok"
     assert decision.error_kind == "schema"
     assert decision.repair_status == "repaired"
-    assert [c.status for c in decision.claim_results] == ["verified", "verified"]
 
 
 def test_call_audit_captures_finish_reason_and_output_chars():
     # P4-T08 item 083: a truncated answer (finish_reason "length") must be
     # diagnosable from the persisted record — the raw output is audit-only.
-    truncated = fixture("long_quote_answer.json")
+    # A syntax error keeps the model-repair path (deterministic quote
+    # shortening only applies to schema violations), so two calls are scripted.
+    truncated = fixture("truncated_answer.json")
     gw = ScriptedGateway(
         chat_result(truncated, finish_reason="length"),
         chat_result(fixture("repair_valid_answer.json"), finish_reason="stop"),

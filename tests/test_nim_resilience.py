@@ -487,6 +487,29 @@ def test_fallback_failure_is_reported_with_audit_never_silent():
     assert result.error is not None
 
 
+def test_fallback_failure_keeps_primary_error_and_audits_fallback_error():
+    """Regression (2026-12-21): the primary diagnostic was masked by the
+    fallback's error. A verify call whose four bounded attempts all timed
+    out and whose Lightning fallback then returned HTTP 410 recorded only
+    the fallback error — the timeout that triggered the fallback (and the
+    reason for it) was lost, and ``error`` disagreed with the reported
+    ``status_code``. The primary error must survive; the fallback's own
+    failure must be audited on the fallback record."""
+    timeouts = [TransportFailure("timeout", "Hosted request timed out")] * 4
+    gone = TransportResponse(410, {}, {"error": {"message": "gone"}})
+    sender = ScriptedSender([*timeouts, gone])
+    gateway = make_gateway(sender)
+    result = gateway.call("verify", {"messages": [{"role": "user", "content": "check claims"}]})
+    assert not result.ok
+    assert result.fallback is not None and result.fallback["executed"] is True
+    # The primary error survives and is consistent with the reported status.
+    assert result.error is not None and result.error["kind"] == "timeout"
+    assert result.status_code is None  # a timed-out attempt has no HTTP status
+    # The fallback's own failure is audited on the fallback record.
+    assert result.fallback["status_code"] == 410
+    assert result.fallback["error"]["kind"] == "http_error"
+
+
 def test_no_fallback_for_roles_without_prd_named_fallback():
     bad = TransportResponse(400, {}, {"error": {"message": "bad input"}})
     sender = ScriptedSender([bad])

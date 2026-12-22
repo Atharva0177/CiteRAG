@@ -1,0 +1,544 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              178.78653361699352,
+              529.0214023742676,
+              268.1377330058157
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              372.72499999999997,
+              1102.8767,
+              558.9997999999999
+            ],
+            "block_id": 175,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "A Temporal Transformer achieved the highest overall accuracy of 91.3 percent",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 42.10526315789473,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              68.03999807739257,
+              383.82313711092917,
+              525.5092764892579,
+              465.3497964402782
+            ],
+            "bbox_px": [
+              141.84629999999999,
+              800.1748,
+              1095.5548000000001,
+              970.1374000000001
+            ],
+            "block_id": 195,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 2,
+        "quote": "A Temporal Transformer achieved the highest overall accuracy of 91.3 percent",
+        "reason": "best block score 42.1 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1",
+            "C3"
+          ],
+          "claim_index": 0,
+          "quote": "A Temporal Transformer achieved the highest overall accuracy of 91.3 percent",
+          "text": "The Temporal Transformer achieved the highest overall accuracy of 91.3 percent.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Temporal Transformer achieved the highest overall accuracy of 91.3 percent."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 136,
+  "created_at": "2026-12-21T06:55:08.646Z",
+  "error": null,
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The Temporal Transformer achieved the highest overall accuracy of 91.3 percent (macro F1 0.89), outperforming the LSTM (88.1 percent) and the Random Forest baseline (84.6 percent).",
+    "expected_sources": [
+      {
+        "block_ids": [
+          195
+        ],
+        "chunk_ids": [
+          "table-part-195-0"
+        ],
+        "document_id": 7,
+        "page_no": 2,
+        "quote": "Temporal Transformer & 91.3\\% & 0.89 & 0.89 & 0.82 M"
+      },
+      {
+        "block_ids": [
+          175
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 7,
+        "page_no": 1,
+        "quote": "A Temporal"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-030",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Which model achieved the highest overall accuracy in the crop classification study, and what was the accuracy?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.796142816543579
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              178.78653361699352,
+              529.0214023742676,
+              268.1377330058157
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              372.72499999999997,
+              1102.8767,
+              558.9997999999999
+            ],
+            "block_id": 175,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "A Temporal Transformer achieved the highest overall accuracy of 91.3 percent",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 42.10526315789473,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              68.03999807739257,
+              383.82313711092917,
+              525.5092764892579,
+              465.3497964402782
+            ],
+            "bbox_px": [
+              141.84629999999999,
+              800.1748,
+              1095.5548000000001,
+              970.1374000000001
+            ],
+            "block_id": 195,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 2,
+        "quote": "A Temporal Transformer achieved the highest overall accuracy of 91.3 percent",
+        "reason": "best block score 42.1 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0001",
+        "C3": "table-part-195-0",
+        "C4": "table-part-183-0",
+        "C5": "table-part-184-0",
+        "C6": "table-part-275-0",
+        "C7": "table-part-276-0",
+        "C8": "table-part-88-0"
+      },
+      "used_tokens": 1351
+    },
+    "conversation_id": 136,
+    "created_at": "2026-12-21T06:55:02.596Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1534.307,
+      "reranking": 1314.278,
+      "retrieving": 255.98,
+      "rewriting": 35.701,
+      "total": 6002.97,
+      "verifying": 2177.365
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1445.774,
+              "ok": true,
+              "output_chars": 380,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T06:55:04.507Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1307.682,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.5053444,
+        "document_id": 7,
+        "lexical_rank": 1,
+        "lexical_score": 0.0662155,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.796142816543579
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.492005,
+        "document_id": 7,
+        "lexical_rank": 2,
+        "lexical_score": 0.03229613,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.414194345474243
+      },
+      {
+        "chunk_id": "table-part-195-0",
+        "dense_rank": 3,
+        "dense_score": 0.38869345,
+        "document_id": 7,
+        "lexical_rank": 3,
+        "lexical_score": 0.022797266,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -2.480241298675537
+      },
+      {
+        "chunk_id": "table-part-183-0",
+        "dense_rank": 4,
+        "dense_score": 0.36629564,
+        "document_id": 7,
+        "lexical_rank": 14,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.2460484504699707
+      },
+      {
+        "chunk_id": "table-part-184-0",
+        "dense_rank": 5,
+        "dense_score": 0.36629564,
+        "document_id": 7,
+        "lexical_rank": 15,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2460484504699707
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 28,
+        "dense_score": 0.0338536,
+        "document_id": 10,
+        "lexical_rank": 18,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.562594175338745
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 31,
+        "dense_score": 0.031244067,
+        "document_id": 10,
+        "lexical_rank": 19,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.5660400390625
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 6,
+        "dense_score": 0.094545335,
+        "document_id": 4,
+        "lexical_rank": 4,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6177709102630615
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Which model achieved the highest overall accuracy in the crop classification study, and what was the accuracy?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Which model achieved the highest overall accuracy in the crop classification study, and what was the accuracy?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "1a3607dfb02b4f27a93488cc28b233ea"
+  },
+  "trace_id": "1a3607dfb02b4f27a93488cc28b233ea",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 2089.355,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Both C1 and C3 explicitly state the Temporal Transformer achieved 91.3% overall accuracy, the highest among the three models.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T06:55:06.041Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Both C1 and C3 explicitly state the Temporal Transformer achieved 91.3% overall accuracy, the highest among the three models.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

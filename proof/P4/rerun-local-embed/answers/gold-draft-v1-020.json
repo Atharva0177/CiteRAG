@@ -1,0 +1,471 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.9909409433468,
+              531.9382526855469,
+              247.18815800787152
+            ],
+            "bbox_px": [
+              124.8446,
+              435.6936,
+              1108.9576,
+              515.3252
+            ],
+            "block_id": 134,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency.",
+          "text": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, temporarily limited ingestion concurrency, and then drained the backlog in sequence.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, temporarily limited ingestion concurrency, and then drained the backlog in sequence."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 120,
+  "created_at": "2026-12-21T06:52:37.914Z",
+  "error": null,
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency; the backlog was then drained in sequence. Support confirmed that buffered readings had synchronized.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          134
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 5,
+        "page_no": 2,
+        "quote": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-020",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.452071189880371
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.9909409433468,
+              531.9382526855469,
+              247.18815800787152
+            ],
+            "bbox_px": [
+              124.8446,
+              435.6936,
+              1108.9576,
+              515.3252
+            ],
+            "block_id": 134,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-125-0",
+        "C3": "table-part-116-0",
+        "C4": "table-part-117-0",
+        "C5": "table-part-137-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-275-0",
+        "C8": "table-part-276-0"
+      },
+      "used_tokens": 1653
+    },
+    "conversation_id": 120,
+    "created_at": "2026-12-21T06:52:28.663Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 4971.494,
+      "reranking": 1249.355,
+      "retrieving": 353.748,
+      "rewriting": 27.445,
+      "total": 9206.18,
+      "verifying": 1765.768
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2237.501,
+              "ok": true,
+              "output_chars": 666,
+              "phase": "initial",
+              "status_code": 200
+            },
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1875.778,
+              "ok": true,
+              "output_chars": 624,
+              "phase": "repair",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "repaired",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T06:52:30.578Z",
+      "error": null,
+      "gateway_calls": 3,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1242.538,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.32427704,
+        "document_id": 5,
+        "lexical_rank": 1,
+        "lexical_score": 0.04531801,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.452071189880371
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 4,
+        "dense_score": 0.3193608,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.02659681,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5889031887054443
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 1,
+        "dense_score": 0.37352866,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.9637937545776367
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 2,
+        "dense_score": 0.37352866,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.9637937545776367
+      },
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 5,
+        "dense_score": 0.24824584,
+        "document_id": 5,
+        "lexical_rank": 8,
+        "lexical_score": 0.011122111,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.1898529529571533
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.20344198,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.01929992,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6361234188079834
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 10,
+        "dense_score": 0.13134351,
+        "document_id": 10,
+        "lexical_rank": 24,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6572823524475098
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 11,
+        "dense_score": 0.13019833,
+        "document_id": 10,
+        "lexical_rank": 25,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6871449947357178
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "cbf4830ec5044045b674fee73e350477"
+  },
+  "trace_id": "cbf4830ec5044045b674fee73e350477",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 908.935,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C1 explicitly states all four actions: rollback, pool restoration to 40 per worker, limited ingestion concurrency, and backlog drained in sequence.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T06:52:35.549Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C1 explicitly states all four actions: rollback, pool restoration to 40 per worker, limited ingestion concurrency, and backlog drained in sequence.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

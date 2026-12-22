@@ -312,7 +312,13 @@ class HostedCallGateway:
                     error=None,
                     fallback=fallback,
                 )
-            error = self._error_of(fallback_attempt)
+            # Both attempts failed. The primary error survives (it is what the
+            # reported status_code and failure body describe) and the
+            # fallback's own failure is audited on the fallback record; over-
+            # writing ``error`` here masked the primary diagnostic and made it
+            # disagree with the reported status code (2026-12-21 fix).
+            fallback["status_code"] = fallback_attempt.status_code
+            fallback["error"] = self._error_of(fallback_attempt)
 
         failure_body = (
             redact(attempt.response.body, secrets=self.secrets) if attempt.response is not None else None

@@ -6,16 +6,25 @@ Runs the P3-T08 harness (:mod:`packages.eval.ablate_retrieval`) over the frozen
 - corpus: the 13 landed gold documents (collection id 1) in Qdrant
   ``citerag_gold_chunks`` (landed zero-hosted by ``scripts/land_gold_index.py``)
   and the PostgreSQL lexical/tsv index;
-- hosted calls: real NIM query embeddings (batched once, shared across every
-  config) and real rerank calls (one per item per reranking config);
+- embed calls: **local** NVFP4 vLLM endpoint (D-P4-04; batched once, shared
+  across every config, zero hosted quota). Originally this driver embedded
+  through the hosted NIM endpoint; the withdrawn hosted embed role is now
+  routed locally by ``EmbedRoutingGateway``;
+- rerank calls: **local** NVFP4 vLLM endpoint (D-P4-05; one per item per
+  reranking config, zero hosted quota). The hosted rerank endpoint was
+  withdrawn the same day as embed;
+- hosted calls: **zero** — the frozen 4-config retrieval grid uses only the
+  embed and rerank roles, both local; the plan below is kept as a
+  conservative upper bound from when both roles were hosted;
 - outputs: per-config trace JSONL, metrics JSON, error-analysis JSON and stage
   latency JSON under ``proof/P3/results/``, one ``eval_runs`` row per config
   (config hash + git SHA + metrics identity), and the three P3 proofs.
 
 Quota discipline (D-F11): the plan is computed and gated **before** the first
-live send — 100 items → ceil(100/32) = 4 batched query-embed calls (shared) +
-3 reranking configs × 100 = 300 rerank calls = **304 total hosted calls**.
-``check_quota`` refuses any plan above ``MAX_HOSTED_CALLS``. Authorization
+live send — historically 100 items → ceil(100/32) = 4 batched query-embed
+calls + 3 reranking configs × 100 = 300 rerank calls = 304. Since D-P4-04/05
+both roles are local, so the actual hosted spend is **0**; the plan is still
+gated against ``MAX_HOSTED_CALLS`` as a conservative upper bound. Authorization
 follows the P0-T04/P2-T08 pattern: a ``fixtures_only: false`` settings file
 beneath ``storage/`` plus ``CITERAG_ALLOW_LIVE_NIM=true`` and
 ``CITERAG_LIVE_CALL_REASON`` equal to ``LIVE_REASON``. ``NVIDIA_API_KEY``
@@ -44,8 +53,11 @@ QDRANT_URL = os.environ.get("CITERAG_QDRANT_URL", "http://127.0.0.1:6333")
 COLLECTION = "citerag_gold_chunks"
 COLLECTION_ID = 1
 CONFIG_NAMES = ["baseline", "no_rerank", "no_hybrid_dense", "no_hybrid_lexical"]
-PROOF_DIR = REPO_ROOT / "proof" / "P3"
-RESULTS_DIR = PROOF_DIR / "results"
+# D-P4-04: output dirs are env-redirectable so a rerun under the local embed
+# model writes fresh artifacts instead of overwriting the committed P3
+# baseline proofs. Defaults preserve the original P3-T08 locations.
+PROOF_DIR = Path(os.environ.get("CITERAG_ABLATION_PROOF", str(REPO_ROOT / "proof" / "P3")))
+RESULTS_DIR = Path(os.environ.get("CITERAG_ABLATION_RESULTS", str(PROOF_DIR / "results")))
 LIVE_SETTINGS = REPO_ROOT / "storage" / "p3-t08-live.yaml"
 LIVE_SETTINGS_DEFAULT = (
     "environment: development\n"
@@ -55,8 +67,10 @@ LIVE_SETTINGS_DEFAULT = (
 )
 LIVE_REASON = "P3-T08 retrieval baseline and ablations on the frozen draft gold set"
 # Quota gate: abort before the first live send if the plan exceeds this many
-# hosted calls. 100 gold items -> 4 batched query-embed calls (batch limit 32,
-# shared across configs) + 300 rerank calls (3 reranking configs x 100).
+# hosted calls. Historical ceiling: 100 gold items -> 4 batched query-embed
+# calls (batch limit 32, shared across configs) + 300 rerank calls (3
+# reranking configs x 100). Embed (D-P4-04) and rerank (D-P4-05) are local,
+# so the real hosted spend is 0; the gate stays as a conservative bound.
 MAX_HOSTED_CALLS = 304
 # Final targets stay frozen regardless of the draft outcome (TASKS.md P3-T08).
 TARGET_RECALL_FINAL = 0.90
@@ -69,7 +83,15 @@ from apps.api.config import load_settings  # noqa: E402
 from apps.api.db import migrate  # noqa: E402
 from apps.api.hosted_calls import HostedCallError  # noqa: E402
 from apps.api.nim_gateway.capabilities import NATIVE_EMBED_DIMENSION  # noqa: E402
-from apps.api.nim_gateway.contracts import EXPECTED_MODELS  # noqa: E402
+from apps.api.nim_gateway.local_embed import (  # noqa: E402
+    LOCAL_EMBED_MODEL,
+    EmbedRoutingGateway,
+    LocalEmbedGateway,
+)
+from apps.api.nim_gateway.local_rerank import (  # noqa: E402
+    LOCAL_RERANK_MODEL,
+    LocalRerankGateway,
+)
 from apps.api.nim_gateway.rate_limit import CallLedger  # noqa: E402
 from apps.api.nim_gateway.resilience import HostedCallGateway, load_gateway_controls  # noqa: E402
 from apps.api.nim_gateway.transport import HttpxSender  # noqa: E402
@@ -310,8 +332,15 @@ def main() -> int:
 
     ledger = CallLedger()
     sender = CountingSender(HttpxSender(settings, expected_reason=LIVE_REASON))
-    gateway = HostedCallGateway(
+    hosted_gateway = HostedCallGateway(
         sender, controls=controls, secrets=(settings.nim_api_key,), ledger=ledger
+    )
+    # D-P4-04/D-P4-05: query embeddings AND rerank go to the local NVFP4
+    # endpoints (zero quota); only rewrite/verify/answer stay hosted.
+    local_embed = LocalEmbedGateway()
+    local_rerank = LocalRerankGateway()
+    gateway = EmbedRoutingGateway(
+        hosted=hosted_gateway, local_embed=local_embed, local_rerank=local_rerank
     )
     store = QdrantStore(QDRANT_URL, dimension=NATIVE_EMBED_DIMENSION, timeout=120.0)
     store.ensure_collection(COLLECTION)  # validates dimension; collection already landed
@@ -342,7 +371,7 @@ def main() -> int:
         query_vectors_by_item: dict[str, list[float]] = {}
         if cache_path.is_file():
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
-            if cached.get("model") == EXPECTED_MODELS["embed"] and len(cached.get("vectors", {})) == len(gold_items):
+            if cached.get("model") == LOCAL_EMBED_MODEL and len(cached.get("vectors", {})) == len(gold_items):
                 query_vectors_by_item = {k: [float(x) for x in v] for k, v in cached["vectors"].items()}
                 print(f"loaded {len(query_vectors_by_item)} cached query vectors from {cache_path}")
 
@@ -355,14 +384,14 @@ def main() -> int:
                 query_vectors_by_item[str(item["id"])] = vector
             cache_path.write_text(
                 json.dumps(
-                    {"model": EXPECTED_MODELS["embed"], "vectors": query_vectors_by_item},
+                    {"model": LOCAL_EMBED_MODEL, "vectors": query_vectors_by_item},
                     sort_keys=True,
                 ),
                 encoding="utf-8",
             )
             print(f"embedded {len(missing)} queries in {plan['embed_batch_calls']} batched calls (cached)")
 
-        # Pre-flight rerank probe: one real call before spending 300.
+        # Pre-flight rerank probe: one real call before the 300 (local, zero quota).
         probe_item = gold_items[0]
         probe_query = str(probe_item["question"])
         probe_vector = query_vectors_by_item[str(probe_item["id"])]
@@ -457,8 +486,8 @@ def main() -> int:
             "ledger": _ledger_summary(ledger),
             "total_wall_s": round(total_wall, 1),
             "created_at": created_at,
-            "embed_model": EXPECTED_MODELS["embed"],
-            "rerank_model": EXPECTED_MODELS["rerank"],
+            "embed_model": LOCAL_EMBED_MODEL,
+            "rerank_model": LOCAL_RERANK_MODEL,
         }
         (RESULTS_DIR / "quota_usage.json").write_text(
             json.dumps(quota_usage, sort_keys=True, indent=2) + "\n", encoding="utf-8"
@@ -498,6 +527,8 @@ def main() -> int:
         return 0
     finally:
         sender.close()
+        local_embed.close()
+        local_rerank.close()
 
 
 def _write_proofs(
@@ -523,7 +554,9 @@ def _write_proofs(
         f"{report.unanswerable_total} unanswerable excluded from every denominator).",
         f"- Corpus: 13 documents / 56 chunks, collection id {COLLECTION_ID}, Qdrant "
         f"`{COLLECTION}` (4096-dim, Cosine), PG lexical index (tsvector `simple`).",
-        f"- Models: embed `{EXPECTED_MODELS['embed']}`, rerank `{EXPECTED_MODELS['rerank']}`.",
+        f"- Models: embed `{LOCAL_EMBED_MODEL}` (local NVFP4 vLLM, D-P4-04; zero hosted "
+        f"embed calls), rerank `{LOCAL_RERANK_MODEL}` (local NVFP4 vLLM, D-P4-05; zero "
+        f"hosted rerank calls).",
         f"- Run timestamp (UTC): {created_at}.",
         f"- Quota: {json.dumps(plan, sort_keys=True)} (gated at "
         f"{MAX_HOSTED_CALLS} before any send); HTTP attempts "

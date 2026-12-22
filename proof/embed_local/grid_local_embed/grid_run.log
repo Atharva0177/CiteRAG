@@ -1,0 +1,10 @@
+quota plan: {"embed_batch_calls": 4, "rerank_calls": 300, "total_hosted_calls": 304}
+git_sha=c3b46ca2e58797f4b82410fc72cfd7b00fc131c0 config_hash=5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef
+migrations applied: none
+loaded 100 cached query vectors from E:\RAG\proof\embed_local\grid_local_embed\results\query_vectors.json
+rerank probe passed: 1 call, 5 results
+baseline: chunkR@8=1.0000 pageR@8=1.0000 mrr=0.9775 calls=100 eval_run_id=15 wall=15.6s
+no_rerank: chunkR@8=1.0000 pageR@8=1.0000 mrr=0.8853 calls=0 eval_run_id=16 wall=7.8s
+no_hybrid_dense: chunkR@8=1.0000 pageR@8=1.0000 mrr=0.9775 calls=100 eval_run_id=17 wall=12.2s
+no_hybrid_lexical: chunkR@8=1.0000 pageR@8=1.0000 mrr=0.9775 calls=100 eval_run_id=18 wall=15.2s
+wrote proofs under E:\RAG\proof\embed_local\grid_local_embed

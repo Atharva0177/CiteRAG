@@ -1,0 +1,18 @@
+event: rewriting
+data: {"stage":"rewriting","trace_id":"272e145fbe1d4bf281fcdd3b40c767ba"}
+
+event: retrieving
+data: {"stage":"retrieving","trace_id":"272e145fbe1d4bf281fcdd3b40c767ba"}
+
+event: reranking
+data: {"stage":"reranking","trace_id":"272e145fbe1d4bf281fcdd3b40c767ba"}
+
+event: answering
+data: {"attempt":1,"stage":"answering","trace_id":"272e145fbe1d4bf281fcdd3b40c767ba"}
+
+event: verifying
+data: {"attempt":1,"stage":"verifying","trace_id":"272e145fbe1d4bf281fcdd3b40c767ba"}
+
+event: answer
+data: {"citations":[{"best_score":100.0,"blocks":[{"bbox_pdf":[59.88472271728516,461.39545899086704,530.1524259643555,500.18161993083606],"bbox_px":[124.8446,961.8936,1105.2346,1042.7530000000002],"block_id":10,"class":"Text","html":null,"order_idx":9,"page_no":1}],"chunk_id":"C1","claim_index":0,"continues_from":null,"document_id":1,"match":"single_block","page_end":2,"page_number":1,"page_start":1,"quote":"Employees may work remotely up to three days per week with manager approval.","reason":null,"verdict":"supported"},{"best_score":100.0,"blocks":[{"bbox_pdf":[59.88472271728516,461.39545899086704,530.1524259643555,500.18161993083606],"bbox_px":[124.8446,961.8936,1105.2346,1042.7530000000002],"block_id":10,"class":"Text","html":null,"order_idx":9,"page_no":1}],"chunk_id":"C1","claim_index":1,"continues_from":null,"document_id":1,"match":"single_block","page_end":2,"page_number":1,"page_start":1,"quote":"Employees handling restricted customer data must use a company-managed device and the approved secure connection, even when working remotely.","reason":null,"verdict":"supported"}],"message_id":371,"paragraphs":[[{"badge":null,"chunk_ids":["C1"],"claim_index":0,"quote":"Employees may work remotely up to three days per week with manager approval.","text":"Employees may work remotely up to three days per week with manager approval.","type":"claim"},{"badge":null,"chunk_ids":["C1"],"claim_index":1,"quote":"Employees handling restricted customer data must use a company-managed device and the approved secure connection, even when working remotely.","text":"Employees handling restricted customer data must use a company-managed device and the approved secure connection, even when working remotely.","type":"claim"}]],"summary":"Employees may work remotely up to three days per week with manager approval, and employees handling restricted customer data must use a company-managed device and the approved secure connection even when working remotely.","trace_id":"272e145fbe1d4bf281fcdd3b40c767ba"}
+

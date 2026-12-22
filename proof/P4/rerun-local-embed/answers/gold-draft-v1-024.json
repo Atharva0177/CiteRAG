@@ -1,0 +1,482 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 97.11538461538461,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              471.32337003406957,
+              522.5924261779785,
+              528.4509259521583
+            ],
+            "bbox_px": [
+              135.7654,
+              982.5908000000001,
+              1089.4739,
+              1101.6874
+            ],
+            "block_id": 167,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Management targets 900 MW of additional capacity in FY2026 and capital expenditure of INR 4,200 crore...",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Management targets 900 MW of additional capacity in FY2026 and capital expenditure of INR 4,200 crore...",
+          "text": "Helios Renewables targets 900 MW of additional capacity in FY2026, capital expenditure of INR 4,200 crore, and a long-term goal of 10 GW of installed capacity by FY2030.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Helios Renewables targets 900 MW of additional capacity in FY2026, capital expenditure of INR 4,200 crore, and a long-term goal of 10 GW of installed capacity by FY2030."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 130,
+  "created_at": "2026-12-21T06:54:21.271Z",
+  "error": null,
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Management targets 900 MW of additional capacity in FY2026 and capital expenditure of INR 4,200 crore, funded by internal accruals, green bonds and project finance. Revenue growth of 18 to 20 percent is expected, with net debt to EBITDA falling below 3.5x by March 2026. The long-term goal is 10 GW of installed capacity by FY2030.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          167
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 6,
+        "page_no": 2,
+        "quote": "Management targets 900 MW of additional capacity in FY2026 and capital expenditure of INR 4,200 crore"
+      },
+      {
+        "block_ids": [
+          167
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 6,
+        "page_no": 2,
+        "quote": "Our long-term goal is 10 GW of installed capacity by FY2030."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-024",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What are Helios Renewables' FY2026 capacity, capital expenditure, and long-term capacity goals?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.7478506565093994
+    },
+    "citations": [
+      {
+        "best_score": 97.11538461538461,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              471.32337003406957,
+              522.5924261779785,
+              528.4509259521583
+            ],
+            "bbox_px": [
+              135.7654,
+              982.5908000000001,
+              1089.4739,
+              1101.6874
+            ],
+            "block_id": 167,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Management targets 900 MW of additional capacity in FY2026 and capital expenditure of INR 4,200 crore...",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-152-0",
+        "C3": "table-part-153-0",
+        "C4": "table-part-148-0",
+        "C5": "table-part-149-0",
+        "C6": "table-part-276-0",
+        "C7": "table-part-275-0",
+        "C8": "table-part-206-0"
+      },
+      "used_tokens": 1059
+    },
+    "conversation_id": 130,
+    "created_at": "2026-12-21T06:54:10.877Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 5507.973,
+      "reranking": 1400.02,
+      "retrieving": 661.264,
+      "rewriting": 28.267,
+      "total": 10347.632,
+      "verifying": 1871.438
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2553.668,
+              "ok": true,
+              "output_chars": 643,
+              "phase": "initial",
+              "status_code": 200
+            },
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2162.861,
+              "ok": true,
+              "output_chars": 582,
+              "phase": "repair",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "repaired",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T06:54:13.344Z",
+      "error": null,
+      "gateway_calls": 3,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1392.719,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.5141411,
+        "document_id": 6,
+        "lexical_rank": 1,
+        "lexical_score": 0.06730165,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.7478506565093994
+      },
+      {
+        "chunk_id": "table-part-152-0",
+        "dense_rank": 6,
+        "dense_score": 0.20164394,
+        "document_id": 6,
+        "lexical_rank": 11,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.1462783813476562
+      },
+      {
+        "chunk_id": "table-part-153-0",
+        "dense_rank": 7,
+        "dense_score": 0.20164394,
+        "document_id": 6,
+        "lexical_rank": 12,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1462783813476562
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 3,
+        "dense_score": 0.2418785,
+        "document_id": 6,
+        "lexical_rank": 2,
+        "lexical_score": 0.013509491,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.171703577041626
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 4,
+        "dense_score": 0.2418785,
+        "document_id": 6,
+        "lexical_rank": 3,
+        "lexical_score": 0.013509491,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.171703577041626
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 18,
+        "dense_score": 0.093991786,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6469833850860596
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 19,
+        "dense_score": 0.09044195,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.64839768409729
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 12,
+        "dense_score": 0.12887684,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6557459831237793
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What are Helios Renewables' FY2026 capacity, capital expenditure, and long-term capacity goals?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What are Helios Renewables' FY2026 capacity, capital expenditure, and long-term capacity goals?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "e0cf55c8f11c452193545a1ff8bfc503"
+  },
+  "trace_id": "e0cf55c8f11c452193545a1ff8bfc503",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1124.271,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "All three elements—900 MW target for FY2026, INR 4,200 crore capex, and 10 GW by FY2030—are explicitly stated in C1.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T06:54:18.852Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"All three elements—900 MW target for FY2026, INR 4,200 crore capex, and 10 GW by FY2030—are explicitly stated in C1.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

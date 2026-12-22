@@ -1,0 +1,462 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              416.719859296456,
+              531.9382526855469,
+              454.83294152163154
+            ],
+            "bbox_px": [
+              124.8446,
+              868.7562,
+              1108.9576,
+              948.2124
+            ],
+            "block_id": 9,
+            "class": "Text",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Standard working hours are 9:30 a.m. to 6:00 p.m., Monday through Friday, with a 45-minute meal break.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Standard working hours are 9:30 a.m. to 6:00 p.m., Monday through Friday, with a 45-minute meal break.",
+          "text": "Standard working hours at Northstar Analytics are 9:30 a.m. to 6:00 p.m., Monday through Friday, with a 45-minute meal break.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Standard working hours at Northstar Analytics are 9:30 a.m. to 6:00 p.m., Monday through Friday, with a 45-minute meal break."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 159,
+  "created_at": "2026-12-21T08:02:53.933Z",
+  "error": null,
+  "git_sha": "c78d3441d68ed58caf9529e1aa242f358ac7d9b5",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Standard working hours are 9:30 a.m. to 6:00 p.m., Monday through Friday, with a 45-minute meal break. Teams may agree on a shifted schedule between 8:00 a.m. and 8:00 p.m. local time provided core collaboration hours of 11:00 a.m. to 3:00 p.m. are covered.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          9
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "Standard working hours are 9:30 a.m. to 6:00 p.m., Monday through Friday, with a 45-minute meal break."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-draft-v1-001",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What are the standard working hours at Northstar Analytics, and how long is the meal break?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.5003740787506104
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              416.719859296456,
+              531.9382526855469,
+              454.83294152163154
+            ],
+            "bbox_px": [
+              124.8446,
+              868.7562,
+              1108.9576,
+              948.2124
+            ],
+            "block_id": 9,
+            "class": "Text",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Standard working hours are 9:30 a.m. to 6:00 p.m., Monday through Friday, with a 45-minute meal break.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-27-0",
+        "C3": "table-part-28-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-4-0",
+        "C6": "chunk-0000",
+        "C7": "chunk-0001",
+        "C8": "table-part-12-0"
+      },
+      "used_tokens": 2423
+    },
+    "conversation_id": 159,
+    "created_at": "2026-12-21T08:02:46.941Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3041.355,
+      "reranking": 1216.692,
+      "retrieving": 252.139,
+      "rewriting": 35.893,
+      "total": 6940.132,
+      "verifying": 1696.006
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2906.713,
+              "ok": true,
+              "output_chars": 492,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T08:02:48.791Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1209.787,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4492905,
+        "document_id": 1,
+        "lexical_rank": 1,
+        "lexical_score": 0.06021222,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.5003740787506104
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 4,
+        "dense_score": 0.2641198,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -3.022193193435669
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 5,
+        "dense_score": 0.2641198,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.022193193435669
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.28569204,
+        "document_id": 8,
+        "lexical_rank": 2,
+        "lexical_score": 0.04073956,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.031546115875244
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 15,
+        "dense_score": 0.11327618,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.153143882751465
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.24879386,
+        "document_id": 10,
+        "lexical_rank": 6,
+        "lexical_score": 0.01709795,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.377697467803955
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 8,
+        "dense_score": 0.21406241,
+        "document_id": 2,
+        "lexical_rank": 7,
+        "lexical_score": 0.015198178,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.408912181854248
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 9,
+        "dense_score": 0.18940946,
+        "document_id": 1,
+        "lexical_rank": 11,
+        "lexical_score": 0.010818147,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.4224801063537598
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What are the standard working hours at Northstar Analytics, and how long is the meal break?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What are the standard working hours at Northstar Analytics, and how long is the meal break?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "cd7b86358d0f40af8bc16389c25d78e8"
+  },
+  "trace_id": "cd7b86358d0f40af8bc16389c25d78e8",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1576.088,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C1 states the exact same standard working hours, days, and meal break duration verbatim.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T08:02:51.833Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C1 states the exact same standard working hours, days, and meal break duration verbatim.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
