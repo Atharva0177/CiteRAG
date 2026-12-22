@@ -799,18 +799,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t01"></a>
 ### P5-T01 — Finalize 60–100-question gold set and required slices
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` — frozen 2026-12-22, pending owner human review | **Owner:** Atharva
 - **PRD:** §3–4, §13 Gold set, §14 P5 | **Depends:** P4 gate
 - **Decisions:** [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/gold/final_v1.jsonl`, `packages/eval/gold/schema.json`, `packages/eval/gold/README.md`
 - **Steps:**
-  - [ ] Curate **60–100 questions** from owner's documents, each with expected answer, expected source page, expected source block, stable IDs, scope, category, and language.
-  - [ ] Meet composition: about **35% factoid**, **25% table lookup**, **15% multi-passage**, **10% cross-document**, and **at least 15% unanswerable**.
-  - [ ] Include **at least 10 Hindi or Marathi questions**, with per-language counts and source-quality notes; retain sufficient English comparison items.
-  - [ ] Review ambiguity, alternate valid sources, answerability, and label accuracy; freeze dataset version/hash and document deviations from approximate category proportions.
-- **Verify:** schema, count, category, language, duplicate, and source-provenance validators pass; sampled labels receive independent human review.
-- **Acceptance:** all size/mix/minimum-language requirements are met or approximate-category deviations explained; every item has answer/page/block labels and reproducible version.
-- **Proof (planned):** [`proof/P5/final_gold_set.md`](proof/P5/final_gold_set.md), [`packages/eval/gold/final_v1.jsonl`](packages/eval/gold/final_v1.jsonl), [`proof/P5/gold_validation.log`](proof/P5/gold_validation.log)
+  - [x] Curate **60–100 questions** from owner's documents, each with expected answer, expected source page, expected source block, stable IDs, scope, category, and language. — 100 items, `final_v1` derived from immutable `draft_v1` by `finalize_gold.py` (IDs `gold-final-v1-NNN`).
+  - [x] Meet composition: about **35% factoid**, **25% table lookup**, **15% multi-passage**, **10% cross-document**, and **at least 15% unanswerable**. — 35/26/15/10 met; unanswerable 14% misses the floor by one item after the 058 label correction — documented deviation in the freeze record (label accuracy outranks composition; owner option to add `gold-final-v1-101` pending).
+  - [x] Include **at least 10 Hindi or Marathi questions**, with per-language counts and source-quality notes; retain sufficient English comparison items. — 12 (7 hi + 5 mr, question-language reading); document-language gap carried from draft README, documented not claimed.
+  - [x] Review ambiguity, alternate valid sources, answerability, and label accuracy; freeze dataset version/hash and document deviations from approximate category proportions. — label review in `proof/P5/label_review.md` (058 relabeled answerable/table from stored document text); frozen SHA-256 `96838850…` in `proof/P5/final_gold_set.md`.
+- **Verify:** schema, count, category, language, duplicate, and source-provenance validators pass; sampled labels receive independent human review. — validators pass (`OK: 100 item(s) valid`, provenance resolved, `gold_validation.log`); human review of sample (058/017/062/065/091) **pending owner**.
+- **Acceptance:** all size/mix/minimum-language requirements are met or approximate-category deviations explained; every item has answer/page/block labels and reproducible version. — deviations explained; reproducible via `finalize_gold.py --check`; acceptance completes with the owner human review.
+- **Proof:** [`proof/P5/final_gold_set.md`](proof/P5/final_gold_set.md), [`packages/eval/gold/final_v1.jsonl`](packages/eval/gold/final_v1.jsonl), [`proof/P5/gold_validation.log`](proof/P5/gold_validation.log), [`proof/P5/label_review.md`](proof/P5/label_review.md)
 
 <a id="p5-t02"></a>
 ### P5-T02 — Run full metric harness and persist reproducible eval runs

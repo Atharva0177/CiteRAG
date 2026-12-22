@@ -1,4 +1,28 @@
-# Retrieval gold set — `draft_v1`
+# Retrieval gold set — `draft_v1` / `final_v1`
+
+## `final_v1` (P5-T01)
+
+The final set is **derived, never hand-edited**: `finalize_gold.py` copies every `draft_v1`
+item (IDs renumbered `gold-final-v1-NNN`, tag `final_v1`) and applies the label-accuracy
+review corrections from [`proof/P5/label_review.md`](../../../proof/P5/label_review.md).
+One edit: `gold-draft-v1-058` relabeled `unanswerable` → `table`/answerable — the stored
+tenure-tier PTO table (doc 11, block 317) states the annual accrual in days, which answers
+the question; the draft's "single figure" reading was over-literal.
+
+Composition after the edit: 35 factoid / 26 table / 15 multi_passage / 10 cross_document /
+**14 unanswerable**. The unanswerable share misses the ≥15% floor by one item — a
+**documented deviation**: label accuracy outranks composition, and keeping a wrong label to
+satisfy the floor would corrupt refusal accuracy at P5. Alternative (owner option): add one
+genuinely-unanswerable question as `gold-final-v1-101`. The hi/mr document-language gap
+(draft README, Known gaps §1) carries over unchanged.
+
+Validate with:
+
+```bash
+python packages/eval/gold/finalize_gold.py            # write final_v1.jsonl, print sha256
+python packages/eval/gold/finalize_gold.py --check    # verify bytes match derivation
+python packages/eval/gold/validate_draft.py --dataset packages/eval/gold/final_v1.jsonl --dataset-tag final_v1
+```
 
 Version tag: `draft_v1` (matches `draft_v1.jsonl` and item id prefix `gold-draft-v1-NNN`).
 Item contract: [`schema.json`](schema.json). Validator: [`validate_draft.py`](validate_draft.py).

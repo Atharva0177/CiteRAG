@@ -9,7 +9,8 @@ an item whose labels do not resolve fails the run.
 
 Usage:
     python packages/eval/gold/validate_draft.py \
-        [--dsn postgresql://.../citerag_gold] [--dataset packages/eval/gold/draft_v1.jsonl]
+        [--dsn postgresql://.../citerag_gold] [--dataset packages/eval/gold/draft_v1.jsonl] \
+        [--dataset-tag draft_v1|final_v1]
 
 Exit 0 = all items valid; exit 1 = at least one failure (every failure printed).
 """
@@ -30,6 +31,7 @@ SCHEMA_PATH = Path(__file__).resolve().parent / "schema.json"
 DATASET_PATH = Path(__file__).resolve().parent / "draft_v1.jsonl"
 
 ID_PATTERN = re.compile(r"^gold-draft-v1-[0-9]{3}$")
+DATASET_TAGS = {"draft_v1", "final_v1"}
 LANGUAGES = {"en", "hi", "mr"}
 CATEGORIES = {"factoid", "table", "multi_passage", "cross_document", "unanswerable"}
 ANSWERABILITY = {"answerable", "partially_answerable", "unanswerable"}
@@ -37,8 +39,19 @@ REVIEW_STATUS = {"first_pass", "second_pass_approved"}
 DATASET_TAG = "draft_v1"
 
 
-def _check_item_shape(item: object, where: str, errors: list[str]) -> None:
-    """Field/type/enum checks mirroring schema.json; appends to errors."""
+def _check_item_shape(
+    item: object,
+    where: str,
+    errors: list[str],
+    *,
+    dataset_tag: str = DATASET_TAG,
+    id_re: re.Pattern[str] = ID_PATTERN,
+) -> None:
+    """Field/type/enum checks mirroring schema.json; appends to errors.
+
+    ``dataset_tag``/``id_re`` parameterize the version-specific constants so the
+    same checks validate ``final_v1`` (P5-T01) without duplicating the logic.
+    """
     if not isinstance(item, dict):
         errors.append(f"{where}: not a JSON object")
         return
@@ -53,10 +66,10 @@ def _check_item_shape(item: object, where: str, errors: list[str]) -> None:
         return  # shape broken enough that field checks would pile on noise
 
     item_id = item["id"]
-    if not isinstance(item_id, str) or not ID_PATTERN.match(item_id):
-        errors.append(f"{where}: id {item_id!r} does not match gold-draft-v1-NNN")
-    if item["dataset"] != DATASET_TAG:
-        errors.append(f"{where}: dataset {item['dataset']!r} != {DATASET_TAG!r}")
+    if not isinstance(item_id, str) or not id_re.match(item_id):
+        errors.append(f"{where}: id {item_id!r} does not match gold-<version>-NNN")
+    if item["dataset"] != dataset_tag:
+        errors.append(f"{where}: dataset {item['dataset']!r} != {dataset_tag!r}")
     if not isinstance(item["question"], str) or len(item["question"]) < 5:
         errors.append(f"{where}: question must be a string of >= 5 chars")
     if item["language"] not in LANGUAGES:
@@ -204,7 +217,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dsn", default=DEFAULT_DSN)
     parser.add_argument("--dataset", type=Path, default=DATASET_PATH)
+    parser.add_argument(
+        "--dataset-tag",
+        choices=sorted(DATASET_TAGS),
+        default=DATASET_TAG,
+        help="version tag the items must carry (default: draft_v1)",
+    )
     args = parser.parse_args(argv)
+    id_re = re.compile(rf"^gold-{args.dataset_tag.replace('_', '-')}-[0-9]{{3}}$")
 
     errors: list[str] = []
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -221,7 +241,13 @@ def main(argv: list[str] | None = None) -> int:
         except json.JSONDecodeError as exc:
             errors.append(f"line {n}: invalid JSON: {exc}")
             continue
-        _check_item_shape(item, f"line {n} ({item.get('id', '?') if isinstance(item, dict) else '?'})", errors)
+        _check_item_shape(
+            item,
+            f"line {n} ({item.get('id', '?') if isinstance(item, dict) else '?'})",
+            errors,
+            dataset_tag=args.dataset_tag,
+            id_re=id_re,
+        )
         items.append(item)
 
     seen_ids: set[str] = set()
