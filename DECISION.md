@@ -868,6 +868,29 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** [`proof/P4/verify_probe_glm_low.json`](proof/P4/verify_probe_glm_low.json), [`proof/P4/verify_probe_qwen_stage1.json`](proof/P4/verify_probe_qwen_stage1.json), [`config/models.yaml`](config/models.yaml), [contracts.yaml](apps/api/nim_gateway/contracts.yaml); planned: [P4-T08 recorded answers and verdict-quality evidence](proof/P4/), re-smoke artifact `proof/P0/qwen_verify_smoke/`.
 
+<a id="d-p4-03"></a>
+### D-P4-03 — Repair may shorten an over-length quote to its verbatim prefix
+
+**Status:** accepted (Atharva instruction "fix all the issues" 2026-12-20; live re-run verification pending quota approval)
+
+**Owner:** Atharva
+
+**PRD references:** [PRD §7](PRD.md#7-functional-requirements) (FR-GEN-2), [§10](PRD.md#10-output-schemas).
+
+**Affected tasks:** `P4-T02`, `P4-T08`.
+
+**Decision:** The bounded repair contract (FR-GEN-2 / D-F07) gains exactly one permitted reword, versioned as repair prompt `p4-t02-json-repair-v2` in [`config/prompts/json_repair.txt`](config/prompts/json_repair.txt): a claim quote longer than the schema's 25-word maximum may be shortened to its leading words, provided the shortened quote remains a verbatim prefix of the original quote and verbatim from the allowed context. `build_repair_body` becomes kind-aware: a `schema` repair receives this permission plus the concrete validation errors from the initial classification; a `syntax` repair keeps the original fix-only-syntax text unchanged. The audit record gains `finish_reason` and `output_chars` per gateway call (surfaced in the pipeline attempt audit as `answer_calls`), so truncation failures like `P4-T08` item 083 are diagnosable without persisting display text. Everything else in the repair contract is unchanged: still exactly one attempt, still echo-capped, still held to the same strict `response_format`, still followed by the full structural + quote + entailment gate, still no displayed failed answer.
+
+**Evidence:** Live `P4-T08` corpus run 2026-12-19 (git `0c231ad`, config hash `c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9`, 143 hosted calls): 36 runs produced 9 failures, all with `repair_status: "repair_invalid"` (0/9 repair success). 8 of the 9 were schema violations of exactly the form `quote has N words (max 25)` (N = 26–45), and the repair was contractually forbidden from the only edit that fixes them ("do not add, remove, or reword factual content"). The 9th (item 083) was truncated JSON (`Unterminated string ... char 1946`) with no `finish_reason` captured to confirm truncation. Full analysis: [`proof/P4/draft_findings.md`](proof/P4/draft_findings.md). Offline: 25 → 30 fixture tests in `tests/test_json_repair.py` (new: schema-variant shortening permission, unchanged syntax variant, long-quote end-to-end repair, `finish_reason`/`output_chars` capture); config hash after the prompt edit: `5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef`. The git SHA is recorded in the PR body (a commit cannot self-reference).
+
+**Rationale:** The 25-word quote limit is a grounding control (short quotes are verifiable); the repair deadlock meant the single repair budget was spent on a request that forbade the fix. Prefix shortening is the minimal edit: the result stays verbatim, stays a prefix of what the model actually produced, and is re-verified by the full gate — it cannot introduce new grounding risk beyond what the original quote carried.
+
+**Consequences:** The mandatory live eval re-run for this prompt change is pending explicit quota approval (selective re-run of the 9 failed items, or the full 36-item corpus for uniform provenance); until it runs, the `P4-T08` gate metrics still reflect repair prompt v1 and the failure count above. `finish_reason`/`output_chars` are additive record fields; historical records keep the shape they were written with.
+
+**Fallback / reversal trigger:** If the live re-run shows repaired prefix-quotes failing the quote gate or degrading answer quality, revert to repair prompt v1 semantics and record the reversal with measured evidence and a new config hash.
+
+**Evidence / proof / config:** [`proof/P4/draft_findings.md`](proof/P4/draft_findings.md), [`proof/P4/corpus.jsonl`](proof/P4/corpus.jsonl), [`config/prompts/json_repair.txt`](config/prompts/json_repair.txt), `tests/test_json_repair.py`; planned: post-fix live re-run artifacts under [`proof/P4/`](proof/P4/) (pending quota approval).
+
 ## 6. Fallback and change-control matrix
 
 This matrix is an operational index, not permission to bypass the detailed records or gates. All config/model/prompt/threshold/chunking changes also follow §2 and the resolved-history rules.

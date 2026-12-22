@@ -1,0 +1,332 @@
+{
+  "answer_json": null,
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 38,
+  "created_at": "2026-12-19T14:27:01.864Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-draft-v1-053",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What is the price of replacement filters for the AquaPure X200?",
+  "refusal_reason": "The provided context does not contain any price information for replacement filters for the AquaPure X200.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.598041534423828
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-69-0",
+        "C3": "table-part-64-0",
+        "C4": "table-part-65-0",
+        "C5": "table-part-78-0",
+        "C6": "table-part-211-0",
+        "C7": "table-part-212-0",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 1908
+    },
+    "conversation_id": 38,
+    "created_at": "2026-12-19T14:26:58.891Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 825.96,
+      "reranking": 784.54,
+      "retrieving": 763.264,
+      "rewriting": 26.442,
+      "total": 2928.519,
+      "verifying": 4.929
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:27:00.989Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "The provided context does not contain any price information for replacement filters for the AquaPure X200.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 779.537,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "The provided context does not contain any price information for replacement filters for the AquaPure X200.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.43000203,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.060454972,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.598041534423828
+      },
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 4,
+        "dense_score": 0.3599758,
+        "document_id": 3,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.7702527046203613
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 2,
+        "dense_score": 0.3781858,
+        "document_id": 3,
+        "lexical_rank": 2,
+        "lexical_score": 0.012158542,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.8578941822052
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 3,
+        "dense_score": 0.3781858,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.012158542,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.8578941822052
+      },
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 5,
+        "dense_score": 0.21584243,
+        "document_id": 3,
+        "lexical_rank": 4,
+        "lexical_score": 0.012158542,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 5,
+        "rerank_score": -3.264380931854248
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 6,
+        "dense_score": 0.100018166,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.8567492961883545
+      },
+      {
+        "chunk_id": "table-part-212-0",
+        "dense_rank": 7,
+        "dense_score": 0.100018166,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.8567492961883545
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 10,
+        "dense_score": 0.06235767,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.8770885467529297
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is the price of replacement filters for the AquaPure X200?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is the price of replacement filters for the AquaPure X200?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "695947ddd7634157bb0ee0aca08a2b11"
+  },
+  "trace_id": "695947ddd7634157bb0ee0aca08a2b11",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:27:01.815Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

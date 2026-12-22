@@ -129,23 +129,47 @@ def build_repair_body(
     repair_prompt,
     settings,
     context: Sequence[Any] | None = None,
+    kind: str = "syntax",
+    message: str | None = None,
 ) -> dict[str, Any]:
     """Bounded repair request: invalid output (capped) + schema + allowed context.
 
     Uses the frozen answer settings and the P0-proven ``response_format``
     json_schema control (``answer_repair_v1``), so the repair call is held to
     the same schema enforcement as the original answer call.
+
+    ``kind`` selects the instruction variant (D-P4-03): ``syntax`` keeps the
+    original fix-only-syntax contract; ``schema`` adds the one permitted
+    reword — shortening an over-length claim quote to its verbatim prefix —
+    plus the concrete validation errors in ``message`` so the repair model
+    knows exactly which contract violations to fix.
     """
     echoed = _echo_capped(invalid_output)
     schema_json = json.dumps(ANSWER_SCHEMA, indent=2, ensure_ascii=False)
     context_block = (
         format_labeled_context(context) if context else "(no context supplied)"
     )
+    if kind == "schema":
+        instruction = (
+            "The previous answer output violated the answer JSON schema. "
+            "Reproduce it as a single schema-valid JSON object. Fix only the "
+            "schema violations. The one permitted reword (D-P4-03): a claim "
+            "quote longer than 25 words may be shortened to its leading words "
+            "— the shortened quote must remain a verbatim prefix of the "
+            "original quote. Do not add, remove, or reword any other factual "
+            "content, and do not invent chunk IDs."
+        )
+        if message:
+            instruction += f"\n\nContract validation errors:\n{message}"
+    else:
+        instruction = (
+            "The previous answer output was invalid JSON. Reproduce it as a "
+            "single valid JSON object matching the schema exactly. Fix only "
+            "the JSON syntax; do not add, remove, or reword factual content, "
+            "and do not invent chunk IDs."
+        )
     user_content = (
-        "The previous answer output was invalid JSON. Reproduce it as a single "
-        "valid JSON object matching the schema exactly. Fix only the JSON "
-        "syntax; do not add, remove, or reword factual content, and do not "
-        "invent chunk IDs.\n\n"
+        f"{instruction}\n\n"
         f"Schema:\n{schema_json}\n\n"
         f"Invalid output:\n{echoed}\n\n"
         f"Allowed context (for restoring verbatim quotes and chunk IDs):\n{context_block}"
@@ -205,7 +229,29 @@ def _call_audit(phase: str, result) -> dict[str, Any]:
         "status_code": getattr(result, "status_code", None),
         "latency_ms": getattr(result, "latency_ms", None),
         "error": getattr(result, "error", None),
+        # P4-T08 item 083: truncation must be diagnosable from the record.
+        "finish_reason": _finish_reason(result),
+        "output_chars": _output_chars(result),
     }
+
+
+def _finish_reason(result) -> str | None:
+    body = getattr(result, "body", None)
+    if not isinstance(body, dict):
+        return None
+    choices = body.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return None
+    choice = choices[0]
+    if not isinstance(choice, dict):
+        return None
+    reason = choice.get("finish_reason")
+    return reason if isinstance(reason, str) else None
+
+
+def _output_chars(result) -> int | None:
+    content = _extract_content(getattr(result, "body", None))
+    return len(content) if content is not None else None
 
 
 def _error_kind(result) -> str:
@@ -361,8 +407,15 @@ def answer_with_repair(
         )
 
     # -- exactly one bounded repair attempt ----------------------------------
+    # kind/message carry the initial classification so a schema repair gets
+    # the shortening permission and the concrete validation errors (D-P4-03).
     repair_body = build_repair_body(
-        initial_output or "", repair_prompt=repair_prompt, settings=settings, context=context
+        initial_output or "",
+        repair_prompt=repair_prompt,
+        settings=settings,
+        context=context,
+        kind=kind,
+        message=message,
     )
     repair_result = gateway.call("answer", repair_body)
     calls.append(_call_audit("repair", repair_result))

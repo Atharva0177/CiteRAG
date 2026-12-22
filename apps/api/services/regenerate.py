@@ -108,6 +108,9 @@ def _attempt_audit(
         "all_removed": None,
         "over_threshold": None,
         "removed": [],
+        # P4-T08 item 083: per-call finish_reason/output_chars from the answer
+        # pipeline, surfaced in the trace so truncation is diagnosable.
+        "answer_calls": list(repair.record.get("calls", [])) if repair.record else [],
     }
     if policy is not None:
         entry.update({

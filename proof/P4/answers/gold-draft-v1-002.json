@@ -1,0 +1,346 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "c48abeec4303bb7f94c40857299b8638c5be74b9774b9cdcba931b71fc557dc9",
+  "conversation_id": 9,
+  "created_at": "2026-12-19T14:20:29.802Z",
+  "error": null,
+  "git_sha": "0c231ad10bb7cbc71fd9e3050ed0dcdb966fccd3",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Annual leave is 18 working days. Unused annual leave may carry forward up to 5 days into the next calendar year, and carried-forward leave must be used by 31 March or it expires.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          12,
+          13
+        ],
+        "chunk_ids": [
+          "table-part-12-0",
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "Unused annual leave may carry forward up to 5 days into the next calendar year."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-002",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "How many days of annual leave do Northstar Analytics employees get, and can unused days be carried forward?",
+  "refusal_reason": "Conflicting annual leave entitlements and carry-forward limits across C1, C2, C3, and C4 for Northstar Analytics employees; no single authoritative value can be determined.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.895585298538208
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-42-0",
+        "C3": "table-part-317-0",
+        "C4": "table-part-12-0",
+        "C5": "chunk-0000",
+        "C6": "table-part-27-0",
+        "C7": "table-part-28-0",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 2395
+    },
+    "conversation_id": 9,
+    "created_at": "2026-12-19T14:20:21.758Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 913.343,
+      "reranking": 5849.419,
+      "retrieving": 770.453,
+      "rewriting": 32.121,
+      "total": 7996.081,
+      "verifying": 4.724
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nvidia/nemotron-3.5-embed-8b",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-19T14:20:28.836Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "Conflicting annual leave entitlements and carry-forward limits across C1, C2, C3, and C4 for Northstar Analytics employees; no single authoritative value can be determined.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nvidia/nemotron-3.5-embed-8b",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 5844.422,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Conflicting annual leave entitlements and carry-forward limits across C1, C2, C3, and C4 for Northstar Analytics employees; no single authoritative value can be determined.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.47883543,
+        "document_id": 1,
+        "lexical_rank": 1,
+        "lexical_score": 0.05946704,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.895585298538208
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 5,
+        "dense_score": 0.34502953,
+        "document_id": 2,
+        "lexical_rank": 6,
+        "lexical_score": 0.02756998,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.4965031147003174
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 4,
+        "dense_score": 0.34993985,
+        "document_id": 11,
+        "lexical_rank": 9,
+        "lexical_score": 0.013881722,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.619009017944336
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 3,
+        "dense_score": 0.39453804,
+        "document_id": 1,
+        "lexical_rank": 7,
+        "lexical_score": 0.022864813,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.6512670516967773
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.4216482,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.05370134,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.8945577144622803
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 8,
+        "dense_score": 0.24584709,
+        "document_id": 1,
+        "lexical_rank": 16,
+        "lexical_score": 0.00552661,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -2.9153294563293457
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 9,
+        "dense_score": 0.24584709,
+        "document_id": 1,
+        "lexical_rank": 17,
+        "lexical_score": 0.00552661,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -2.9153294563293457
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.24910732,
+        "document_id": 8,
+        "lexical_rank": 3,
+        "lexical_score": 0.037496515,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -2.9814412593841553
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How many days of annual leave do Northstar Analytics employees get, and can unused days be carried forward?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How many days of annual leave do Northstar Analytics employees get, and can unused days be carried forward?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "362494aa9fff474f96429769aca4a6da"
+  },
+  "trace_id": "362494aa9fff474f96429769aca4a6da",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-19T14:20:29.749Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

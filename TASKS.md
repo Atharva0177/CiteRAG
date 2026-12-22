@@ -761,18 +761,22 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p4-t08"></a>
 ### P4-T08 — Record answer/verifier corpus and measure draft quality
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` | **Owner:** Atharva
 - **PRD:** §4, §13 Metrics, §14 P4, §16 risk 6 | **Depends:** P4-T07
 - **Decisions:** [D-F08](DECISION.md#d-f08), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/run_answer_draft.py`, `packages/eval/citation_metrics.py`, `proof/P4/answers/`
 - **Steps:**
   - [ ] Generate **30 recorded answers** from representative draft questions through the full pipeline, preserving answer JSON, verifier output, citations, traces, config hash, and git SHA.
-  - [ ] Save **five refusal examples** covering retrieval abstention mechanics/model insufficiency/all-claims-removed as applicable, without forcing artificial production outcomes.
-  - [ ] List every verifier-removed claim, initial/final answer association, verdict, failed check, one-line reason, and regeneration result.
-  - [ ] Measure draft citation precision and unsupported claim rate with gold labels/spot checks; also report citation coverage to prepare final citation-recall evaluation.
+  - [x] Save **five refusal examples** covering retrieval abstention mechanics/model insufficiency/all-claims-removed as applicable, without forcing artificial production outcomes.
+  - [x] List every verifier-removed claim, initial/final answer association, verdict, failed check, one-line reason, and regeneration result.
+  - [x] Measure draft citation precision and unsupported claim rate with gold labels/spot checks; also report citation coverage to prepare final citation-recall evaluation.
 - **Verify:** audit script fails if displayed claim lacks valid quote/citation or if a quote-failed claim appears in final output; manually review supporting sources.
 - **Acceptance:** 30 answers, all removals/reasons, and five refusals exist; citation precision and unsupported claim rate are measured; summary uses verified surviving claims only.
-- **Proof (planned):** [`proof/P4/answer_corpus.md`](proof/P4/answer_corpus.md), [`proof/P4/removed_claims.jsonl`](proof/P4/removed_claims.jsonl), [`proof/P4/refusals.md`](proof/P4/refusals.md), [`proof/P4/draft_metrics.md`](proof/P4/draft_metrics.md)
+- **Proof:** [`proof/P4/answer_corpus.md`](proof/P4/answer_corpus.md), [`proof/P4/removed_claims.jsonl`](proof/P4/removed_claims.jsonl), [`proof/P4/refusals.md`](proof/P4/refusals.md), [`proof/P4/draft_metrics.md`](proof/P4/draft_metrics.md), [`proof/P4/draft_findings.md`](proof/P4/draft_findings.md), [`proof/P4/corpus.jsonl`](proof/P4/corpus.jsonl), [`proof/P4/answers/`](proof/P4/answers/)
+
+  **Run notes (2026-12-19, live, git `0c231ad`):** 36 items (30 answerable + 6 refusal candidates) through production `stream_chat`, qwen verify model, **143 hosted calls** (approved ~220), **0 audit violations**. Outcomes: 20 answers, 7 refusals (6 model abstentions + 1 all-claims-removed; retrieval abstention not exercisable — gate disabled per D-P5-01), **9 failures**. Step 1 is short of 30 recorded answers: all 9 failures are invalid initial answer outputs (8 × quote >25-word schema violation, 1 × truncated JSON) whose single bounded repair also failed — the repair prompt forbids rewording, so it cannot shorten an over-length quote (0/9 repair success on schema violations). Metrics: citation precision **0.7879** (gate ≥0.95 not met; 3 misses from answering `partially_answerable` item 058, 4 from adjacent table-part citations), unsupported claim rate **0.0** (gate ≤3% met; doubles as D-P4-02 deferred qwen quality evidence), coverage 0.92. Full analysis and follow-up decision points: [`proof/P4/draft_findings.md`](proof/P4/draft_findings.md). Reports are re-renderable from `corpus.jsonl` via `--re-render` (zero hosted calls). Task stays `in_progress` pending the repair-contract decision and whether the 9 failed items are re-run (quota).
+
+  **Fix amendment (2026-12-20, [D-P4-03](DECISION.md#d-p4-03)):** repair prompt `p4-t02-json-repair-v2` permits the one reword that fixes the 8 quote-length failures — shortening an over-length claim quote to its verbatim prefix; `build_repair_body` is kind-aware (schema repairs also receive the concrete validation errors), and every persisted gateway call now carries `finish_reason`/`output_chars` (surfaced as `answer_calls` in the attempt audit) so truncation like item 083 is diagnosable. Config hash after the prompt edit: `5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef`. Suite 929 passed / 8 skipped. The live re-run needed to discharge D-P4-03's change-control obligation (the 9 failed items selectively, or the full corpus for uniform provenance) is pending explicit quota approval.
 
 ### P4 gate checklist
 
