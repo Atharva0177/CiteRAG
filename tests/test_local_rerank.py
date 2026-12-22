@@ -111,6 +111,19 @@ def test_rerank_translates_to_vllm_wire_and_back():
     assert logits == sorted(logits, reverse=True), "rankings must be non-increasing"
 
 
+def test_synthetic_body_pins_local_served_model_alongside_echo():
+    """Regression (2026-12-21): query_trace recorded only the requested
+    contract model for rerank, so a run served entirely by the local NVFP4
+    server still audited as ``nvidia/nemotron-3.5-rerank-8b``. The echoed
+    ``model`` stays for the strict response validator; the identity that
+    actually served the call is pinned as ``served_model`` for audit."""
+    gw, _ = make_gateway()
+    result = gw.call("rerank", nvidia_body(["a", "b"]))
+    assert result.ok is True
+    assert result.body["model"] == "nvidia/nemotron-3.5-rerank-8b"
+    assert result.body["served_model"] == LOCAL_RERANK_MODEL
+
+
 def test_rerank_sorts_unordered_results():
     # vLLM returns results in input order; adapter must sort by score desc.
     payload = vllm_rerank_payload([0.2, 0.9, 0.5])

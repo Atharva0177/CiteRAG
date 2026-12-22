@@ -55,13 +55,20 @@ class RerankedCandidate:
 
 @dataclass(frozen=True)
 class RerankOutcome:
-    """Rerank results plus the facts the query trace needs."""
+    """Rerank results plus the facts the query trace needs.
+
+    ``served_model`` is the identity that actually served the call when the
+    gateway reports one (the local NVFP4 adapter pins its served name); it is
+    ``None`` for responses that do not carry the field (the hosted route has
+    been measured not to echo a model at all). Additive since 2026-12-21.
+    """
 
     candidates: list[RerankedCandidate]
     model: str
     latency_ms: float
     gateway_calls: int
     input_count: int
+    served_model: str | None = None
 
 
 def load_rerank_request(models_path: Path | str = DEFAULT_MODELS_PATH) -> dict[str, Any]:
@@ -187,6 +194,9 @@ def rerank_candidates(
         latency_ms=float(getattr(result, "latency_ms", 0.0) or 0.0),
         gateway_calls=1,
         input_count=len(fused),
+        served_model=(
+            result.body.get("served_model") if isinstance(result.body, dict) else None
+        ),
     )
 
 
@@ -203,6 +213,7 @@ def build_query_trace(
             "fused_count": len(fused),
             "candidates_top_k": RRF_CANDIDATES_TOP_K,
             "rerank_model": outcome.model,
+            "rerank_served_model": outcome.served_model,
             "rerank_input_count": outcome.input_count,
             "rerank_output_top_k": RERANK_OUTPUT_TOP_K,
             "rerank_latency_ms": outcome.latency_ms,

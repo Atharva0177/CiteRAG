@@ -19,7 +19,9 @@ rerank API) internally:
 - Responses are normalized from ``results[{index, relevance_score}]`` to the
   NVIDIA ``rankings[{index, logit}]`` shape, sorted non-increasing by logit,
   and echo the caller-requested model (the local server's response carries
-  the local served name, which the contract validator would reject).
+  the local served name, which the contract validator would reject); the
+  identity that actually served the call is additionally pinned as
+  ``served_model`` for the query trace (2026-12-21).
 
 Boundary invariants: loopback URL only; no Bearer key is ever sent; no
 hosted quota guard or ledger (local calls spend zero quota); no retry — a
@@ -150,6 +152,11 @@ class LocalRerankGateway:
         echoed_model = body.get("model") or self._model
         synthetic = {
             "model": echoed_model,
+            # Audit identity: the model that actually served the call. The
+            # echoed ``model`` above keeps the strict response validator
+            # happy; without this field a fully local run still audited as
+            # the hosted contract name (2026-12-21 fix, D-P4-05).
+            "served_model": self._model,
             "rankings": rankings,
         }
         usage = payload.get("usage") if isinstance(payload, dict) else None
