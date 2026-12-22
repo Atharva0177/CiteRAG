@@ -815,18 +815,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t02"></a>
 ### P5-T02 — Run full metric harness and persist reproducible eval runs
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` — harness built and validated offline 2026-12-22 (18 formula tests, judge-free replay stored as `eval_runs` row); live 100-question run + Ultra judge pending GPU server restart and owner quota approval | **Owner:** Atharva
 - **PRD:** §4, §8 `eval_runs`/`trace_json`, §13 Metrics, §15 | **Depends:** P5-T01, P3-T07, P4-T08
 - **Decisions:** [D-F10](DECISION.md#d-f10), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/metrics.py`, `packages/eval/run_full.py`, `packages/eval/schemas.py`, `tests/test_eval_metrics.py`
 - **Steps:**
-  - [ ] Compute chunk/page Recall@k, final Recall@8, MRR, citation precision/recall, unsupported claim rate, refusal accuracy, answer correctness, and question-to-verified-answer latency.
-  - [ ] Use PRD definitions: citation precision via gold labels/spot checks; citation recall as factual claims carrying citation; unsupported claims include verifier/human-identified failures.
-  - [ ] Record per-stage latency/call counts and p50/p95 query latency, including verification/regeneration; separately identify answer/refusal populations and denominators.
-  - [ ] Insert `eval_runs` rows with config hash, git SHA, metrics JSON, dataset/model/prompt identities, timestamps, and links to raw traces; fail incomplete/dirty provenance explicitly.
-- **Verify:** unit-test every formula on hand-labeled small sets; replay full run without judge where possible and reconcile aggregates to per-question rows.
-- **Acceptance:** all eight §4 metrics plus per-stage latency are reported with denominators; every aggregate is reproducible from stored traces and eval metadata.
-- **Proof (planned):** [`proof/P5/metric_definitions.md`](proof/P5/metric_definitions.md), [`proof/P5/full_metrics.json`](proof/P5/full_metrics.json), [`proof/P5/eval_run_rows.jsonl`](proof/P5/eval_run_rows.jsonl)
+  - [x] Compute chunk/page Recall@k, final Recall@8, MRR, citation precision/recall, unsupported claim rate, refusal accuracy, answer correctness, and question-to-verified-answer latency. — all eight + latency implemented; retrieval/citation halves reuse the P3-T07/P4-T08 pure modules, refusal accuracy + citation recall + judge-scored correctness new in `metrics.py`.
+  - [x] Use PRD definitions: citation precision via gold labels/spot checks; citation recall as factual claims carrying citation; unsupported claims include verifier/human-identified failures. — precision = chip identity in gold `expected_sources` (label-resolved, exact); recall = displayed factual claims carrying ≥1 chip; unsupported counts verifier `unsupported` verdicts, failed/unavailable counted separately (fail-closed).
+  - [x] Record per-stage latency/call counts and p50/p95 query latency, including verification/regeneration; separately identify answer/refusal populations and denominators. — per-stage p50/p95 (nearest-rank) over `trace.latency_ms` (rewriting/retrieving/reranking/verifying/answering/total); answer vs refusal populations with separate `n`; failures counted apart; `by_language` slices keep hi/mr separate (D-F11).
+  - [x] Insert `eval_runs` rows with config hash, git SHA, metrics JSON, dataset/model/prompt identities, timestamps, and links to raw traces; fail incomplete/dirty provenance explicitly. — `validate_provenance` raises on empty config hash, `unknown` git SHA, missing model/prompt identity; replay row stored (id per `proof/P5/eval_run_rows.jsonl`).
+- **Verify:** unit-test every formula on hand-labeled small sets; replay full run without judge where possible and reconcile aggregates to per-question rows. — 18 tests green (suite 1009 passed / 8 skipped, ruff clean); judge-free replay over the stored 36-record P4 corpus reconciled and stored; replay caveat (conservative misses for 64 absent records) documented — not the gate baseline.
+- **Acceptance:** all eight §4 metrics plus per-stage latency are reported with denominators; every aggregate is reproducible from stored traces and eval metadata. — harness meets this; the P5 gate baseline run (live 100q + judge + audit) remains, blocked on server restart/quota approval.
+- **Proof:** [`proof/P5/metric_definitions.md`](proof/P5/metric_definitions.md), [`proof/P5/eval_run_rows.jsonl`](proof/P5/eval_run_rows.jsonl); `proof/P5/full_metrics.json` pending the live gate run.
 
 <a id="p5-t03"></a>
 ### P5-T03 — Calibrate abstention threshold on labeled results
