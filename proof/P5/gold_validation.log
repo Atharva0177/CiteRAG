@@ -2,3 +2,17 @@ OK: final_v1.jsonl matches (100 items, sha256 968388505fd8374c72706f2dc72b6f292d
 OK: 100 item(s) valid; provenance resolved (13 documents in scope)
 OK: 100 item(s) valid; provenance resolved (13 documents in scope)
 6 passed in 0.02s
+
+=== rev 2 (2026-12-22): owner decision "add item 101" — swap 050 out / 101 in ===
+wrote packages/eval/gold/final_v1.jsonl (100 items, sha256 eb744eb51fbfb1956aa5a3161cc2f653b67f24bfcdfd1cbdf28c85ca7809d895)
+  factoid: 34
+  table: 26
+  multi_passage: 15
+  cross_document: 10
+  unanswerable: 15
+  languages: {'en': 88, 'hi': 7, 'mr': 5}
+OK: final_v1.jsonl matches (100 items, sha256 eb744eb51fbfb1956aa5a3161cc2f653b67f24bfcdfd1cbdf28c85ca7809d895)
+OK: 100 item(s) valid; provenance resolved (13 documents in scope)   [final_v1, --dataset-tag final_v1]
+OK: 100 item(s) valid; provenance resolved (13 documents in scope)   [draft_v1, backward-compat]
+10 passed in 0.32s   [tests/test_finalize_gold.py]
+991 passed, 8 skipped, 1 warning in 50.35s   [full suite]
