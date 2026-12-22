@@ -5,12 +5,16 @@ SSE chat route would emit ``chat_services_not_configured``; this launcher
 injects ``default_chat_services`` (the EmbedRoutingGateway local embed+rerank
 route, D-P4-04/D-P4-05).
 
-Live hosted calls are OFF unless ``--allow-live`` is passed. The flag mirrors
-the answer-corpus driver's approved-run pattern (packages/eval/run_answer_draft.py):
-fixtures_only=False, allow_live_nim=True, and the frozen LIVE_REASON, with
-NVIDIA_API_KEY read from the environment (never printed). Without the flag the
-server still starts and serves every non-chat route; streamed chat questions
-are rejected by the existing hosted-call guard with an explicit error.
+Live hosted calls are OFF unless ``--allow-live`` is passed, and the flag is
+enforced in code: without it the launcher pins ``fixtures_only=True`` and
+``allow_live_nim=False`` regardless of settings.yaml or environment overrides,
+so a stray ``allow_live_nim`` can never spend hosted quota from this launcher.
+With the flag the configuration mirrors the answer-corpus driver's approved-run
+pattern (packages/eval/run_answer_draft.py): fixtures_only=False,
+allow_live_nim=True, and the frozen LIVE_REASON, with NVIDIA_API_KEY read from
+the environment (never printed). Without the flag the server still starts and
+serves every non-chat route; streamed chat questions are rejected by the
+existing hosted-call guard with an explicit error.
 
 Usage:
     python scripts/serve_chat.py --port 8377                  # fixtures mode
@@ -62,6 +66,12 @@ def build_app(*, allow_live: bool):
         # Same guards the corpus driver runs before spending quota.
         assert_hosted_call_allowed(settings)
         assert_live_reason(settings)
+    else:
+        from dataclasses import replace
+
+        # Enforce the documented contract: fixtures-only unless --allow-live,
+        # independent of settings.yaml or environment overrides.
+        settings = replace(settings, fixtures_only=True, allow_live_nim=False)
 
     return create_app(settings, PsycopgRepository(dsn), chat_services=default_chat_services(settings))
 

@@ -29,7 +29,7 @@
 - `answer`: `nvidia/nemotron-3.5-super-vl-120b-a12b`
 - `verify`: `qwen/qwen4-35b-a3b`
 - `rewrite`: `nvidia/nemotron-3.5-lightning-30b-a3b`
-- `gateway_calls`: 6 (embed, rerank, answer, verify, rewrite, total)
+- `gateway_calls`: 5 role calls (embed, rerank, answer, verify, rewrite) plus a `total` aggregate key
 - `outcome`: refusal
 
 ### Run 2 — corpus item 003 (conversation 160)
