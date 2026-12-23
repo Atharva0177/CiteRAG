@@ -1,0 +1,344 @@
+{
+  "answer_json": null,
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 284,
+  "created_at": "2026-12-22T14:04:05.759Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-101",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What home office equipment allowance does Northstar Analytics provide for employees who work remotely?",
+  "refusal_reason": "The context does not contain information about Northstar Analytics providing a home office equipment allowance for remote employees.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.5038630962371826
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-27-0",
+        "C3": "table-part-28-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-4-0",
+        "C6": "chunk-0000",
+        "C7": "chunk-0000",
+        "C8": "table-part-211-0"
+      },
+      "used_tokens": 3023
+    },
+    "conversation_id": 284,
+    "created_at": "2026-12-22T14:04:02.958Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 1359.822,
+      "reranking": 556.74,
+      "retrieving": 189.967,
+      "rewriting": 136.073,
+      "total": 2643.788,
+      "verifying": 4.719
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1355.179,
+              "ok": true,
+              "output_chars": 204,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T14:04:04.236Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "The context does not contain information about Northstar Analytics providing a home office equipment allowance for remote employees.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 551.716,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "The context does not contain information about Northstar Analytics providing a home office equipment allowance for remote employees.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.41677696,
+        "document_id": 1,
+        "lexical_rank": 2,
+        "lexical_score": 0.043682046,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.5038630962371826
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 4,
+        "dense_score": 0.26381624,
+        "document_id": 1,
+        "lexical_rank": 9,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.8505711555480957
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 5,
+        "dense_score": 0.26381624,
+        "document_id": 1,
+        "lexical_rank": 10,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -2.8505711555480957
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.26328444,
+        "document_id": 8,
+        "lexical_rank": 4,
+        "lexical_score": 0.026512375,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.873284339904785
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 16,
+        "dense_score": 0.09322707,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.0675718784332275
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.36031592,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.045615073,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.0862975120544434
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.28943276,
+        "document_id": 11,
+        "lexical_rank": 3,
+        "lexical_score": 0.02882419,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.2252676486968994
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 13,
+        "dense_score": 0.101428375,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.4152493476867676
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What home office equipment allowance does Northstar Analytics provide for employees who work remotely?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What home office equipment allowance does Northstar Analytics provide for employees who work remotely?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "aee2f09707f34985825e6de6a3e5b98b"
+  },
+  "trace_id": "aee2f09707f34985825e6de6a3e5b98b",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T14:04:05.597Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

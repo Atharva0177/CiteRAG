@@ -1,0 +1,451 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 96.15384615384616,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              138.0652713719936,
+              534.2598274230957,
+              265.52955298599136
+            ],
+            "bbox_px": [
+              124.8446,
+              287.8314,
+              1113.7975,
+              553.5624
+            ],
+            "block_id": 206,
+            "class": "Table",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Owner | Finance Controller",
+        "reason": null,
+        "verdict": "partial"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": "partial",
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Owner | Finance Controller",
+          "text": "The Finance Controller owns the finance and procurement policy.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Finance Controller owns the finance and procurement policy."
+  },
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 282,
+  "created_at": "2026-12-22T14:03:59.833Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-098",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What is the name of the Finance Controller who owns the finance and procurement policy?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.5299837589263916
+    },
+    "citations": [
+      {
+        "best_score": 96.15384615384616,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              138.0652713719936,
+              534.2598274230957,
+              265.52955298599136
+            ],
+            "bbox_px": [
+              124.8446,
+              287.8314,
+              1113.7975,
+              553.5624
+            ],
+            "block_id": 206,
+            "class": "Table",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Owner | Finance Controller",
+        "reason": null,
+        "verdict": "partial"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-206-0",
+        "C2": "chunk-0000",
+        "C3": "table-part-211-0",
+        "C4": "table-part-212-0",
+        "C5": "chunk-0000",
+        "C6": "table-part-27-0",
+        "C7": "table-part-28-0",
+        "C8": "table-part-4-0"
+      },
+      "used_tokens": 1609
+    },
+    "conversation_id": 282,
+    "created_at": "2026-12-22T14:03:34.865Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 7601.99,
+      "reranking": 557.413,
+      "retrieving": 111.126,
+      "rewriting": 29.549,
+      "total": 24923.144,
+      "verifying": 16274.048
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 7593.736,
+              "ok": true,
+              "output_chars": 292,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T14:03:35.884Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 551.541,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 2,
+        "dense_score": 0.36283594,
+        "document_id": 8,
+        "lexical_rank": 5,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.5299837589263916
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.39305294,
+        "document_id": 8,
+        "lexical_rank": 1,
+        "lexical_score": 0.06536263,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5997610092163086
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 3,
+        "dense_score": 0.2822762,
+        "document_id": 8,
+        "lexical_rank": 3,
+        "lexical_score": 0.026456086,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.972222089767456
+      },
+      {
+        "chunk_id": "table-part-212-0",
+        "dense_rank": 4,
+        "dense_score": 0.2822762,
+        "document_id": 8,
+        "lexical_rank": 4,
+        "lexical_score": 0.026456086,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.972222089767456
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 8,
+        "dense_score": 0.16327156,
+        "document_id": 1,
+        "lexical_rank": 2,
+        "lexical_score": 0.034055177,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2857139110565186
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 6,
+        "dense_score": 0.17172913,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.4585659503936768
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 7,
+        "dense_score": 0.17172913,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.4585659503936768
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 5,
+        "dense_score": 0.19033913,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.4780406951904297
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is the name of the Finance Controller who owns the finance and procurement policy?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is the name of the Finance Controller who owns the finance and procurement policy?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "5aabc55454df44fe8d7dd97568ca157f"
+  },
+  "trace_id": "5aabc55454df44fe8d7dd97568ca157f",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 16265.96,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 confirms Finance Controller is the owner but does not identify the document as a 'finance and procurement policy'.",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T14:03:43.486Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"partial\", \"reason\": \"C1 confirms Finance Controller is the owner but does not identify the document as a 'finance and procurement policy'.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

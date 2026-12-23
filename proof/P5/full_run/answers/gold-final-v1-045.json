@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              51.702020605468746,
+              164.36066400878906,
+              536.8323727539063,
+              193.98429623157134
+            ],
+            "bbox_px": [
+              107.756,
+              342.5562,
+              1118.852,
+              404.297
+            ],
+            "block_id": 325,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Maximum $220 per night (standard cities) or $310 per night (Tier-1 cities: New York, London, Tokyo, San Francisco, Zurich).",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Maximum $220 per night (standard cities) or $310 per night (Tier-1 cities: New York, London, Tokyo, San Francisco, Zurich).",
+          "text": "Aetheris lodging caps are $220 per night for standard cities and $310 per night for Tier-1 cities.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Aetheris lodging caps are $220 per night for standard cities and $310 per night for Tier-1 cities."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 223,
+  "created_at": "2026-12-22T13:44:46.985Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The lodging cap is a maximum of $220 per night in standard cities and $310 per night in Tier-1 cities (New York, London, Tokyo, San Francisco, Zurich).",
+    "expected_sources": [
+      {
+        "block_ids": [
+          325
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 2,
+        "quote": "Maximum $220 per night (standard cities) or $310 per night (Tier-1 cities: New York, London, Tokyo, San Francisco, Zurich)"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-045",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What are the Aetheris lodging caps per night for standard and Tier-1 cities?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.3483266830444336
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              51.702020605468746,
+              164.36066400878906,
+              536.8323727539063,
+              193.98429623157134
+            ],
+            "bbox_px": [
+              107.756,
+              342.5562,
+              1118.852,
+              404.297
+            ],
+            "block_id": 325,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Maximum $220 per night (standard cities) or $310 per night (Tier-1 cities: New York, London, Tokyo, San Francisco, Zurich).",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-317-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-206-0",
+        "C5": "chunk-0000",
+        "C6": "chunk-0000",
+        "C7": "table-part-27-0",
+        "C8": "table-part-4-0"
+      },
+      "used_tokens": 2750
+    },
+    "conversation_id": 223,
+    "created_at": "2026-12-22T13:44:20.831Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3859.576,
+      "reranking": 644.422,
+      "retrieving": 230.924,
+      "rewriting": 24.277,
+      "total": 26110.94,
+      "verifying": 20220.459
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3185.302,
+              "ok": true,
+              "output_chars": 459,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T13:44:22.334Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 639.504,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.27947992,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.06557731,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.3483266830444336
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 5,
+        "dense_score": 0.12387951,
+        "document_id": 11,
+        "lexical_rank": 34,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.781534433364868
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.14646593,
+        "document_id": 13,
+        "lexical_rank": 4,
+        "lexical_score": 0.023125622,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.794301986694336
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": null,
+        "dense_score": null,
+        "document_id": 8,
+        "lexical_rank": 16,
+        "lexical_score": 0.008443432,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.7973392009735107
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 9,
+        "dense_score": 0.105998054,
+        "document_id": 8,
+        "lexical_rank": 5,
+        "lexical_score": 0.021952923,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.8306851387023926
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.12692711,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.024392135,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.8552842140197754
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 17,
+        "dense_score": 0.07803734,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.861053228378296
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": null,
+        "dense_score": null,
+        "document_id": 1,
+        "lexical_rank": 15,
+        "lexical_score": 0.008443432,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.867886781692505
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What are the Aetheris lodging caps per night for standard and Tier-1 cities?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What are the Aetheris lodging caps per night for standard and Tier-1 cities?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "7903a0987825441bada50da3a2227f78"
+  },
+  "trace_id": "7903a0987825441bada50da3a2227f78",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 19536.974,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C1 explicitly states lodging caps of $220/night for standard cities and $310/night for Tier-1 cities, matching the claim exactly.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T13:44:26.194Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C1 explicitly states lodging caps of $220/night for standard cities and $310/night for Tier-1 cities, matching the claim exactly.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

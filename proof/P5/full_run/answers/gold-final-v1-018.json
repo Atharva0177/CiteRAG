@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              416.719859296456,
+              516.818253112793,
+              442.38098529795394
+            ],
+            "bbox_px": [
+              124.8446,
+              868.7562,
+              1077.4361999999999,
+              922.2532000000001
+            ],
+            "block_id": 122,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Twenty-three customer sites experienced delayed telemetry. Seven sites reported dashboard gaps longer than 60 minutes.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Twenty-three customer sites experienced delayed telemetry. Seven sites reported dashboard gaps longer than 60 minutes.",
+          "text": "Incident INC-2026-071 affected twenty-three customer sites with delayed telemetry, and seven sites reported dashboard gaps longer than 60 minutes.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Incident INC-2026-071 affected twenty-three customer sites with delayed telemetry, and seven sites reported dashboard gaps longer than 60 minutes."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 212,
+  "created_at": "2026-12-22T13:40:42.884Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Twenty-three customer sites experienced delayed telemetry. Seven sites reported dashboard gaps longer than 60 minutes.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          122
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 5,
+        "page_no": 1,
+        "quote": "Twenty-three customer sites experienced delayed telemetry."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-018",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How many customer sites were affected by incident INC-2026-071, and how many reported dashboard gaps longer than 60 minutes?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.630920171737671
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              416.719859296456,
+              516.818253112793,
+              442.38098529795394
+            ],
+            "bbox_px": [
+              124.8446,
+              868.7562,
+              1077.4361999999999,
+              922.2532000000001
+            ],
+            "block_id": 122,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Twenty-three customer sites experienced delayed telemetry. Seven sites reported dashboard gaps longer than 60 minutes.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-116-0",
+        "C3": "table-part-117-0",
+        "C4": "table-part-125-0",
+        "C5": "chunk-0000",
+        "C6": "table-part-137-0",
+        "C7": "table-part-250-0",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 2396
+    },
+    "conversation_id": 212,
+    "created_at": "2026-12-22T13:40:09.284Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2342.592,
+      "reranking": 617.057,
+      "retrieving": 188.125,
+      "rewriting": 23.981,
+      "total": 33544.328,
+      "verifying": 29410.822
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2116.439,
+              "ok": true,
+              "output_chars": 550,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T13:40:10.635Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 611.431,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.46475077,
+        "document_id": 5,
+        "lexical_rank": 1,
+        "lexical_score": 0.060265593,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.630920171737671
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 2,
+        "dense_score": 0.37744483,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.023882851,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.8100223541259766
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 3,
+        "dense_score": 0.37744483,
+        "document_id": 5,
+        "lexical_rank": 5,
+        "lexical_score": 0.023882851,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.8100223541259766
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 5,
+        "dense_score": 0.2364586,
+        "document_id": 5,
+        "lexical_rank": 13,
+        "lexical_score": 0.009770257,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.3759148120880127
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.2550572,
+        "document_id": 9,
+        "lexical_rank": 2,
+        "lexical_score": 0.03366677,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.457946538925171
+      },
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 6,
+        "dense_score": 0.20165044,
+        "document_id": 5,
+        "lexical_rank": 11,
+        "lexical_score": 0.010697829,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.5366108417510986
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 29,
+        "dense_score": 0.09066172,
+        "document_id": 9,
+        "lexical_rank": 35,
+        "lexical_score": 0.0043423367,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.578648328781128
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 9,
+        "dense_score": 0.14094698,
+        "document_id": 10,
+        "lexical_rank": 3,
+        "lexical_score": 0.031533163,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.5951387882232666
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How many customer sites were affected by incident INC-2026-071, and how many reported dashboard gaps longer than 60 minutes?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How many customer sites were affected by incident INC-2026-071, and how many reported dashboard gaps longer than 60 minutes?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "bdbd0fddeeac4bc594b327bddf38085b"
+  },
+  "trace_id": "bdbd0fddeeac4bc594b327bddf38085b",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 29229.539,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C1 explicitly states the same facts about twenty-three customer sites with delayed telemetry and seven sites with dashboard gaps longer than 60 minutes.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T13:40:12.977Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C1 explicitly states the same facts about twenty-three customer sites with delayed telemetry and seven sites with dashboard gaps longer than 60 minutes.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

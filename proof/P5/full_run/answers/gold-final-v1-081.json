@@ -1,0 +1,1001 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 94.82758620689656,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              49.97663671875,
+              439.2208425303994,
+              543.8529002929687,
+              535.8342794387916
+            ],
+            "bbox_px": [
+              104.16000000000001,
+              915.4126,
+              1133.484,
+              1116.7718
+            ],
+            "block_id": 317,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "6+ Years | 26 Days (208 hrs) | 8.00 hrs | 10 Days (80 hrs)",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 36.36363636363637,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              48.786716796875005,
+              69.00959779170867,
+              412.5452369140625,
+              90.72237368227067
+            ],
+            "bbox_px": [
+              101.68,
+              143.828,
+              859.816,
+              189.08120000000002
+            ],
+            "block_id": 310,
+            "class": "Title",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              94.67780184838081,
+              504.88302285156254,
+              107.80645703802293
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              197.32500000000002,
+              1052.2640000000001,
+              224.6874
+            ],
+            "block_id": 311,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              157.1230720452684,
+              529.8713412109374,
+              235.3900549065965
+            ],
+            "bbox_px": [
+              98.084,
+              327.47180000000003,
+              1104.3439999999998,
+              490.5938
+            ],
+            "block_id": 313,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              248.51871009623864,
+              542.6629803710938,
+              325.4391642201676
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              517.9562,
+              1131.0040000000001,
+              678.2718
+            ],
+            "block_id": 314,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              365.58255220388105,
+              544.3883642578126,
+              428.0278224007687
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              761.9376,
+              1134.6000000000001,
+              892.0844000000001
+            ],
+            "block_id": 316,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              575.977667422505,
+              540.3426365234376,
+              622.6012249549522
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1200.4376,
+              1126.1680000000001,
+              1297.6092
+            ],
+            "block_id": 319,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              635.8140381906817,
+              543.2579403320314,
+              697.5860440188696
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1325.147,
+              1132.2440000000001,
+              1453.8906
+            ],
+            "block_id": 320,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              503.1576389648438,
+              795.546009664661,
+              544.9833242187501,
+              806.7390297942918
+            ],
+            "bbox_px": [
+              1048.6680000000001,
+              1658.0562,
+              1135.8400000000001,
+              1681.3844
+            ],
+            "block_id": 322,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              48.786716796875005,
+              89.37584494487147,
+              544.3883642578126,
+              150.5587444504473
+            ],
+            "bbox_px": [
+              101.68,
+              186.2748,
+              1134.6000000000001,
+              313.7906
+            ],
+            "block_id": 324,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              51.702020605468746,
+              164.36066400878906,
+              536.8323727539063,
+              193.98429623157134
+            ],
+            "bbox_px": [
+              107.756,
+              342.5562,
+              1118.852,
+              404.297
+            ],
+            "block_id": 325,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              51.10706064453125,
+              199.20209508899316,
+              544.9833242187501,
+              228.15246294307588
+            ],
+            "bbox_px": [
+              106.516,
+              415.17179999999996,
+              1135.8400000000001,
+              475.5094
+            ],
+            "block_id": 326,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              52.296980566406255,
+              233.3702618004977,
+              538.0222926757812,
+              278.14234231902094
+            ],
+            "bbox_px": [
+              108.99600000000001,
+              486.38419999999996,
+              1121.3319999999999,
+              579.697
+            ],
+            "block_id": 327,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.57835595703125,
+              299.8551182095829,
+              523.5052696289063,
+              341.84998320722025
+            ],
+            "bbox_px": [
+              128.34,
+              624.9502,
+              1091.076,
+              712.4748
+            ],
+            "block_id": 328,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "6+ Years | 26 Days (208 hrs) | 8.00 hrs | 10 Days (80 hrs)",
+        "reason": "best block score 36.4 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1",
+            "C2"
+          ],
+          "claim_index": 0,
+          "quote": "6+ Years | 26 Days (208 hrs) | 8.00 hrs | 10 Days (80 hrs)",
+          "text": "An Aetheris employee with 6+ years of tenure has a maximum year-end PTO carryover of 10 days (80 hours), and the Carryover Exception Form must be filed prior to November 15 to exceed the cap.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "An Aetheris employee with 6+ years of tenure has a maximum year-end PTO carryover of 10 days (80 hours), and the Carryover Exception Form must be filed prior to November 15 to exceed the cap."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 241,
+  "created_at": "2026-12-22T13:51:42.743Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Maximum year-end carryover is 10 days (80 hours). Hours exceeding the cap on December 31 are forfeited unless an approved Carryover Exception Form (HR-F112) is filed prior to November 15.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          316
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "forfeited unless an approved Carryover Exception Form (HR-F112) is filed prior to November 15."
+      },
+      {
+        "block_ids": [
+          317
+        ],
+        "chunk_ids": [
+          "table-part-317-0"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "6+ Years & 26 Days (208 hrs) & 8.00 hrs & 10 Days (80 hrs)"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-081",
+  "language": "en",
+  "outcome": "answer",
+  "question": "For an Aetheris employee with 6+ years of tenure, what is the maximum year-end PTO carryover, and by what date must the Carryover Exception Form be filed to exceed the cap?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.491771697998047
+    },
+    "citations": [
+      {
+        "best_score": 94.82758620689656,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              49.97663671875,
+              439.2208425303994,
+              543.8529002929687,
+              535.8342794387916
+            ],
+            "bbox_px": [
+              104.16000000000001,
+              915.4126,
+              1133.484,
+              1116.7718
+            ],
+            "block_id": 317,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "6+ Years | 26 Days (208 hrs) | 8.00 hrs | 10 Days (80 hrs)",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 36.36363636363637,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              48.786716796875005,
+              69.00959779170867,
+              412.5452369140625,
+              90.72237368227067
+            ],
+            "bbox_px": [
+              101.68,
+              143.828,
+              859.816,
+              189.08120000000002
+            ],
+            "block_id": 310,
+            "class": "Title",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              94.67780184838081,
+              504.88302285156254,
+              107.80645703802293
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              197.32500000000002,
+              1052.2640000000001,
+              224.6874
+            ],
+            "block_id": 311,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              157.1230720452684,
+              529.8713412109374,
+              235.3900549065965
+            ],
+            "bbox_px": [
+              98.084,
+              327.47180000000003,
+              1104.3439999999998,
+              490.5938
+            ],
+            "block_id": 313,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              248.51871009623864,
+              542.6629803710938,
+              325.4391642201676
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              517.9562,
+              1131.0040000000001,
+              678.2718
+            ],
+            "block_id": 314,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              365.58255220388105,
+              544.3883642578126,
+              428.0278224007687
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              761.9376,
+              1134.6000000000001,
+              892.0844000000001
+            ],
+            "block_id": 316,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              575.977667422505,
+              540.3426365234376,
+              622.6012249549522
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1200.4376,
+              1126.1680000000001,
+              1297.6092
+            ],
+            "block_id": 319,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              635.8140381906817,
+              543.2579403320314,
+              697.5860440188696
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1325.147,
+              1132.2440000000001,
+              1453.8906
+            ],
+            "block_id": 320,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              503.1576389648438,
+              795.546009664661,
+              544.9833242187501,
+              806.7390297942918
+            ],
+            "bbox_px": [
+              1048.6680000000001,
+              1658.0562,
+              1135.8400000000001,
+              1681.3844
+            ],
+            "block_id": 322,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              48.786716796875005,
+              89.37584494487147,
+              544.3883642578126,
+              150.5587444504473
+            ],
+            "bbox_px": [
+              101.68,
+              186.2748,
+              1134.6000000000001,
+              313.7906
+            ],
+            "block_id": 324,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              51.702020605468746,
+              164.36066400878906,
+              536.8323727539063,
+              193.98429623157134
+            ],
+            "bbox_px": [
+              107.756,
+              342.5562,
+              1118.852,
+              404.297
+            ],
+            "block_id": 325,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              51.10706064453125,
+              199.20209508899316,
+              544.9833242187501,
+              228.15246294307588
+            ],
+            "bbox_px": [
+              106.516,
+              415.17179999999996,
+              1135.8400000000001,
+              475.5094
+            ],
+            "block_id": 326,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              52.296980566406255,
+              233.3702618004977,
+              538.0222926757812,
+              278.14234231902094
+            ],
+            "bbox_px": [
+              108.99600000000001,
+              486.38419999999996,
+              1121.3319999999999,
+              579.697
+            ],
+            "block_id": 327,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.57835595703125,
+              299.8551182095829,
+              523.5052696289063,
+              341.84998320722025
+            ],
+            "bbox_px": [
+              128.34,
+              624.9502,
+              1091.076,
+              712.4748
+            ],
+            "block_id": 328,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "6+ Years | 26 Days (208 hrs) | 8.00 hrs | 10 Days (80 hrs)",
+        "reason": "best block score 36.4 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-317-0",
+        "C2": "chunk-0000",
+        "C3": "table-part-42-0",
+        "C4": "table-part-4-0",
+        "C5": "table-part-12-0",
+        "C6": "table-part-206-0",
+        "C7": "chunk-0000",
+        "C8": "chunk-0001"
+      },
+      "used_tokens": 1858
+    },
+    "conversation_id": 241,
+    "created_at": "2026-12-22T13:51:18.972Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3552.985,
+      "reranking": 618.627,
+      "retrieving": 411.867,
+      "rewriting": 22.64,
+      "total": 23718.121,
+      "verifying": 17873.444
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3523.318,
+              "ok": true,
+              "output_chars": 586,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T13:51:20.865Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 613.164,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 1,
+        "dense_score": 0.44947597,
+        "document_id": 11,
+        "lexical_rank": 2,
+        "lexical_score": 0.024169324,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.491771697998047
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.3386721,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.0546976,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.603541374206543
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 5,
+        "dense_score": 0.18460725,
+        "document_id": 2,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1848621368408203
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 15,
+        "dense_score": 0.10746553,
+        "document_id": 1,
+        "lexical_rank": 15,
+        "lexical_score": 0.0047494303,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.273871660232544
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 6,
+        "dense_score": 0.15622914,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3499081134796143
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 32,
+        "dense_score": 0.059911087,
+        "document_id": 8,
+        "lexical_rank": 18,
+        "lexical_score": 0.0047494303,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.398745059967041
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.22965252,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.021319667,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.616434335708618
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 8,
+        "dense_score": 0.14881451,
+        "document_id": 2,
+        "lexical_rank": 16,
+        "lexical_score": 0.0047494303,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.65358829498291
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "For an Aetheris employee with 6+ years of tenure, what is the maximum year-end PTO carryover, and by what date must the Carryover Exception Form be filed to exceed the cap?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "For an Aetheris employee with 6+ years of tenure, what is the maximum year-end PTO carryover, and by what date must the Carryover Exception Form be filed to exceed the cap?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "2182af4d3c1a4d4184e1733e75a00599"
+  },
+  "trace_id": "2182af4d3c1a4d4184e1733e75a00599",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 17849.227,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 confirms 6+ years tenure has max carryover of 10 Days (80 hrs), and C2 confirms the Carryover Exception Form (HR-F112) must be filed prior to November 15.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T13:51:24.418Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 confirms 6+ years tenure has max carryover of 10 Days (80 hrs), and C2 confirms the Carryover Exception Form (HR-F112) must be filed prior to November 15.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
