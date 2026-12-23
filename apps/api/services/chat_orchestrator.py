@@ -277,6 +277,7 @@ def stream_chat(
     collection: Any,
     trace_id: str | None = None,
     abstention_threshold: Any = _UNSET,
+    abstention_threshold_version: Any = _UNSET,
     clock: Any = None,
 ) -> Iterator[dict[str, Any]]:
     """Yield ``{"event": name, "data": {...}}`` frames for one chat turn.
@@ -430,10 +431,18 @@ def stream_chat(
             trace["query_trace"] = dict(retrieval.trace)
 
         # -- abstention gate (P3-T05; NULL threshold = gate disabled) --------
+        # Threshold + version pin travel together from frozen config (P5-T03,
+        # D-P5-01); explicit overrides exist for tests/draft runs only.
+        frozen_retrieval = load_retrieval()
         threshold = (
-            load_retrieval().abstention_threshold
+            frozen_retrieval.abstention_threshold
             if abstention_threshold is _UNSET
             else abstention_threshold
+        )
+        threshold_version = (
+            frozen_retrieval.abstention_threshold_version
+            if abstention_threshold_version is _UNSET
+            else abstention_threshold_version
         )
         ranked = list(outcome.candidates) if outcome is not None else []
         trace["retrieved"] = [
@@ -451,7 +460,9 @@ def stream_chat(
             }
             for candidate in ranked
         ]
-        decision = evaluate_abstention(ranked, threshold=threshold)
+        decision = evaluate_abstention(
+            ranked, threshold=threshold, threshold_version=threshold_version
+        )
         trace["abstention"] = decision.to_dict()
         if not decision.answerable:
             reason = _ABSTENTION_REFUSALS.get(

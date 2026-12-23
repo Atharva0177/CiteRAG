@@ -14,6 +14,7 @@ Network is blocked by conftest; no hosted calls anywhere in this file.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -136,12 +137,54 @@ def test_calibration_trace_is_ready_for_later_labels():
     assert ranks == [1, 2]
 
 
-def test_production_config_threshold_is_explicitly_unset():
+CALIBRATED_THRESHOLD = -2.423404  # P5-T03 selection curve, D-P5-01 resolution
+CALIBRATED_VERSION = "p5-t03-v1"
+
+
+def _raw_retrieval() -> dict:
+    return yaml.safe_load((ROOT / "config/retrieval.yaml").read_text(encoding="utf-8"))
+
+
+def test_production_config_pins_calibrated_threshold_and_version():
     frozen = load_retrieval(ROOT / "config/retrieval.yaml")
-    assert frozen.abstention_threshold is None  # unset pending P5 calibration (D-P5-01)
-    raw = yaml.safe_load((ROOT / "config/retrieval.yaml").read_text(encoding="utf-8"))
-    assert "abstention_threshold" in raw["retrieval"]  # explicit, not absent-by-accident
-    assert raw["retrieval"]["abstention_threshold"] is None
+    assert frozen.abstention_threshold == CALIBRATED_THRESHOLD
+    assert frozen.abstention_threshold_version == CALIBRATED_VERSION
+    raw = _raw_retrieval()["retrieval"]
+    # explicit keys, not absent-by-accident
+    assert raw["abstention_threshold"] == CALIBRATED_THRESHOLD
+    assert raw["abstention_threshold_version"] == CALIBRATED_VERSION
+
+
+def test_selected_threshold_replays_offline_over_labeled_run():
+    # P5-T03 Verify: the offline gate replays the pinned value over every
+    # labeled item of the source run — no network, no quota.
+    scores_path = ROOT / "proof/P5/abstention_labeled_scores.jsonl"
+    selection_path = ROOT / "proof/P5/abstention_selection.json"
+    assert scores_path.exists(), "run packages/eval/calibrate_abstention.py first"
+    labeled = [json.loads(line) for line in
+               scores_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(labeled) == 100  # every labeled item is replayed
+    selection = json.loads(selection_path.read_text(encoding="utf-8"))
+    assert selection["selected_threshold"] == CALIBRATED_THRESHOLD  # pin == selection
+    refused = 0
+    unanswerable = 0
+    for r in labeled:
+        top = r["top_score"]
+        gate_refuses = top is None or top < CALIBRATED_THRESHOLD
+        predicted_refusal = gate_refuses or r["source_outcome"] == "refusal"
+        if r["label"] == "unanswerable":
+            unanswerable += 1
+            refused += int(predicted_refusal)
+    assert unanswerable == 15
+    assert refused / unanswerable >= 0.90  # PRD §4 refusal-accuracy gate
+    # coverage tradeoff is documented, not hidden: the replay asserts it too
+    answered = sum(
+        1 for r in labeled
+        if r["label"] == "answerable"
+        and r["top_score"] is not None and r["top_score"] >= CALIBRATED_THRESHOLD
+        and r["source_outcome"] == "answer"
+    )
+    assert answered / 85 == pytest.approx(0.788235, abs=1e-4)
 
 
 def test_loader_rejects_non_numeric_or_non_finite_threshold(tmp_path):
@@ -152,6 +195,33 @@ def test_loader_rejects_non_numeric_or_non_finite_threshold(tmp_path):
         path.write_text(yaml.safe_dump(raw), encoding="utf-8")
         with pytest.raises(ModelConfigError):
             load_retrieval(path)
+
+
+def test_loader_requires_version_when_threshold_set(tmp_path):
+    raw = yaml.safe_load((ROOT / "config/retrieval.yaml").read_text(encoding="utf-8"))
+    del raw["retrieval"]["abstention_threshold_version"]
+    path = tmp_path / "retrieval.yaml"
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    with pytest.raises(ModelConfigError):
+        load_retrieval(path)
+    raw["retrieval"]["abstention_threshold_version"] = "  "  # blank rejected too
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    with pytest.raises(ModelConfigError):
+        load_retrieval(path)
+
+
+def test_loader_rejects_version_without_threshold(tmp_path):
+    raw = yaml.safe_load((ROOT / "config/retrieval.yaml").read_text(encoding="utf-8"))
+    raw["retrieval"]["abstention_threshold"] = None
+    path = tmp_path / "retrieval.yaml"
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    with pytest.raises(ModelConfigError):
+        load_retrieval(path)
+    del raw["retrieval"]["abstention_threshold_version"]
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    frozen = load_retrieval(path)  # unset + no version = pre-P5 state, still valid
+    assert frozen.abstention_threshold is None
+    assert frozen.abstention_threshold_version is None
 
 
 def test_negative_thresholds_are_supported():
