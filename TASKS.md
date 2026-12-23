@@ -831,15 +831,15 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t03"></a>
 ### P5-T03 — Calibrate abstention threshold on labeled results
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` — calibration complete + committed 2026-12-23 (42783d8): threshold **-2.423404** pinned `p5-t03-v1`, D-P5-01 resolved; stays open only for the confirmation live re-run row/config hash/git SHA attachment | **Owner:** Atharva
 - **PRD:** §7.4 FR-RET-5, §4 Refusal accuracy, §13–14 P5 | **Depends:** P5-T01, P3-T05, P3-T08
 - **Decisions:** [D-P5-01](DECISION.md#d-p5-01), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/calibrate_abstention.py`, `config/retrieval.yaml`, `tests/test_abstention.py`
 - **Steps:**
-  - [ ] Join top rerank scores to answerable/unanswerable gold labels and ensure examples represent categories, languages, collections, and hard negatives.
-  - [ ] Sweep observed score range without assuming scale; report selection curve of coverage, refusal accuracy, false refusal, and false acceptance at each candidate threshold.
-  - [ ] Choose threshold using stated objective/constraints and validation split or other leakage-safe procedure; resolve D-P5-01 with evidence and limitations.
-  - [ ] Pin threshold/version, add boundary regression tests, rerun full suite, and attach eval run/config hash/git SHA to the change.
+  - [x] Join top rerank scores to answerable/unanswerable gold labels and ensure examples represent categories, languages, collections, and hard negatives. — 100 labeled rank-1 scores from eval_runs row 21 (git `099a2d8`); per-language slices en/hi/mr in `abstention_selection.json`.
+  - [x] Sweep observed score range without assuming scale; report selection curve of coverage, refusal accuracy, false refusal, and false acceptance at each candidate threshold. — midpoint candidates, no scale assumption (P0 logit range D-P0-05); `abstention_curve.csv` fit/holdout/all.
+  - [x] Choose threshold using stated objective/constraints and validation split or other leakage-safe procedure; resolve D-P5-01 with evidence and limitations. — sha256-parity fit 46/holdout 54; rule: max fit coverage s.t. fit refusal accuracy ≥ 0.90; selected refusal accuracy 1.0 (15/15), coverage 0.788; overlap limitations recorded in D-P5-01.
+  - [ ] Pin threshold/version, add boundary regression tests, rerun full suite, and attach eval run/config hash/git SHA to the change. — pin + version-consistency guards + 10 tests + suite 1022 green done in 42783d8; **confirmation eval re-run row/hash/SHA attachment pending**.
 - **Verify:** report includes every labeled item, candidate threshold, confusion counts, and selected operating point; offline gate tests replay selected value.
 - **Acceptance:** production threshold is no longer unset or guessed; selection evidence targets refusal accuracy ≥0.90 while documenting answer coverage tradeoff.
 - **Proof (planned):** [`proof/P5/abstention_calibration.md`](proof/P5/abstention_calibration.md), [`proof/P5/abstention_curve.csv`](proof/P5/abstention_curve.csv), [`proof/P5/abstention_labeled_scores.jsonl`](proof/P5/abstention_labeled_scores.jsonl)
@@ -847,15 +847,15 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t04"></a>
 ### P5-T04 — Calibrate fuzzy quote threshold around default 92
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` — calibration complete 2026-12-23: **92 retained**, pinned `p5-t04-v1`, D-P5-02 resolved, 443 labeled pairs (363 valid / 80 invalid), 0 false accepts / 0 false rejects, separation gap (91.8, 93.75); stays open only for the confirmation live re-run row/config hash/git SHA attachment | **Owner:** Atharva
 - **PRD:** §7.6 FR-VER-2, §13–15, §4 Citation precision | **Depends:** P5-T01, P4-T03
 - **Decisions:** [D-P5-02](DECISION.md#d-p5-02), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/calibrate_quotes.py`, `config/verification.yaml`, `tests/test_quote_matcher.py`
 - **Steps:**
-  - [ ] Build labeled valid/invalid quote pairs from recorded answers and adversarial cases, including Unicode, whitespace/case, multilingual, near-copy, wrong-block, and >25-word samples.
-  - [ ] Sweep thresholds around initial partial-ratio **92**; report false acceptance, false rejection, precision/recall, and examples near each decision boundary.
-  - [ ] Retain 92 or select another value only from evidence; resolve D-P5-02 with rationale, affected claims, and limitations.
-  - [ ] Pin threshold/config version, add regression cases, rerun answer evaluation, and attach eval run/config hash/git SHA.
+  - [x] Build labeled valid/invalid quote pairs from recorded answers and adversarial cases, including Unicode, whitespace/case, multilingual, near-copy, wrong-block, and >25-word samples. — 443 pairs (sha256 `fa427e00…` in `quote_selection.json`); taxonomy + gray-zone exclusions (11 low gold rows, 6 siblings, 7 unrecoverable removed-claim quotes) + 33 matcher-limitation candidates documented in `quote_calibration.md`.
+  - [x] Sweep thresholds around initial partial-ratio **92**; report false acceptance, false rejection, precision/recall, and examples near each decision boundary. — 98 candidates; `quote_threshold_curve.csv`; boundary examples in `quote_regression_cases.jsonl` (band ±3 empty — wide gap — nearest pair per side shipped).
+  - [x] Retain 92 or select another value only from evidence; resolve D-P5-02 with rationale, affected claims, and limitations. — **92 retained** (unique (0,0) plateau [92.0, 92.78], proximity tie-break); D-P5-02 resolved with rationale/limitations/reversal trigger.
+  - [ ] Pin threshold/config version, add regression cases, rerun answer evaluation, and attach eval run/config hash/git SHA. — pin `p5-t04-v1` + loader version-enforcement + 15 module tests + replay test done (suite 1039 green); **confirmation answer-eval re-run + row/hash/SHA attachment pending**.
 - **Verify:** every chosen threshold has reproducible curve/confusion matrix; existing failed-quote fixtures remain rejected and valid normalization cases retain intended behavior.
 - **Acceptance:** calibrated threshold is documented and versioned; no failed-quote claim becomes displayable; any change improves measured tradeoff without hiding regressions.
 - **Proof (planned):** [`proof/P5/quote_calibration.md`](proof/P5/quote_calibration.md), [`proof/P5/quote_threshold_curve.csv`](proof/P5/quote_threshold_curve.csv), [`proof/P5/quote_regression_cases.jsonl`](proof/P5/quote_regression_cases.jsonl)

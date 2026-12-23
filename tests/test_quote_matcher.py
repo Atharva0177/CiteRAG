@@ -6,9 +6,9 @@ D-P5-02):
   C1–C8 context (hallucinated IDs rejected); claim/connective fields stay
   valid; quotes stay ≤25 words;
 - quote check: normalized (Unicode NFKC, whitespace, case) fuzzy partial
-  ratio at the configured threshold (default 92, provisional until the P5
-  calibration under D-P5-02), compared ONLY against the cited chunk text —
-  never a different chunk or generated answer prose;
+  ratio at the configured threshold (92, calibrated under D-P5-02 / P5-T04
+  2026-12-23, version pin p5-t04-v1), compared ONLY against the cited chunk
+  text — never a different chunk or generated answer prose;
 - failed quotes mark the claim unsupported with a deterministic reason and
   cannot pass downstream (P4-T05 policy consumes the same status);
 - boundary fixtures: normalized inputs/ratios independently recalculated
@@ -181,14 +181,29 @@ def test_custom_threshold_is_honored():
 # ------------------------------------------------------------------- config file
 
 
-def test_verification_config_default_threshold_is_92_provisional():
+def test_verification_config_threshold_is_calibrated_92():
     config = load_verification_config()
     assert config["partial_ratio_threshold"] == 92
-    # D-P5-02: the default is provisional until P5 calibration — the config
-    # must say so, not present 92 as final.
-    assert "provisional" in yaml.safe_load(
-        open("config/verification.yaml", encoding="utf-8").read()
-    ).get("quote_matching", {}).get("calibration", "")
+    # D-P5-02 resolved (P5-T04, 2026-12-23): 92 is no longer provisional —
+    # it is the calibrated pin, and the config must say so.
+    raw = yaml.safe_load(open("config/verification.yaml", encoding="utf-8").read())
+    calibration = raw.get("quote_matching", {}).get("calibration", "")
+    assert "provisional" not in calibration
+    assert "calibrated" in calibration.lower()
+    assert raw["quote_matching"]["version"] == config["version"] == "p5-t04-v1"
+
+
+def test_verification_config_requires_version_pin(tmp_path):
+    # P5-T04: like config/retrieval.yaml (D-P5-01), the threshold and its
+    # version pin must both be present or neither.
+    no_version = tmp_path / "verification.yaml"
+    no_version.write_text(
+        yaml.safe_dump({"schema_version": 1, "quote_matching": {"partial_ratio_threshold": 92,
+                                                                "calibration": "calibrated"}}),
+        encoding="utf-8",
+    )
+    with pytest.raises(Exception):
+        load_verification_config(no_version)
 
 
 def test_verification_config_rejects_bad_threshold(tmp_path):
@@ -199,6 +214,23 @@ def test_verification_config_rejects_bad_threshold(tmp_path):
     )
     with pytest.raises(Exception):
         load_verification_config(bad)
+
+
+def test_regression_cases_replay_at_pinned_threshold():
+    # P5-T04 proof artifact: every committed boundary case must behave exactly
+    # as labeled at the pinned threshold — failed-quote fixtures stay rejected,
+    # true-quote fixtures stay accepted (TASKS.md P5-T04 verify step).
+    import json
+    from pathlib import Path
+
+    path = Path("proof/P5/quote_regression_cases.jsonl")
+    assert path.exists(), "commit the regression artifact (packages/eval/calibrate_quotes.py --pairs ...)"
+    threshold = load_verification_config()["partial_ratio_threshold"]
+    cases = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert cases, "regression artifact must not be empty"
+    for case in cases:
+        result = match_quote(case["quote"], chunk_text=case["chunk_text"], threshold=threshold)
+        assert result.matched == (case["expected_at_threshold"] == "accept"), case["item_id"]
 
 
 # -------------------------------------------------------------------- structural

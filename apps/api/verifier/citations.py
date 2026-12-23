@@ -10,7 +10,7 @@ resolution carries the chunk's page range and `continues_from` link.
 Pure and offline: blocks reach this module injected (chunk provenance comes
 from `chunk_blocks` rows joined with `blocks`/`pages`); quote scoring reuses
 the frozen P4-T03 machinery (`normalize_text` + `partial_ratio`, threshold
-from `config/verification.yaml`, default 92 provisional under D-P5-02).
+from `config/verification.yaml`, 92 calibrated under D-P5-02 / P5-T04).
 
 Deterministic: blocks are visited in (page_no, order_idx) order, results
 follow claim order then citation order, and identical inputs produce

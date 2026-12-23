@@ -4,7 +4,8 @@ A claim's quote is verified against the text of the chunk it cites — never a
 different chunk, never generated answer prose. Both sides are normalized with
 Unicode NFKC, whitespace collapse, and casefold (FR-VER-2 / D-P5-02), then
 compared with ``difflib.SequenceMatcher.partial_ratio`` at the configured
-threshold (default 92, PROVISIONAL until the P5 calibration under D-P5-02).
+threshold (92, CALIBRATED under D-P5-02 / P5-T04 2026-12-23, version pin
+``p5-t04-v1``; the config loader requires threshold + version together).
 
 Deterministic and auditable: every failure carries a reason string; failed
 quotes mark the claim unsupported downstream (P4-T05 policy) and can never be
@@ -99,10 +100,16 @@ def load_verification_config(path: Path | str = DEFAULT_VERIFICATION_PATH) -> di
     calibration = qm.get("calibration")
     if not isinstance(calibration, str) or not calibration.strip():
         raise QuoteMatchError("quote_matching.calibration must state the D-P5-02 status")
+    version = qm.get("version")
+    if not isinstance(version, str) or not version.strip():
+        raise QuoteMatchError(
+            "quote_matching.version must pin the calibrated threshold version (P5-T04 / D-P5-02)"
+        )
     return {
         "partial_ratio_threshold": float(threshold),
         "max_quote_words": int(qm.get("max_quote_words", 25)),
         "calibration": calibration.strip(),
+        "version": version.strip(),
     }
 
 
@@ -114,7 +121,7 @@ def match_quote(
 ) -> QuoteMatch:
     """Compare ``quote`` against ``chunk_text`` under FR-VER-2.
 
-    ``threshold=None`` reads the frozen provisional default (92). The quote is
+    ``threshold=None`` reads the calibrated pin (92, p5-t04-v1). The quote is
     only ever compared against the cited chunk text — callers pass exactly
     that. Empty sides fail deterministically with a reason.
     """
