@@ -750,7 +750,7 @@ Enforce these proof gates in order:
 <a id="d-p5-01"></a>
 ### D-P5-01 — Labeled abstention-threshold calibration
 
-**Status:** open (**Open — P5 gate**)
+**Status:** resolved (**Resolved — P5 gate, 2026-12-22**; Atharva instruction "fix all the mentioned issues"; confirmation eval run with the pinned threshold pending — see resolution evidence)
 
 **Owner:** Atharva
 
@@ -770,7 +770,9 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P5-T03` owns labeled calibration and the selection-curve report; `P5-T02` supplies metrics and `P5-T07` records target outcomes. Resolve at the **P5 gate**.
 
-**Evidence / proof / config:** No calibrated threshold is asserted. Planned: [P3 mechanism/draft traces](proof/P3/), [P5 selection-curve report and error analysis](proof/P5/), [`proof/P5/baseline.md`](proof/P5/baseline.md), and [`config/retrieval.yaml`](config/retrieval.yaml).
+**Resolution (2026-12-22, P5-T03):** Threshold **-2.423404**, version **p5-t03-v1**, pinned in [`config/retrieval.yaml`](config/retrieval.yaml) (`abstention_threshold` + `abstention_threshold_version`; the loader now requires both or neither). Selected on the 100-item `final_v1` live run (eval_runs row 21, git `099a2d8`, corpus sha256 in `proof/P5/abstention_selection.json`) by joining each item's rank-1 rerank score to its gold answerability label; candidates were midpoints of observed scores (no scale assumption; P0 logit range D-P0-05). Leakage-safe procedure: deterministic `sha256(item_id)` parity split (fit 46 / holdout 54); stated rule — maximize fit-split coverage subject to fit refusal accuracy ≥ 0.90, tie-break fewer false refusals then smaller threshold; holdout measured, never selected on. Selected point: fit 4/4, holdout 11/11, all **15/15 = 1.0** refusal accuracy; coverage 0.788 (en 0.811 / hi 0.667 / mr 0.600) — the documented answer-coverage tradeoff. **Limitations:** the two wrongly-answered items (056 at -2.4254, 098 at -2.5300) sit inside the answerable score distribution (answerable min -3.008, unanswerable max -1.936), so no threshold separates them cleanly; the operating point is a midpoint between clustered scores and small score drift can move it. A higher-coverage alternative (-2.5262: coverage 0.847, all-refusal-accuracy 0.933, fit evidence 0.75) exists and passes the §4 gate but was not selected because its fit-split evidence is below target. Fit/holdout split is imbalanced for unanswerables (4/11). Reranker, route, score-scale, retrieval, or gold-set changes require fresh recalibration (reversal trigger above). Confirmation eval run with the pinned threshold: re-run pending; row/config hash/git SHA to be attached here.
+
+**Evidence / proof / config:** [Selection-curve report](proof/P5/abstention_calibration.md), [curve CSV](proof/P5/abstention_curve.csv), [labeled scores JSONL](proof/P5/abstention_labeled_scores.jsonl), [selection JSON (corpus sha256, splits, languages)](proof/P5/abstention_selection.json), [calibration module](packages/eval/calibrate_abstention.py), [mechanism + replay tests](tests/test_abstention.py), and [`config/retrieval.yaml`](config/retrieval.yaml).
 
 <a id="d-p5-02"></a>
 ### D-P5-02 — Fuzzy quote-threshold calibration around default 92
@@ -821,6 +823,29 @@ Enforce these proof gates in order:
 **Resolution task / gate:** `P5-T07` owns target comparison and decisions, using `P5-T02` metrics and `P5-T06` judge/audit results. Resolve at the **P5 gate**; `P7-T07` verifies final release evidence.
 
 **Evidence / proof / config:** No baseline outcome or target change is asserted. Planned: [`proof/P5/baseline.md`](proof/P5/baseline.md), [P5 eval/error/ablation artifacts](proof/P5/), [P7 final evaluation and release audit](proof/P7/), and [versioned config](config/).
+
+<a id="d-p5-04"></a>
+### D-P5-04 — Verify primary model swap to Nemotron-3.5-Lightning-30B-A3B under measured latency
+
+**Status:** accepted (Atharva approval 2026-12-22; confirmation eval run pending)
+
+**Owner:** Atharva
+
+**PRD references:** [PRD §6](PRD.md#6-model-stack), [§11](PRD.md#11-quota-and-rate-limits).
+
+**Affected tasks:** `P4-T04`, `P4-T07`, `P4-T08`, `P5-T02`, `P5-T07`.
+
+**Decision:** Replace the `roles.verify` primary model `qwen/qwen4-35b-a3b` with `nvidia/nemotron-3.5-lightning-30b-a3b` in [`config/models.yaml`](config/models.yaml) and the mirrored contract in [contracts.yaml](apps/api/nim_gateway/contracts.yaml), superseding D-P4-02's model assignment. The request shape is unchanged (`{max_tokens: 2048, enable_thinking: false}`, sent as `chat_template_kwargs: {enable_thinking: false}`). The D-F03 named verify fallback becomes the former primary `qwen/qwen4-35b-a3b` with the same trigger (timeout or HTTP 429) and `claim_batch_size: 2`, so the documented resilience path survives the swap instead of pointing at the primary. The Lightning model page already sources the rewrite role's contract; the verify entry reuses that provenance (accessed 2026-12-01, API reference updated 2026-11-19). `structured_output` records `overview_only_no_api_reference_field` per the Lightning page; verifier JSON stays prompted and manually validated, as since D-P4-02. Historical proof artifacts (`proof/P0/qwen_verify_smoke/`, `proof/P4/verify_probe_qwen_stage1.json`) and earlier decision records are left untouched as history.
+
+**Evidence:** `P5-T02` live 100-question run (eval_runs row 21, git `099a2d8`): 84 batched verify calls measured p50 19.5s / p95 53.4s / max 88.9s, making the §4 latency p95 gate unreachable with qwen as primary (78.6s observed vs ≤30s target). Root cause is provider-side per-call latency, not call pattern or output size: single-call items took 88.9s (009, one claim, 261-char output) and 80.6s (088, two claims, 367-char output). Probe 2026-12-22 ([`proof/P5/verify_lightning_probe.json`](proof/P5/verify_lightning_probe.json); real `p4-t04-verify-v1` prompt, `build_verify_body`, 3 claims over 3 chunks): qwen 25.51s; Lightning with `chat_template_kwargs {enable_thinking: false}` **3.49s** (7.3x faster), schema-PASS, verdicts matched qwen (supported ×3); Lightning without the switch 16.78s, confirming the switch is honored. Offline suite + ruff green after the contract swap.
+
+**Rationale:** The latency miss is structural for qwen as primary (total-answer p50 ~47s even before retries), and the probe shows the PRD-named Lightning model answers the identical verify prompt in a third of a second with matching verdicts. Swapping primaries — rather than relying on the timeout fallback — fixes the gate at the source while keeping qwen as the measured fallback.
+
+**Fallback / reversal trigger:** If Lightning verdict quality degrades in the confirmation run or a later eval (mismatched verdicts, unsupported-rate regression), revert `roles.verify` to `qwen/qwen4-35b-a3b` (now the named fallback) with measured evidence and a superseding record; the timeout/429 → lower-claim-batch fallback semantics of D-F03 are unchanged either way.
+
+**Resolution task / gate:** Confirmation `P5-T02` 100-question re-run with the pinned abstention gate (D-P5-01) and this swap; record the new `eval_runs` row with config hash/git SHA, then re-check the §4 gates. Per the D-F03 resolution rule ("any later model/contract change requires re-smoke, eval, config hash/git SHA, and a superseding record"), the probe plus offline suite serve as the re-smoke; the live confirmation run is the eval.
+
+**Evidence / proof / config:** [`proof/P5/verify_lightning_probe.json`](proof/P5/verify_lightning_probe.json), eval_runs row 21 latency audit, [`config/models.yaml`](config/models.yaml) + [contracts.yaml](apps/api/nim_gateway/contracts.yaml) `roles.verify`, confirmation eval row (pending). Config hash/git SHA to be attached after the confirmation run.
 
 <a id="d-p4-01"></a>
 ### D-P4-01 — Verify reasoning effort under measured live latency
@@ -950,7 +975,7 @@ This matrix is an operational index, not permission to bypass the detailed recor
 | Duplicate table hypotheses pollute index | Use `guarded` merge; single-pass remains the fast fallback. | P1 quality/VRAM/throughput evidence; P5 single/double ablation. | [D-F04](#d-f04), [D-P1-02](#d-p1-02) |
 | Parse page fails | Retry twice, mark only that page failed, preserve document/job resumability. Parse outage pauses jobs. | P1 retry/failure/outage/restart proof and visible page status. | [D-F04](#d-f04), [D-F10](#d-f10) |
 | Super VL changes or is withdrawn | Use llama-3.3-nemotron-super-49b-v1.5. | Initial P0 activation uses availability smoke/config evidence; subsequent changes require an eval run with config hash/git SHA. | [D-F03](#d-f03), [D-P0-02](#d-p0-02) |
-| Verify too slow or rate limited | Use Lightning with a lower claim batch size; retain every verification/policy check. Generation effort and the fallback-contract fix are recorded in D-P4-01; the verify model was replaced with Qwen4-35B-A3B in D-P4-02. | P0/P4 recorded behavior, latency/audit output, eval on model change. | [D-F03](#d-f03), [D-F08](#d-f08), [D-P4-01](#d-p4-01), [D-P4-02](#d-p4-02) |
+| Verify too slow or rate limited | Use Lightning with a lower claim batch size; retain every verification/policy check. Generation effort and the fallback-contract fix are recorded in D-P4-01; the verify model was replaced with Qwen4-35B-A3B in D-P4-02. **Superseded 2026-12-22 (D-P5-04):** Lightning is now the verify *primary* under measured latency, and qwen/qwen4-35b-a3b is the named timeout/429 fallback with the same lower-claim-batch semantics. | P0/P4/P5 recorded behavior, latency/audit output, eval on model change. | [D-F03](#d-f03), [D-F08](#d-f08), [D-P4-01](#d-p4-01), [D-P4-02](#d-p4-02), [D-P5-04](#d-p5-04) |
 | Hosted 429/5xx or model circuit opens | Apply measured per-model token bucket, exponential backoff with jitter, circuit breaker, and approved fallback. | P0 60-call ledger/settings; offline fixtures for ordinary tests; P7 controlled load report. | [D-P0-06](#d-p0-06) |
 | Embedding dimension unknown/incompatible with pgvector | Keep Qdrant default. Use pgvector only when measured dimension fits and P0 explicitly selects the simplification. | First response/dimension and store rationale; P2 payload/filter/provenance proof; migration/eval on later change. | [D-P0-03](#d-p0-03), [D-F09](#d-f09) |
 | Embedding tokenizer unavailable | Use a documented proxy and an evidence-backed safe maximum below the measured input limit. | P0 tokenizer/limit evidence; P2 histogram and no-over-limit gate. Never invent an input flag. | [D-P0-04](#d-p0-04), [D-F05](#d-f05) |

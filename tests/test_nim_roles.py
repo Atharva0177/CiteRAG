@@ -174,7 +174,7 @@ def test_verify_batches_two_claims_with_thinking_off_and_prompted_json():
 
     assert "0. A GPU accelerates parallel math." in request.body["messages"][1]["content"]
     assert "1. A GPU stores every document." in request.body["messages"][1]["content"]
-    assert request.model == "qwen/qwen4-35b-a3b"
+    assert request.model == "nvidia/nemotron-3.5-lightning-30b-a3b"
     assert request.body["chat_template_kwargs"] == {"enable_thinking": False}
     assert request.body["max_tokens"] == 2048
     assert request.body["stream"] is False

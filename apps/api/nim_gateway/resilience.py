@@ -379,7 +379,7 @@ class HostedCallGateway:
         if role == "verify" and (attempt.error_kind == "timeout" or attempt.status_code == 429):
             return (
                 self.controls.verify_fallback_model,
-                "Qwen timed out or was rate limited; Lightning with lower claim batch size (D-F03)",
+                "Lightning timed out or was rate limited; qwen/qwen4-35b-a3b with lower claim batch size (D-F03)",
             )
         return (None, None)
 
