@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 94.73684210526315,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              66.25417135620117,
+              88.76225551337797,
+              526.6998276367189,
+              226.070313331229
+            ],
+            "bbox_px": [
+              138.1233,
+              185.047,
+              1098.0368,
+              471.2998
+            ],
+            "block_id": 250,
+            "class": "Table",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "P1 Critical | Production down, no workaround | 4 hours | 1 hour | 15 minutes",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "P1 Critical | Production down, no workaround | 4 hours | 1 hour | 15 minutes",
+          "text": "P1 Critical response times are 4 hours for Starter, 1 hour for Business, and 15 minutes for Enterprise.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "P1 Critical response times are 4 hours for Starter, 1 hour for Business, and 15 minutes for Enterprise."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6",
+  "conversation_id": 360,
+  "created_at": "2026-12-23T15:17:30.765Z",
+  "error": null,
+  "git_sha": "4267a6906be95a48221502c51381467e58b9592a",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "For P1 Critical (production down, no workaround): Starter 4 hours, Business 1 hour, Enterprise 15 minutes.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          250
+        ],
+        "chunk_ids": [
+          "table-part-250-0"
+        ],
+        "document_id": 9,
+        "page_no": 2,
+        "quote": "P1 Critical & Production down, no workaround & 4 hours & 1 hour & 15 minutes"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-037",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What are the P1 Critical support response times for CloudNest Starter, Business, and Enterprise plans?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.7105529308319092
+    },
+    "citations": [
+      {
+        "best_score": 94.73684210526315,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              66.25417135620117,
+              88.76225551337797,
+              526.6998276367189,
+              226.070313331229
+            ],
+            "bbox_px": [
+              138.1233,
+              185.047,
+              1098.0368,
+              471.2998
+            ],
+            "block_id": 250,
+            "class": "Table",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "P1 Critical | Production down, no workaround | 4 hours | 1 hour | 15 minutes",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-250-0",
+        "C2": "chunk-0000",
+        "C3": "chunk-0001",
+        "C4": "table-part-239-0",
+        "C5": "table-part-242-0",
+        "C6": "table-part-243-0",
+        "C7": "table-part-109-0",
+        "C8": "table-part-289-0"
+      },
+      "used_tokens": 1315
+    },
+    "conversation_id": 360,
+    "created_at": "2026-12-23T15:17:26.462Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2013.494,
+      "reranking": 566.14,
+      "retrieving": 123.238,
+      "rewriting": 22.274,
+      "total": 4262.013,
+      "verifying": 1159.259
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2002.635,
+              "ok": true,
+              "output_chars": 422,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-23T15:17:27.488Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 560.164,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 1,
+        "dense_score": 0.6404106,
+        "document_id": 9,
+        "lexical_rank": 3,
+        "lexical_score": 0.033383645,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -1.7105529308319092
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.44719,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.06606985,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.44999361038208
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.46127853,
+        "document_id": 9,
+        "lexical_rank": 2,
+        "lexical_score": 0.04171055,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -2.598900556564331
+      },
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 4,
+        "dense_score": 0.3888597,
+        "document_id": 9,
+        "lexical_rank": 4,
+        "lexical_score": 0.018237812,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.909165143966675
+      },
+      {
+        "chunk_id": "table-part-242-0",
+        "dense_rank": 6,
+        "dense_score": 0.21037605,
+        "document_id": 9,
+        "lexical_rank": 18,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.4214136600494385
+      },
+      {
+        "chunk_id": "table-part-243-0",
+        "dense_rank": 7,
+        "dense_score": 0.21037605,
+        "document_id": 9,
+        "lexical_rank": 19,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.4214136600494385
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": null,
+        "dense_score": null,
+        "document_id": 4,
+        "lexical_rank": 12,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.700986623764038
+      },
+      {
+        "chunk_id": "table-part-289-0",
+        "dense_rank": 15,
+        "dense_score": 0.13663197,
+        "document_id": 10,
+        "lexical_rank": 20,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.719372510910034
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What are the P1 Critical support response times for CloudNest Starter, Business, and Enterprise plans?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What are the P1 Critical support response times for CloudNest Starter, Business, and Enterprise plans?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "38ac048230b5457eba08b7f0b8f05c89"
+  },
+  "trace_id": "38ac048230b5457eba08b7f0b8f05c89",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1148.758,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "directly matches the table row for P1 Critical",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-23T15:17:29.502Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"directly matches the table row for P1 Critical\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

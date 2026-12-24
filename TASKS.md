@@ -815,7 +815,7 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t02"></a>
 ### P5-T02 — Run full metric harness and persist reproducible eval runs
 
-- **Status:** `in_progress` — harness built and validated offline 2026-12-22 (18 formula tests, judge-free replay stored as `eval_runs` row); live 100-question run + Ultra judge pending GPU server restart and owner quota approval | **Owner:** Atharva
+- **Status:** `in_progress` — harness built and validated offline 2026-12-22 (18 formula tests, judge-free replay stored as `eval_runs` row); live 100-question run complete (baseline row 21 git `099a2d8`, confirmation row 22 git `4267a69` — §4 scoreboard 6 PASS / 1 FAIL citation precision 0.9362 pending owner gold-label review / 1 pending judge); Ultra judge remains (P5-T06, separately authorized live procedure) | **Owner:** Atharva
 - **PRD:** §4, §8 `eval_runs`/`trace_json`, §13 Metrics, §15 | **Depends:** P5-T01, P3-T07, P4-T08
 - **Decisions:** [D-F10](DECISION.md#d-f10), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/metrics.py`, `packages/eval/run_full.py`, `packages/eval/schemas.py`, `tests/test_eval_metrics.py`
@@ -825,13 +825,13 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
   - [x] Record per-stage latency/call counts and p50/p95 query latency, including verification/regeneration; separately identify answer/refusal populations and denominators. — per-stage p50/p95 (nearest-rank) over `trace.latency_ms` (rewriting/retrieving/reranking/verifying/answering/total); answer vs refusal populations with separate `n`; failures counted apart; `by_language` slices keep hi/mr separate (D-F11).
   - [x] Insert `eval_runs` rows with config hash, git SHA, metrics JSON, dataset/model/prompt identities, timestamps, and links to raw traces; fail incomplete/dirty provenance explicitly. — `validate_provenance` raises on empty config hash, `unknown` git SHA, missing model/prompt identity; replay row stored (id per `proof/P5/eval_run_rows.jsonl`).
 - **Verify:** unit-test every formula on hand-labeled small sets; replay full run without judge where possible and reconcile aggregates to per-question rows. — 18 tests green (suite 1009 passed / 8 skipped, ruff clean); judge-free replay over the stored 36-record P4 corpus reconciled and stored; replay caveat (conservative misses for 64 absent records) documented — not the gate baseline.
-- **Acceptance:** all eight §4 metrics plus per-stage latency are reported with denominators; every aggregate is reproducible from stored traces and eval metadata. — harness meets this; the P5 gate baseline run (live 100q + judge + audit) remains, blocked on server restart/quota approval.
-- **Proof:** [`proof/P5/metric_definitions.md`](proof/P5/metric_definitions.md), [`proof/P5/eval_run_rows.jsonl`](proof/P5/eval_run_rows.jsonl); `proof/P5/full_metrics.json` pending the live gate run.
+- **Acceptance:** all eight §4 metrics plus per-stage latency are reported with denominators; every aggregate is reproducible from stored traces and eval metadata. — harness meets this; live 100q baseline (row 21) + confirmation (row 22) runs persisted with full provenance; Ultra judge + audit (P5-T06) remains for answer correctness.
+- **Proof:** [`proof/P5/metric_definitions.md`](proof/P5/metric_definitions.md), [`proof/P5/eval_run_rows.jsonl`](proof/P5/eval_run_rows.jsonl) (index rows 20/21/22), [`proof/P5/full_metrics.json`](proof/P5/full_metrics.json) (row 21 mirror), [`proof/P5/confirm_run/full_metrics.json`](proof/P5/confirm_run/full_metrics.json) + [`confirm_run/gate_report.md`](proof/P5/confirm_run/gate_report.md) (row 22).
 
 <a id="p5-t03"></a>
 ### P5-T03 — Calibrate abstention threshold on labeled results
 
-- **Status:** `in_progress` — calibration complete + committed 2026-12-23 (42783d8): threshold **-2.423404** pinned `p5-t03-v1`, D-P5-01 resolved; stays open only for the confirmation live re-run row/config hash/git SHA attachment | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-23: calibration 42783d8 + confirmation live re-run attached — eval_runs row 22, git `4267a69`, config hash `cd348ae5…`; refusal accuracy live **1.000** (15/15), §4 gate PASS) | **Owner:** Atharva
 - **PRD:** §7.4 FR-RET-5, §4 Refusal accuracy, §13–14 P5 | **Depends:** P5-T01, P3-T05, P3-T08
 - **Decisions:** [D-P5-01](DECISION.md#d-p5-01), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/calibrate_abstention.py`, `config/retrieval.yaml`, `tests/test_abstention.py`
@@ -839,15 +839,15 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
   - [x] Join top rerank scores to answerable/unanswerable gold labels and ensure examples represent categories, languages, collections, and hard negatives. — 100 labeled rank-1 scores from eval_runs row 21 (git `099a2d8`); per-language slices en/hi/mr in `abstention_selection.json`.
   - [x] Sweep observed score range without assuming scale; report selection curve of coverage, refusal accuracy, false refusal, and false acceptance at each candidate threshold. — midpoint candidates, no scale assumption (P0 logit range D-P0-05); `abstention_curve.csv` fit/holdout/all.
   - [x] Choose threshold using stated objective/constraints and validation split or other leakage-safe procedure; resolve D-P5-01 with evidence and limitations. — sha256-parity fit 46/holdout 54; rule: max fit coverage s.t. fit refusal accuracy ≥ 0.90; selected refusal accuracy 1.0 (15/15), coverage 0.788; overlap limitations recorded in D-P5-01.
-  - [ ] Pin threshold/version, add boundary regression tests, rerun full suite, and attach eval run/config hash/git SHA to the change. — pin + version-consistency guards + 10 tests + suite 1022 green done in 42783d8; **confirmation eval re-run row/hash/SHA attachment pending**.
+  - [x] Pin threshold/version, add boundary regression tests, rerun full suite, and attach eval run/config hash/git SHA to the change. — pin + version-consistency guards + 10 tests + suite 1022 green done in 42783d8; confirmation re-run attached: eval_runs row **22**, git `4267a6906be95a48221502c51381467e58b9592a`, config hash `cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6` — refusal accuracy live 1.000 (15/15), answerable coverage 0.765 vs 0.788 predicted ([gate report](proof/P5/confirm_run/gate_report.md)).
 - **Verify:** report includes every labeled item, candidate threshold, confusion counts, and selected operating point; offline gate tests replay selected value.
 - **Acceptance:** production threshold is no longer unset or guessed; selection evidence targets refusal accuracy ≥0.90 while documenting answer coverage tradeoff.
-- **Proof (planned):** [`proof/P5/abstention_calibration.md`](proof/P5/abstention_calibration.md), [`proof/P5/abstention_curve.csv`](proof/P5/abstention_curve.csv), [`proof/P5/abstention_labeled_scores.jsonl`](proof/P5/abstention_labeled_scores.jsonl)
+- **Proof:** [`proof/P5/abstention_calibration.md`](proof/P5/abstention_calibration.md), [`proof/P5/abstention_curve.csv`](proof/P5/abstention_curve.csv), [`proof/P5/abstention_labeled_scores.jsonl`](proof/P5/abstention_labeled_scores.jsonl), [`proof/P5/abstention_selection.json`](proof/P5/abstention_selection.json)
 
 <a id="p5-t04"></a>
 ### P5-T04 — Calibrate fuzzy quote threshold around default 92
 
-- **Status:** `in_progress` — calibration complete 2026-12-23: **92 retained**, pinned `p5-t04-v1`, D-P5-02 resolved, 443 labeled pairs (363 valid / 80 invalid), 0 false accepts / 0 false rejects, separation gap (91.8, 93.75); stays open only for the confirmation live re-run row/config hash/git SHA attachment | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-23: calibration 4267a69 + confirmation live re-run attached — eval_runs row 22; unsupported 0.000, citation recall 1.000; gate fired live; 084 Lightning index-anchoring failure root-caused and recorded under D-P5-04) | **Owner:** Atharva
 - **PRD:** §7.6 FR-VER-2, §13–15, §4 Citation precision | **Depends:** P5-T01, P4-T03
 - **Decisions:** [D-P5-02](DECISION.md#d-p5-02), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/calibrate_quotes.py`, `config/verification.yaml`, `tests/test_quote_matcher.py`
@@ -855,10 +855,10 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
   - [x] Build labeled valid/invalid quote pairs from recorded answers and adversarial cases, including Unicode, whitespace/case, multilingual, near-copy, wrong-block, and >25-word samples. — 443 pairs (sha256 `fa427e00…` in `quote_selection.json`); taxonomy + gray-zone exclusions (11 low gold rows, 6 siblings, 7 unrecoverable removed-claim quotes) + 33 matcher-limitation candidates documented in `quote_calibration.md`.
   - [x] Sweep thresholds around initial partial-ratio **92**; report false acceptance, false rejection, precision/recall, and examples near each decision boundary. — 98 candidates; `quote_threshold_curve.csv`; boundary examples in `quote_regression_cases.jsonl` (band ±3 empty — wide gap — nearest pair per side shipped).
   - [x] Retain 92 or select another value only from evidence; resolve D-P5-02 with rationale, affected claims, and limitations. — **92 retained** (unique (0,0) plateau [92.0, 92.78], proximity tie-break); D-P5-02 resolved with rationale/limitations/reversal trigger.
-  - [ ] Pin threshold/config version, add regression cases, rerun answer evaluation, and attach eval run/config hash/git SHA. — pin `p5-t04-v1` + loader version-enforcement + 15 module tests + replay test done (suite 1039 green); **confirmation answer-eval re-run + row/hash/SHA attachment pending**.
+  - [x] Pin threshold/config version, add regression cases, rerun answer evaluation, and attach eval run/config hash/git SHA. — pin `p5-t04-v1` + loader version-enforcement + 15 module tests + replay test done (suite 1039 green, 4267a69); confirmation answer-eval re-run attached: eval_runs row **22**, git `4267a6906be95a48221502c51381467e58b9592a`, config hash `cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6` — quote gate fired live (incl. 084 claim 0 at 65.0 < 92), unsupported 0.000 ([gate report](proof/P5/confirm_run/gate_report.md)).
 - **Verify:** every chosen threshold has reproducible curve/confusion matrix; existing failed-quote fixtures remain rejected and valid normalization cases retain intended behavior.
 - **Acceptance:** calibrated threshold is documented and versioned; no failed-quote claim becomes displayable; any change improves measured tradeoff without hiding regressions.
-- **Proof (planned):** [`proof/P5/quote_calibration.md`](proof/P5/quote_calibration.md), [`proof/P5/quote_threshold_curve.csv`](proof/P5/quote_threshold_curve.csv), [`proof/P5/quote_regression_cases.jsonl`](proof/P5/quote_regression_cases.jsonl)
+- **Proof:** [`proof/P5/quote_calibration.md`](proof/P5/quote_calibration.md), [`proof/P5/quote_threshold_curve.csv`](proof/P5/quote_threshold_curve.csv), [`proof/P5/quote_regression_cases.jsonl`](proof/P5/quote_regression_cases.jsonl), [`proof/P5/quote_selection.json`](proof/P5/quote_selection.json)
 
 <a id="p5-t05"></a>
 ### P5-T05 — Run all four baseline ablations safely

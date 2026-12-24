@@ -1,0 +1,239 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6",
+  "conversation_id": 298,
+  "created_at": "2026-12-23T15:09:19.318Z",
+  "error": null,
+  "git_sha": "4267a6906be95a48221502c51381467e58b9592a",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency; the backlog was then drained in sequence. Support confirmed that buffered readings had synchronized.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          134
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 5,
+        "page_no": 2,
+        "quote": "The team rolled back the connection-pool change, restored the pool size to 40 per worker, and temporarily limited ingestion concurrency."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-020",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+  "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": false,
+      "gate_enabled": true,
+      "reason": "below_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.452071189880371
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": null,
+    "conversation_id": 298,
+    "created_at": "2026-12-23T15:09:17.927Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 0,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 2,
+      "verify": 0
+    },
+    "latency_ms": {
+      "reranking": 577.958,
+      "retrieving": 211.933,
+      "rewriting": 22.064,
+      "total": 1342.651
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": null,
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 572.787,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.32427704,
+        "document_id": 5,
+        "lexical_rank": 1,
+        "lexical_score": 0.04531801,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.452071189880371
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 4,
+        "dense_score": 0.3193608,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.02659681,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5889031887054443
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 1,
+        "dense_score": 0.37352866,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.9637937545776367
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 2,
+        "dense_score": 0.37352866,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.9637937545776367
+      },
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 5,
+        "dense_score": 0.24824584,
+        "document_id": 5,
+        "lexical_rank": 8,
+        "lexical_score": 0.011122111,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.1898529529571533
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.20344198,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.01929992,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6361234188079834
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 10,
+        "dense_score": 0.13134351,
+        "document_id": 10,
+        "lexical_rank": 24,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6572823524475098
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 11,
+        "dense_score": 0.13019833,
+        "document_id": 10,
+        "lexical_rank": 25,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6871449947357178
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How did the team resolve incident INC-2026-071 and drain the backlog?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "5f7b17c7c4864348b5bb710e7743749d"
+  },
+  "trace_id": "5f7b17c7c4864348b5bb710e7743749d",
+  "verifier_records": []
+}

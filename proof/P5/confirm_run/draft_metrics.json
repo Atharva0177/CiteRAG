@@ -1,0 +1,319 @@
+{
+  "audit_violations": [],
+  "citation_coverage": {
+    "coverage": 0.9230769230769231,
+    "covered": 72,
+    "expected": 78,
+    "missing": [
+      [
+        "gold-final-v1-086",
+        13,
+        "table-part-354-0"
+      ],
+      [
+        "gold-final-v1-075",
+        4,
+        "chunk-0000"
+      ],
+      [
+        "gold-final-v1-030",
+        7,
+        "table-part-195-0"
+      ],
+      [
+        "gold-final-v1-032",
+        8,
+        "chunk-0000"
+      ],
+      [
+        "gold-final-v1-025",
+        2,
+        "table-part-42-0"
+      ],
+      [
+        "gold-final-v1-052",
+        13,
+        "table-part-354-0"
+      ]
+    ]
+  },
+  "citation_precision": {
+    "displayed": 94,
+    "matched": 88,
+    "per_record": [
+      {
+        "item_id": "gold-final-v1-060",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-086",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-087",
+        "matched": 3
+      },
+      {
+        "item_id": "gold-final-v1-013",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-017",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-042",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-043",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-001",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-003",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-004",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-005",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-006",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-007",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-008",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-009",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-012",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-015",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-016",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-018",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-021",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-022",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-023",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-027",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-031",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-034",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-039",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-040",
+        "matched": 3
+      },
+      {
+        "item_id": "gold-final-v1-045",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-046",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-047",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-048",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-051",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-061",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-019",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-072",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-073",
+        "matched": 3
+      },
+      {
+        "item_id": "gold-final-v1-075",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-076",
+        "matched": 3
+      },
+      {
+        "item_id": "gold-final-v1-077",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-078",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-079",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-080",
+        "matched": 3
+      },
+      {
+        "item_id": "gold-final-v1-041",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-010",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-011",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-030",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-032",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-033",
+        "matched": 2
+      },
+      {
+        "item_id": "gold-final-v1-058",
+        "matched": 4
+      },
+      {
+        "item_id": "gold-final-v1-067",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-068",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-014",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-025",
+        "matched": 0
+      },
+      {
+        "item_id": "gold-final-v1-029",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-035",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-036",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-037",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-044",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-049",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-052",
+        "matched": 0
+      },
+      {
+        "item_id": "gold-final-v1-063",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-065",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-069",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-070",
+        "matched": 1
+      },
+      {
+        "item_id": "gold-final-v1-071",
+        "matched": 1
+      }
+    ],
+    "precision": 0.9361702127659575
+  },
+  "counts": {
+    "answers": 65,
+    "failures": 1,
+    "records": 100,
+    "refusals": 34
+  },
+  "unsupported_claim_rate": {
+    "claims": 103,
+    "rate": 0.0,
+    "unavailable": 8,
+    "unsupported": 0
+  }
+}

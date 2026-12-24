@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 94.35483870967742,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              454.1598628068381,
+              532.4740007019043,
+              635.6387112830051
+            ],
+            "bbox_px": [
+              128.4435,
+              946.8091999999999,
+              1110.0745,
+              1325.147
+            ],
+            "block_id": 94,
+            "class": "Table",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Processor | ARM Cortex-A53, quad-core, 1.4 GHz Memory | 2 GB LPDDR4 Storage | 16 GB eMMC; 4 GB reserved for telemetry buffer",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 0,
+          "quote": "Processor | ARM Cortex-A53, quad-core, 1.4 GHz Memory | 2 GB LPDDR4 Storage | 16 GB eMMC; 4 GB reserved for telemetry buffer",
+          "text": "The Atlas Sensor Hub ASH-2 uses an ARM Cortex-A53 quad-core processor at 1.4 GHz, 2 GB LPDDR4 memory, and 16 GB eMMC storage with 4 GB reserved for telemetry buffer.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Atlas Sensor Hub ASH-2 uses an ARM Cortex-A53 quad-core processor at 1.4 GHz, 2 GB LPDDR4 memory, and 16 GB eMMC storage with 4 GB reserved for telemetry buffer."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6",
+  "conversation_id": 354,
+  "created_at": "2026-12-23T15:16:59.529Z",
+  "error": null,
+  "git_sha": "4267a6906be95a48221502c51381467e58b9592a",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The ASH-2 uses an ARM Cortex-A53 quad-core 1.4 GHz processor, 2 GB LPDDR4 memory, and 16 GB eMMC storage with 4 GB reserved for the telemetry buffer.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          94
+        ],
+        "chunk_ids": [
+          "table-part-94-0"
+        ],
+        "document_id": 4,
+        "page_no": 1,
+        "quote": "ARM Cortex-A53, quad-core, 1.4 GHz"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-014",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What processor, memory, and storage does the Atlas Sensor Hub ASH-2 have?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.3068346977233887
+    },
+    "citations": [
+      {
+        "best_score": 94.35483870967742,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              454.1598628068381,
+              532.4740007019043,
+              635.6387112830051
+            ],
+            "bbox_px": [
+              128.4435,
+              946.8091999999999,
+              1110.0745,
+              1325.147
+            ],
+            "block_id": 94,
+            "class": "Table",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Processor | ARM Cortex-A53, quad-core, 1.4 GHz Memory | 2 GB LPDDR4 Storage | 16 GB eMMC; 4 GB reserved for telemetry buffer",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-88-0",
+        "C2": "table-part-94-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-109-0",
+        "C5": "chunk-0000",
+        "C6": "table-part-337-0",
+        "C7": "chunk-0000",
+        "C8": "table-part-116-0"
+      },
+      "used_tokens": 2257
+    },
+    "conversation_id": 354,
+    "created_at": "2026-12-23T15:16:54.085Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3000.117,
+      "reranking": 616.286,
+      "retrieving": 191.972,
+      "rewriting": 22.832,
+      "total": 5402.952,
+      "verifying": 992.599
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2985.978,
+              "ok": true,
+              "output_chars": 594,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-23T15:16:55.392Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 611.138,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 2,
+        "dense_score": 0.4665944,
+        "document_id": 4,
+        "lexical_rank": 4,
+        "lexical_score": 0.030396355,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.3068346977233887
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 3,
+        "dense_score": 0.4054873,
+        "document_id": 4,
+        "lexical_rank": 3,
+        "lexical_score": 0.03229613,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.422562837600708
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4962892,
+        "document_id": 4,
+        "lexical_rank": 1,
+        "lexical_score": 0.06050352,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.470020294189453
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 4,
+        "dense_score": 0.25009674,
+        "document_id": 4,
+        "lexical_rank": 5,
+        "lexical_score": 0.02632029,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.1692185401916504
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 11,
+        "dense_score": 0.1582428,
+        "document_id": 10,
+        "lexical_rank": 2,
+        "lexical_score": 0.03609567,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.6212899684906006
+      },
+      {
+        "chunk_id": "table-part-337-0",
+        "dense_rank": 5,
+        "dense_score": 0.2141144,
+        "document_id": 12,
+        "lexical_rank": 12,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.641303300857544
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 8,
+        "dense_score": 0.19327056,
+        "document_id": 5,
+        "lexical_rank": 6,
+        "lexical_score": 0.022797266,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.7212400436401367
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 12,
+        "dense_score": 0.1358722,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.997947931289673
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What processor, memory, and storage does the Atlas Sensor Hub ASH-2 have?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What processor, memory, and storage does the Atlas Sensor Hub ASH-2 have?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "d2acf0298dc04e23af97bbd07435f9b1"
+  },
+  "trace_id": "d2acf0298dc04e23af97bbd07435f9b1",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 978.989,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "processor, memory, and storage details match C2 verbatim",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-23T15:16:58.393Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"processor, memory, and storage details match C2 verbatim\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
