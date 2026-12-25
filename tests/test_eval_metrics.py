@@ -371,6 +371,91 @@ def test_validate_provenance_fails_explicitly_on_incomplete():
         validate_provenance({**_valid_provenance(), "prompt_versions": []})
 
 
+# ---------------------------------------------------------------------------
+# run_full: the --gold file is the citation authority
+# ---------------------------------------------------------------------------
+
+
+def test_run_full_rescores_stale_corpus_snapshot_against_gold_file(tmp_path):
+    """--gold file overrides stale gold snapshots embedded in corpus records.
+
+    D-P5-06 rescore use case: a corpus recorded under the old gold must be
+    rescored against the current frozen gold. The record's embedded snapshot
+    (written by run_answer_draft at run time) is stale here — the chip cites
+    the source the revision added, which only the gold file knows about.
+    """
+    from packages.eval.run_full import run_full
+
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    (config_dir / "settings.yaml").write_text("a: 1\n", encoding="utf-8")
+
+    gold_item = {
+        "id": "a1",
+        "category": "factoid",
+        "language": "en",
+        "expected_answer": "A",
+        "expected_sources": [
+            {"document_id": 1, "page_no": 1, "chunk_ids": ["chunk-0", "chunk-9"]},
+        ],
+        "answerability": {},
+        "review": {"status": "second_pass_approved"},
+    }
+    record = {
+        "item_id": "a1",
+        "question": "q a1",
+        "category": "factoid",
+        "language": "en",
+        "outcome": "answer",
+        "answer_json": {
+            "paragraphs": [[
+                {
+                    "type": "claim",
+                    "claim_index": 0,
+                    "text": "claim 0",
+                    "chunk_ids": ["lab0"],
+                    "quote": "quote",
+                },
+            ]],
+            "citations": [
+                {"claim_index": 0, "document_id": 1, "chunk_id": "lab0", "verdict": "supported"}
+            ],
+            "summary": "s",
+        },
+        "verifier_records": [],
+        "trace": {
+            "context": {"labels": {"lab0": "chunk-9"}},
+            "latency_ms": {"total": 1.0},
+            "models": {
+                "embed": "e1",
+                "rerank": "r1",
+                "answer": "a1",
+                "verify": "v1",
+                "rewrite": None,
+            },
+            "retrieved": [],
+            "rewrite": {"prompt_version": "rewrite_v1"},
+        },
+        # Stale pre-revision snapshot: only chunk-0 expected, chip cites chunk-9.
+        "gold": {
+            "expected_answer": "A",
+            "expected_sources": [{"document_id": 1, "page_no": 1, "chunk_ids": ["chunk-0"]}],
+            "answerability": {},
+            "review_status": "second_pass_approved",
+        },
+    }
+    gold_path = tmp_path / "gold.jsonl"
+    gold_path.write_text(json.dumps(gold_item) + "\n", encoding="utf-8")
+    corpus_path = tmp_path / "corpus.jsonl"
+    corpus_path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+
+    result = run_full(gold_path, corpus_path, config_dir, git_sha="d" * 40)
+    precision = result["metrics"]["citations"]["precision"]
+    assert precision["displayed"] == 1
+    assert precision["matched"] == 1  # gold-file authority: chunk-9 is expected
+    assert precision["precision"] == pytest.approx(1.0)
+
+
 def test_build_provenance_rejects_unknown_git_sha(tmp_path):
     from packages.eval.run_full import build_provenance
 

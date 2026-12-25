@@ -106,6 +106,21 @@ def run_full(
     if unknown:
         raise ValueError(f"corpus records reference unknown gold ids: {sorted(unknown)}")
 
+    # The --gold file is the citation authority (D-P5-06): corpus records embed
+    # a gold snapshot written at run time (run_answer_draft); rescoring an older
+    # corpus must score against the current frozen gold, never the stale
+    # snapshot. For a freshly generated corpus this refresh is a no-op.
+    gold_by_id = {str(item["id"]): item for item in gold_items}
+    for record in records:
+        item = gold_by_id.get(str(record.get("item_id")))
+        if item is not None:
+            record["gold"] = {
+                "expected_answer": item.get("expected_answer"),
+                "expected_sources": item.get("expected_sources") or [],
+                "answerability": item.get("answerability") or {},
+                "review_status": (item.get("review") or {}).get("status"),
+            }
+
     judge_scores = None
     if judge_path is not None:
         judge_scores = validate_judge_scores(load_jsonl(judge_path))
