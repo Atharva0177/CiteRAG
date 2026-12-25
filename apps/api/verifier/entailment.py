@@ -274,8 +274,14 @@ def build_verify_body(
         f'{c.claim_index}. {c.text} | quote: "{c.quote}" | cites: {", ".join(c.chunk_ids)}'
         for c in claims
     ]
+    # D-P5-05: enumerate the exact sent indices so the model copies them
+    # instead of anchoring on an example index (084, eval_runs row 22).
+    sent_indices = ", ".join(str(c.claim_index) for c in claims)
     user_content = (
-        "Context:\n" + "\n".join(context_lines) + "\n\nClaims:\n" + "\n".join(claim_lines)
+        "Context:\n"
+        + "\n".join(context_lines)
+        + f"\n\nSent claim indices: {sent_indices}\n\nClaims:\n"
+        + "\n".join(claim_lines)
     )
     return {
         "model": settings.model,
