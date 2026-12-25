@@ -115,3 +115,47 @@ windows). Recorded in `storage/p5_quote_findings.json` (builder output).
 - Module: [`packages/eval/calibrate_quotes.py`](../../packages/eval/calibrate_quotes.py)
 - Tests: [`tests/test_calibrate_quotes.py`](../../tests/test_calibrate_quotes.py),
   [`tests/test_quote_matcher.py`](../../tests/test_quote_matcher.py)
+
+---
+
+## Addendum — rev-3 gold recalibration (2026-12-25, D-P5-06 trigger)
+
+The D-P5-02 reversal trigger fired: the gold set was revised (rev 3, D-P5-06 —
+14 citation-source revisions; items 002/059 chunk misattributions fixed). Fresh
+recalibration ran offline (no hosted calls) with the same builder/matcher/
+selection rule.
+
+- **Inputs:** gold rows rebuilt from the rev-3 frozen file
+  (`packages/eval/gold/final_v1.jsonl`, sha `af5fdfbe…98bc42`) joined to the
+  row-21 corpus by `item_id`; recorded/removed rows unchanged (they describe
+  model output, not labels). Collector: `storage/p5_quote_collect_rev3.py`
+  (gitignored); builder rerun via `P5Q_DATA/P5Q_PAIRS/P5Q_FINDINGS` overrides.
+- **Dataset: 447 pairs — 367 valid / 80 invalid**, committed as
+  [`recal_v3/quote_pairs.jsonl`](recal_v3/quote_pairs.jsonl),
+  **sha256 `7b09749b82e7ce34b061606e87e0bd0f6199112f0cfa000546cdd40b9ceb2144`**
+  (= `corpus_sha256` in [`recal_v3/quote_selection.json`](recal_v3/quote_selection.json)).
+  vs 4 (+4 valid): twin-expansion/narrative quotes from 052/065/086 and the
+  corrected 002/059 source rows.
+- **Result: threshold 92 RETAINED** (`kept_incumbent: true`). At t = 92:
+  **0 false accepts, 0 false rejects** — precision = recall = f1 = 1.0 on the
+  rev-3 labeled set. The 002/059 misattributions that sat at ratio 46.8 in v1
+  are gone (rev-3 cites the chunk that actually contains the quote); the
+  remaining gold rows below 92 are the same markdown-escape artifacts
+  (`\%`, `\$` — 14 gray rows incl. twin duplicates), excluded per the v1 rule.
+- **Gray exclusions: 20** (14 low-ratio gold escape-artifact rows + 6 recorded
+  multi-chunk siblings — unchanged populations). **Matcher limitations: 33**
+  (identical construction set, all still ≥ 92 — the LLM entailment stage
+  remains the second line of defense). **Unrecoverable removed quotes: 7**
+  (same row-21 removals). Findings: `storage/p5_quote_findings_rev3.json`
+  (gitignored builder output).
+- **Regression band ±3 around 92: empty** — artifacts fall back to the closest
+  pair per side, replayed by the existing pinned-threshold test.
+- **Version/pin:** the recalibration run is labeled **`p5-t04-v2`** (artifacts
+  under [`recal_v3/`](recal_v3/)); the production pin in
+  [`config/verification.yaml`](../../config/verification.yaml) **stays
+  `p5-t04-v1` / 92** — threshold, matcher, and config are byte-identical, so
+  no change-control bump and no test-pin change (the rev-3 dataset supersedes
+  the v1 pairs only as *evidence*, not as a config change).
+- v1 artifacts at the repo `proof/P5/` root are untouched (historical
+  provenance of the row-21 calibration); rev-3 artifacts live in
+  [`recal_v3/`](recal_v3/).
