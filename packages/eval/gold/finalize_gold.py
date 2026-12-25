@@ -28,8 +28,12 @@ DRAFT_PATH = HERE / "draft_v1.jsonl"
 FINAL_PATH = HERE / "final_v1.jsonl"
 
 # Label-accuracy review corrections (P5-T01, proof/P5/label_review.md). Keyed by the
-# DRAFT id; values are field replacements applied after the ID/tag renumber. The 058
-# relabel is the only correction — everything else stands as draft second-pass-approved.
+# DRAFT id; values are field replacements applied after the ID/tag renumber. Besides the
+# 058 relabel, the 2026-12-24 citation-source revision (row-22 corpus audit, D-P5-06)
+# adds: twin expansions for parser double-ingested duplicate tables, three new
+# equivalent-representation/narrative sources (052 chart, 065/086 narrative), and the
+# 002/059 compound-entry splits. 025 intentionally unchanged (table-pinned question;
+# the narrative citation in row 22 is a model miss, not a label error).
 REVIEWED_EDITS: dict[str, dict] = {
     "gold-draft-v1-058": {
         "category": "table",
@@ -67,6 +71,400 @@ REVIEWED_EDITS: dict[str, dict] = {
                 "annual accrual in days by tenure tier (18/22/26), which answers the "
                 "question directly. Relabeled answerable/table from the stored document "
                 "text; see proof/P5/label_review.md."
+            ),
+        },
+    },
+    # --- 2026-12-24 citation-source revision (row-22 corpus audit, D-P5-06) ----------
+    # Evidence: storage/gold_audit_out.txt, storage/block_full_dump.txt; every added
+    # quote is a verbatim substring of the stored block text (containment-checked).
+    "gold-draft-v1-002": {
+        "expected_sources": [
+            {
+                "document_id": 1,
+                "page_no": 1,
+                "block_ids": [12],
+                "chunk_ids": ["table-part-12-0"],
+                "quote": "Annual leave & 18 working days",
+            },
+            {
+                "document_id": 1,
+                "page_no": 1,
+                "block_ids": [13],
+                "chunk_ids": ["chunk-0000"],
+                "quote": (
+                    "Unused annual leave may carry forward up to 5 days into the next "
+                    "calendar year."
+                ),
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "P5-T01 second-pass approval. 2026-12-24 revision (row-22 audit, "
+                "D-P5-06): the compound source (blocks 12+13, one narrative quote) "
+                "conflated two facts — the 18-working-days table row and the "
+                "carry-forward paragraph — so a citation of either fact alone could "
+                "never match. Split into one entry per fact; the table row quote is "
+                "the stored LaTeX row substring."
+            ),
+        },
+    },
+    "gold-draft-v1-010": {
+        "expected_sources": [
+            {
+                "document_id": 3,
+                "page_no": 1,
+                "block_ids": [64, 65],
+                "chunk_ids": ["table-part-64-0", "table-part-65-0"],
+                "quote": "Storage capacity & 8 litres",
+            },
+            {
+                "document_id": 3,
+                "page_no": 1,
+                "block_ids": [63],
+                "chunk_ids": ["chunk-0000"],
+                "quote": "The storage tank capacity",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Two valid sources carry the answer: the specification table and the "
+                "overview paragraph (stored block 63). 2026-12-24 revision (D-P5-06): "
+                "block 65 / table-part-65-0 is an exact duplicate of block 64 (parser "
+                "double-ingestion of the same spec table); added to the table source so "
+                "a citation of either occurrence matches. Quote unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-029": {
+        "expected_sources": [
+            {
+                "document_id": 7,
+                "page_no": 1,
+                "block_ids": [183, 184],
+                "chunk_ids": ["table-part-183-0", "table-part-184-0"],
+                "quote": r"Sugarcane & 1,105 & 26.2\% & January to March, or July to August",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Table row quote is a verbatim substring of the stored LaTeX table text "
+                "(block 183, chunk table-part-183-0). 2026-12-24 revision (D-P5-06): "
+                "block 184 / table-part-184-0 is an exact duplicate (parser "
+                "double-ingestion); added to the source. Quote unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-032": {
+        "expected_sources": [
+            {
+                "document_id": 8,
+                "page_no": 1,
+                "block_ids": [211, 212],
+                "chunk_ids": ["table-part-211-0", "table-part-212-0"],
+                "quote": "Department head + Finance & At least two comparable quotes",
+            },
+            {
+                "document_id": 8,
+                "page_no": 2,
+                "block_ids": [230],
+                "chunk_ids": ["chunk-0000"],
+                "quote": (
+                    "A ■72,000 software renewal requires department-head and Finance "
+                    "approval plus two comparable quotes."
+                ),
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Approval matrix table and worked example both answer; quote from block "
+                "230 contains the stored rupee glyph (U+25A0) exactly as parsed. "
+                "2026-12-24 revision (D-P5-06): block 212 / table-part-212-0 is an exact "
+                "duplicate of block 211 (parser double-ingestion); added to the table "
+                "source. Quotes unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-033": {
+        "expected_sources": [
+            {
+                "document_id": 8,
+                "page_no": 1,
+                "block_ids": [211, 212],
+                "chunk_ids": ["table-part-211-0", "table-part-212-0"],
+                "quote": "CEO + Finance Controller & Written business case and legal review",
+            },
+            {
+                "document_id": 8,
+                "page_no": 2,
+                "block_ids": [230],
+                "chunk_ids": ["chunk-0000"],
+                "quote": (
+                    "A ■6,20,000 annual services contract requires CEO and Finance "
+                    "Controller approval, a written business case, and legal review."
+                ),
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Same two sources as gold-draft-v1-032 (different band row and example); "
+                "rupee glyph quoted verbatim. 2026-12-24 revision (D-P5-06): block 212 / "
+                "table-part-212-0 duplicate added to the table source. Quotes unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-036": {
+        "expected_sources": [
+            {
+                "document_id": 9,
+                "page_no": 1,
+                "block_ids": [242, 243],
+                "chunk_ids": ["table-part-242-0", "table-part-243-0"],
+                "quote": r"Below 95.0\% & 50\%",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Table row quote is a verbatim substring of the stored LaTeX table text "
+                "(block 242, chunk table-part-242-0). 2026-12-24 revision (D-P5-06): "
+                "block 243 / table-part-243-0 is an exact duplicate (parser "
+                "double-ingestion); added to the source. Quote unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-052": {
+        "expected_sources": [
+            {
+                "document_id": 13,
+                "page_no": 1,
+                "block_ids": [354],
+                "chunk_ids": ["table-part-354-0"],
+                "quote": r"Total Revenue & \$125.0 & \$136.4 & \$142.8 & +14.2\%",
+            },
+            {
+                "document_id": 13,
+                "page_no": 1,
+                "block_ids": [353],
+                "chunk_ids": ["chart-353"],
+                "quote": "| Total Revenue | $125.0 | $136.4 | $142.8 | +14.2% |",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Table row quote is a verbatim substring of the stored LaTeX table text "
+                "(block 354, chunk table-part-354-0); escaped dollar signs match the "
+                "stored text exactly. 2026-12-24 revision (D-P5-06): the corpus also "
+                "stores the same income-statement row as a chart-type chunk (block 353, "
+                "chart-353, Markdown rendering of the identical Total Revenue row); a "
+                "citation of the chart representation carries the asked fact, so it is "
+                "added as an equivalent representation."
+            ),
+        },
+    },
+    "gold-draft-v1-059": {
+        "expected_sources": [
+            {
+                "document_id": 1,
+                "page_no": 1,
+                "block_ids": [12],
+                "chunk_ids": ["table-part-12-0"],
+                "quote": "Annual leave & 18 working days",
+            },
+            {
+                "document_id": 1,
+                "page_no": 1,
+                "block_ids": [13],
+                "chunk_ids": ["chunk-0000"],
+                "quote": (
+                    "Unused annual leave may carry forward up to 5 days into the next "
+                    "calendar year."
+                ),
+            },
+            {
+                "document_id": 2,
+                "page_no": 1,
+                "block_ids": [37],
+                "chunk_ids": ["chunk-0000"],
+                "quote": "Up to 10 unused days may be carried forward to the next year.",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Cross-document comparison across two HR handbooks; both sides verified "
+                "verbatim. 2026-12-24 revision (D-P5-06): the Northstar side was a "
+                "compound entry (blocks 12+13, one quote) conflating the 18-day table "
+                "fact with the carry-forward narrative; split into two entries mirroring "
+                "gold-draft-v1-002. Northwind entry unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-062": {
+        "expected_sources": [
+            {
+                "document_id": 1,
+                "page_no": 2,
+                "block_ids": [27, 28],
+                "chunk_ids": ["table-part-27-0", "table-part-28-0"],
+                "quote": "Expense reimbursement & finance@northstar.example",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Hindi-language question over English source (D-F11 multilingual-query "
+                "intent). Table quote is the row substring without the trailing double "
+                "backslash. 2026-12-24 revision (D-P5-06): the duplicate contact table "
+                "at block 28 / table-part-28-0 (page 2, like block 27) is added to the "
+                "source so a citation of either occurrence matches. Quote unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-065": {
+        "expected_sources": [
+            {
+                "document_id": 5,
+                "page_no": 1,
+                "block_ids": [125],
+                "chunk_ids": ["table-part-125-0"],
+                "quote": "09:31 & Incident declared SEV-2; customer support notified",
+            },
+            {
+                "document_id": 5,
+                "page_no": 1,
+                "block_ids": [119],
+                "chunk_ids": ["chunk-0000"],
+                "quote": (
+                    "Incident INC-2026-071 affected telemetry ingestion for a subset of "
+                    "Atlas Sensor Hub customers on 12 October 2026."
+                ),
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Marathi-language question over English source. Timeline table row; "
+                "resolution row of the same table is used by gold-draft-v1-076. "
+                "2026-12-24 revision (D-P5-06): the SEV-2 declaration date (12 October "
+                "2026) is also carried by the incident narrative (block 119, "
+                "chunk-0000) and the answer summary uses it; the narrative source is "
+                "added."
+            ),
+        },
+    },
+    "gold-draft-v1-067": {
+        "expected_sources": [
+            {
+                "document_id": 6,
+                "page_no": 1,
+                "block_ids": [148, 149],
+                "chunk_ids": ["table-part-148-0", "table-part-149-0"],
+                "quote": r"Profit after tax (PAT) & 812 & 590 & +37.6\%",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Hindi-language question over English source. LaTeX escape \\% preserved "
+                "in quote. 2026-12-24 revision (D-P5-06): block 149 / table-part-149-0 "
+                "is an exact duplicate of block 148 (parser double-ingestion); added to "
+                "the source. Quote unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-068": {
+        "expected_sources": [
+            {
+                "document_id": 6,
+                "page_no": 1,
+                "block_ids": [152, 153],
+                "chunk_ids": ["table-part-152-0", "table-part-153-0"],
+                "quote": r"Wind & 1,050 & 31.2\% & 2,870",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "2026-12-24 revision (D-P5-06): block 153 / table-part-153-0 is an exact "
+                "duplicate of block 152 (parser double-ingestion); added to the source. "
+                "Quote unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-077": {
+        "expected_sources": [
+            {
+                "document_id": 6,
+                "page_no": 1,
+                "block_ids": [150],
+                "chunk_ids": ["chunk-0000"],
+                "quote": (
+                    "Revenue growth was driven by higher generation volumes from new "
+                    "capacity and improved plant"
+                ),
+            },
+            {
+                "document_id": 6,
+                "page_no": 1,
+                "block_ids": [148, 149],
+                "chunk_ids": ["table-part-148-0", "table-part-149-0"],
+                "quote": r"Revenue from operations & 4,820 & 3,950 & +22.0\%",
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Hindi-language question. Narrative + financial-table pairing; dividend "
+                "detail from the same narrative block (next stored line). "
+                "gold-draft-v1-067/086 use other rows of block 148. 2026-12-24 revision "
+                "(D-P5-06): block 149 / table-part-149-0 duplicate added to the table "
+                "source. Quotes unchanged."
+            ),
+        },
+    },
+    "gold-draft-v1-086": {
+        "expected_sources": [
+            {
+                "document_id": 6,
+                "page_no": 1,
+                "block_ids": [148, 149],
+                "chunk_ids": ["table-part-148-0", "table-part-149-0"],
+                "quote": r"Revenue from operations & 4,820 & 3,950 & +22.0\%",
+            },
+            {
+                "document_id": 13,
+                "page_no": 1,
+                "block_ids": [354],
+                "chunk_ids": ["table-part-354-0"],
+                "quote": r"Total Revenue & \$125.0 & \$136.4 & \$142.8 & +14.2\%",
+            },
+            {
+                "document_id": 13,
+                "page_no": 1,
+                "block_ids": [351],
+                "chunk_ids": ["chunk-0000"],
+                "quote": (
+                    "**$142.8 million**, representing a **14.2% year-over-year (YoY)** "
+                    "increase from $125.0 million in Q3 2025."
+                ),
+            },
+        ],
+        "review": {
+            "status": "second_pass_approved",
+            "notes": (
+                "Cross-company revenue comparison from two financial tables; LaTeX "
+                "escapes (\\%, \\$) preserved verbatim in quotes. 2026-12-24 revision "
+                "(D-P5-06): (1) block 149 / table-part-149-0 duplicate added to the "
+                "Helios source; (2) unlike table-pinned gold-draft-v1-052, this question "
+                "does not pin a table — the Aetheris narrative (block 351, chunk-0000) "
+                "states the asked figure verbatim, so it is added as an equivalent "
+                "source."
             ),
         },
     },
