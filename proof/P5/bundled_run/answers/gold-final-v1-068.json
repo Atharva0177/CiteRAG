@@ -1,0 +1,465 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 85.71428571428571,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              70.57944367492676,
+              549.7067517653335,
+              523.7317836260986,
+              648.383456747618
+            ],
+            "bbox_px": [
+              147.140406,
+              1146.000456,
+              1091.849174,
+              1351.716592
+            ],
+            "block_id": 152,
+            "class": "Table",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Wind | 1,050 | 31.2% | 2,870",
+        "reason": "best block score 85.7 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Wind | 1,050 | 31.2% | 2,870",
+          "text": "The wind segment reports a capacity of 1,050 MW, a CUF of 31.2%, and generation of 2,870 GWh.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The wind segment reports a capacity of 1,050 MW, a CUF of 31.2%, and generation of 2,870 GWh."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 457,
+  "created_at": "2026-12-25T15:23:17.350Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Wind: 1,050 MW capacity, 31.2% capacity utilisation factor, 2,870 GWh generation.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          152,
+          153
+        ],
+        "chunk_ids": [
+          "table-part-152-0",
+          "table-part-153-0"
+        ],
+        "document_id": 6,
+        "page_no": 1,
+        "quote": "Wind & 1,050 & 31.2\\% & 2,870"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-068",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What capacity, capacity utilisation factor, and generation does the wind segment report in the FY2025 operational table?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.1984610557556152
+    },
+    "citations": [
+      {
+        "best_score": 85.71428571428571,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              70.57944367492676,
+              549.7067517653335,
+              523.7317836260986,
+              648.383456747618
+            ],
+            "bbox_px": [
+              147.140406,
+              1146.000456,
+              1091.849174,
+              1351.716592
+            ],
+            "block_id": 152,
+            "class": "Table",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Wind | 1,050 | 31.2% | 2,870",
+        "reason": "best block score 85.7 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-152-0",
+        "C2": "table-part-153-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-148-0",
+        "C5": "table-part-149-0",
+        "C6": "table-part-276-0",
+        "C7": "table-part-275-0",
+        "C8": "table-part-206-0"
+      },
+      "used_tokens": 1059
+    },
+    "conversation_id": 457,
+    "created_at": "2026-12-25T15:23:13.229Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2109.932,
+      "reranking": 597.918,
+      "retrieving": 100.692,
+      "rewriting": 34.005,
+      "total": 4078.926,
+      "verifying": 923.641
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2100.279,
+              "ok": true,
+              "output_chars": 354,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:23:14.244Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 592.997,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-152-0",
+        "dense_rank": 1,
+        "dense_score": 0.546566,
+        "document_id": 6,
+        "lexical_rank": 2,
+        "lexical_score": 0.024317084,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.1984610557556152
+      },
+      {
+        "chunk_id": "table-part-153-0",
+        "dense_rank": 2,
+        "dense_score": 0.546566,
+        "document_id": 6,
+        "lexical_rank": 3,
+        "lexical_score": 0.024317084,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.1984610557556152
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.46360213,
+        "document_id": 6,
+        "lexical_rank": 1,
+        "lexical_score": 0.053647883,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.9757001399993896
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 4,
+        "dense_score": 0.38320148,
+        "document_id": 6,
+        "lexical_rank": 14,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.3359222412109375
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 5,
+        "dense_score": 0.38320148,
+        "document_id": 6,
+        "lexical_rank": 15,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3359222412109375
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 10,
+        "dense_score": 0.12845904,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.89875864982605
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 9,
+        "dense_score": 0.1303846,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.904484987258911
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 11,
+        "dense_score": 0.118467405,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.9140186309814453
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What capacity, capacity utilisation factor, and generation does the wind segment report in the FY2025 operational table?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What capacity, capacity utilisation factor, and generation does the wind segment report in the FY2025 operational table?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "9e36600ac53f4150b72fadd36c41bbda"
+  },
+  "trace_id": "9e36600ac53f4150b72fadd36c41bbda",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 915.374,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "direct match to C1 wind data",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:23:16.354Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"direct match to C1 wind data\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

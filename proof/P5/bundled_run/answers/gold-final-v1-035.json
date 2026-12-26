@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 94.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              69.76629724121094,
+              280.0007453540491,
+              523.7829773254394,
+              360.8543259686048
+            ],
+            "bbox_px": [
+              145.4452,
+              583.7312,
+              1091.9559,
+              752.2906
+            ],
+            "block_id": 239,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Enterprise | 99.99% | Approx. 4 minutes 22 seconds",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Enterprise | 99.99% | Approx. 4 minutes 22 seconds",
+          "text": "The CloudNest Enterprise plan carries a monthly uptime commitment of 99.99% and a maximum downtime of approximately 4 minutes 22 seconds per month.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The CloudNest Enterprise plan carries a monthly uptime commitment of 99.99% and a maximum downtime of approximately 4 minutes 22 seconds per month."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 461,
+  "created_at": "2026-12-25T15:23:33.029Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The Enterprise plan commits to 99.99% monthly uptime, with a maximum downtime of approximately 4 minutes 22 seconds per month.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          239
+        ],
+        "chunk_ids": [
+          "table-part-239-0"
+        ],
+        "document_id": 9,
+        "page_no": 1,
+        "quote": "Enterprise & 99.99\\% & Approx. 4 minutes 22 seconds"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-035",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What monthly uptime commitment and maximum downtime does the CloudNest Enterprise plan carry?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.839440107345581
+    },
+    "citations": [
+      {
+        "best_score": 94.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              69.76629724121094,
+              280.0007453540491,
+              523.7829773254394,
+              360.8543259686048
+            ],
+            "bbox_px": [
+              145.4452,
+              583.7312,
+              1091.9559,
+              752.2906
+            ],
+            "block_id": 239,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Enterprise | 99.99% | Approx. 4 minutes 22 seconds",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-239-0",
+        "C2": "chunk-0000",
+        "C3": "chunk-0001",
+        "C4": "table-part-250-0",
+        "C5": "table-part-242-0",
+        "C6": "table-part-243-0",
+        "C7": "table-part-317-0",
+        "C8": "table-part-296-0"
+      },
+      "used_tokens": 1313
+    },
+    "conversation_id": 461,
+    "created_at": "2026-12-25T15:23:29.270Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1787.848,
+      "reranking": 566.437,
+      "retrieving": 110.75,
+      "rewriting": 130.875,
+      "total": 3709.654,
+      "verifying": 725.153
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1774.525,
+              "ok": true,
+              "output_chars": 484,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:23:30.433Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 561.542,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 1,
+        "dense_score": 0.6373346,
+        "document_id": 9,
+        "lexical_rank": 2,
+        "lexical_score": 0.040528473,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.839440107345581
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.51910466,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.06759436,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.4188344478607178
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 3,
+        "dense_score": 0.44035256,
+        "document_id": 9,
+        "lexical_rank": 6,
+        "lexical_score": 0.015948705,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -2.6301486492156982
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 6,
+        "dense_score": 0.27797776,
+        "document_id": 9,
+        "lexical_rank": 21,
+        "lexical_score": 0.0067547457,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.0946578979492188
+      },
+      {
+        "chunk_id": "table-part-242-0",
+        "dense_rank": 4,
+        "dense_score": 0.35898364,
+        "document_id": 9,
+        "lexical_rank": 4,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.10178804397583
+      },
+      {
+        "chunk_id": "table-part-243-0",
+        "dense_rank": 5,
+        "dense_score": 0.35898364,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.10178804397583
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 17,
+        "dense_score": 0.13621369,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.660881280899048
+      },
+      {
+        "chunk_id": "table-part-296-0",
+        "dense_rank": 16,
+        "dense_score": 0.13823743,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.6735525131225586
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What monthly uptime commitment and maximum downtime does the CloudNest Enterprise plan carry?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What monthly uptime commitment and maximum downtime does the CloudNest Enterprise plan carry?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "7c2e1d2777c14ec5ae09bac67d8ff854"
+  },
+  "trace_id": "7c2e1d2777c14ec5ae09bac67d8ff854",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 712.745,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote directly matches the claimed uptime and downtime values",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:23:32.221Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Quote directly matches the claimed uptime and downtime values\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
