@@ -217,12 +217,15 @@ def run_judge(
     call: Callable[[dict[str, Any]], dict[str, Any]],
     prompt: JudgePrompt,
     judged_at: str | None = None,
+    on_row: Callable[[dict[str, Any]], None] | None = None,
 ) -> JudgeRun:
     """Judge every pair through ``call`` (chat-completion response bodies).
 
-    Per-item failures are recorded, never raised: a malformed response body is
-    ``transport_error``, unparseable judge output is ``parse_error``; only
-    valid rows enter ``scores``.
+    Per-item failures are recorded, never raised: a transport-level failure
+    (HTTP error, read timeout, malformed response body) is ``transport_error``
+    and the run continues with the remaining items; unparseable judge output is
+    ``parse_error``; only valid rows enter ``scores``. ``on_row`` — when given —
+    receives every completed row in order (checkpointing hook for live runs).
     """
     stamp = judged_at or datetime.now(UTC).isoformat()
     raw_records: list[dict[str, Any]] = []
@@ -249,10 +252,13 @@ def run_judge(
         try:
             response = call(body)
             content = response["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError):
+        except Exception as error:  # noqa: BLE001 - per-item isolation is the contract
             row["status"] = "transport_error"
+            row["error"] = f"{type(error).__name__}: {error}"
             counts["transport_error"] += 1
             raw_records.append(row)
+            if on_row is not None:
+                on_row(row)
             continue
         row["raw_output"] = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
         try:
@@ -261,6 +267,8 @@ def run_judge(
             row["status"] = "parse_error"
             counts["parse_error"] += 1
             raw_records.append(row)
+            if on_row is not None:
+                on_row(row)
             continue
         row["status"] = "ok"
         row["score"] = score
@@ -268,7 +276,34 @@ def run_judge(
         counts["ok"] += 1
         scores[item_id] = score
         raw_records.append(row)
+        if on_row is not None:
+            on_row(row)
     return JudgeRun(raw_records=raw_records, scores=scores, counts=counts)
+
+
+def load_progress_rows(path: Path | str) -> tuple[list[dict[str, Any]], set[str]]:
+    """Split a checkpoint file into kept rows and item ids to retry.
+
+    ``ok`` and ``parse_error`` rows are final (a parse failure is never retried
+    within or across runs); ``transport_error`` item ids are returned for
+    retry. A missing file means "nothing to resume from".
+    """
+    file_path = Path(path)
+    if not file_path.exists():
+        return [], set()
+    kept: list[dict[str, Any]] = []
+    retry_ids: set[str] = set()
+    for line in file_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        row = json.loads(line)
+        item_id = str(row.get("item_id"))
+        if row.get("status") == "transport_error":
+            retry_ids.add(item_id)
+        else:
+            kept.append(row)
+    return kept, retry_ids
 
 
 def replay_raw_judgments(path: Path | str) -> tuple[list[dict[str, Any]], dict[str, float]]:
@@ -336,7 +371,7 @@ def _live_caller(settings: Settings, *, min_interval_seconds: float):
     client = httpx.Client(
         follow_redirects=False,
         trust_env=False,
-        timeout=httpx.Timeout(180.0, connect=10.0),
+        timeout=httpx.Timeout(300.0, connect=10.0),
     )
     last_start = 0.0
 
@@ -411,6 +446,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="run the separately authorized live judge procedure (P5-T06)",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="continue from out-dir/raw_judgments_partial.jsonl: keep final rows "
+        "(ok/parse_error), retry transport_error items",
+    )
     args = parser.parse_args(argv)
 
     out_dir = Path(args.out_dir)
@@ -431,11 +472,49 @@ def main(argv: Sequence[str] | None = None) -> int:
         records = load_jsonl(args.corpus)
         prompt = load_judge_prompt(args.prompt)
         pairs = judge_population(gold_items, records)
+        # Incremental checkpointing: every completed row is appended to
+        # raw_judgments_partial.jsonl and flushed, so a crash (or Ctrl-C)
+        # preserves finished judgments. ``--resume`` keeps final rows and
+        # retries only transport_error items.
+        partial_path = out_dir / "raw_judgments_partial.jsonl"
+        if args.resume and partial_path.exists():
+            kept_rows, retry_ids = load_progress_rows(partial_path)
+        else:
+            kept_rows, retry_ids = [], set()
+            partial_path.unlink(missing_ok=True)
+        if kept_rows:
+            done_ids = {str(row["item_id"]) for row in kept_rows}
+            pairs = [pair for pair in pairs if str(pair[1]["item_id"]) not in done_ids]
+        print(
+            f"resumed with {len(kept_rows)} kept rows, {len(retry_ids)} transport retries, "
+            f"{len(pairs)} items to judge",
+            file=sys.stderr,
+        )
+        out_dir.mkdir(parents=True, exist_ok=True)
         call, close = _live_caller(settings, min_interval_seconds=MIN_START_INTERVAL_SECONDS)
+        partial = partial_path.open("a", encoding="utf-8")
+
+        def on_row(row: dict[str, Any]) -> None:
+            partial.write(json.dumps(row, ensure_ascii=False) + "\n")
+            partial.flush()
+
         try:
-            run = run_judge(pairs, call=call, prompt=prompt)
+            run = run_judge(pairs, call=call, prompt=prompt, on_row=on_row)
         finally:
+            partial.close()
             close()
+        # Merge resumed rows with this session's rows into the final record set.
+        all_rows = kept_rows + run.raw_records
+        all_scores = {
+            str(row["item_id"]): float(row["score"]) for row in all_rows if row["status"] == "ok"
+        }
+        all_counts = {"ok": 0, "parse_error": 0, "transport_error": 0}
+        for row in all_rows:
+            status = str(row.get("status"))
+            if status in all_counts:
+                all_counts[status] += 1
+        run = JudgeRun(raw_records=all_rows, scores=all_scores, counts=all_counts)
+        partial_path.unlink(missing_ok=True)
     except (HostedCallError, ValueError) as error:
         print(f"judge failed: {error}", file=sys.stderr)
         return 2

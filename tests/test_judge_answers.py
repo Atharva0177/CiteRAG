@@ -245,6 +245,69 @@ def test_run_judge_records_transport_errors_without_raising():
     assert result.raw_records[0]["status"] == "transport_error"
 
 
+def test_run_judge_records_transport_exceptions_as_transport_error_and_continues():
+    # D-P5-07 live-run incident: an httpx ReadTimeout propagated out of call()
+    # (the old catch only covered malformed response bodies) and killed the
+    # whole run, losing every completed judgment. Transport-level exceptions
+    # must be recorded per item like any other transport failure.
+    prompt = fake_prompt()
+
+    def timeout_on_second(body: dict) -> dict:
+        if "UNIQUE-999" in body["messages"][1]["content"]:
+            raise TimeoutError("The read operation timed out")
+        return {"choices": [{"message": {"content": '{"score": 1.0, "rationale": "ok"}'}}]}
+
+    bad_gold = {**gold_item("gold-final-v1-999"), "question": "UNIQUE-999 working hours?"}
+    pairs = [
+        (gold_item("gold-final-v1-001"), answer_record("gold-final-v1-001")),
+        (bad_gold, answer_record("gold-final-v1-999")),
+        (gold_item("gold-final-v1-002"), answer_record("gold-final-v1-002")),
+    ]
+    result = run_judge(pairs, call=timeout_on_second, prompt=prompt, judged_at="t")
+    assert result.counts == {"ok": 2, "parse_error": 0, "transport_error": 1}
+    statuses = {row["item_id"]: row["status"] for row in result.raw_records}
+    assert statuses["gold-final-v1-999"] == "transport_error"
+    assert result.scores == {"gold-final-v1-001": 1.0, "gold-final-v1-002": 1.0}
+
+
+def test_run_judge_on_row_receives_every_completed_row_in_order():
+    prompt = fake_prompt()
+    pairs = [(gold_item(f"gold-final-v1-{i:03d}"), answer_record(f"gold-final-v1-{i:03d}")) for i in (1, 2)]
+    seen: list[dict] = []
+    result = run_judge(
+        pairs,
+        call=lambda body: {"choices": [{"message": {"content": '{"score": 1.0, "rationale": "ok"}'}}]},
+        prompt=prompt,
+        judged_at="t",
+        on_row=seen.append,
+    )
+    assert [row["item_id"] for row in seen] == ["gold-final-v1-001", "gold-final-v1-002"]
+    assert seen == result.raw_records
+
+
+def test_load_progress_rows_keeps_final_rows_and_marks_transport_for_retry(tmp_path):
+    from packages.eval.judge_answers import load_progress_rows
+
+    path = tmp_path / "raw_judgments_partial.jsonl"
+    rows = [
+        {"item_id": "a", "status": "ok", "raw_output": '{"score": 1.0, "rationale": "x"}', "score": 1.0},
+        {"item_id": "b", "status": "parse_error", "raw_output": "garbage", "score": None},
+        {"item_id": "c", "status": "transport_error", "raw_output": None, "score": None},
+    ]
+    path.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+    kept, retry_ids = load_progress_rows(path)
+    assert [row["item_id"] for row in kept] == ["a", "b"]
+    assert retry_ids == {"c"}
+
+
+def test_load_progress_rows_missing_file_is_empty(tmp_path):
+    from packages.eval.judge_answers import load_progress_rows
+
+    kept, retry_ids = load_progress_rows(tmp_path / "nope.jsonl")
+    assert kept == []
+    assert retry_ids == set()
+
+
 def test_replay_raw_judgments_recomputes_scores_offline(tmp_path):
     prompt = fake_prompt()
     call, _ = fake_call('{"score": 0.5, "rationale": "partial"}')
