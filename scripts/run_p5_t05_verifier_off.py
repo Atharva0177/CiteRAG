@@ -159,7 +159,12 @@ def _load_live_settings() -> Settings:
 
 
 def _load_partial(path: Path) -> dict[str, dict[str, Any]]:
-    """Completed item ids from a previous (crashed) run's partial corpus."""
+    """Completed item ids from a previous (crashed) run's partial corpus.
+
+    Only ``answer``/``refusal`` outcomes count as done: ``failure`` rows are
+    outage casualties (e.g. hosted 502/503/429) and ``--resume`` must retry
+    them, never freeze them into the corpus as permanent failures.
+    """
     done: dict[str, dict[str, Any]] = {}
     if not path.is_file():
         return done
@@ -168,8 +173,18 @@ def _load_partial(path: Path) -> dict[str, dict[str, Any]]:
         if not line:
             continue
         record = json.loads(line)
-        done[str(record["item_id"])] = record
+        if record.get("outcome") in ("answer", "refusal"):
+            done[str(record["item_id"])] = record
     return done
+
+
+def _compact_partial(path: Path, done: dict[str, dict[str, Any]]) -> None:
+    """Rewrite the partial keeping only the done rows (drops failure rows)."""
+    with path.open("w", encoding="utf-8") as handle:
+        for record in done.values():
+            handle.write(
+                json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+            )
 
 
 def _gateway_total(record: dict[str, Any]) -> int:
@@ -206,9 +221,13 @@ def _live_run(*, resume: bool) -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     partial_path = OUT_DIR / "corpus_partial.jsonl"
     done = _load_partial(partial_path) if resume else {}
-    if resume and done:
+    if resume:
+        if partial_path.exists():
+            # Drop failure rows from the partial so they are retried, and the
+            # append stream below stays clean of duplicates.
+            _compact_partial(partial_path, done)
         print(f"resumed: {len(done)} completed items kept from {partial_path}")
-    elif partial_path.exists() and not resume:
+    elif partial_path.exists():
         partial_path.unlink()
 
     records: list[dict[str, Any]] = []
