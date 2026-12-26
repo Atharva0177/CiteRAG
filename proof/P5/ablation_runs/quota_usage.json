@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-26T08:32:02.832460+00:00",
+  "embed_model": "nemotron-3.5-embed-8b-local",
+  "hosted_note": "embed/rerank are local (D-P4-04/D-P4-05): zero hosted spend",
+  "http_attempts": 0,
+  "ledger": {},
+  "max_hosted_calls": 304,
+  "plan": {
+    "embed_batch_calls": 4,
+    "rerank_calls": 300,
+    "total_hosted_calls": 304
+  },
+  "rerank_model": "nemotron-3.5-rerank-8b-local",
+  "total_wall_s": 59.9
+}
