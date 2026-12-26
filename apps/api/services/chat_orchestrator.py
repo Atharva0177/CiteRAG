@@ -119,11 +119,20 @@ def _label_sort_key(label: str) -> tuple[int, str]:
     return (int(tail) if tail.isdigit() else 0, label)
 
 
-def default_chat_services(settings: Settings) -> ChatServices:
+def default_chat_services(
+    settings: Settings,
+    *,
+    hosted_expected_reason: str | None = None,
+) -> ChatServices:
     """Production wiring (lazy imports; tests inject fakes instead).
 
     Reads ``DATABASE_URL`` from the environment like ``create_app_from_env``;
     Qdrant base URL from ``CITERAG_QDRANT_URL`` (default localhost:6333).
+
+    ``hosted_expected_reason`` pins the ``CITERAG_LIVE_CALL_REASON`` the hosted
+    sender will accept; it defaults to the P0-T04 transport reason. Eval drivers
+    that label their live procedure differently (e.g. P5-T05) must pass it here,
+    or every hosted send is rejected by ``assert_live_reason`` before the network.
     """
     import os
 
@@ -131,7 +140,7 @@ def default_chat_services(settings: Settings) -> ChatServices:
     from apps.api.nim_gateway.local_embed import EmbedRoutingGateway, LocalEmbedGateway
     from apps.api.nim_gateway.local_rerank import LocalRerankGateway
     from apps.api.nim_gateway.resilience import HostedCallGateway
-    from apps.api.nim_gateway.transport import HttpxSender
+    from apps.api.nim_gateway.transport import LIVE_REASON, HttpxSender
     from apps.api.repositories.chunks import PsycopgChunkRepository
     from apps.api.repositories.vector_store import QdrantStore
     from apps.api.services.retrieval.lexical import PsycopgLexicalRepository
@@ -144,9 +153,10 @@ def default_chat_services(settings: Settings) -> ChatServices:
     # Embed and rerank route to the local NVFP4 vLLM endpoints (both hosted
     # endpoints withdrawn, DECISION.md D-P4-04/D-P4-05); every other role
     # (rewrite, verify, answer) stays hosted.
+    sender_reason = LIVE_REASON if hosted_expected_reason is None else hosted_expected_reason
     gateway = EmbedRoutingGateway(
         hosted=HostedCallGateway(
-            HttpxSender(settings),
+            HttpxSender(settings, expected_reason=sender_reason),
             secrets=secrets,
         ),
         local_embed=LocalEmbedGateway(),

@@ -203,7 +203,7 @@ def _live_run(*, resume: bool) -> int:
 
     _gold_items, items = plan_offline()
     repo = PsycopgRepository(PG_DSN)
-    services = default_chat_services(settings)
+    services = default_chat_services(settings, hosted_expected_reason=LIVE_REASON)
     collection = repo.get_collection(collection_id=COLLECTION_ID, user_id=USER_ID)
     if collection is None:
         raise HostedCallError(f"collection {COLLECTION_ID} not found for user {USER_ID}")
