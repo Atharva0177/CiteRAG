@@ -30,13 +30,38 @@ tradeoff as row 22, D-P5-01).
 | Citation recall | ≥ 0.98 | 1.000 | **1.000** (92/92) | PASS |
 | Unsupported claim rate | ≤ 3% | 0.000 | **0.000** (7 unavailable) | PASS |
 | Refusal accuracy | ≥ 0.90 | 1.000 | **1.000** (15/15) | PASS |
-| Answer correctness | ≥ 0.85 | not_judged | not_judged | PENDING — Ultra judge is P5-T06 |
+| Answer correctness | ≥ 0.85 | not_judged | **0.9231** (65/65 judged) | **PASS — judged** |
 | Latency p95 (answer total) | ≤ 30 s | 16.06 s | **14.86 s** | PASS |
 
-Scoreboard: **7 PASS, 0 FAIL, 1 pending (judge)**. The row-22 citation-precision
+Scoreboard: **8 PASS, 0 FAIL**. The row-22 citation-precision
 FAIL is resolved: rev-3 gold removed the label-granularity mismatches that
 suppressed the score; the live 91/94 is consistent with the offline rev-3
 projection (93/94 rescore) within run-to-run variance.
+
+## Judge addendum — P5-T06 answer correctness (row 24)
+
+The pending correctness gate is now measured. Judge model **qwen4-35b-a3b**
+per D-P5-07 (the P5-designated Ultra model is not provisioned for this
+account — deterministic account-level 404; swap approved 2026-12-26).
+
+- **Run:** 65 judge calls over the row-23 corpus; **65 ok / 0 parse_error /
+  0 transport_error**. The first pass hit six HTTP 429 rate-limit responses
+  (items 027/031/034/039/040/045); the judge tool's incremental checkpoint +
+  `--resume` retried exactly those six and merged — no judgment was spent
+  twice, none lost.
+- **Correctness: 0.9231** (mean over 65 judged items) ≥ **0.85** gate → PASS.
+- **Language slices:** en 0.9224 (n=58), hi 1.0 (n=4), mr 0.8333 (n=3).
+  Slice sample sizes are small for hi/mr; treat as indicative until the
+  20% human audit join (worksheet committed blind at
+  `proof/P5/bundled_run/audit/`).
+- **Artifacts:** `proof/P5/judge/raw_judgments.jsonl` (65 rows, strict JSON
+  per item), `judge_scores.jsonl` (65 `{item_id, score}` rows),
+  `language_summary.json`. Re-scored metrics: `full_metrics_judged.json`,
+  eval_runs row **24** (config hash `85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c`
+  — post-swap; generation git SHA `30a67d3…` and corpus sha unchanged for
+  comparability with row 23).
+- Judge/human disagreement review and adjudication remain P5-T06 steps,
+  pending the human audit (owner-executed).
 
 ### Latency detail
 
@@ -84,6 +109,8 @@ P5-T07 (owner): further gold expansion or documented residual limitation.
 
 - `corpus.jsonl` / `answers/` — 100 per-item traces (this dir)
 - `full_metrics.json` — all eight §4 metrics + provenance (run_full.py output)
+- `full_metrics_judged.json` — row-23 re-score with judge scores (row 24)
+- `../judge/` — raw judgments, judge scores, language summary (P5-T06)
 - `removed_claims.jsonl` — regeneration-policy removals (034 attempt 1;
   `appears_in_final: true` root-caused above)
 - eval_runs row 23 in PG (`citerag_gold`); index row appended to
