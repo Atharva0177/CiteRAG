@@ -1,4 +1,4 @@
-"""P5-T06 Ultra judge: score final verified answers against gold answers.
+"""P5-T06 judge: score final verified answers against gold answers.
 
 LLM-free by default. This module builds judge requests from the frozen gold
 set and a P4/P5-style answer corpus, parses judge output strictly, and
@@ -8,14 +8,19 @@ same explicit authorization boundary as every other hosted procedure
 (``CITERAG_ALLOW_LIVE_NIM`` + ``CITERAG_LIVE_CALL_REASON`` equal to
 :data:`JUDGE_LIVE_REASON`).
 
-Judge model is the P5-designated Ultra model (DECISION.md D-F03/D-F08
-addendum: "Ultra remains the P5 judge"): ``nvidia/nemotron-3-ultra-550b-a55b``
-on the integrate.api.nvidia.com chat route. Ultra structured output is
-documented unsupported (proof/P0/hosted_smoke.md), so judge JSON stays
-prompted and is parsed strictly here — same policy as the verifier since
-D-P4-02/D-P5-04. A parse failure is recorded per item (``parse_error``),
-never silently dropped and never retried within the run: the correctness
-mean only covers items with a valid recorded judgment.
+Judge model per DECISION.md D-P5-07: ``qwen/qwen4-35b-a3b`` on the
+integrate.api.nvidia.com chat route. The P5-designated Ultra model
+(``nvidia/nemotron-3-ultra-550b-a55b``, D-F03/D-F08 addendum) is not
+provisioned for this account — the catalog still lists it, but the chat
+route returns a deterministic account-level 404 (recorded in D-P5-07).
+qwen4-35b-a3b is the former verify primary (vetted in P4), is not used by
+the answer or verify roles of the evaluated pipeline, and passed the real
+judge prompt with strict-JSON parse before the swap. Structured output is
+unsupported for the substitute as well, so judge JSON stays prompted and is
+parsed strictly here — same policy as the verifier since D-P4-02/D-P5-04.
+A parse failure is recorded per item (``parse_error``), never silently
+dropped and never retried within the run: the correctness mean only covers
+items with a valid recorded judgment.
 
 Score files are ``{item_id, score}`` JSONL rows accepted by
 :func:`packages.eval.schemas.validate_judge_scores` and consumed by
@@ -44,12 +49,14 @@ DEFAULT_GOLD_PATH = REPO_ROOT / "packages" / "eval" / "gold" / "final_v1.jsonl"
 DEFAULT_PROMPT_PATH = REPO_ROOT / "config" / "prompts" / "judge.txt"
 DEFAULT_MODELS_PATH = REPO_ROOT / "config" / "models.yaml"
 
-# The P5-designated Ultra judge model (TASKS.md P5-T06; DECISION.md D-F03
-# addendum). Ultra structured output is documented unsupported, so the judge
-# request pins temperature 0 and reasoning_effort "none" for determinism.
-JUDGE_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+# Judge model per DECISION.md D-P5-07 (swap from the P5-designated Ultra
+# model, which is not provisioned for this account: deterministic
+# account-level 404 on the chat route). Structured output is unsupported,
+# so the judge request pins temperature 0 and reasoning_effort "none" for
+# determinism.
+JUDGE_MODEL = "qwen/qwen4-35b-a3b"
 JUDGE_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-JUDGE_LIVE_REASON = "P5-T06 Ultra judge of final verified answers"
+JUDGE_LIVE_REASON = "P5-T06 judge of final verified answers"
 JUDGE_MAX_TOKENS = 512
 # Serial pacing floor shared with the gateway contract (config/models.yaml
 # gateway.min_start_interval_seconds); the judge is an evaluation tool, not a
@@ -150,7 +157,7 @@ def build_judge_body(
     *,
     prompt: JudgePrompt,
 ) -> dict[str, Any]:
-    """One deterministic judge request body (Ultra, temperature 0, reasoning off)."""
+    """One deterministic judge request body (temperature 0, reasoning off)."""
     user_content = (
         f"Question: {gold_item.get('question')}\n"
         f"Gold answer: {gold_item.get('expected_answer')}\n"
@@ -389,7 +396,7 @@ def write_judge_outputs(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="P5-T06 Ultra judge (live or replay)")
+    parser = argparse.ArgumentParser(description="P5-T06 judge (live or replay)")
     parser.add_argument("--gold", default=str(DEFAULT_GOLD_PATH))
     parser.add_argument("--corpus", default=None, help="answer corpus JSONL (live mode)")
     parser.add_argument("--out-dir", default=str(REPO_ROOT / "proof" / "P5" / "judge"))

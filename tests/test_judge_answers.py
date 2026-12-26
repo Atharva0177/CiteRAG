@@ -89,8 +89,12 @@ def fake_call(content: str = '{"score": 1.0, "rationale": "matches gold"}'):
     return call, calls
 
 
-def test_judge_model_is_the_p5_designated_ultra():
-    assert JUDGE_MODEL == "nvidia/nemotron-3-ultra-550b-a55b"
+def test_judge_model_is_the_dp5_07_substitute():
+    # D-P5-07: Ultra is not provisioned for this account (deterministic
+    # account-level 404 on the chat route, catalog still lists it); the P5
+    # judge swaps to qwen4-35b-a3b — the former verify primary (vetted in
+    # P4), not used by the answer or verify roles of the evaluated pipeline.
+    assert JUDGE_MODEL == "qwen/qwen4-35b-a3b"
 
 
 def test_load_judge_prompt_reads_version_body_and_hash(tmp_path):

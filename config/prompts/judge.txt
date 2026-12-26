@@ -1,9 +1,10 @@
 # version: p5-t06-judge-v1
-# P5-T06 Ultra answer-correctness judge (TASKS.md P5-T06, PRD §4 answer correctness).
+# P5-T06 answer-correctness judge (TASKS.md P5-T06, PRD §4 answer correctness).
 # Comment lines stay out of the prompt body (same convention as verify.txt / answer_v1.txt).
-# Judge model is the P5-designated Ultra model (DECISION.md D-F03/D-F08 addendum:
-# "Ultra remains the P5 judge"); the judge driver (packages/eval/judge_answers.py)
-# pins nvidia/nemotron-3-ultra-550b-a55b and enforces the strict output shape below.
+# Judge model per DECISION.md D-P5-07 (swap from the P5-designated Ultra model,
+# which is not provisioned for this account): the judge driver
+# (packages/eval/judge_answers.py) pins qwen/qwen4-35b-a3b and enforces the
+# strict output shape below. Rubric body unchanged from p5-t06-judge-v1.
 # Rubric is discrete {0, 0.5, 1}; the validator (packages/eval/schemas.py
 # validate_judge_scores) additionally enforces the 0..1 range for any input.
 

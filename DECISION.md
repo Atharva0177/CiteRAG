@@ -893,6 +893,29 @@ Enforce these proof gates in order:
 
 **Evidence / proof / config:** [label_review.md](proof/P5/label_review.md) appendix (classification + revision table), [final_gold_set.md](proof/P5/final_gold_set.md) rev-3 section, [`tests/test_finalize_gold.py`](tests/test_finalize_gold.py), bundled eval row (pending). Row-22 provenance unchanged: git `4267a69…`, config hash `cd348ae5…`, corpus sha `5ac1817c…`.
 
+<a id="d-p5-07"></a>
+### D-P5-07 — Judge model swap to qwen4-35b-a3b after Ultra account-level 404
+
+**Status:** accepted (Atharva approval 2026-12-26, judge-swap option "Swap judge model (decision record)" in the P5-T06 unblock question; judge live run + re-score attached below)
+
+**Owner:** Atharva
+
+**PRD references:** [PRD §4](PRD.md#4-success-metrics) (answer correctness), [§6](PRD.md#6-model-stack).
+
+**Affected tasks:** `P5-T02`, `P5-T06`, `P5-T07`.
+
+**Decision:** Replace the P5 judge model pinned in [`packages/eval/judge_answers.py`](packages/eval/judge_answers.py) (`JUDGE_MODEL`) from `nvidia/nemotron-3-ultra-550b-a55b` with `qwen/qwen4-35b-a3b`, superseding the D-F03/D-F08 addendum line "Ultra remains the P5 judge" for the judge role only (verify/answer roles are untouched). The judge request shape is unchanged (`temperature: 0`, `reasoning_effort: "none"`, `max_tokens: 512`, prompted strict JSON parsed by `parse_judge_output`); the rubric body in [`config/prompts/judge.txt`](config/prompts/judge.txt) is unchanged (`p5-t06-judge-v1` — comment lines updated to name the substitute; the file sha256 recorded in raw judgments therefore changes). `JUDGE_LIVE_REASON` becomes `P5-T06 judge of final verified answers` (the old string named Ultra). Test pin updated RED-first (`test_judge_model_is_the_dp5_07_substitute`). Historical Ultra proof artifacts (`proof/P0/hosted_smoke.md`, `proof/P0/model_responses/`) stay immutable as history.
+
+**Evidence:** Ultra unavailability is provider-side and deterministic — two probes 2026-12-26 both returned HTTP 404 `Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'T_4OmQr5TI7X4EXLwNvDmRRPk8WZWlroVuVymCwGyuE'` on the chat route, while `GET /v1/models` still lists the model and the same key served super-vl/lightning in the bundled run (eval row 23, two days earlier). Candidate probes (same day, exact judge body shape): `mistralai/mistral-large-4-1t-a52b` → HTTP 410 end-of-life 2026-12-15; `moonshotai/kimi-k3.1-pro` → read timeout at both 180s and 300s; `z-ai/glm-5.3-flash` → read timeout at 180s; `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` → HTTP 200 in 1.0s but fenced ```json output, which the strict contract rejects; `qwen/qwen4-35b-a3b` → HTTP 200 in 4.5s (minimal prompt) and **10.3s with the real `judge.txt` prompt on bundled-corpus item gold-final-v1-001, strict parse OK** (score 0.5, rationale cited a genuine omission). qwen4-35b-a3b is the former verify primary (vetted in P4, D-P5-04 history) and is not used by the answer or verify roles of the evaluated pipeline, so no self-judge bias.
+
+**Rationale:** The Ultra judge is unreachable for this account with no repo-side fix; the correctness gate cannot stay `not_judged` indefinitely. qwen4-35b-a3b is the only candidate that both answered within the judge's 180s transport timeout and produced contract-clean output under the real prompt. Per-item `parse_error` recording (never retried, never silently dropped) plus the 20% human audit with every disagreement (P5-T06) bound the quality risk of the substitute.
+
+**Fallback / reversal trigger:** If Ultra access is restored for this account, or a stronger judge becomes available, a superseding record swaps the pin back or forward with fresh probe evidence; the substitute's judge scores stay valid audit data (raw judgments record the model per row). If the substitute shows systematic misjudgments against human audit (agreement below the P5-T06 bar), revert per this trigger with measured evidence.
+
+**Resolution task / gate:** Live judge run (~65 hosted calls, serial ≥1.6s pacing) over the bundled run's 65 answered items (corpus sha `0eb3b570…`, eval row 23, generation git `30a67d376fc2b258aca07f620965f4dad98d4bd9`), then an LLM-free `run_full --judge` re-score storing a new `eval_runs` row with the judge-correctness metric against the §4 ≥0.85 gate. The re-score records the post-swap config hash (judge.txt comment edit changes the config directory hash; row-23 hash `593ff18c…` stays the generation-time hash) and the generation git SHA for comparability; the judge model and prompt sha are recorded per judgment row.
+
+**Evidence / proof / config:** [`packages/eval/judge_answers.py`](packages/eval/judge_answers.py) `JUDGE_MODEL`/`JUDGE_LIVE_REASON`, [`tests/test_judge_answers.py`](tests/test_judge_answers.py) pin, [`config/prompts/judge.txt`](config/prompts/judge.txt) comments, judge outputs `proof/P5/judge/` (pending run), re-score row (pending).
+
 <a id="d-p4-01"></a>
 ### D-P4-01 — Verify reasoning effort under measured live latency
 
