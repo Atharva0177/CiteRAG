@@ -81,7 +81,26 @@ def verifier_off_decision(payload: AnswerPayload) -> EntailmentDecision:
         record={
             "verifier_off": True,
             "mode": "eval-only",
-            "claims": len(entailments),
+            "schema_version": 1,
+            "task": "P5-T05",
+            "status": "ok",
+            "model": VERIFIER_OFF_MODEL,
+            "gateway_calls": 0,
+            # Same per-claim schema the production verifier record carries
+            # (apps.api.verifier.entailment._build_record): chat_orchestrator's
+            # _verdict_statuses consumes records[-1]["claims"] as dicts.
+            "claims": [
+                {
+                    "claim_index": e.claim_index,
+                    "stage": e.stage,
+                    "quote_ok": e.quote_ok,
+                    "quote_reason": e.quote_reason,
+                    "verdict": e.verdict,
+                    "status": e.status,
+                    "reason": e.reason,
+                }
+                for e in entailments
+            ],
             "note": "P5-T05 verifier-off ablation; not a production verification",
         },
     )

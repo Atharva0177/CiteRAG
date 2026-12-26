@@ -47,6 +47,26 @@ def test_verifier_off_stub_supports_every_claim_without_gateway():
     assert decision.record.get("verifier_off") is True
 
 
+def test_verifier_off_record_matches_production_consumer_schema():
+    # chat_orchestrator._verdict_statuses reads records[-1]["claims"] as a
+    # list of dicts with claim_index/verdict keys. The stub record must
+    # satisfy that consumer or the live verifier-off run crashes at the
+    # removal-policy step instead of measuring the ablation.
+    from apps.api.services.chat_orchestrator import _verdict_statuses
+    from packages.eval.ablate_all import verifier_off_decision
+
+    payload = _payload(
+        _claim("First factual claim."),
+        _claim("Second factual claim."),
+    )
+    decision = verifier_off_decision(payload)
+    statuses = _verdict_statuses((decision.record,))
+    assert statuses == {0: "supported", 1: "supported"}
+    # The isolation label must survive the schema fix.
+    assert decision.record["verifier_off"] is True
+    assert decision.record["mode"] == "eval-only"
+
+
 def test_verifier_off_stub_never_triggers_removal():
     from packages.eval.ablate_all import verifier_off_decision
 
