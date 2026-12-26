@@ -64,6 +64,41 @@ Verifier-off answers are evaluation data only:
   `EntailmentDecision` (D-F08), and the stub is only ever injected inside the
   driver's `with` block.
 
-## Live-run artifacts (to be appended after the verifier-off eval run)
+## Live-run artifacts (completed 2026-12-26, commit `6e351e3`)
 
-- `proof/P5/ablation_runs/verifier_off/` — traces, metrics, row labels.
+Run stats (from `verifier_off_manifest.json`):
+
+- Gold: `final_v1` rev-3 (100 items); counts 69 answers / 31 refusals /
+  0 failures; total wall 492.6 s.
+- Provenance: `git_sha 8cdb60091128430650dbdb2eb1bf0008259fda80` (the
+  `hosted_expected_reason` fix), config hash
+  `85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c`
+  (identical to the P5-T05 retrieval grid).
+- Budget: gateway total 288 of cap 320 (`budget_exceeded: false`).
+- Isolation held: `stub_label_audit: "pass"` — every verifier record in
+  `corpus.jsonl` carries `{"verifier_off": true, "mode": "eval-only"}`
+  (re-audited post-run over all 100 rows, zero violations); the stub was
+  injected only via `verifier_off_patched()` inside the driver and restored
+  on exit; production chat/UI never saw these answers.
+- `removed_claims.jsonl` is empty (0 B): consistent with the stub marking
+  every claim supported, so the removal policy had nothing to remove.
+- Correctness is `not_judged` in `full_metrics.json` (0/69 judged) pending
+  the phase-2 judge run; all other §4 metrics are LLM-free and final.
+
+Artifacts committed under `proof/P5/ablation_runs/verifier_off/`:
+`corpus.jsonl`, `answers/` (100 files, one per gold item),
+`answer_corpus.md`, `refusals.md`, `draft_metrics.{json,md}`,
+`full_metrics.json`, `removed_claims.jsonl`, `verifier_off_manifest.json`.
+`corpus_partial.jsonl` was deleted by the driver on success.
+
+Incident note: an earlier resume attempt failed 78/100 items with
+`HostedCallError` before any network I/O. Root cause: the driver labels its
+run `CITERAG_LIVE_CALL_REASON = "P5-T05 ablations on the frozen final_v1
+gold set"`, but `default_chat_services` constructed `HttpxSender` with the
+P0-T04 transport reason, and `assert_live_reason` rejected every hosted send
+on mismatch. Fixed in `8cdb600` by adding the
+`default_chat_services(settings, hosted_expected_reason=...)` keyword
+(default `None` → P0-T04 reason, so production callers are byte-identical);
+the driver now passes its own reason. The failed attempt consumed no
+provider quota (the guard fires pre-HTTP). All 100 items completed cleanly
+on the post-fix resume.
