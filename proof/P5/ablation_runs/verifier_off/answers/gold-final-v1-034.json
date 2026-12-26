@@ -1,0 +1,1100 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 77.92207792207793,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              132.5678702697754,
+              59.8198707772623,
+              461.57667987060546,
+              82.78868191958665
+            ],
+            "bbox_px": [
+              276.3707,
+              124.70939999999999,
+              962.2714,
+              172.5936
+            ],
+            "block_id": 203,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              121.49574459838868,
+              90.69735681840896,
+              472.0535299682617,
+              103.2334478814358
+            ],
+            "bbox_px": [
+              253.28810000000001,
+              189.08120000000002,
+              984.113,
+              215.2158
+            ],
+            "block_id": 204,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              310.2892875197516,
+              528.4261268005372,
+              348.40236974492717
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              646.8752000000001,
+              1101.6357,
+              726.3314
+            ],
+            "block_id": 208,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              354.9648872141627,
+              531.3429771118164,
+              380.5418783763114
+            ],
+            "bbox_px": [
+              124.8446,
+              740.0126,
+              1107.7166,
+              793.3342
+            ],
+            "block_id": 209,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              537.7057582805674,
+              524.9140009155274,
+              563.2827494427161
+            ],
+            "bbox_px": [
+              124.8446,
+              1120.9814,
+              1094.3138000000001,
+              1174.3029999999999
+            ],
+            "block_id": 213,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              58.69417156982421,
+              600.1338090776541,
+              533.6645518493652,
+              638.2468913028297
+            ],
+            "bbox_px": [
+              122.36259999999999,
+              1251.1282,
+              1112.5565,
+              1330.5844000000002
+            ],
+            "block_id": 215,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              644.8094087720651,
+              517.9492767028809,
+              683.595569712034
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1344.2656,
+              1079.7941,
+              1425.125
+            ],
+            "block_id": 216,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              719.7735506321786,
+              519.1398278503418,
+              757.8866328573542
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1500.547,
+              1082.2761,
+              1580.0032
+            ],
+            "block_id": 218,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.1414019470216,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1134.3981,
+              1700.5030000000002
+            ],
+            "block_id": 220,
+            "class": "Text",
+            "html": null,
+            "order_idx": 17,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              57.88476947223132,
+              528.4261268005372,
+              94.6516942678201
+            ],
+            "bbox_px": [
+              128.4435,
+              120.6752,
+              1101.6357,
+              197.32500000000002
+            ],
+            "block_id": 221,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              102.5603691666424,
+              529.0214023742676,
+              126.20225902376012
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              213.8126,
+              1102.8767,
+              263.09999999999997
+            ],
+            "block_id": 222,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              164.31534124893568,
+              510.98455249023436,
+              188.63030982084683
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              342.5562,
+              1065.2744,
+              393.2468
+            ],
+            "block_id": 224,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              196.53898471966912,
+              532.4740007019043,
+              233.3059095152579
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              409.7344,
+              1110.0745,
+              486.38419999999996
+            ],
+            "block_id": 225,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              271.50312657978264,
+              524.9140009155274,
+              295.14501643690033
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              566.0158,
+              1094.3138000000001,
+              615.3032
+            ],
+            "block_id": 227,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              303.05369133572265,
+              531.9382526855469,
+              340.49369484610486
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              631.7908,
+              1108.9576,
+              709.8438
+            ],
+            "block_id": 228,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              377.933698356487,
+              529.557150390625,
+              428.58287164468936
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              787.8968,
+              1103.9936,
+              893.4875999999999
+            ],
+            "block_id": 230,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              436.4915465435118,
+              533.0692762756347,
+              473.25847133910054
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              909.9752000000001,
+              1111.3155,
+              986.625
+            ],
+            "block_id": 231,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction. Claims above ■10,000 require department-head approval.",
+        "reason": "best block score 77.9 below threshold 92",
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              101.88729045184903,
+              527.2355756530762,
+              140.00037267702456
+            ],
+            "bbox_px": [
+              124.8446,
+              212.4094,
+              1099.1537,
+              291.8656
+            ],
+            "block_id": 18,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Expense claims must be submitted in the expense portal within 15 calendar days after the transaction. Claims above ■10,000 require a second-level approval from the",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction. Claims above ■10,000 require department-head approval.",
+          "text": "Expense claims must be submitted within 15 calendar days of the transaction, and claims above ■10,000 require department-head approval.",
+          "type": "claim"
+        }
+      ],
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 1,
+          "quote": "Expense claims must be submitted in the expense portal within 15 calendar days after the transaction. Claims above ■10,000 require a second-level approval from the",
+          "text": "Expense claims must be submitted within 15 calendar days after the transaction, and claims above ■10,000 require a second-level approval from the department head.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Expense claims must be submitted within 15 calendar days of the transaction, and claims above ■10,000 require department-head approval."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 768,
+  "created_at": "2026-12-26T15:22:43.927Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction. Claims above INR 10,000 require department-head approval.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          218
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 8,
+        "page_no": 1,
+        "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-034",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Within how many days must expense claims be submitted, and what approval do claims above the threshold need?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.0141944885253906
+    },
+    "citations": [
+      {
+        "best_score": 77.92207792207793,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              132.5678702697754,
+              59.8198707772623,
+              461.57667987060546,
+              82.78868191958665
+            ],
+            "bbox_px": [
+              276.3707,
+              124.70939999999999,
+              962.2714,
+              172.5936
+            ],
+            "block_id": 203,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              121.49574459838868,
+              90.69735681840896,
+              472.0535299682617,
+              103.2334478814358
+            ],
+            "bbox_px": [
+              253.28810000000001,
+              189.08120000000002,
+              984.113,
+              215.2158
+            ],
+            "block_id": 204,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              310.2892875197516,
+              528.4261268005372,
+              348.40236974492717
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              646.8752000000001,
+              1101.6357,
+              726.3314
+            ],
+            "block_id": 208,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              354.9648872141627,
+              531.3429771118164,
+              380.5418783763114
+            ],
+            "bbox_px": [
+              124.8446,
+              740.0126,
+              1107.7166,
+              793.3342
+            ],
+            "block_id": 209,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              537.7057582805674,
+              524.9140009155274,
+              563.2827494427161
+            ],
+            "bbox_px": [
+              124.8446,
+              1120.9814,
+              1094.3138000000001,
+              1174.3029999999999
+            ],
+            "block_id": 213,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              58.69417156982421,
+              600.1338090776541,
+              533.6645518493652,
+              638.2468913028297
+            ],
+            "bbox_px": [
+              122.36259999999999,
+              1251.1282,
+              1112.5565,
+              1330.5844000000002
+            ],
+            "block_id": 215,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              644.8094087720651,
+              517.9492767028809,
+              683.595569712034
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1344.2656,
+              1079.7941,
+              1425.125
+            ],
+            "block_id": 216,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              719.7735506321786,
+              519.1398278503418,
+              757.8866328573542
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1500.547,
+              1082.2761,
+              1580.0032
+            ],
+            "block_id": 218,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.1414019470216,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1134.3981,
+              1700.5030000000002
+            ],
+            "block_id": 220,
+            "class": "Text",
+            "html": null,
+            "order_idx": 17,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              57.88476947223132,
+              528.4261268005372,
+              94.6516942678201
+            ],
+            "bbox_px": [
+              128.4435,
+              120.6752,
+              1101.6357,
+              197.32500000000002
+            ],
+            "block_id": 221,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              102.5603691666424,
+              529.0214023742676,
+              126.20225902376012
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              213.8126,
+              1102.8767,
+              263.09999999999997
+            ],
+            "block_id": 222,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              164.31534124893568,
+              510.98455249023436,
+              188.63030982084683
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              342.5562,
+              1065.2744,
+              393.2468
+            ],
+            "block_id": 224,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              196.53898471966912,
+              532.4740007019043,
+              233.3059095152579
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              409.7344,
+              1110.0745,
+              486.38419999999996
+            ],
+            "block_id": 225,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              271.50312657978264,
+              524.9140009155274,
+              295.14501643690033
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              566.0158,
+              1094.3138000000001,
+              615.3032
+            ],
+            "block_id": 227,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              303.05369133572265,
+              531.9382526855469,
+              340.49369484610486
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              631.7908,
+              1108.9576,
+              709.8438
+            ],
+            "block_id": 228,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              377.933698356487,
+              529.557150390625,
+              428.58287164468936
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              787.8968,
+              1103.9936,
+              893.4875999999999
+            ],
+            "block_id": 230,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              436.4915465435118,
+              533.0692762756347,
+              473.25847133910054
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              909.9752000000001,
+              1111.3155,
+              986.625
+            ],
+            "block_id": 231,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction. Claims above ■10,000 require department-head approval.",
+        "reason": "best block score 77.9 below threshold 92",
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              101.88729045184903,
+              527.2355756530762,
+              140.00037267702456
+            ],
+            "bbox_px": [
+              124.8446,
+              212.4094,
+              1099.1537,
+              291.8656
+            ],
+            "block_id": 18,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Expense claims must be submitted in the expense portal within 15 calendar days after the transaction. Claims above ■10,000 require a second-level approval from the",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-206-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-211-0",
+        "C6": "table-part-212-0",
+        "C7": "table-part-4-0",
+        "C8": "table-part-27-0"
+      },
+      "used_tokens": 2340
+    },
+    "conversation_id": 768,
+    "created_at": "2026-12-26T15:22:35.620Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 5356.175,
+      "reranking": 1129.624,
+      "retrieving": 261.565,
+      "rewriting": 22.953,
+      "total": 8266.984,
+      "verifying": 0.103
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "verifier-off-eval"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3270.217,
+              "ok": true,
+              "output_chars": 973,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-26T15:22:37.454Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1123.354,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4105622,
+        "document_id": 8,
+        "lexical_rank": 1,
+        "lexical_score": 0.06380029,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.0141944885253906
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.30651474,
+        "document_id": 1,
+        "lexical_rank": 2,
+        "lexical_score": 0.053546373,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.202922821044922
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 9,
+        "dense_score": 0.1558358,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.870436668395996
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.2917787,
+        "document_id": 11,
+        "lexical_rank": 4,
+        "lexical_score": 0.042158995,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.8742852210998535
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 2,
+        "dense_score": 0.32334125,
+        "document_id": 8,
+        "lexical_rank": 21,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.928607702255249
+      },
+      {
+        "chunk_id": "table-part-212-0",
+        "dense_rank": 3,
+        "dense_score": 0.32334125,
+        "document_id": 8,
+        "lexical_rank": 22,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -2.928607702255249
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 15,
+        "dense_score": 0.09877181,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.029524326324463
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 6,
+        "dense_score": 0.18315293,
+        "document_id": 1,
+        "lexical_rank": 17,
+        "lexical_score": 0.0067547457,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.0385677814483643
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Within how many days must expense claims be submitted, and what approval do claims above the threshold need?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Within how many days must expense claims be submitted, and what approval do claims above the threshold need?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "0e25387856b44d4d899c4c22a343b72d"
+  },
+  "trace_id": "0e25387856b44d4d899c4c22a343b72d",
+  "verifier_records": [
+    {
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "gateway_calls": 0,
+      "mode": "eval-only",
+      "model": "verifier-off-eval",
+      "note": "P5-T05 verifier-off ablation; not a production verification",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P5-T05",
+      "verifier_off": true
+    }
+  ]
+}
