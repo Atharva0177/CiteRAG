@@ -863,15 +863,15 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t05"></a>
 ### P5-T05 — Run all four baseline ablations safely
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` — all four ablations complete on frozen gold `final_v1` rev-3 (config hash `85abc361…`). Retrieval grid double-pass rows 25–28 (git `e75a600`): baseline MRR 0.9863, rerank earns +0.0833 MRR, hybrid deltas 0 at saturation. Single-pass parse twin (isolated `citerag_gold_sp` + `citerag_gold_sp_chunks`, zero hosted calls, production untouched) rows 30–33 (git `bdad8ff`): baseline MRR 0.9882 — second parse pass earns no measurable retrieval gain; gold remap 125/125 (124 exact + 1 table-serialization line-fallback on 052, all data present). Verifier-off row 29: judged correctness 0.9638 vs 0.9231 baseline (**unpaired** — independent generations, 69 vs 65 judged; not evidence against the verifier), latency p95 −29.9%, evaluation-only with stub-label audit pass. Narrative + CSV: [`proof/P5/ablations.md`](proof/P5/ablations.md), [`proof/P5/ablation_metrics.csv`](proof/P5/ablation_metrics.csv). | **Owner:** Atharva
 - **PRD:** §13 Method, §14 P5, §16 risks 4/6 | **Depends:** P5-T02
 - **Decisions:** [D-F04](DECISION.md#d-f04), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/ablate_all.py`, `packages/eval/ablation_config/`, `proof/P5/ablation_runs/`
 - **Steps:**
-  - [ ] Run **no rerank**, **no hybrid**, and **single versus double parse pass** against the same gold set with controlled configs and complete per-query results.
-  - [ ] Run **verifier off** strictly in isolated evaluation; never expose its unverified answers through production chat/UI or use it as a runtime fallback.
-  - [ ] Compare all applicable retrieval, citation, unsupported-claim, correctness, refusal, and latency metrics, including per-language/table/multi-document slices.
-  - [ ] Explain what each stage earns, regressions/variance, config differences, and any follow-up; do not silently drop a failed ablation.
+  - [x] Run **no rerank**, **no hybrid**, and **single versus double parse pass** against the same gold set with controlled configs and complete per-query results. (Rows 25–28 + single-pass twin rows 30–33; `scripts/run_p5_t05_single_parse.py`.)
+  - [x] Run **verifier off** strictly in isolated evaluation; never expose its unverified answers through production chat/UI or use it as a runtime fallback. (Row 29; [`verifier_off_isolation.md`](proof/P5/verifier_off_isolation.md), stub-label audit pass.)
+  - [x] Compare all applicable retrieval, citation, unsupported-claim, correctness, refusal, and latency metrics, including per-language/table/multi-document slices. (`ablation_metrics.csv`; slices in per-config `metrics_*.json`.)
+  - [x] Explain what each stage earns, regressions/variance, config differences, and any follow-up; do not silently drop a failed ablation. ([`ablations.md`](proof/P5/ablations.md) §4; unpaired caveat stated for verifier-off; 052 remap artifact reported, nothing dropped.)
 - **Verify:** every ablation has eval row/config hash/git SHA and raw results; production config audit proves verifier remains mandatory.
 - **Acceptance:** all four comparisons are complete and reproducible; verifier-off is evaluation-only; parse quality effect is measured rather than assumed.
 - **Proof (planned):** [`proof/P5/ablations.md`](proof/P5/ablations.md), [`proof/P5/ablation_metrics.csv`](proof/P5/ablation_metrics.csv), [`proof/P5/verifier_off_isolation.md`](proof/P5/verifier_off_isolation.md)

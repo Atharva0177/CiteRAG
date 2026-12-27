@@ -1,0 +1,10 @@
+ablation,recall_at_k,mrr,correctness,latency_total_p95_ms,eval_run_id,parse_mode
+double_parse_baseline,1.0,0.9862745098039215,0.9230769230769231,14858.19,24,double
+double_parse_no_rerank,1.0,0.9029411764705882,,,26,double
+double_parse_no_hybrid_dense,1.0,0.9862745098039215,,,27,double
+double_parse_no_hybrid_lexical,1.0,0.9862745098039215,,,28,double
+double_parse_verifier_off,,,0.9637681159420289,10430.522,29,double
+single_parse_baseline,1.0,0.9882352941176471,,,30,single
+single_parse_no_rerank,1.0,0.8941176470588236,,,31,single
+single_parse_no_hybrid_dense,1.0,0.9882352941176471,,,32,single
+single_parse_no_hybrid_lexical,1.0,0.9882352941176471,,,33,single
