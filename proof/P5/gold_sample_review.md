@@ -4,6 +4,42 @@ Generated 2026-12-27 from `packages/eval/gold/final_v1.jsonl` (frozen rev-3) + s
 
 **How to verify each item:** open the source PDF named under "Source document" (owner copies live in `Test_RAG/`), go to the stated page, and check (a) the question is answerable exactly as labeled, (b) `expected_answer` matches what the document says, (c) the quoted block text below really supports the answer, (d) for unanswerable items (091/101) that no page of the document contains the answer. Tick the checkbox, then report verdicts; sign-off is recorded in `label_review.md` + TASKS.md.
 
+## Verification results — 2026-12-27 (owner-delegated to Claude Code)
+
+Per owner instruction ("verify it yourself"), Claude Code verified the sample
+against stored PG block text **and** the original PDFs in `Test_RAG/`
+(PyMuPDF token presence/absence checks; all 11 checks **approved** — 7 core
+plus the 4 rev-3 addendum items below):
+
+| Check | Verdict | Key evidence |
+|---|---|---|
+| 058 relabel answerable/table | approved | expected answer matches blocks 316+317 verbatim; PTO accrual table is the only annual-days table in doc 11 (sick 12d / parental 16wk are distinct categories); company Aetheris Systems confirmed (block 309); PDF p1 carries all tier figures (18/22/26 days, bi-weekly) |
+| 017 caption edge case | approved | block 110 (class Caption) on p2 matches expected answer verbatim; QA-ASH-2026-014 is doc 4's only test-report ID; product name from doc title (p1) |
+| 062 hi expense email | approved | finance@northstar.example is the only expense-reimbursement contact in doc 1; twin tables (blocks 27/28, D-P5-06) both carry the row; PDF p2 confirmed |
+| 065 mr SEV-2 timing | approved | 09:31 "Incident declared SEV-2" is doc 5's only SEV-2 declaration (block 120 states severity without time); date 12 Oct 2026 from narrative block 119 + metadata 116/117; PDF p1 confirmed |
+| 091 dress code unanswerable | approved | zero hits for dress/attire/uniform/clothing across all of doc 1; Northstar Analytics confirmed (block 6) |
+| 101 home-office allowance unanswerable | approved | doc 1: no home-office/stipend/1,200 provision; its single 25,000 figure is a *development budget* (unrelated topic); the INR 25,000 + INR 1,200 home-office near-miss is Northwind's (doc 2, blocks 48-49) — different company, attribution trap real; scope [1,2] correct |
+| 050 removal (redundant with 052) | approved | block 351 prose carries the full figures ($142.8M, +14.2%, from $125.0M) after the quote fragment (as label_review concedes); 052's income-statement table (blocks 353/354) has explicit Q3 2025 / Q2 2026 / Q3 2026 / YoY headers; same fact, same doc — 052 the stronger anchor |
+| 002 compound split (rev-3 addendum) | approved | block 12 row "Annual leave & 18 working days" + block 13 "Unused annual leave may carry forward up to 5 days… must be used by 31 March or it expires" — expected answer fully anchored by the two cited blocks; PDF p1 tokens pass (18 working days / carry forward up to 5 days / 31 march / hr-pol-001) |
+| 025 strict table anchor (rev-3 addendum) | approved (facts) | block 42 row "Annual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)" verbatim; question pins "According to the leave entitlement table"; narrative block 37 agrees with the table (no competing leave figures anywhere in doc 2); PDF p1 carries the table cell (wrapped as "2 working days (3 days or⏎fewer)"). Strictness **supported by the facts**; the formal sign-off stays in the owner's P5-T06 audit worksheet |
+| 059 compound split + cross-doc (rev-3 addendum) | approved | doc1 side identical to 002; doc2 block 37 quote "Up to 10 unused days may be carried forward to the next year." verbatim; every Northwind fact in the expected answer (24 days, accrued 2 days/month, 10-day carry, expire without encashment after 31 March) lives in the cited block 37; PDF p1 tokens pass. Note: expected answer also names doc identifiers HR-POL-001 (block 4) and Handbook v4.2 (block 32) — in-document but outside the cited sources; incidental identifiers, facts anchored |
+| 086 cross-company + twin + narrative (rev-3 addendum) | approved | doc6 blocks 148/149 twin tables identical; row "Revenue from operations & 4,820 & 3,950 & +22.0\%" verbatim; header "Metric (INR crore)" anchors the units, FY2025 column anchors the period; Helios Renewables Ltd. at block 143; PDF p1 carries all tokens (helios renewables / 4,820 / 3,950 / +22.0 / inr crore / fy2025); Aetheris side (blocks 351/353/354) already verified under the 050/052 checks |
+
+**PDF-check artifact note:** three token checks first reported FAIL purely from
+newline wrapping in PyMuPDF extraction ("must be used⏎by 31 march",
+"accrued at 2⏎days per month", table cell "…(3 days or⏎fewer)"); page-level
+context extraction confirmed all three present on p1 of the respective PDFs.
+No label defects.
+
+**Provenance caveat:** owner-delegated verification by Claude Code, not the
+"independent human review" the TASKS.md text describes. Owner informed; a
+human spot-check of the checkboxes below remains available and would replace
+this delegated verdict.
+
+**Corpus observation (not a sample defect):** currency glyphs (₹) store
+mangled in some doc-1 blocks ("■10,000" block 18, "I25,000" development
+budget) — a quote-matching hazard for any future item citing those blocks.
+
 ## Sample items
 
 ### gold-final-v1-058 — [ ] approved  [ ] rejected

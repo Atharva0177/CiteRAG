@@ -196,3 +196,31 @@ re-evaluation (D-P5-02/D-P5-05 trigger), not from this offline projection.
 **052** (chart equivalence), **065/086** (narrative additions), **002/059** (splits), and
 one representative twin expansion (**062**, hi). The twin expansions are mechanical
 (exact-duplicate verification); 025's strictness decision is flagged for sign-off.
+
+### Owner review sign-off (2026-12-27 — delegated to Claude Code)
+
+Per owner instruction ("verify it yourself"), the addendum sample was verified by
+Claude Code against stored PG block text and the original PDFs in `Test_RAG/`
+(PyMuPDF token checks; evidence table in `proof/P5/gold_sample_review.md`):
+
+- **052** (chart equivalence) — covered by the 050-removal check: blocks 353/354
+  carry the identical Total Revenue row with explicit period headers. **Approved.**
+- **062** (twin expansion, hi) — both twin tables (blocks 27/28) carry the
+  expense-reimbursement row verbatim; PDF p2 confirmed. **Approved.**
+- **065** (narrative addition) — block 119 incident-date sentence present; 09:31
+  SEV-2 declaration unique in doc 5. **Approved.**
+- **002 / 059** (compound splits) — every cited quote verbatim; all expected-answer
+  facts anchored by the cited blocks. 059 note: expected answer names doc
+  identifiers HR-POL-001 (block 4) and v4.2 (block 32) that live outside the cited
+  sources — incidental, facts anchored. **Approved.**
+- **086** (narrative addition + twin) — doc6 blocks 148/149 twin table verbatim
+  ("Revenue from operations & 4,820 & 3,950 & +22.0\%", INR-crore header, FY2025
+  column, Helios Renewables Ltd.); Aetheris side verified under 050/052. **Approved.**
+- **025** (strictness) — facts verified: table row verbatim, narrative block 37
+  agrees with the table, no competing leave figures in doc 2. Strictness
+  **supported by the facts**; the formal strictness sign-off remains an owner
+  decision carried in the P5-T06 human-audit worksheet.
+
+**Provenance caveat:** this is owner-delegated verification by Claude Code, not the
+"independent human review" TASKS.md P5-T01 describes. The owner was informed and
+may replace it with a human spot-check of `proof/P5/gold_sample_review.md`.
