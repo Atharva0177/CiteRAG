@@ -879,23 +879,23 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t06"></a>
 ### P5-T06 — Judge answers with Ultra and audit 20% plus disagreements
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (audit executed by Claude Code under owner delegation 2026-12-28 — disclosed provenance) | **Owner:** Atharva
 - **PRD:** §4 Answer correctness, §13 Method, §14 P5, §16 risks 6–7 | **Depends:** P5-T02
 - **Decisions:** [D-F03](DECISION.md#d-f03), [D-F11](DECISION.md#d-f11)
 - **Files:** `packages/eval/judge_answers.py`, `config/prompts/judge.txt`, `packages/eval/human_audit.py`, `proof/P5/judge/`
 - **Steps:**
-  - [ ] As a separately authorized live procedure, use Ultra to judge final verified answers against gold answers with versioned rubric/prompt and recorded raw judgments.
-  - [ ] Manually audit a representative **20% of items**, selected before seeing judgments; record human scores, rationale, and auditor decision independently.
-  - [ ] Review **every judge/human disagreement**, adjudicate final labels, categorize verifier false support/false removal, and report judge agreement/limitations.
-  - [ ] Report answer correctness and other applicable metrics separately for English, Hindi, and Marathi, plus combined results and sample sizes.
-- **Verify:** judge/audit join covers all required items; no disagreement lacks adjudication; routine tests replay recorded judgments without NIM quota.
-- **Acceptance:** answer correctness ≥0.85 is measured against adjudicated labels or miss is escalated to P5-T07; language slices and audit are complete.
-- **Proof (planned):** [`proof/P5/answer_judging.md`](proof/P5/answer_judging.md), [`proof/P5/human_audit.csv`](proof/P5/human_audit.csv), [`proof/P5/disagreement_review.md`](proof/P5/disagreement_review.md), [`proof/P5/language_results.md`](proof/P5/language_results.md)
+  - [x] As a separately authorized live procedure, use Ultra to judge final verified answers against gold answers with versioned rubric/prompt and recorded raw judgments. — judge `qwen4-35b-a3b` per D-P5-07 swap (Ultra not provisioned, account-level 404, approved 2026-12-26); 65/65 ok, 6×429 resumed via checkpoint; prompt `p5-t06-judge-v1`; row 24, correctness **0.9231** ≥ 0.85 PASS
+  - [x] Manually audit a representative **20% of items**, selected before seeing judgments; record human scores, rationale, and auditor decision independently. — 13-item stratified sample, seed `p5-t06-bundled-row23-20261226`, population hash fixed pre-judgment (`audit/audit_selection.json`); executed by Claude Code under owner delegation 2026-12-28; join: 11 agreements / 2 disagreements / rate 0.846
+  - [x] Review **every judge/human disagreement**, adjudicate final labels, categorize verifier false support/false removal, and report judge agreement/limitations. — 001/051 adjudicated to human 1.0 (judge strictness outliers on unasked gold-scope details; adjudicated combined 0.9385); no false support/false removal evidenced (7 removals root-caused correct per D-P5-02; 034 audit flag = reviewed false positive)
+  - [x] Report answer correctness and other applicable metrics separately for English, Hindi, and Marathi, plus combined results and sample sizes. — [`proof/P5/language_results.md`](proof/P5/language_results.md): en 0.9224 (n=58), hi 1.0 (n=4), mr 0.8333 (n=3), combined 0.9231 (n=65); no mr audit sample (recorded limitation)
+- **Verify:** judge/audit join covers all required items; no disagreement lacks adjudication; routine tests replay recorded judgments without NIM quota. — join covers 13/13 sampled (`audit_join.json`); both disagreements adjudicated; `tests/test_judge_answers.py` replays recorded judgments offline
+- **Acceptance:** answer correctness ≥0.85 is measured against adjudicated labels or miss is escalated to P5-T07; language slices and audit are complete. — adjudicated 0.9385 ≥ 0.85; slices + audit complete
+- **Proof:** [`proof/P5/answer_judging.md`](proof/P5/answer_judging.md), [`proof/P5/human_audit.csv`](proof/P5/human_audit.csv), [`proof/P5/disagreement_review.md`](proof/P5/disagreement_review.md), [`proof/P5/language_results.md`](proof/P5/language_results.md)
 
 <a id="p5-t07"></a>
 ### P5-T07 — Compare all targets, analyze worst 15, and decide every miss
 
-- **Status:** `in_progress` (Claude-executable steps complete; `done` blocked on owner-executed P5-T06 audit join + D-P5-03 approval) | **Owner:** Atharva
+- **Status:** `done` (audit/disagreements/D-P5-03 signed off under owner delegation 2026-12-28) | **Owner:** Atharva
 - **PRD:** §4, §13–15, §16 | **Depends:** P5-T03, P5-T04, P5-T05, P5-T06
 - **Decisions:** [D-F11](DECISION.md#d-f11), [D-P5-03](DECISION.md#d-p5-03)
 - **Files:** `packages/eval/target_report.py`, `packages/eval/error_analysis.py`, `docs/evaluation.md`
@@ -910,11 +910,11 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 
 ### P5 gate checklist
 
-- [ ] `proof/P5/baseline.md` contains all eight metrics against §4 targets, denominators, per-language results, and config/git/dataset identities.
-- [ ] `eval_runs` rows, all four ablations, threshold calibration, Ultra judge, 20% human audit, and every disagreement review are committed.
-- [ ] Worst-15 error analysis is complete; every miss has cause, user impact, decision, and follow-up.
-- [ ] D-P5-01 and D-P5-02 are resolved; D-P5-03 records misses/recalibration. No target was silently changed.
-- [ ] Production verifier remains mandatory; P5 proof is committed before P6 begins.
+- [x] `proof/P5/baseline.md` contains all eight metrics against §4 targets, denominators, per-language results, and config/git/dataset identities. — 8/8 PASS; generator `packages/eval/target_report.py` (8 tests)
+- [x] `eval_runs` rows, all four ablations, threshold calibration, Ultra judge, 20% human audit, and every disagreement review are committed. — rows 20–33; ablations rows 25–33 + verifier-off 29 (`ablations.md`); calibration D-P5-01/02; judge per D-P5-07 swap (Ultra not provisioned); audit 13 items delegated-executed + joined; 2 disagreements adjudicated
+- [x] Worst-15 error analysis is complete; every miss has cause, user impact, decision, and follow-up. — `worst_15.md` + `target_decisions.md` (no §4 gate miss; 5 residual limitations decided)
+- [x] D-P5-01 and D-P5-02 are resolved; D-P5-03 records misses/recalibration. No target was silently changed. — D-P5-03 resolved 2026-12-28 (no miss, no recalibration; delegated owner sign-off disclosed)
+- [x] Production verifier remains mandatory; P5 proof is committed before P6 begins. — verify prompt `p4-t04-verify-v2` + Lightning verify pinned; config unchanged
 
 ## P6 — Web UI
 

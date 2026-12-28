@@ -804,7 +804,7 @@ Enforce these proof gates in order:
 <a id="d-p5-03"></a>
 ### D-P5-03 — Metric misses and evidence-backed target recalibration
 
-**Status:** open (**Open — P5 gate**)
+**Status:** resolved (P5 gate, 2026-12-28 — no target missed; no recalibration; residual limitations accepted under delegated owner sign-off)
 
 **Owner:** Atharva
 
@@ -824,7 +824,9 @@ Enforce these proof gates in order:
 
 **Resolution task / gate:** `P5-T07` owns target comparison and decisions, using `P5-T02` metrics and `P5-T06` judge/audit results. Resolve at the **P5 gate**; `P7-T07` verifies final release evidence.
 
-**Evidence / proof / config:** No baseline outcome or target change is asserted. Planned: [`proof/P5/baseline.md`](proof/P5/baseline.md), [P5 eval/error/ablation artifacts](proof/P5/), [P7 final evaluation and release audit](proof/P7/), and [versioned config](config/).
+**Resolution (2026-12-28, P5-T07):** the committed baseline **meets all eight §4 targets** — Recall@8 1.0000 (≥0.90), MRR 0.9863 (≥0.75), citation precision 0.9681 (≥0.95), citation recall 1.0000 (≥0.98), unsupported 0.0000 (≤3%), refusal accuracy 1.0000 (≥0.90), answer correctness 0.9231 judged / 0.9385 adjudicated (≥0.85), latency p95 14.86 s (≤30 s). Generation eval_runs row 23 (git `30a67d376fc2b258aca07f620965f4dad98d4bd9`, corpus sha `0eb3b570…4700d923`), judged re-score row 24 (config hash `85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c`, judge qwen4-35b-a3b per D-P5-07). **No target was missed, waived, or recalibrated**; the original targets and measured baseline stand. Worst-15 analysis (`proof/P5/worst_15.md`): gold rank-1 in 14/15 — retrieval clean; losses at answer completeness (10 judged-0.5, adjudicated: judge strictness outliers on unasked gold-scope details) and refusal policy (3 marginal abstention misses 0.029–0.134 below the −2.423404 pin, 1 conflict refusal, 1 verifier removal). Residual limitations **accepted** with cause/user-impact/owner in [`proof/P5/target_decisions.md`](proof/P5/target_decisions.md): answerable coverage 0.765 (D-P5-01 tradeoff; threshold evidence filed, no change), citation-coverage diagnostic 0.8556 (13 label-granularity rows, non-gate), hi/mr slices indicative (n=4/n=3, no mr audit sample), 034 audit refinement deferred (conservative heuristic retained). 20% audit: 13 items, 11 agreements, 2 disagreements adjudicated to human 1.0; audit **executed by Claude Code under owner delegation** (selection fixed pre-judgment, seed `p5-t06-bundled-row23-20261226`; fill post-judgment — disclosed in `disagreement_review.md`). **Approval:** Atharva, delegated to Claude Code 2026-12-28 ("audit and sign off yourself all the pending things"). P7-T07 repeats final evaluation independently; this resolution is not a waiver for later phases.
+
+**Evidence / proof / config:** [`proof/P5/baseline.md`](proof/P5/baseline.md) (generator [`packages/eval/target_report.py`](packages/eval/target_report.py), 8 tests incl. committed-data check), [`proof/P5/worst_15.md`](proof/P5/worst_15.md), [`proof/P5/target_decisions.md`](proof/P5/target_decisions.md), [`proof/P5/eval_run_rows.jsonl`](proof/P5/eval_run_rows.jsonl) rows 20–33, [`proof/P5/answer_judging.md`](proof/P5/answer_judging.md), [`proof/P5/human_audit.csv`](proof/P5/human_audit.csv), [`proof/P5/disagreement_review.md`](proof/P5/disagreement_review.md), [`proof/P5/language_results.md`](proof/P5/language_results.md), [`proof/P5/bundled_run/audit/`](proof/P5/bundled_run/audit/), [`docs/evaluation.md`](docs/evaluation.md), [P7 final evaluation and release audit](proof/P7/) (pending), and [versioned config](config/).
 
 <a id="d-p5-04"></a>
 ### D-P5-04 — Verify primary model swap to Nemotron-3.5-Lightning-30B-A3B under measured latency

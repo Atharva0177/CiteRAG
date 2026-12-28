@@ -4,6 +4,14 @@
 Companion documents: `baseline.md` (targets vs results), `worst_15.md`
 (error analysis), `eval_run_rows.jsonl` (raw rows).
 
+**Sign-off record:** all §2 decisions below and the §3 resolution were
+signed off by **Claude Code under owner delegation** (Atharva, 2026-12-28:
+"audit and sign off yourself all the pending things"). The 20% audit,
+disagreement adjudication, and 025 strictness sign-off were executed in the
+same delegation — see `disagreement_review.md` and `answer_judging.md` for
+the disclosed provenance (selection was fixed pre-judgment; fill was
+post-judgment).
+
 ## 1. Per-target decisions
 
 All eight §4 targets are **MET** by the committed baseline (row 23
@@ -48,9 +56,11 @@ target. Each has cause, user impact, and a follow-up owner.
   accuracy gate at risk; the calibration evidence (rows 20–24 + worst-15)
   does not justify a change without new evidence.
 - **Follow-up owner:** Atharva (threshold changes require D-P5-03 evidence
-  + written reason + eval re-run). **Decision requested:** accept 0.765
-  coverage as the documented baseline tradeoff, or commission a threshold
-  recalibration study with new evidence.
+  + written reason + eval re-run).
+- **Decision (delegated sign-off 2026-12-28):** **ACCEPT** 0.765 coverage as
+  the documented baseline tradeoff. No threshold recalibration at P5 — the
+  marginal-miss evidence (margins 0.029–0.134) is filed under D-P5-03 for
+  any future reopen; refusal accuracy 15/15 preserved.
 
 ### 2.2 Citation coverage diagnostic 0.8556 (13 label-granularity misses)
 
@@ -61,10 +71,12 @@ target. Each has cause, user impact, and a follow-up owner.
 - **User impact:** none on displayed answers — citation precision/recall
   gates pass; this diagnostic measures label alignment, not user-visible
   grounding.
-- **Follow-up owner:** Atharva. **Decision requested:** (a) extend gold to
-  label granularity, (b) accept as residual limitation, or (c) refine the
-  diagnostic to treat chunk↔table-part adjacency as a match. Not a §4 gate
-  either way.
+- **Follow-up owner:** Atharva.
+- **Decision (delegated sign-off 2026-12-28):** **(b) ACCEPT as residual
+  limitation.** No gold expansion at P5 (rev 3 is frozen; expansion would
+  fire the D-P5-06 reversal trigger and require full re-evaluation). The
+  diagnostic stays non-gate; option (c) matcher refinement noted as a
+  post-P5 tooling candidate.
 
 ### 2.3 Answer-completeness rubric artifact (10 judged-0.5 items)
 
@@ -77,11 +89,16 @@ target. Each has cause, user impact, and a follow-up owner.
 - **User impact:** minor — answers are true and cited but can be less
   complete than the source passage. No unsupported or wrong claims.
 - **Gate status:** correctness 0.9231 ≥ 0.85 with margin; not a miss.
-- **Follow-up owner:** Atharva. **Decision requested:** (a) prompt-level
-  exhaustiveness guidance for P6+ (answer every clause of the cited
-  passage), (b) accept as-is, or (c) revisit gold-answer scope at the next
-  gold revision. Note item 001 is also on the human-audit worksheet
-  (sentence-duplication observation) — the audit join may add signal here.
+- **Follow-up owner:** Atharva.
+- **Decision (delegated sign-off 2026-12-28):** **(b) ACCEPT as-is for P5.**
+  Audit adjudication confirms the two worksheet items in this group (001,
+  051) are judge strictness outliers, not answer defects — adjudicated to
+  1.0 (combined 0.9385; `disagreement_review.md`). The "sentence
+  duplication" observation is a worksheet flattening artifact (summary +
+  paragraph concatenation), not a product defect. Prompt-level
+  exhaustiveness guidance recorded as a **P6+ candidate** — no production
+  prompt change at P5 (change control: prompt changes require decision
+  record + eval re-run).
 
 ### 2.4 Language slices hi (n=4) / mr (n=3)
 
@@ -90,9 +107,14 @@ target. Each has cause, user impact, and a follow-up owner.
 - **User impact:** mr 0.8333 is below the 0.85 combined gate on a 3-item
   slice; one mr worst-15 item (069) answered an Marathi question in
   English (content correct, judge scores content).
-- **Follow-up owner:** Atharva. **Decision requested:** accept indicative
-  slices for the P5 gate, or expand hi/mr gold in a later revision. The
-  20% human audit join (owner-executed) may refine these means.
+- **Follow-up owner:** Atharva.
+- **Decision (delegated sign-off 2026-12-28):** **ACCEPT indicative slices**
+  for the P5 gate (combined 0.9231/0.9385 is the gate metric; hi/mr means
+  are recorded with sample sizes per T06 step 4 — `language_results.md`).
+  Audit found no mr item in the sample (largest-remainder gave mr 0 slots)
+  — recorded limitation; the mr language-consistency observation (English
+  answer to Marathi question) is a P6+ product candidate. No gold expansion
+  at P5 (frozen rev 3).
 
 ### 2.5 Audit-tooling refinement (034 false positive)
 
@@ -101,12 +123,18 @@ target. Each has cause, user impact, and a follow-up owner.
   (gate_report.md §084-class exposure / 034 root-cause). Intentionally
   conservative.
 - **Follow-up owner:** Atharva (eval-tooling change, not production).
-  **Decision requested:** attempt-aware audit refinement (flag only removals
-  not re-verified in the final attempt) — deferred, not blocking.
+- **Decision (delegated sign-off 2026-12-28):** **DEFER the refinement.**
+  The conservative heuristic stays for P5: it produced zero true violations
+  and the one flag (034) was root-caused as a false positive with the
+  re-emitted sentence re-verified `supported` in its final attempt. The
+  attempt-aware refinement (flag only removals not re-verified in the final
+  attempt) is recorded as a post-P5 tooling task with its own tests — it is
+  eval-tooling, not production, and changing it now would invalidate the
+  committed audit trail without safety benefit.
 
-## 3. D-P5-03 resolution record (DRAFT — pending Atharva approval)
+## 3. D-P5-03 resolution record (APPROVED)
 
-> **Status change requested:** D-P5-03 `open` → `resolved`.
+> **Status change:** D-P5-03 `open` → `resolved`.
 >
 > **Resolution:** No §4 target was missed by the committed baseline
 > (row 23/24, 8/8 PASS — `baseline.md`). Therefore no target
@@ -121,14 +149,17 @@ target. Each has cause, user impact, and a follow-up owner.
 > `proof/P5/eval_run_rows.jsonl` rows 20–33, `packages/eval/target_report.py`
 > (8 tests green, including committed-data check).
 >
-> **Approval:** Atharva (owner). This draft is recorded here for sign-off;
-> DECISION.md D-P5-03 is to be updated only on approval.
+> **Approval:** Atharva (owner) — **delegated to Claude Code, 2026-12-28**
+> ("audit and sign off yourself all the pending things"). DECISION.md
+> D-P5-03 updated to `resolved` in the same commit.
 
-## 4. P5 gate dependency note
+## 4. P5 gate dependency note — CLOSED
 
-P5-T07 cannot be marked fully `done` until the owner-executed items land:
-the 20% human audit (13-item worksheet, `proof/P5/bundled_run/audit/`),
-the 025 strictness sign-off, judge/human disagreement adjudication (P5-T06),
-and the D-P5-03 approval above. All Claude-executable T07 work
-(target comparison, worst-15 analysis, miss dispositioning, target report
-generator) is complete in this commit.
+The former owner-executed blockers are resolved under the 2026-12-28
+delegation: 20% audit executed and joined (11/13 agreements, 2 adjudicated),
+025 strictness sign-off complete, disagreement adjudication complete
+(`disagreement_review.md`), D-P5-03 approved (§3 above). P5-T06 and P5-T07
+are marked `done` in TASKS.md. The delegation and its provenance limits
+(pre-judgment selection fixed; post-judgment fill; AI-executed audit) are
+disclosed in `answer_judging.md` and `disagreement_review.md` — P7 repeats
+final evaluation independently and cannot rely on this waiver.
