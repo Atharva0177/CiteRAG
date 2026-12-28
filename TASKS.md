@@ -895,15 +895,15 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p5-t07"></a>
 ### P5-T07 — Compare all targets, analyze worst 15, and decide every miss
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `in_progress` (Claude-executable steps complete; `done` blocked on owner-executed P5-T06 audit join + D-P5-03 approval) | **Owner:** Atharva
 - **PRD:** §4, §13–15, §16 | **Depends:** P5-T03, P5-T04, P5-T05, P5-T06
 - **Decisions:** [D-F11](DECISION.md#d-f11), [D-P5-03](DECISION.md#d-p5-03)
 - **Files:** `packages/eval/target_report.py`, `packages/eval/error_analysis.py`, `docs/evaluation.md`
 - **Steps:**
-  - [ ] Compare baseline against all initial targets: Recall@8 ≥0.90, MRR ≥0.75, citation precision ≥0.95, citation recall ≥0.98, unsupported claim rate ≤3%, refusal accuracy ≥0.90, answer correctness ≥0.85, query latency p95 ≤30 s.
-  - [ ] Analyze worst **15 questions** end to end: parsing, chunking, retrieval, rerank, context, answer, quote, entailment, refusal, citation region, and latency.
-  - [ ] For every metric miss, document cause, user impact, remediation/follow-up owner, and explicit Atharva decision; record accepted residual limitations.
-  - [ ] Recalibrate targets only during P5 with evidence and written reason; later target changes require formally reopened P5, new evidence, and approval—never silent lowering.
+  - [x] Compare baseline against all initial targets: Recall@8 ≥0.90, MRR ≥0.75, citation precision ≥0.95, citation recall ≥0.98, unsupported claim rate ≤3%, refusal accuracy ≥0.90, answer correctness ≥0.85, query latency p95 ≤30 s. — **8/8 PASS** (row 23 gen / row 24 judged); generator [`packages/eval/target_report.py`](packages/eval/target_report.py) (8 tests green incl. committed-data check); [`proof/P5/baseline.md`](proof/P5/baseline.md)
+  - [x] Analyze worst **15 questions** end to end: parsing, chunking, retrieval, rerank, context, answer, quote, entailment, refusal, citation region, and latency. — [`proof/P5/worst_15.md`](proof/P5/worst_15.md): 10 judged-0.5 + 5 gold-retrieved over-refusals (frozen selection); gold rank-1 in 14/15 — retrieval clean; losses at answer completeness (10) and refusal policy (5: 3 marginal abstention 0.029–0.134 below pin, 1 conflict refusal, 1 verifier removal)
+  - [x] For every metric miss, document cause, user impact, remediation/follow-up owner, and explicit Atharva decision; record accepted residual limitations. — no §4 gate miss exists; 5 residual limitations (coverage 0.765, citation-coverage diagnostic 0.8556, completeness rubric artifact, hi/mr slices, 034 audit refinement) documented with cause/impact/owner in [`proof/P5/target_decisions.md`](proof/P5/target_decisions.md); D-P5-03 resolution drafted **pending Atharva approval**
+  - [x] Recalibrate targets only during P5 with evidence and written reason; later target changes require formally reopened P5, new evidence, and approval—never silent lowering. — **no recalibration made or required**; abstention-threshold evidence filed under D-P5-03 without action
 - **Verify:** baseline generator checks all eight metrics and links raw eval rows/traces; every miss maps to D-P5-03 and a concrete decision.
 - **Acceptance:** targets are met or each miss is individually explained/decided; worst-15 analysis and resolved calibration decisions are complete; no target changed elsewhere.
 - **Proof (planned):** [`proof/P5/baseline.md`](proof/P5/baseline.md), [`proof/P5/worst_15.md`](proof/P5/worst_15.md), [`proof/P5/target_decisions.md`](proof/P5/target_decisions.md), [`proof/P5/eval_run_rows.jsonl`](proof/P5/eval_run_rows.jsonl)
