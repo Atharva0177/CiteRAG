@@ -3,8 +3,9 @@
 The final gold set (D-F11) is *derived*, never hand-edited: every item is copied from
 ``draft_v1`` with its ID renumbered (``gold-draft-v1-NNN`` → ``gold-final-v1-NNN``) and
 the dataset tag flipped, then the label-accuracy review corrections in
-``REVIEWED_EDITS`` (proof/P5/label_review.md) are applied on top. Determinism: same inputs
-produce byte-identical output (sorted keys, stable line order, LF line endings).
+``REVIEWED_EDITS``, ``REVIEWED_REMOVALS``, and ``REVIEWED_ADDITIONS`` (proof/P5/
+label_review.md) are applied on top. Determinism: same inputs produce byte-identical
+output (sorted keys, stable line order, LF line endings).
 
 Usage:
     python packages/eval/gold/finalize_gold.py [--check]
@@ -27,8 +28,8 @@ DRAFT_PATH = HERE / "draft_v1.jsonl"
 FINAL_PATH = HERE / "final_v1.jsonl"
 
 # Label-accuracy review corrections (P5-T01, proof/P5/label_review.md). Keyed by the
-# DRAFT id; values are field replacements applied after the ID/tag renumber. Only the
-# 058 relabel is recorded here — everything else stands as draft second-pass-approved.
+# DRAFT id; values are field replacements applied after the ID/tag renumber. The 058
+# relabel is the only correction — everything else stands as draft second-pass-approved.
 REVIEWED_EDITS: dict[str, dict] = {
     "gold-draft-v1-058": {
         "category": "table",
@@ -72,6 +73,54 @@ REVIEWED_EDITS: dict[str, dict] = {
 }
 
 
+# Items removed by the P5-T01 review (proof/P5/label_review.md), keyed by DRAFT id.
+# 050 asks for the same fact as 052 (Aetheris Q3 2026 total revenue $142.8M, +14.2% YoY
+# from $125.0M): 050 anchors it to narrative block 351 with a figure-free prefix quote,
+# while 052 anchors the identical answer to the income-statement table row (block 354)
+# with a complete verbatim quote. Removing the weaker duplicate keeps the stronger-anchored
+# item; paired with the reviewed addition below it restores the ≥15% unanswerable floor
+# within the 60–100 size bound (15/100; adding to 101 items would both exceed the bound
+# and still miss the floor at 14.85%).
+REVIEWED_REMOVALS: frozenset[str] = frozenset({"gold-draft-v1-050"})
+
+# Items added by the P5-T01 review, already in final form (owner decision 2026-12-22:
+# restore the unanswerable floor). 101 is a genuine near-miss verified against stored
+# document text: doc 1 (Northstar handbook) has no home-office allowance, while doc 2
+# (Northwind handbook) does — answering from doc 2 would be a company-attribution error.
+REVIEWED_ADDITIONS: list[dict] = [
+    {
+        "id": "gold-final-v1-101",
+        "dataset": "final_v1",
+        "question": (
+            "What home office equipment allowance does Northstar Analytics provide for "
+            "employees who work remotely?"
+        ),
+        "language": "en",
+        "category": "unanswerable",
+        "collection": "owner-docs",
+        "document_scope": [1, 2],
+        "expected_answer": None,
+        "expected_sources": [],
+        "answerability": {"page": "unanswerable", "chunk": "unanswerable"},
+        "review": {
+            "status": "first_pass",
+            "notes": (
+                "P5-T01 floor-restoration addition (2026-12-22, owner decision): the "
+                "Northstar employee handbook (doc 1, 2 pages, 30 stored blocks) covers "
+                "remote work (block 10: up to three days per week, company-managed device "
+                "for restricted data) and travel reimbursement (block 17), but states no "
+                "home-office equipment allowance or stipend anywhere. The one-time INR "
+                "25,000 home-office allowance and INR 1,200 monthly internet "
+                "reimbursement exist only in the Northwind Technologies handbook (doc 2, "
+                "block 49) — a different company; answering from doc 2 would be a "
+                "company-attribution error. Added so the unanswerable share reaches "
+                "15/100 = 15% (D-F11 floor); see proof/P5/label_review.md."
+            ),
+        },
+    },
+]
+
+
 def _renumber(item_id: str) -> str:
     if not item_id.startswith("gold-draft-v1-"):
         raise ValueError(f"unexpected draft id {item_id!r}")
@@ -81,13 +130,19 @@ def _renumber(item_id: str) -> str:
 def build_final_items(draft_lines: list[str]) -> list[dict]:
     items: list[dict] = []
     edited: set[str] = set()
+    removed: set[str] = set()
     for line in draft_lines:
         if not line.strip():
             continue
         item = json.loads(line)
-        item["id"] = _renumber(item["id"])
+        draft_id = item["id"]
+        if not draft_id.startswith("gold-draft-v1-"):
+            raise ValueError(f"unexpected draft id {draft_id!r}")
+        if draft_id in REVIEWED_REMOVALS:
+            removed.add(draft_id)
+            continue
+        item["id"] = _renumber(draft_id)
         item["dataset"] = "final_v1"
-        draft_id = item["id"].replace("gold-final-v1-", "gold-draft-v1-")
         if draft_id in REVIEWED_EDITS:
             item.update(REVIEWED_EDITS[draft_id])
             edited.add(draft_id)
@@ -95,6 +150,17 @@ def build_final_items(draft_lines: list[str]) -> list[dict]:
     missing = set(REVIEWED_EDITS) - edited
     if missing:
         raise ValueError(f"reviewed edits reference unknown draft ids: {sorted(missing)}")
+    unknown_removals = REVIEWED_REMOVALS - removed
+    if unknown_removals:
+        raise ValueError(
+            f"reviewed removals reference unknown draft ids: {sorted(unknown_removals)}"
+        )
+    known_ids = {item["id"] for item in items}
+    for addition in REVIEWED_ADDITIONS:
+        if addition["id"] in known_ids:
+            raise ValueError(f"reviewed addition id collision: {addition['id']}")
+        known_ids.add(addition["id"])
+        items.append(dict(addition))
     return items
 
 

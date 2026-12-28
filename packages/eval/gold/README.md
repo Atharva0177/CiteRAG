@@ -4,17 +4,22 @@
 
 The final set is **derived, never hand-edited**: `finalize_gold.py` copies every `draft_v1`
 item (IDs renumbered `gold-final-v1-NNN`, tag `final_v1`) and applies the label-accuracy
-review corrections from [`proof/P5/label_review.md`](../../../proof/P5/label_review.md).
-One edit: `gold-draft-v1-058` relabeled `unanswerable` → `table`/answerable — the stored
-tenure-tier PTO table (doc 11, block 317) states the annual accrual in days, which answers
-the question; the draft's "single figure" reading was over-literal.
+review corrections from [`proof/P5/label_review.md`](../../../proof/P5/label_review.md):
+one relabel (`gold-draft-v1-058` `unanswerable` → `table`/answerable — the stored
+tenure-tier PTO table, doc 11 block 317, states the annual accrual in days, which answers
+the question; the draft's "single figure" reading was over-literal), one removal
+(`gold-final-v1-050` — redundant with `052`: same Aetheris Q3 2026 revenue fact, weaker
+figure-free quote anchor), and one addition (`gold-final-v1-101` — verified genuinely
+unanswerable Northstar home-office-allowance near-miss; the INR 25,000 allowance exists
+only in the Northwind handbook, doc 2, so answering from it would be a
+company-attribution error).
 
-Composition after the edit: 35 factoid / 26 table / 15 multi_passage / 10 cross_document /
-**14 unanswerable**. The unanswerable share misses the ≥15% floor by one item — a
-**documented deviation**: label accuracy outranks composition, and keeping a wrong label to
-satisfy the floor would corrupt refusal accuracy at P5. Alternative (owner option): add one
-genuinely-unanswerable question as `gold-final-v1-101`. The hi/mr document-language gap
-(draft README, Known gaps §1) carries over unchanged.
+Composition after review: 34 factoid / 26 table / 15 multi_passage / 10 cross_document /
+**15 unanswerable** — the D-F11 ≥15% floor is **met** (15/100). The floor restoration is a
+swap, not a pure addition, because 15/101 = 14.85% would still miss the floor and 101
+items would exceed the 60–100 size bound. Frozen SHA-256 and the full record:
+[`proof/P5/final_gold_set.md`](../../../proof/P5/final_gold_set.md). The hi/mr
+document-language gap (draft README, Known gaps §1) carries over unchanged.
 
 Validate with:
 
