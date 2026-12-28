@@ -19,7 +19,7 @@ measured constants in `apps/api/nim_gateway/capabilities.py`.
 | embed | nvidia/nemotron-3.5-embed-8b | integrate.api.nvidia.com/v1/embeddings | input_type, modality, encoding_format float, truncate NONE | — |
 | rerank | nvidia/nemotron-3.5-rerank-8b | ai.api.nvidia.com/v1/retrieval/.../reranking | truncate NONE | — |
 | answer | nvidia/nemotron-3.5-super-vl-120b-a12b | integrate.api.nvidia.com/v1/chat/completions | temp 0, max_tokens 512, reasoning_effort none | llama-3.3-nemotron-super-49b-v1.5 on 404/410 |
-| verify | qwen/qwen4-35b-a3b (hosted catalog id; build slug qwen4-35b-a3b; switched 2026-12-19 from z-ai/glm-5.3-flash per measured latency, D-P4-02; source build.nvidia.com/qwen/qwen4-35b-a3b accessed 2026-12-19) | integrate.api.nvidia.com/v1/chat/completions | max_tokens 2048, enable_thinking false (API default true; reasoning tokens count against max_tokens; response_format json_schema documented but verifier JSON stays prompted, D-P4-02) | nemotron-3.5-lightning-30b-a3b on timeout/429 |
+| verify | nvidia/nemotron-3.5-lightning-30b-a3b (switched 2026-12-22 from qwen/qwen4-35b-a3b per measured verify latency, D-P5-04; before that 2026-12-19 from z-ai/glm-5.3-flash, D-P4-02; source build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b accessed 2026-12-01; probe proof/P5/verify_lightning_probe.json) | integrate.api.nvidia.com/v1/chat/completions | max_tokens 2048, enable_thinking false (API default true; reasoning tokens count against max_tokens; verifier JSON stays prompted and manually validated) | qwen/qwen4-35b-a3b on timeout/429 |
 
 ## Measured limits
 

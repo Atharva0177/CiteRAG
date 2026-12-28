@@ -1,0 +1,552 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              393.75104815413164,
+              516.2229775390624,
+              419.32803931628035
+            ],
+            "bbox_px": [
+              124.8446,
+              820.8720000000001,
+              1076.1951999999999,
+              874.1936000000001
+            ],
+            "block_id": 92,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Each hub supports up to 32 registered sensor channels.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              393.75104815413164,
+              516.2229775390624,
+              419.32803931628035
+            ],
+            "bbox_px": [
+              124.8446,
+              820.8720000000001,
+              1076.1951999999999,
+              874.1936000000001
+            ],
+            "block_id": 92,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "The device buffers readings locally during an outage and synchronizes them when connectivity returns.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Each hub supports up to 32 registered sensor channels.",
+          "text": "Each hub supports up to 32 registered sensor channels.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "The device buffers readings locally during an outage and synchronizes them when connectivity returns.",
+          "text": "The device buffers readings locally during an outage and synchronizes them when connectivity returns.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Each hub supports up to 32 registered sensor channels and buffers readings locally during an outage, synchronizing them when connectivity returns."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 411,
+  "created_at": "2026-12-25T15:18:34.166Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Each hub supports up to 32 registered sensor channels. The device buffers readings locally during an outage and synchronizes them when connectivity returns.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          92
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 4,
+        "page_no": 1,
+        "quote": "Each hub supports up to 32 registered sensor channels."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-016",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How many sensor channels does each Atlas Sensor Hub support, and what happens during a network outage?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.6607900857925415
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              393.75104815413164,
+              516.2229775390624,
+              419.32803931628035
+            ],
+            "bbox_px": [
+              124.8446,
+              820.8720000000001,
+              1076.1951999999999,
+              874.1936000000001
+            ],
+            "block_id": 92,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Each hub supports up to 32 registered sensor channels.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              393.75104815413164,
+              516.2229775390624,
+              419.32803931628035
+            ],
+            "bbox_px": [
+              124.8446,
+              820.8720000000001,
+              1076.1951999999999,
+              874.1936000000001
+            ],
+            "block_id": 92,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "The device buffers readings locally during an outage and synchronizes them when connectivity returns.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-109-0",
+        "C3": "table-part-88-0",
+        "C4": "chunk-0000",
+        "C5": "chunk-0000",
+        "C6": "table-part-94-0",
+        "C7": "table-part-239-0",
+        "C8": "table-part-116-0"
+      },
+      "used_tokens": 2217
+    },
+    "conversation_id": 411,
+    "created_at": "2026-12-25T15:18:28.885Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2157.15,
+      "reranking": 518.711,
+      "retrieving": 100.021,
+      "rewriting": 30.544,
+      "total": 5123.751,
+      "verifying": 1614.549
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1981.908,
+              "ok": true,
+              "output_chars": 661,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:18:29.753Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 513.521,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4896638,
+        "document_id": 4,
+        "lexical_rank": 1,
+        "lexical_score": 0.054102134,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.6607900857925415
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 2,
+        "dense_score": 0.32333928,
+        "document_id": 4,
+        "lexical_rank": 12,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.866319179534912
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 3,
+        "dense_score": 0.27802292,
+        "document_id": 4,
+        "lexical_rank": 4,
+        "lexical_score": 0.018237812,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.935748815536499
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.27310765,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.03259165,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.1417031288146973
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.17372914,
+        "document_id": 10,
+        "lexical_rank": 3,
+        "lexical_score": 0.02735672,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3610472679138184
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 5,
+        "dense_score": 0.20878357,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.3976054191589355
+      },
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 12,
+        "dense_score": 0.118624404,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.781407356262207
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 23,
+        "dense_score": 0.0796068,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.7850122451782227
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How many sensor channels does each Atlas Sensor Hub support, and what happens during a network outage?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How many sensor channels does each Atlas Sensor Hub support, and what happens during a network outage?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "98238c1136fd4a9382b5bc9813a2a3ab"
+  },
+  "trace_id": "98238c1136fd4a9382b5bc9813a2a3ab",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1430.574,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly states each hub supports up to 32 registered sensor channels.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly states the device buffers readings locally during an outage and synchronizes when connectivity returns.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:18:31.910Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 explicitly states each hub supports up to 32 registered sensor channels.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C1 explicitly states the device buffers readings locally during an outage and synchronizes when connectivity returns.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

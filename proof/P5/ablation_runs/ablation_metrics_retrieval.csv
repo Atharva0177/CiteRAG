@@ -1,0 +1,5 @@
+ablation,recall_at_k,mrr,correctness
+baseline,1.0,0.9862745098039215,
+no_rerank,1.0,0.9029411764705882,
+no_hybrid_dense,1.0,0.9862745098039215,
+no_hybrid_lexical,1.0,0.9862745098039215,

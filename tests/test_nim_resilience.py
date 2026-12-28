@@ -38,7 +38,7 @@ EMBED_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "nim" / "embed.json"
 FIXED_NOW = datetime(2026, 12, 15, 12, 0, 0, tzinfo=UTC)
 
 ANSWER_FALLBACK = "llama-3.3-nemotron-super-49b-v1.5"
-VERIFY_FALLBACK = "nvidia/nemotron-3.5-lightning-30b-a3b"
+VERIFY_FALLBACK = "qwen/qwen4-35b-a3b"
 
 
 def make_controls(**overrides) -> GatewayControls:
@@ -415,7 +415,7 @@ def test_answer_404_executes_named_fallback_with_audit():
     assert {"nvidia/nemotron-3.5-super-vl-120b-a12b", ANSWER_FALLBACK} <= ledger_models
 
 
-def test_verify_timeout_exhaustion_falls_back_to_lightning():
+def test_verify_timeout_exhaustion_falls_back_to_qwen():
     timeouts = [TransportFailure("timeout", "Hosted request timed out")] * 4
     fallback_body = {
         "model": VERIFY_FALLBACK,

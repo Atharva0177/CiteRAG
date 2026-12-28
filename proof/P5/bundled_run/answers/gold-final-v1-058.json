@@ -1,0 +1,367 @@
+{
+  "answer_json": null,
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 452,
+  "created_at": "2026-12-25T15:22:56.439Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Aetheris Systems states annual PTO accrual in days by tenure tier: 18 days (144 hrs) per year for 0 to 2 years of service, 22 days (176 hrs) for 3 to 5 years, and 26 days for 6+ years. Accrual is bi-weekly starting on the first day of employment.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          317
+        ],
+        "chunk_ids": [
+          "table-part-317-0"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "0 to 2 Years & 18 Days (144 hrs) & 5.54 hrs & 5 Days (40 hrs)"
+      },
+      {
+        "block_ids": [
+          316
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "Full-time employees accrue Paid Time Off on a bi-weekly basis starting on their first day of employment."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-058",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What is the annual leave allowance in days for Aetheris Systems employees?",
+  "refusal_reason": "Conflicting annual leave allowances across chunks for Aetheris Systems: C1 does not state annual leave days, C2 states 18 working days, C3 states 24 days, and C4 states 18/22/26 days by tenure tier.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.180044174194336
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-12-0",
+        "C3": "table-part-42-0",
+        "C4": "table-part-317-0",
+        "C5": "table-part-4-0",
+        "C6": "chunk-0001",
+        "C7": "chunk-0000",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 2407
+    },
+    "conversation_id": 452,
+    "created_at": "2026-12-25T15:22:53.907Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 1235.785,
+      "reranking": 570.01,
+      "retrieving": 217.345,
+      "rewriting": 30.779,
+      "total": 2488.058,
+      "verifying": 4.951
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1231.013,
+              "ok": true,
+              "output_chars": 270,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:22:55.155Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "Conflicting annual leave allowances across chunks for Aetheris Systems: C1 does not state annual leave days, C2 states 18 working days, C3 states 24 days, and C4 states 18/22/26 days by tenure tier.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 564.699,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Conflicting annual leave allowances across chunks for Aetheris Systems: C1 does not state annual leave days, C2 states 18 working days, C3 states 24 days, and C4 states 18/22/26 days by tenure tier.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.49532586,
+        "document_id": 11,
+        "lexical_rank": 2,
+        "lexical_score": 0.06129208,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.180044174194336
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 2,
+        "dense_score": 0.4401098,
+        "document_id": 1,
+        "lexical_rank": 6,
+        "lexical_score": 0.044615094,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.354249954223633
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 5,
+        "dense_score": 0.35079917,
+        "document_id": 2,
+        "lexical_rank": 7,
+        "lexical_score": 0.03463958,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.506547689437866
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 6,
+        "dense_score": 0.30210525,
+        "document_id": 11,
+        "lexical_rank": 10,
+        "lexical_score": 0.021814136,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.786871910095215
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 17,
+        "dense_score": 0.12253638,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.010622978210449
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 7,
+        "dense_score": 0.27593416,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.045896083,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.051807165145874
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.3932538,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.06388234,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.207031726837158
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 8,
+        "dense_score": 0.2515846,
+        "document_id": 13,
+        "lexical_rank": 8,
+        "lexical_score": 0.02605402,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.2649340629577637
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is the annual leave allowance in days for Aetheris Systems employees?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is the annual leave allowance in days for Aetheris Systems employees?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "403d2b3af8d64797bade4af8d98deaeb"
+  },
+  "trace_id": "403d2b3af8d64797bade4af8d98deaeb",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:22:56.390Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

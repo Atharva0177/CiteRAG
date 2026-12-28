@@ -60,7 +60,8 @@ class FrozenRetrieval:
     embed_batch_size: int
     safe_max_chars_per_input: int
     context_token_budget: int
-    abstention_threshold: float | None  # None = explicitly unset pending P5 (D-P5-01)
+    abstention_threshold: float | None  # None = explicitly unset (D-P5-01 pre-P5 state)
+    abstention_threshold_version: str | None  # pin travels with the threshold (P5-T03)
     raw: dict[str, Any]
 
 
@@ -144,6 +145,20 @@ def load_retrieval(path: str | Path = DEFAULT_RETRIEVAL_PATH) -> FrozenRetrieval
         raise ModelConfigError("abstention_threshold must be null or a finite number (D-P5-01)")
     else:
         abstention_threshold = float(raw_threshold)
+    raw_version = retrieval.get("abstention_threshold_version")
+    if abstention_threshold is None:
+        if raw_version is not None:
+            raise ModelConfigError(
+                "abstention_threshold_version requires an abstention_threshold (P5-T03)"
+            )
+        abstention_threshold_version: str | None = None
+    else:
+        if not isinstance(raw_version, str) or not raw_version.strip():
+            raise ModelConfigError(
+                "abstention_threshold_version must be a non-empty string when "
+                "abstention_threshold is set (P5-T03, D-P5-01)"
+            )
+        abstention_threshold_version = raw_version.strip()
     return FrozenRetrieval(
         candidates_top_k=top_k,
         rerank_output_top_k=out_k,
@@ -151,6 +166,7 @@ def load_retrieval(path: str | Path = DEFAULT_RETRIEVAL_PATH) -> FrozenRetrieval
         safe_max_chars_per_input=safe_chars,
         context_token_budget=context_budget,
         abstention_threshold=abstention_threshold,
+        abstention_threshold_version=abstention_threshold_version,
         raw=raw,
     )
 

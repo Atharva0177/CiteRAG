@@ -1,0 +1,394 @@
+{
+  "answer_json": null,
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6",
+  "conversation_id": 288,
+  "created_at": "2026-12-23T15:08:33.397Z",
+  "error": "verifier_failed: results[0]: claim_index 0 was not sent for verification; omitted claim indices [1] (one-to-one coverage required)",
+  "git_sha": "4267a6906be95a48221502c51381467e58b9592a",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Yes. Both cap meal reimbursement during domestic travel at 900 rupees per day, and both require manager approval or pre-approval for taxi rides expected to exceed 1,500 rupees. (The stored text renders the rupee sign as the glyph U+25A0 before the amounts.)",
+    "expected_sources": [
+      {
+        "block_ids": [
+          17
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 2,
+        "quote": "Meal reimbursement during approved domestic travel is capped at ■900 per day."
+      },
+      {
+        "block_ids": [
+          221
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 8,
+        "page_no": 2,
+        "quote": "Domestic travel meal reimbursement is capped at ■900 per day."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-084",
+  "language": "en",
+  "outcome": "failure",
+  "question": "Do the Northstar Analytics employee handbook and the finance and procurement policy state the same domestic meal cap and taxi pre-approval threshold?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.1801445484161377
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-27-0",
+        "C4": "table-part-28-0",
+        "C5": "table-part-206-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-211-0",
+        "C8": "table-part-212-0"
+      },
+      "used_tokens": 2336
+    },
+    "conversation_id": 288,
+    "created_at": "2026-12-23T15:08:22.109Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "verifier_failed: results[0]: claim_index 0 was not sent for verification; omitted claim indices [1] (one-to-one coverage required)",
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 6757.674,
+      "reranking": 576.006,
+      "retrieving": 82.775,
+      "rewriting": 32.424,
+      "total": 11238.455,
+      "verifying": 3353.65
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 4785.454,
+              "ok": true,
+              "output_chars": 1160,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "quote_shortened",
+          "total_claims": null,
+          "verifier_status": "failed"
+        }
+      ],
+      "created_at": "2026-12-23T15:08:23.236Z",
+      "error": "verifier_failed: results[0]: claim_index 0 was not sent for verification; omitted claim indices [1] (one-to-one coverage required)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 571.069,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.574643,
+        "document_id": 8,
+        "lexical_rank": 1,
+        "lexical_score": 0.05673736,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.1801445484161377
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.48433304,
+        "document_id": 1,
+        "lexical_rank": 2,
+        "lexical_score": 0.048305925,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.3426036834716797
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 5,
+        "dense_score": 0.28491807,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.246281385421753
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 6,
+        "dense_score": 0.28491807,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.246281385421753
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 10,
+        "dense_score": 0.18408257,
+        "document_id": 8,
+        "lexical_rank": 15,
+        "lexical_score": 0.0037995444,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3787589073181152
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.30476403,
+        "document_id": 11,
+        "lexical_rank": 3,
+        "lexical_score": 0.033668183,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.3865745067596436
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 7,
+        "dense_score": 0.25986803,
+        "document_id": 8,
+        "lexical_rank": 6,
+        "lexical_score": 0.008971146,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.4420840740203857
+      },
+      {
+        "chunk_id": "table-part-212-0",
+        "dense_rank": 8,
+        "dense_score": 0.25986803,
+        "document_id": 8,
+        "lexical_rank": 7,
+        "lexical_score": 0.008971146,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.4420840740203857
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Do the Northstar Analytics employee handbook and the finance and procurement policy state the same domestic meal cap and taxi pre-approval threshold?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Do the Northstar Analytics employee handbook and the finance and procurement policy state the same domestic meal cap and taxi pre-approval threshold?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ebb93e5183304e09a0b9cca0be658208"
+  },
+  "trace_id": "ebb93e5183304e09a0b9cca0be658208",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1387.856,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": false,
+          "quote_reason": "quote match 65.0 below threshold 92",
+          "reason": "quote match 65.0 below threshold 92",
+          "stage": "quote",
+          "status": "unsupported",
+          "verdict": null
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "results[0]: claim_index 0 was not sent for verification; omitted claim indices [1] (one-to-one coverage required)",
+          "stage": "entailment",
+          "status": "unavailable",
+          "verdict": null
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-23T15:08:29.994Z",
+      "error_message": "results[0]: claim_index 0 was not sent for verification; omitted claim indices [1] (one-to-one coverage required)",
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"directly matches policy text on meal cap and taxi pre-approval\"}]}",
+      "schema_version": 1,
+      "status": "failed",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

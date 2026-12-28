@@ -1,0 +1,344 @@
+{
+  "answer_json": null,
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 276,
+  "created_at": "2026-12-22T14:03:22.356Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-092",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What is Northwind Technologies' annual revenue?",
+  "refusal_reason": "The context does not state Northwind Technologies' annual revenue; it only provides quarterly figures for Aetheris Systems and FY2025 revenue for an unnamed entity.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.923060894012451
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chart-353",
+        "C2": "table-part-354-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-148-0",
+        "C5": "table-part-149-0",
+        "C6": "chunk-0000",
+        "C7": "chunk-0000",
+        "C8": "table-part-211-0"
+      },
+      "used_tokens": 2394
+    },
+    "conversation_id": 276,
+    "created_at": "2026-12-22T14:03:19.602Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 1570.909,
+      "reranking": 554.723,
+      "retrieving": 219.185,
+      "rewriting": 22.476,
+      "total": 2712.989,
+      "verifying": 5.663
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1566.138,
+              "ok": true,
+              "output_chars": 236,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T14:03:20.738Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "The context does not state Northwind Technologies' annual revenue; it only provides quarterly figures for Aetheris Systems and FY2025 revenue for an unnamed entity.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 548.708,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "The context does not state Northwind Technologies' annual revenue; it only provides quarterly figures for Aetheris Systems and FY2025 revenue for an unnamed entity.",
+    "retrieved": [
+      {
+        "chunk_id": "chart-353",
+        "dense_rank": 7,
+        "dense_score": 0.1550625,
+        "document_id": 13,
+        "lexical_rank": 6,
+        "lexical_score": 0.018997721,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.923060894012451
+      },
+      {
+        "chunk_id": "table-part-354-0",
+        "dense_rank": 6,
+        "dense_score": 0.16099589,
+        "document_id": 13,
+        "lexical_rank": 7,
+        "lexical_score": 0.018997721,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.0128378868103027
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.3085834,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.059631735,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.164334535598755
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 10,
+        "dense_score": 0.15024352,
+        "document_id": 6,
+        "lexical_rank": 10,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.2024149894714355
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 11,
+        "dense_score": 0.15024352,
+        "document_id": 6,
+        "lexical_rank": 11,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2024149894714355
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.23229462,
+        "document_id": 13,
+        "lexical_rank": 3,
+        "lexical_score": 0.03683447,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.3922510147094727
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.1719338,
+        "document_id": 8,
+        "lexical_rank": 12,
+        "lexical_score": 0.015198178,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.575792074203491
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 25,
+        "dense_score": 0.074054666,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.5873100757598877
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is Northwind Technologies' annual revenue?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is Northwind Technologies' annual revenue?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "130ee649b566462eaa11ddb731cc4881"
+  },
+  "trace_id": "130ee649b566462eaa11ddb731cc4881",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T14:03:22.309Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "cfg_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "configs": {
+    "baseline": {
+      "eval_run_id": 25,
+      "gateway_calls": 100,
+      "wall_s": 18.7
+    },
+    "no_hybrid_dense": {
+      "eval_run_id": 27,
+      "gateway_calls": 100,
+      "wall_s": 12.7
+    },
+    "no_hybrid_lexical": {
+      "eval_run_id": 28,
+      "gateway_calls": 100,
+      "wall_s": 15.8
+    },
+    "no_rerank": {
+      "eval_run_id": 26,
+      "gateway_calls": 0,
+      "wall_s": 7.7
+    }
+  },
+  "created_at": "2026-12-26T08:32:02.832460+00:00",
+  "git_sha": "e75a600b6bc9a112f98d316b302312688333abf9",
+  "gold": "final_v1 rev-3"
+}

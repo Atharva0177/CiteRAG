@@ -1,0 +1,250 @@
+{
+  "answer_json": null,
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 789,
+  "created_at": "2026-12-26T15:25:00.847Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "E04 (high TDS in purified water, above 150 ppm) directs RO membrane replacement. The filter table assigns the RO membrane to stage 3 with a 24-month replacement interval.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          78
+        ],
+        "chunk_ids": [
+          "table-part-78-0"
+        ],
+        "document_id": 3,
+        "page_no": 3,
+        "quote": "E04 & High TDS in purified water (above 150 ppm) & Replace RO membrane. Check if input TDS exceeds 2,000 ppm."
+      },
+      {
+        "block_ids": [
+          69
+        ],
+        "chunk_ids": [
+          "table-part-69-0"
+        ],
+        "document_id": 3,
+        "page_no": 1,
+        "quote": "3 & RO membrane (75 GPD) & Removes dissolved salts and heavy metals & 24 months"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-082",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "Which AquaPure error code directs the user to replace the RO membrane, and what stage and replacement interval does the filter table assign to that membrane?",
+  "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": false,
+      "gate_enabled": true,
+      "reason": "below_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.4796085357666016
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": null,
+    "conversation_id": 789,
+    "created_at": "2026-12-26T15:24:58.004Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 0,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "reranking": 1038.056,
+      "retrieving": 372.97,
+      "rewriting": 825.367,
+      "total": 2804.584
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": null,
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1033.13,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+    "retrieved": [
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 1,
+        "dense_score": 0.5745215,
+        "document_id": 3,
+        "lexical_rank": 2,
+        "lexical_score": 0.028768994,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.4796085357666016
+      },
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 2,
+        "dense_score": 0.42631137,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.02115302,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 2,
+        "rerank_score": -2.8453004360198975
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.3456952,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.029235605,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.0066404342651367
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 4,
+        "dense_score": 0.33885592,
+        "document_id": 3,
+        "lexical_rank": 10,
+        "lexical_score": 0.010398753,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.207225799560547
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 5,
+        "dense_score": 0.33885592,
+        "document_id": 3,
+        "lexical_rank": 11,
+        "lexical_score": 0.010398753,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.207225799560547
+      },
+      {
+        "chunk_id": "table-part-242-0",
+        "dense_rank": 29,
+        "dense_score": 0.08031361,
+        "document_id": 9,
+        "lexical_rank": 27,
+        "lexical_score": 0.0031996164,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.774958610534668
+      },
+      {
+        "chunk_id": "table-part-243-0",
+        "dense_rank": 30,
+        "dense_score": 0.08031361,
+        "document_id": 9,
+        "lexical_rank": 28,
+        "lexical_score": 0.0031996164,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.774958610534668
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 21,
+        "dense_score": 0.08945009,
+        "document_id": 10,
+        "lexical_rank": 30,
+        "lexical_score": 0.0031996164,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.9065632820129395
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 792.207,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Which AquaPure error code directs the user to replace the RO membrane, and what stage and replacement interval does the filter table assign to that membrane?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "AquaPure error code 10 directs the user to replace the RO membrane. The filter table assigns the RO membrane to Stage 5 and specifies a replacement interval of 24 months.",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "b3efcae4eb124bf78457cafef1e0ac7b"
+  },
+  "trace_id": "b3efcae4eb124bf78457cafef1e0ac7b",
+  "verifier_records": []
+}

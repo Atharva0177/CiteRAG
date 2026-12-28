@@ -129,3 +129,98 @@ presented for owner review: **058** (the relabeled item — highest risk), **017
 edge case), **062/065** (one hi + one mr item), **091** (unanswerable floor sample),
 **101** (the newly added unanswerable item — review the near-miss verdict), plus sign-off
 on the **050 removal** (redundancy with 052).
+
+---
+
+## Appendix — 2026-12-24 citation-source revision (row-22 audit, D-P5-06)
+
+**Trigger:** the confirmation live run (eval_runs row 22) failed the §4 citation-precision
+gate (0.9362 = 88/94 vs ≥0.95). Every unmatched citation chip and every missing gold
+identity was classified against the stored PG corpus before any label was touched
+(evidence: `storage/gold_audit_out.txt`, `storage/block_full_dump.txt`,
+`storage/mismatch_dump.txt` — audit artifacts of the row-22 corpus).
+
+**Method (same non-circularity rule as the main review):** run evidence prompted the
+re-examination; every verdict rests on stored block/chunk text. All 34 chunk-text-based
+"quote failures" found in the audit are representation artifacts — `blocks.text` stores
+LaTeX (`\begin{tabular}`, `\%`, `\$`), `chunks.text` stores the Markdown render, and gold
+quotes are validated against **block** text per `validate_draft.py`. **Zero quote changes
+were needed**; only source entries (block/chunk coverage) changed.
+
+### Root causes
+
+1. **Parser double-ingestion (8 duplicate chunk groups).** Identical tables/chunks stored
+   twice: doc1 27↔28, doc3 64↔65, doc5 116↔117, doc6 148↔149, doc6 152↔153, doc7
+   183↔184, doc8 211↔212, doc9 242↔243. 10 gold sources cite first occurrences; a model
+   citation of the duplicate is the *same fact* and must match.
+2. **Narrative sources carrying asked facts (065, 086).** 065: the timeline table row has
+   no date; the answer summary uses "12 October 2026", carried by narrative block 119.
+   086: unlike table-pinned 052, the question does not pin a table — narrative block 351
+   states the asked figure verbatim.
+3. **Chart/table representation duality (052).** doc13 stores the income-statement row
+   twice: LaTeX table (block 354, `table-part-354-0`) and a Markdown-rendered chart chunk
+   (block 353, `chart-353`) with the identical `Total Revenue` row.
+4. **Compound gold entries conflating two facts (002, 059).** One source entry covered
+   blocks [12,13] (leave-table fact + carry-forward narrative) under a single narrative
+   quote, so a citation of either fact alone could never match. (Same pattern in the
+   059/002 P4 refusal misattribution findings.)
+5. **Model miss, not label error (025).** The question pins "According to the leave
+   entitlement table"; the model cited narrative doc2/chunk-0000 (block 37) instead of
+   the gold table. **Gold intentionally unchanged** — the precision miss is accepted as
+   measured model behavior.
+
+### Revisions applied (via `finalize_gold.py` REVIEWED_EDITS; quotes unchanged)
+
+| Class | Items | Change |
+|---|---|---|
+| Twin expansion | 010, 029, 032, 033, 036, 062, 067, 068, 077 (src1), 086 (src0) | duplicate block + chunk added to the existing source entry |
+| New equivalent-representation source | 052 | + doc13 block 353 / `chart-353` (Markdown Total Revenue row) |
+| New narrative source | 065 | + doc5 block 119 / `chunk-0000` (incident-date sentence) |
+| New narrative source | 086 | + doc13 block 351 / `chunk-0000` ($142.8M / +14.2% sentence) |
+| Compound split | 002, 059 (doc1 side) | one entry per fact: block 12 table row + block 13 narrative |
+
+Intentionally unchanged: **025** (strict table anchor; model miss), **075/030** (gold
+correct — model cited a valid subset on table-pinned questions), all quotes.
+
+Every added/changed quote was containment-checked verbatim against the stored block text
+(16/16 real checks pass), and the regenerated set passes
+`validate_draft.py --dataset final_v1.jsonl --dataset-tag final_v1` (PG provenance) and
+the extended `tests/test_finalize_gold.py` (54 tests, RED-first).
+
+**Expected effect on row-22-style precision:** 5 of the 6 unmatched chips (010, 033, 052,
+065, 086) become gold matches; 025 remains a genuine miss → ~93/94 = 0.9894 (PASS ≥0.95)
+if the row-22 corpus were re-scored. The authoritative number comes from the bundled live
+re-evaluation (D-P5-02/D-P5-05 trigger), not from this offline projection.
+
+**Owner review requirement (addendum):** the revised items enter the human sample —
+**052** (chart equivalence), **065/086** (narrative additions), **002/059** (splits), and
+one representative twin expansion (**062**, hi). The twin expansions are mechanical
+(exact-duplicate verification); 025's strictness decision is flagged for sign-off.
+
+### Owner review sign-off (2026-12-27 — delegated to Claude Code)
+
+Per owner instruction ("verify it yourself"), the addendum sample was verified by
+Claude Code against stored PG block text and the original PDFs in `Test_RAG/`
+(PyMuPDF token checks; evidence table in `proof/P5/gold_sample_review.md`):
+
+- **052** (chart equivalence) — covered by the 050-removal check: blocks 353/354
+  carry the identical Total Revenue row with explicit period headers. **Approved.**
+- **062** (twin expansion, hi) — both twin tables (blocks 27/28) carry the
+  expense-reimbursement row verbatim; PDF p2 confirmed. **Approved.**
+- **065** (narrative addition) — block 119 incident-date sentence present; 09:31
+  SEV-2 declaration unique in doc 5. **Approved.**
+- **002 / 059** (compound splits) — every cited quote verbatim; all expected-answer
+  facts anchored by the cited blocks. 059 note: expected answer names doc
+  identifiers HR-POL-001 (block 4) and v4.2 (block 32) that live outside the cited
+  sources — incidental, facts anchored. **Approved.**
+- **086** (narrative addition + twin) — doc6 blocks 148/149 twin table verbatim
+  ("Revenue from operations & 4,820 & 3,950 & +22.0\%", INR-crore header, FY2025
+  column, Helios Renewables Ltd.); Aetheris side verified under 050/052. **Approved.**
+- **025** (strictness) — facts verified: table row verbatim, narrative block 37
+  agrees with the table, no competing leave figures in doc 2. Strictness
+  **supported by the facts**; the formal strictness sign-off remains an owner
+  decision carried in the P5-T06 human-audit worksheet.
+
+**Provenance caveat:** this is owner-delegated verification by Claude Code, not the
+"independent human review" TASKS.md P5-T01 describes. The owner was informed and
+may replace it with a human spot-check of `proof/P5/gold_sample_review.md`.

@@ -1,0 +1,1085 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 50.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              88.33889514160157,
+              59.14679206246892,
+              505.1508518676757,
+              82.78868191958665
+            ],
+            "bbox_px": [
+              184.1644,
+              123.3062,
+              1053.1126,
+              172.5936
+            ],
+            "block_id": 272,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              133.69889385986326,
+              90.69735681840896,
+              460.3861287231445,
+              103.2334478814358
+            ],
+            "bbox_px": [
+              278.7286,
+              189.08120000000002,
+              959.7894,
+              215.2158
+            ],
+            "block_id": 273,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              310.2892875197516,
+              526.6998276367189,
+              348.40236974492717
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              646.8752000000001,
+              1098.0368,
+              726.3314
+            ],
+            "block_id": 278,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              58.69417156982421,
+              354.9648872141627,
+              529.557150390625,
+              393.75104815413164
+            ],
+            "bbox_px": [
+              122.36259999999999,
+              740.0126,
+              1103.9936,
+              820.8720000000001
+            ],
+            "block_id": 279,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              429.84489423492704,
+              530.1524259643555,
+              455.5060202364249
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              896.1186,
+              1105.2346,
+              949.6156
+            ],
+            "block_id": 281,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              461.39545899086704,
+              526.1045520629883,
+              487.72966370715835
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              961.8936,
+              1096.7958,
+              1016.7938
+            ],
+            "block_id": 282,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              722.3817306520031,
+              504.61510385131834,
+              748.0428566535008
+            ],
+            "bbox_px": [
+              124.8446,
+              1505.9844,
+              1051.9957,
+              1559.4814
+            ],
+            "block_id": 285,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.1414019470216,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1134.3981,
+              1700.5030000000002
+            ],
+            "block_id": 287,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              279.32766663925577,
+              515.0324263916016,
+              304.9887926407536
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              582.328,
+              1073.7132,
+              635.8249999999999
+            ],
+            "block_id": 290,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              341.7557174363424,
+              527.8308512268067,
+              379.9529345008672
+            ],
+            "bbox_px": [
+              124.8446,
+              712.4748,
+              1100.3947,
+              792.1064
+            ],
+            "block_id": 292,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              387.1885306848961,
+              533.0692762756347,
+              425.30161291007164
+            ],
+            "bbox_px": [
+              124.8446,
+              807.1908,
+              1111.3155,
+              886.6469999999999
+            ],
+            "block_id": 293,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              431.86413037930714,
+              528.4261268005372,
+              457.44112154145586
+            ],
+            "bbox_px": [
+              124.8446,
+              900.3281999999999,
+              1101.6357,
+              953.6497999999999
+            ],
+            "block_id": 294,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              664.4969611797717,
+              530.747701538086,
+              690.1580871812696
+            ],
+            "bbox_px": [
+              124.8446,
+              1385.3092,
+              1106.4756,
+              1438.8062
+            ],
+            "block_id": 297,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              726.3360681014142,
+              522.0566781616211,
+              765.1222290413832
+            ],
+            "bbox_px": [
+              124.8446,
+              1514.2282,
+              1088.357,
+              1595.0876
+            ],
+            "block_id": 299,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.677149963379,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1135.515,
+              1700.5030000000002
+            ],
+            "block_id": 301,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              524.9140009155274,
+              95.32477298261348
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1094.3138000000001,
+              198.7282
+            ],
+            "block_id": 302,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 3
+          },
+          {
+            "bbox_pdf": [
+              60.479998291015626,
+              101.88729045184903,
+              502.2935291137695,
+              127.54841645334692
+            ],
+            "bbox_px": [
+              126.0856,
+              212.4094,
+              1047.1558,
+              265.9064
+            ],
+            "block_id": 303,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 3
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              163.64226253414233,
+              520.2708514404297,
+              202.42842347411127
+            ],
+            "bbox_px": [
+              124.8446,
+              341.153,
+              1084.634,
+              422.0124
+            ],
+            "block_id": 305,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 3
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.40199706790258,
+              509.258253326416,
+              233.97898823005133
+            ],
+            "bbox_px": [
+              124.8446,
+              434.4658,
+              1061.6755,
+              487.78740000000005
+            ],
+            "block_id": 306,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 3
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "all_chunk_blocks",
+        "page_end": 3,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Operate at 50°C ambient | No thermal shutdown during 4-hour test",
+        "reason": "2 blocks tie at the top score 50.0; no unique region, returning all chunk blocks",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C5"
+          ],
+          "claim_index": 0,
+          "quote": "Operate at 50°C ambient | No thermal shutdown during 4-hour test",
+          "text": "The Atlas Sensor Hub must operate at 50°C ambient without thermal shutdown during a 4-hour test.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Atlas Sensor Hub must operate at 50°C ambient without thermal shutdown during a 4-hour test."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 813,
+  "created_at": "2026-12-26T15:27:05.229Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "50°C ambient for a 4-hour test, with no thermal shutdown. This is acceptance test ASH-T05.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          109
+        ],
+        "chunk_ids": [
+          "table-part-109-0"
+        ],
+        "document_id": 4,
+        "page_no": 2,
+        "quote": "Operate at 50°C ambient & No thermal shutdown during 4-hour test"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-064",
+  "language": "en",
+  "outcome": "answer",
+  "question": "At what ambient temperature must the Atlas Sensor Hub operate without thermal shutdown, and for how long?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.370762586593628
+    },
+    "citations": [
+      {
+        "best_score": 50.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              88.33889514160157,
+              59.14679206246892,
+              505.1508518676757,
+              82.78868191958665
+            ],
+            "bbox_px": [
+              184.1644,
+              123.3062,
+              1053.1126,
+              172.5936
+            ],
+            "block_id": 272,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              133.69889385986326,
+              90.69735681840896,
+              460.3861287231445,
+              103.2334478814358
+            ],
+            "bbox_px": [
+              278.7286,
+              189.08120000000002,
+              959.7894,
+              215.2158
+            ],
+            "block_id": 273,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              310.2892875197516,
+              526.6998276367189,
+              348.40236974492717
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              646.8752000000001,
+              1098.0368,
+              726.3314
+            ],
+            "block_id": 278,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              58.69417156982421,
+              354.9648872141627,
+              529.557150390625,
+              393.75104815413164
+            ],
+            "bbox_px": [
+              122.36259999999999,
+              740.0126,
+              1103.9936,
+              820.8720000000001
+            ],
+            "block_id": 279,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              429.84489423492704,
+              530.1524259643555,
+              455.5060202364249
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              896.1186,
+              1105.2346,
+              949.6156
+            ],
+            "block_id": 281,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              461.39545899086704,
+              526.1045520629883,
+              487.72966370715835
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              961.8936,
+              1096.7958,
+              1016.7938
+            ],
+            "block_id": 282,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              722.3817306520031,
+              504.61510385131834,
+              748.0428566535008
+            ],
+            "bbox_px": [
+              124.8446,
+              1505.9844,
+              1051.9957,
+              1559.4814
+            ],
+            "block_id": 285,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.1414019470216,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1134.3981,
+              1700.5030000000002
+            ],
+            "block_id": 287,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              279.32766663925577,
+              515.0324263916016,
+              304.9887926407536
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              582.328,
+              1073.7132,
+              635.8249999999999
+            ],
+            "block_id": 290,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              341.7557174363424,
+              527.8308512268067,
+              379.9529345008672
+            ],
+            "bbox_px": [
+              124.8446,
+              712.4748,
+              1100.3947,
+              792.1064
+            ],
+            "block_id": 292,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              387.1885306848961,
+              533.0692762756347,
+              425.30161291007164
+            ],
+            "bbox_px": [
+              124.8446,
+              807.1908,
+              1111.3155,
+              886.6469999999999
+            ],
+            "block_id": 293,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              431.86413037930714,
+              528.4261268005372,
+              457.44112154145586
+            ],
+            "bbox_px": [
+              124.8446,
+              900.3281999999999,
+              1101.6357,
+              953.6497999999999
+            ],
+            "block_id": 294,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              664.4969611797717,
+              530.747701538086,
+              690.1580871812696
+            ],
+            "bbox_px": [
+              124.8446,
+              1385.3092,
+              1106.4756,
+              1438.8062
+            ],
+            "block_id": 297,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              726.3360681014142,
+              522.0566781616211,
+              765.1222290413832
+            ],
+            "bbox_px": [
+              124.8446,
+              1514.2282,
+              1088.357,
+              1595.0876
+            ],
+            "block_id": 299,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              520.8661270141602,
+              805.843491286383,
+              544.677149963379,
+              815.6872674902364
+            ],
+            "bbox_px": [
+              1085.875,
+              1679.9812,
+              1135.515,
+              1700.5030000000002
+            ],
+            "block_id": 301,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              524.9140009155274,
+              95.32477298261348
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1094.3138000000001,
+              198.7282
+            ],
+            "block_id": 302,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 3
+          },
+          {
+            "bbox_pdf": [
+              60.479998291015626,
+              101.88729045184903,
+              502.2935291137695,
+              127.54841645334692
+            ],
+            "bbox_px": [
+              126.0856,
+              212.4094,
+              1047.1558,
+              265.9064
+            ],
+            "block_id": 303,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 3
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              163.64226253414233,
+              520.2708514404297,
+              202.42842347411127
+            ],
+            "bbox_px": [
+              124.8446,
+              341.153,
+              1084.634,
+              422.0124
+            ],
+            "block_id": 305,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 3
+          },
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              208.40199706790258,
+              509.258253326416,
+              233.97898823005133
+            ],
+            "bbox_px": [
+              124.8446,
+              434.4658,
+              1061.6755,
+              487.78740000000005
+            ],
+            "block_id": 306,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 3
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "all_chunk_blocks",
+        "page_end": 3,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Operate at 50°C ambient | No thermal shutdown during 4-hour test",
+        "reason": "2 blocks tie at the top score 50.0; no unique region, returning all chunk blocks",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-109-0",
+        "C2": "table-part-88-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-94-0",
+        "C5": "chunk-0000",
+        "C6": "chunk-0000",
+        "C7": "table-part-116-0",
+        "C8": "table-part-117-0"
+      },
+      "used_tokens": 2215
+    },
+    "conversation_id": 813,
+    "created_at": "2026-12-26T15:27:00.315Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 2401.057,
+      "reranking": 1372.738,
+      "retrieving": 182.91,
+      "rewriting": 34.19,
+      "total": 4771.079,
+      "verifying": 0.095
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "verifier-off-eval"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2051.137,
+              "ok": true,
+              "output_chars": 396,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-26T15:27:02.300Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1367.881,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 2,
+        "dense_score": 0.3996634,
+        "document_id": 4,
+        "lexical_rank": 2,
+        "lexical_score": 0.033773728,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -2.370762586593628
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 3,
+        "dense_score": 0.34035337,
+        "document_id": 4,
+        "lexical_rank": 5,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.6984190940856934
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4399429,
+        "document_id": 4,
+        "lexical_rank": 1,
+        "lexical_score": 0.035721347,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.7244069576263428
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 4,
+        "dense_score": 0.22243941,
+        "document_id": 4,
+        "lexical_rank": 9,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.2849457263946533
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.1622518,
+        "document_id": 10,
+        "lexical_rank": 4,
+        "lexical_score": 0.023641609,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.6514933109283447
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.20411304,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.027018983,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6799936294555664
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 27,
+        "dense_score": 0.06241745,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.8417038917541504
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 28,
+        "dense_score": 0.06241745,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.8417038917541504
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "At what ambient temperature must the Atlas Sensor Hub operate without thermal shutdown, and for how long?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "At what ambient temperature must the Atlas Sensor Hub operate without thermal shutdown, and for how long?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "f4576821f42d44a8828a0f5fee4c84a7"
+  },
+  "trace_id": "f4576821f42d44a8828a0f5fee4c84a7",
+  "verifier_records": [
+    {
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "gateway_calls": 0,
+      "mode": "eval-only",
+      "model": "verifier-off-eval",
+      "note": "P5-T05 verifier-off ablation; not a production verification",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P5-T05",
+      "verifier_off": true
+    }
+  ]
+}

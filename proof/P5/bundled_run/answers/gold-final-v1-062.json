@@ -1,0 +1,241 @@
+{
+  "answer_json": null,
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 453,
+  "created_at": "2026-12-25T15:22:58.578Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "finance@northstar.example",
+    "expected_sources": [
+      {
+        "block_ids": [
+          27,
+          28
+        ],
+        "chunk_ids": [
+          "table-part-27-0",
+          "table-part-28-0"
+        ],
+        "document_id": 1,
+        "page_no": 2,
+        "quote": "Expense reimbursement & finance@northstar.example"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-062",
+  "language": "hi",
+  "outcome": "refusal",
+  "question": "खर्चे की वापसी (expense reimbursement) के लिए कौन-सा ईमेल पता इस्तेमाल करना चाहिए?",
+  "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": false,
+      "gate_enabled": true,
+      "reason": "below_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.4563441276550293
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": null,
+    "conversation_id": 453,
+    "created_at": "2026-12-25T15:22:56.457Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 0,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "reranking": 516.586,
+      "retrieving": 215.767,
+      "rewriting": 780.613,
+      "total": 1974.074
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": null,
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 511.328,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+    "retrieved": [
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 1,
+        "dense_score": 0.25559092,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -2.4563441276550293
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 2,
+        "dense_score": 0.25559092,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.4563441276550293
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 6,
+        "dense_score": 0.1407932,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.0522873401641846
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.14086854,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.0943193435668945
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.183835,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2909138202667236
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.14741527,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.4064531326293945
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 15,
+        "dense_score": 0.058548708,
+        "document_id": 2,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.415462017059326
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 10,
+        "dense_score": 0.08338688,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.437049150466919
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 759.021,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "खर्चे की वापसी (expense reimbursement) के लिए कौन-सा ईमेल पता इस्तेमाल करना चाहिए?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "खर्चे की वापसी के लिए ईमेल पता क्या है?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "6493083a6d23415680d72f856791e71a"
+  },
+  "trace_id": "6493083a6d23415680d72f856791e71a",
+  "verifier_records": []
+}

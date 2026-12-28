@@ -1,0 +1,401 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              166.92352126876008,
+              517.3540011291504,
+              241.2145844140802
+            ],
+            "bbox_px": [
+              135.7654,
+              347.9936,
+              1078.5531,
+              502.8718
+            ],
+            "block_id": 146,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "we signed our first long-term corporate power purchase agreement (PPA) with a global data centre operator for 300 MW over 15 years.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "we signed our first long-term corporate power purchase agreement (PPA) with a global data centre operator for 300 MW over 15 years.",
+          "text": "Helios Renewables signed its first long-term corporate power purchase agreement in FY2025 with a global data centre operator for 300 MW over 15 years.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Helios Renewables signed its first long-term corporate power purchase agreement in FY2025 with a global data centre operator for 300 MW over 15 years."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 764,
+  "created_at": "2026-12-26T15:22:16.706Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Helios signed its first long-term corporate power purchase agreement (PPA) with a global data centre operator for 300 MW over 15 years.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          146
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 6,
+        "page_no": 1,
+        "quote": "first long-term corporate power purchase agreement (PPA) with a global data centre operator for"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-022",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What long-term corporate power purchase agreement did Helios Renewables sign in FY2025?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.4996981620788574
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              166.92352126876008,
+              517.3540011291504,
+              241.2145844140802
+            ],
+            "bbox_px": [
+              135.7654,
+              347.9936,
+              1078.5531,
+              502.8718
+            ],
+            "block_id": 146,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "we signed our first long-term corporate power purchase agreement (PPA) with a global data centre operator for 300 MW over 15 years.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-148-0",
+        "C3": "table-part-149-0",
+        "C4": "table-part-152-0",
+        "C5": "table-part-153-0",
+        "C6": "table-part-206-0",
+        "C7": "table-part-275-0",
+        "C8": "table-part-276-0"
+      },
+      "used_tokens": 1059
+    },
+    "conversation_id": 764,
+    "created_at": "2026-12-26T15:22:05.238Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 9014.667,
+      "reranking": 1341.85,
+      "retrieving": 221.121,
+      "rewriting": 21.621,
+      "total": 11427.868,
+      "verifying": 0.084
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "verifier-off-eval"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 8889.555,
+              "ok": true,
+              "output_chars": 571,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-26T15:22:07.146Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1335.575,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.5611303,
+        "document_id": 6,
+        "lexical_rank": 1,
+        "lexical_score": 0.060792703,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.4996981620788574
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 2,
+        "dense_score": 0.30641034,
+        "document_id": 6,
+        "lexical_rank": 12,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.1823644638061523
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 3,
+        "dense_score": 0.30641034,
+        "document_id": 6,
+        "lexical_rank": 13,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1823644638061523
+      },
+      {
+        "chunk_id": "table-part-152-0",
+        "dense_rank": 9,
+        "dense_score": 0.14246644,
+        "document_id": 6,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.4242260456085205
+      },
+      {
+        "chunk_id": "table-part-153-0",
+        "dense_rank": 10,
+        "dense_score": 0.14246644,
+        "document_id": 6,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.4242260456085205
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 19,
+        "dense_score": 0.109604955,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.66522216796875
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 17,
+        "dense_score": 0.11972632,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.7667174339294434
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 16,
+        "dense_score": 0.11993562,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.805312395095825
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What long-term corporate power purchase agreement did Helios Renewables sign in FY2025?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What long-term corporate power purchase agreement did Helios Renewables sign in FY2025?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "e55cdc231ca54827b24893671795daa8"
+  },
+  "trace_id": "e55cdc231ca54827b24893671795daa8",
+  "verifier_records": [
+    {
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "gateway_calls": 0,
+      "mode": "eval-only",
+      "model": "verifier-off-eval",
+      "note": "P5-T05 verifier-off ablation; not a production verification",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P5-T05",
+      "verifier_off": true
+    }
+  ]
+}

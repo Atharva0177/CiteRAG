@@ -1,0 +1,250 @@
+{
+  "answer_json": null,
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 534,
+  "created_at": "2026-12-26T11:09:55.458Z",
+  "error": null,
+  "git_sha": "266954c7f92afd32c42c1402d561662747c127ab",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Bitter or salty water means the RO membrane may be worn out or the mineral cartridge is overdue for replacement. The filter table schedules the RO membrane (stage 3) every 24 months and the mineral cartridge (stage 6) every 12 months.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          80
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 3,
+        "page_no": 3,
+        "quote": "**Water tastes bitter or salty:** The RO"
+      },
+      {
+        "block_ids": [
+          69
+        ],
+        "chunk_ids": [
+          "table-part-69-0"
+        ],
+        "document_id": 3,
+        "page_no": 1,
+        "quote": "3 & RO membrane (75 GPD) & Removes dissolved salts and heavy metals & 24 months"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-074",
+  "language": "mr",
+  "outcome": "refusal",
+  "question": "AquaPure X200 चे पाणी कडू किंवा मिठासारखे लागल्यास काय करावे, आणि RO membrane किती काळाने बदलायची?",
+  "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": false,
+      "gate_enabled": true,
+      "reason": "below_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.4391744136810303
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": null,
+    "conversation_id": 534,
+    "created_at": "2026-12-26T11:09:53.273Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 0,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 2,
+      "verify": 0
+    },
+    "latency_ms": {
+      "reranking": 1119.434,
+      "retrieving": 432.667,
+      "rewriting": 25.713,
+      "total": 2146.564
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": null,
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1114.518,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.476849,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.023544185,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.4391744136810303
+      },
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 4,
+        "dense_score": 0.37382007,
+        "document_id": 3,
+        "lexical_rank": 4,
+        "lexical_score": 0.010521815,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.6534159183502197
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 2,
+        "dense_score": 0.4376333,
+        "document_id": 3,
+        "lexical_rank": 2,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.7426586151123047
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 3,
+        "dense_score": 0.4376333,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.7426586151123047
+      },
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 5,
+        "dense_score": 0.29450247,
+        "document_id": 3,
+        "lexical_rank": 5,
+        "lexical_score": 0.009352725,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 5,
+        "rerank_score": -2.916452646255493
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 28,
+        "dense_score": 0.043550827,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.8386411666870117
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 27,
+        "dense_score": 0.045884922,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.880551338195801
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 16,
+        "dense_score": 0.06099222,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.904961347579956
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "AquaPure X200 चे पाणी कडू किंवा मिठासारखे लागल्यास काय करावे, आणि RO membrane किती काळाने बदलायची?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "AquaPure X200 चे पाणी कडू किंवा मिठासारखे लागल्यास काय करावे, आणि RO membrane किती काळाने बदलायची?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "f17f43e26745481d91339969e8b9eac7"
+  },
+  "trace_id": "f17f43e26745481d91339969e8b9eac7",
+  "verifier_records": []
+}

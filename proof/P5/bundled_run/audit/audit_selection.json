@@ -1,0 +1,36 @@
+{
+  "item_ids": [
+    "gold-final-v1-001",
+    "gold-final-v1-003",
+    "gold-final-v1-004",
+    "gold-final-v1-010",
+    "gold-final-v1-016",
+    "gold-final-v1-021",
+    "gold-final-v1-025",
+    "gold-final-v1-030",
+    "gold-final-v1-043",
+    "gold-final-v1-048",
+    "gold-final-v1-051",
+    "gold-final-v1-076",
+    "gold-final-v1-077"
+  ],
+  "population": 65,
+  "population_sha256": "67d82660c1aa4cc203fc6a6e55fb89e879adf1ca605db107f22ba55e61556397",
+  "ratio": 0.2,
+  "seed": "p5-t06-bundled-row23-20261226",
+  "selected": 13,
+  "strata": {
+    "en": {
+      "population": 58,
+      "selected": 12
+    },
+    "hi": {
+      "population": 4,
+      "selected": 1
+    },
+    "mr": {
+      "population": 3,
+      "selected": 0
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "model": "qwen/qwen4-35b-a3b",
+    "chat_template_kwargs": true,
+    "prompt_version": "p4-t04-verify-v1",
+    "latency_s": 25.51,
+    "status_code": 200,
+    "observed_model": "qwen/qwen4-35b-a3b",
+    "finish_reason": "stop",
+    "output_chars": 510,
+    "schema_ok": true,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported"
+    ]
+  },
+  {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "chat_template_kwargs": true,
+    "prompt_version": "p4-t04-verify-v1",
+    "latency_s": 3.49,
+    "status_code": 200,
+    "observed_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "finish_reason": "stop",
+    "output_chars": 352,
+    "schema_ok": true,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported"
+    ]
+  },
+  {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "chat_template_kwargs": false,
+    "prompt_version": "p4-t04-verify-v1",
+    "latency_s": 16.78,
+    "status_code": 200,
+    "observed_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "finish_reason": "stop",
+    "output_chars": 402,
+    "schema_ok": true,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported"
+    ]
+  }
+]

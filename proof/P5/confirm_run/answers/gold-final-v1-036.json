@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 88.23529411764706,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              45.089148332214364,
+              435.0646196681497,
+              524.1687158972168,
+              533.8111565670941
+            ],
+            "bbox_px": [
+              93.99954500000001,
+              907.000416,
+              1092.760068,
+              1112.862134
+            ],
+            "block_id": 242,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Below 95.0% | 50%",
+        "reason": "best block score 88.2 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Below 95.0% | 50%",
+          "text": "A Business plan customer receives a 50% service credit if monthly uptime falls below 95.0%.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "A Business plan customer receives a 50% service credit if monthly uptime falls below 95.0%."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6",
+  "conversation_id": 359,
+  "created_at": "2026-12-23T15:17:26.419Z",
+  "error": null,
+  "git_sha": "4267a6906be95a48221502c51381467e58b9592a",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "If monthly uptime (Business Plan) is below 95.0 percent, the service credit is 50 percent of the monthly fee for the affected service.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          242
+        ],
+        "chunk_ids": [
+          "table-part-242-0"
+        ],
+        "document_id": 9,
+        "page_no": 1,
+        "quote": "Below 95.0\\% & 50\\%"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-036",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What service credit does a Business plan customer receive if monthly uptime falls below 95 percent?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.0281985998153687
+    },
+    "citations": [
+      {
+        "best_score": 88.23529411764706,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              45.089148332214364,
+              435.0646196681497,
+              524.1687158972168,
+              533.8111565670941
+            ],
+            "bbox_px": [
+              93.99954500000001,
+              907.000416,
+              1092.760068,
+              1112.862134
+            ],
+            "block_id": 242,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Below 95.0% | 50%",
+        "reason": "best block score 88.2 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-242-0",
+        "C2": "table-part-243-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-239-0",
+        "C5": "chunk-0001",
+        "C6": "table-part-250-0",
+        "C7": "table-part-116-0",
+        "C8": "table-part-117-0"
+      },
+      "used_tokens": 1215
+    },
+    "conversation_id": 359,
+    "created_at": "2026-12-23T15:17:21.395Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2302.26,
+      "reranking": 595.619,
+      "retrieving": 128.385,
+      "rewriting": 24.464,
+      "total": 4956.876,
+      "verifying": 1515.68
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2292.691,
+              "ok": true,
+              "output_chars": 339,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-23T15:17:22.506Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 590.599,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-242-0",
+        "dense_rank": 1,
+        "dense_score": 0.78314376,
+        "document_id": 9,
+        "lexical_rank": 2,
+        "lexical_score": 0.03315966,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.0281985998153687
+      },
+      {
+        "chunk_id": "table-part-243-0",
+        "dense_rank": 2,
+        "dense_score": 0.78314376,
+        "document_id": 9,
+        "lexical_rank": 3,
+        "lexical_score": 0.03315966,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -1.0281985998153687
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.4364382,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.06600072,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.4956116676330566
+      },
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 3,
+        "dense_score": 0.5635673,
+        "document_id": 9,
+        "lexical_rank": 8,
+        "lexical_score": 0.02210644,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.650251865386963
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 5,
+        "dense_score": 0.31258008,
+        "document_id": 9,
+        "lexical_rank": 12,
+        "lexical_score": 0.012434873,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -2.9107513427734375
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 6,
+        "dense_score": 0.27729368,
+        "document_id": 9,
+        "lexical_rank": 16,
+        "lexical_score": 0.008242325,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.1119563579559326
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 18,
+        "dense_score": 0.10572603,
+        "document_id": 5,
+        "lexical_rank": 25,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.410943031311035
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 19,
+        "dense_score": 0.10572603,
+        "document_id": 5,
+        "lexical_rank": 26,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.410943031311035
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What service credit does a Business plan customer receive if monthly uptime falls below 95 percent?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What service credit does a Business plan customer receive if monthly uptime falls below 95 percent?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "028d441450204b029a85dbab3fa2df55"
+  },
+  "trace_id": "028d441450204b029a85dbab3fa2df55",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1508.126,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly states 50% credit for monthly uptime below 95.0% for Business Plan customers.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-23T15:17:24.808Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 explicitly states 50% credit for monthly uptime below 95.0% for Business Plan customers.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

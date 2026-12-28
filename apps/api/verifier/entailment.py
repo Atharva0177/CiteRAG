@@ -2,13 +2,13 @@
 
 One batched verify call per answer carries **all** claims that survived the
 structural + quote gate (P4-T03) together, judged by the frozen
-``roles.verify`` settings — ``qwen/qwen4-35b-a3b`` (the measured-latency
-2026-12-19 switch from ``z-ai/glm-5.3-flash``, D-P4-02; itself the
-documented switch from the TASKS title's "Mistral Large 4"; see
+``roles.verify`` settings — ``nvidia/nemotron-3.5-lightning-30b-a3b`` (the
+measured-latency 2026-12-22 switch from ``qwen/qwen4-35b-a3b``, D-P5-04;
+itself the 2026-12-19 switch from ``z-ai/glm-5.3-flash``, D-P4-02; see
 ``switched_from`` in ``config/models.yaml``). Verifier JSON stays prompted
-(Qwen lists ``response_format`` but the stage-1 probe validated the
-prompted shape), so the exact shape is enforced offline by
-``apps/api/verifier/schemas.py``.
+(the D-P5-04 probe validated the prompted shape on Lightning;
+``proof/P5/verify_lightning_probe.json``), so the exact shape is enforced
+offline by ``apps/api/verifier/schemas.py``.
 
 Contract notes:
 
@@ -274,8 +274,14 @@ def build_verify_body(
         f'{c.claim_index}. {c.text} | quote: "{c.quote}" | cites: {", ".join(c.chunk_ids)}'
         for c in claims
     ]
+    # D-P5-05: enumerate the exact sent indices so the model copies them
+    # instead of anchoring on an example index (084, eval_runs row 22).
+    sent_indices = ", ".join(str(c.claim_index) for c in claims)
     user_content = (
-        "Context:\n" + "\n".join(context_lines) + "\n\nClaims:\n" + "\n".join(claim_lines)
+        "Context:\n"
+        + "\n".join(context_lines)
+        + f"\n\nSent claim indices: {sent_indices}\n\nClaims:\n"
+        + "\n".join(claim_lines)
     )
     return {
         "model": settings.model,

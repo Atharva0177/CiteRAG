@@ -1,0 +1,563 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 91.66666666666666,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              54.20341264160156,
+              266.6990272529448,
+              515.4592389779663,
+              473.4410439404882
+            ],
+            "bbox_px": [
+              113.000496,
+              556.00046,
+              1074.602997,
+              987.005618
+            ],
+            "block_id": 148,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Revenue from operations | 4,820 | 3,950 | +22.0%",
+        "reason": "best block score 91.7 below threshold 92",
+        "verdict": "supported"
+      },
+      {
+        "best_score": 96.36363636363636,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              171.59825597230972,
+              544.9833242187501,
+              249.86523883363785
+            ],
+            "bbox_px": [
+              98.084,
+              357.6406,
+              1135.8400000000001,
+              520.7626
+            ],
+            "block_id": 351,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 13,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "generating total consolidated revenue of $142.8 million",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C3"
+          ],
+          "claim_index": 0,
+          "quote": "Revenue from operations | 4,820 | 3,950 | +22.0%",
+          "text": "Helios Renewables' FY2025 revenue from operations was INR 4,820 crore.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "generating total consolidated revenue of $142.8 million",
+          "text": "Aetheris Systems' Q3 2026 total revenue was $142.8 million.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Helios Renewables' FY2025 revenue from operations was INR 4,820 crore, and Aetheris Systems' Q3 2026 total revenue was $142.8 million."
+  },
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6",
+  "conversation_id": 290,
+  "created_at": "2026-12-23T15:08:43.422Z",
+  "error": null,
+  "git_sha": "4267a6906be95a48221502c51381467e58b9592a",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Helios Renewables: INR 4,820 crore revenue from operations in FY2025 (up 22.0% from INR 3,950 crore). Aetheris Systems: $142.8 million total revenue in Q3 2026 (up 14.2% year over year). The two figures use different currencies and reporting periods.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          148
+        ],
+        "chunk_ids": [
+          "table-part-148-0"
+        ],
+        "document_id": 6,
+        "page_no": 1,
+        "quote": "Revenue from operations & 4,820 & 3,950 & +22.0\\%"
+      },
+      {
+        "block_ids": [
+          354
+        ],
+        "chunk_ids": [
+          "table-part-354-0"
+        ],
+        "document_id": 13,
+        "page_no": 1,
+        "quote": "Total Revenue & \\$125.0 & \\$136.4 & \\$142.8 & +14.2\\%"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-086",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What were Helios Renewables' FY2025 revenue from operations and Aetheris Systems' Q3 2026 total revenue?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.212270498275757
+    },
+    "citations": [
+      {
+        "best_score": 91.66666666666666,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              54.20341264160156,
+              266.6990272529448,
+              515.4592389779663,
+              473.4410439404882
+            ],
+            "bbox_px": [
+              113.000496,
+              556.00046,
+              1074.602997,
+              987.005618
+            ],
+            "block_id": 148,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Revenue from operations | 4,820 | 3,950 | +22.0%",
+        "reason": "best block score 91.7 below threshold 92",
+        "verdict": "supported"
+      },
+      {
+        "best_score": 96.36363636363636,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              171.59825597230972,
+              544.9833242187501,
+              249.86523883363785
+            ],
+            "bbox_px": [
+              98.084,
+              357.6406,
+              1135.8400000000001,
+              520.7626
+            ],
+            "block_id": 351,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 13,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "generating total consolidated revenue of $142.8 million",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-148-0",
+        "C4": "table-part-149-0",
+        "C5": "chart-353",
+        "C6": "table-part-354-0",
+        "C7": "chunk-0000",
+        "C8": "table-part-206-0"
+      },
+      "used_tokens": 2389
+    },
+    "conversation_id": 290,
+    "created_at": "2026-12-23T15:08:34.875Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3891.244,
+      "reranking": 582.807,
+      "retrieving": 71.744,
+      "rewriting": 33.313,
+      "total": 8505.46,
+      "verifying": 3247.578
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3779.611,
+              "ok": true,
+              "output_chars": 571,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-23T15:08:36.096Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 577.952,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.55349404,
+        "document_id": 13,
+        "lexical_rank": 1,
+        "lexical_score": 0.052336562,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.212270498275757
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.43541095,
+        "document_id": 6,
+        "lexical_rank": 2,
+        "lexical_score": 0.049932767,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.742490530014038
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 5,
+        "dense_score": 0.32928813,
+        "document_id": 6,
+        "lexical_rank": 6,
+        "lexical_score": 0.018237812,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.9723987579345703
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 6,
+        "dense_score": 0.32928813,
+        "document_id": 6,
+        "lexical_rank": 7,
+        "lexical_score": 0.018237812,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.9723987579345703
+      },
+      {
+        "chunk_id": "chart-353",
+        "dense_rank": 3,
+        "dense_score": 0.40675682,
+        "document_id": 13,
+        "lexical_rank": 3,
+        "lexical_score": 0.028876537,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.0873546600341797
+      },
+      {
+        "chunk_id": "table-part-354-0",
+        "dense_rank": 4,
+        "dense_score": 0.38839847,
+        "document_id": 13,
+        "lexical_rank": 4,
+        "lexical_score": 0.028876537,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.1480321884155273
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.23490496,
+        "document_id": 11,
+        "lexical_rank": 5,
+        "lexical_score": 0.02347274,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.5574941635131836
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 12,
+        "dense_score": 0.10491979,
+        "document_id": 8,
+        "lexical_rank": 25,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.7029898166656494
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What were Helios Renewables' FY2025 revenue from operations and Aetheris Systems' Q3 2026 total revenue?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What were Helios Renewables' FY2025 revenue from operations and Aetheris Systems' Q3 2026 total revenue?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "c9ffe92acb0e468195d915dbfd4df2f8"
+  },
+  "trace_id": "c9ffe92acb0e468195d915dbfd4df2f8",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 3140.25,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "FY2025 revenue from operations matches 4,820 INR crore",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Q3 2026 total revenue is 142.8 million USD",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-23T15:08:39.987Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"FY2025 revenue from operations matches 4,820 INR crore\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"Q3 2026 total revenue is 142.8 million USD\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              431.86413037930714,
+              528.4261268005372,
+              457.44112154145586
+            ],
+            "bbox_px": [
+              124.8446,
+              900.3281999999999,
+              1101.6357,
+              953.6497999999999
+            ],
+            "block_id": 294,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Exit requires successful failover and failback exercises, verified backup restoration, no unresolved severity-1 defects, updated operational runbooks, and sign-off from Cloud Engineering, Security, and Customer",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Exit requires successful failover and failback exercises, verified backup restoration, no unresolved severity-1 defects, updated operational runbooks, and sign-off from Cloud Engineering, Security, and Customer",
+          "text": "Project Northstar exit requires successful failover and failback exercises, verified backup restoration, no unresolved severity-1 defects, updated operational runbooks, and sign-off from Cloud Engineering, Security, and Customer Success.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Project Northstar exit requires successful failover and failback exercises, verified backup restoration, no unresolved severity-1 defects, updated operational runbooks, and sign-off from Cloud Engineering, Security, and Customer Success."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 243,
+  "created_at": "2026-12-22T13:52:53.069Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Exit requires successful failover and failback exercises, verified backup restoration, no unresolved severity-1 defects, updated operational runbooks, and sign-off from Cloud Engineering, Security, and Customer Success.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          294
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 10,
+        "page_no": 2,
+        "quote": "Exit requires successful failover and failback exercises, verified backup restoration, no unresolved severity-1 defects"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-041",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What does Project Northstar exit require before the migration is considered complete?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.0122883319854736
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              431.86413037930714,
+              528.4261268005372,
+              457.44112154145586
+            ],
+            "bbox_px": [
+              124.8446,
+              900.3281999999999,
+              1101.6357,
+              953.6497999999999
+            ],
+            "block_id": 294,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Exit requires successful failover and failback exercises, verified backup restoration, no unresolved severity-1 defects, updated operational runbooks, and sign-off from Cloud Engineering, Security, and Customer",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-284-0",
+        "C3": "table-part-289-0",
+        "C4": "table-part-27-0",
+        "C5": "table-part-28-0",
+        "C6": "table-part-137-0",
+        "C7": "table-part-275-0",
+        "C8": "table-part-276-0"
+      },
+      "used_tokens": 1135
+    },
+    "conversation_id": 243,
+    "created_at": "2026-12-22T13:52:25.318Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3921.294,
+      "reranking": 545.395,
+      "retrieving": 143.12,
+      "rewriting": 21.861,
+      "total": 27708.616,
+      "verifying": 22147.821
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2658.146,
+              "ok": true,
+              "output_chars": 833,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T13:52:26.409Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 538.638,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4575024,
+        "document_id": 10,
+        "lexical_rank": 1,
+        "lexical_score": 0.056790978,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.0122883319854736
+      },
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 2,
+        "dense_score": 0.3713525,
+        "document_id": 10,
+        "lexical_rank": 2,
+        "lexical_score": 0.030396355,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.6932263374328613
+      },
+      {
+        "chunk_id": "table-part-289-0",
+        "dense_rank": 3,
+        "dense_score": 0.18925609,
+        "document_id": 10,
+        "lexical_rank": 13,
+        "lexical_score": 0.008684673,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.3024468421936035
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 5,
+        "dense_score": 0.13293229,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.458847761154175
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 6,
+        "dense_score": 0.13293229,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.458847761154175
+      },
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 11,
+        "dense_score": 0.109053254,
+        "document_id": 5,
+        "lexical_rank": 6,
+        "lexical_score": 0.011820805,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.5191407203674316
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 7,
+        "dense_score": 0.12349915,
+        "document_id": 10,
+        "lexical_rank": 7,
+        "lexical_score": 0.0108558405,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.595661163330078
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 9,
+        "dense_score": 0.12301419,
+        "document_id": 10,
+        "lexical_rank": 8,
+        "lexical_score": 0.0108558405,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.6012415885925293
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What does Project Northstar exit require before the migration is considered complete?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What does Project Northstar exit require before the migration is considered complete?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "c07c14b5042c40b382d9bc26cb6821a3"
+  },
+  "trace_id": "c07c14b5042c40b382d9bc26cb6821a3",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 20871.631,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The claim matches the verbatim text in C1 regarding exit criteria, listing all conditions identically.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T13:52:30.330Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The claim matches the verbatim text in C1 regarding exit criteria, listing all conditions identically.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

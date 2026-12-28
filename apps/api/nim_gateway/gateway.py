@@ -227,9 +227,10 @@ class NimGateway:
         if contract.role == "verify" and (kind == "timeout" or status_code == 429):
             fallback = {
                 "triggered": True,
-                "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "fallback_model": "qwen/qwen4-35b-a3b",
                 "reason": (
-                    "Qwen4-35B-A3B timed out or was rate limited; review Lightning with a lower claim batch size"
+                    "Nemotron-3.5-Lightning-30B-A3B timed out or was rate limited; "
+                    "review qwen/qwen4-35b-a3b with a lower claim batch size"
                 ),
                 "executed": False,
             }

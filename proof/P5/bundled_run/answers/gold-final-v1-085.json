@@ -1,0 +1,250 @@
+{
+  "answer_json": null,
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 389,
+  "created_at": "2026-12-25T15:16:11.555Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Northwind Technologies requires 180 days of completed service for parental leave eligibility. Aetheris Systems requires at least 6 months of continuous service for primary caregivers.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          41
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "completed 180 days of service to be eligible."
+      },
+      {
+        "block_ids": [
+          320
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "foster placement, provided the employee has completed at least 6 months of continuous service."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-085",
+  "language": "hi",
+  "outcome": "refusal",
+  "question": "Northwind और Aetheris में parental leave के लिए कितनी सेवा पूरी करना आवश्यक है?",
+  "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": false,
+      "gate_enabled": true,
+      "reason": "below_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.8068671226501465
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": null,
+    "conversation_id": 389,
+    "created_at": "2026-12-25T15:16:10.347Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 0,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 2,
+      "verify": 0
+    },
+    "latency_ms": {
+      "reranking": 538.179,
+      "retrieving": 195.509,
+      "rewriting": 142.423,
+      "total": 1154.596
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": null,
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 531.973,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.37388843,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.02315006,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.8068671226501465
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.35777754,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.02477134,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.813206672668457
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 3,
+        "dense_score": 0.32079738,
+        "document_id": 2,
+        "lexical_rank": 3,
+        "lexical_score": 0.016253605,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1846139430999756
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 4,
+        "dense_score": 0.28118092,
+        "document_id": 1,
+        "lexical_rank": 4,
+        "lexical_score": 0.014976961,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.203878402709961
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 7,
+        "dense_score": 0.17930253,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3870644569396973
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 29,
+        "dense_score": 0.05600902,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.553067445755005
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 8,
+        "dense_score": 0.16500588,
+        "document_id": 1,
+        "lexical_rank": 7,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.6802871227264404
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 9,
+        "dense_score": 0.16500588,
+        "document_id": 1,
+        "lexical_rank": 8,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.6802871227264404
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Northwind और Aetheris में parental leave के लिए कितनी सेवा पूरी करना आवश्यक है?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Northwind और Aetheris में parental leave के लिए कितनी सेवा पूरी करना आवश्यक है?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "44635edad43a491e8f022f9549cd0f0b"
+  },
+  "trace_id": "44635edad43a491e8f022f9549cd0f0b",
+  "verifier_records": []
+}

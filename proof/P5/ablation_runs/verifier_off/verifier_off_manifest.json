@@ -1,0 +1,19 @@
+{
+  "ablation": "verifier_off",
+  "budget_exceeded": false,
+  "cfg_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "counts": {
+    "answers": 69,
+    "failures": 0,
+    "records": 100,
+    "refusals": 31
+  },
+  "created_at": "2026-12-26T15:27:28.497835+00:00",
+  "gateway_total": 288,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": "final_v1 rev-3 (100 items)",
+  "isolation": "packages.eval.ablate_all.verifier_off_patched (eval-only stub; restored on exit)",
+  "max_hosted_calls": 320,
+  "stub_label_audit": "pass (every verifier record labelled verifier_off)",
+  "total_wall_s": 492.6
+}

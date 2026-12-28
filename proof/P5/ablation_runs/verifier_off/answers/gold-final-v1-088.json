@@ -1,0 +1,250 @@
+{
+  "answer_json": null,
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 745,
+  "created_at": "2026-12-26T15:19:53.241Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Northwind: one-time home office setup allowance of INR 25,000 plus monthly internet reimbursement of INR 1,200 (receipts via Expensify within 30 days; equipment remains company property for 24 months). Aetheris: one-time home office setup stipend of $1,250 plus monthly internet reimbursement of $75, submitted via the ExpenseFlow portal under cost code OPEX-REM-o9.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          49
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 2,
+        "quote": "Employees approved for hybrid or remote work receive a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200."
+      },
+      {
+        "block_ids": [
+          314
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "**$1,250** and a monthly internet reimbursement of $75, submitted via the ExpenseFlow portal under cost"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-088",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "Compare the home office support that Northwind Technologies provides for approved hybrid or remote work with what Aetheris Systems provides for Permanent Remote Status employees.",
+  "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": false,
+      "gate_enabled": true,
+      "reason": "below_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.6552910804748535
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": null,
+    "conversation_id": 745,
+    "created_at": "2026-12-26T15:19:45.703Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 0,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "reranking": 1185.246,
+      "retrieving": 431.078,
+      "rewriting": 4509.406,
+      "total": 6823.221
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": null,
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1178.866,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.41653413,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.04779105,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.6552910804748535
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.45033684,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.05656465,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.665475845336914
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 4,
+        "dense_score": 0.23981062,
+        "document_id": 1,
+        "lexical_rank": 11,
+        "lexical_score": 0.0037995444,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.299097776412964
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 5,
+        "dense_score": 0.23981062,
+        "document_id": 1,
+        "lexical_rank": 12,
+        "lexical_score": 0.0037995444,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.299097776412964
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.31483126,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.028251164,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.499217987060547
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.18765524,
+        "document_id": 13,
+        "lexical_rank": 6,
+        "lexical_score": 0.011398633,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.652683973312378
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 11,
+        "dense_score": 0.13728651,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6914525032043457
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 12,
+        "dense_score": 0.13103208,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.7119739055633545
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 4375.278,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Compare the home office support that Northwind Technologies provides for approved hybrid or remote work with what Aetheris Systems provides for Permanent Remote Status employees.",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Compare home office support provided by Northwind Technologies for approved hybrid or remote work with support provided by Aetheris Systems for Permanent Remote Status employees.",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "da89fab826994efea1c28e0b5f6cefa8"
+  },
+  "trace_id": "da89fab826994efea1c28e0b5f6cefa8",
+  "verifier_records": []
+}

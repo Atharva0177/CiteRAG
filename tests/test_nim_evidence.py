@@ -57,7 +57,7 @@ def test_live_evidence_is_complete_hashed_and_secret_free(tmp_path):
     text = report.read_text(encoding="utf-8")
     assert SECRET not in text
     assert "Attempted primary calls: **5**" in text
-    assert "qwen/qwen4-35b-a3b" in text
+    assert "nvidia/nemotron-3.5-lightning-30b-a3b" in text
     assert "(mistral_model_responses/embed.json)" in text
     assert "| `mistral_model_responses/embed.json` |" in text
     assert "`chat_template_kwargs.enable_thinking`" in text
