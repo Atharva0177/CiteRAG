@@ -67,6 +67,19 @@ export interface UploadResult {
   trace_id: string;
 }
 
+/** Library row from GET /collections/{collection_id}/documents (P6-T02). */
+export interface DocumentSummary {
+  document_id: number;
+  sha256: string;
+  filename: string;
+  status: string;
+  page_count: number;
+  pages_done: number;
+  pages_failed: number;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
 export interface PageStatus {
   page_no: number;
   parse_status: string;

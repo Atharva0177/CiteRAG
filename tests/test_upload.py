@@ -88,6 +88,12 @@ class FakeRepo:
     def get_document_by_id(self, *, document_id: int) -> Document | None:
         return self.documents.get(document_id)
 
+    def list_documents(self, *, collection_id: int, user_id: int) -> list:
+        c = self.collections.get(collection_id)
+        if c is None or c.user_id != user_id:
+            return []
+        return [d for d in sorted(self.documents.values(), key=lambda d: d.id) if d.collection_id == collection_id]
+
     def delete_document(self, *, document_id: int, user_id: int) -> bool:
         d = self.documents.get(document_id)
         if d is None:

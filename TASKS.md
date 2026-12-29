@@ -939,18 +939,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p6-t02"></a>
 ### P6-T02 — Implement collections, library, upload, delete, and live progress
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-29; Python 1164 passed/10 skipped + PG-gated delete/list green, vitest 68/68, typecheck/lint 0, audit:secrets PASS 76 files, Playwright e2e 13/13; library polls `GET /collections/{id}/documents` — one call returns status + page counts for all rows; deviation documented in proof) | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-1, §7.1 FR-ING-7, §9 | **Depends:** P6-T01
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-P1-03](DECISION.md#d-p1-03)
-- **Files:** `apps/web/app/library/`, `apps/web/components/collections/`, `apps/web/components/documents/`, `apps/web/tests/library.spec.ts`
+- **Files:** `apps/web/app/library/`, `apps/web/components/collections/`, `apps/web/components/documents/`, `apps/web/tests/e2e/library.spec.ts` (Playwright `testDir`), `apps/api/routers/documents.py` (new DELETE + list routes)
 - **Steps:**
-  - [ ] Implement collection list/create and document library with filename, status, page counts, timestamps, and accessible empty/loading/error states.
-  - [ ] Upload PDF/PNG/JPG with client-side hints plus server-enforced type/size errors; display duplicate response according to resolved reject/link policy.
-  - [ ] Poll or subscribe to `GET /documents/{id}` for queued, rendering, parsing, chunking, embedding, indexed, failed and processed/total/failed page counts.
-  - [ ] Implement `DELETE /documents/{id}` with clear confirmation and failure handling; prevent accidental deletion while request is pending and refresh dependent views.
-- **Verify:** Playwright fixtures cover all seven states, partial page failures, invalid/oversized/duplicate upload, delete cancel/confirm/error, and collection isolation.
+  - [x] Implement collection list/create and document library with filename, status, page counts, timestamps, and accessible empty/loading/error states. — picker + create form, 7-state badges, "N/M pages (K failed)", `role=status`/`role="alert"` empty/loading/error states
+  - [x] Upload PDF/PNG/JPG with client-side hints plus server-enforced type/size errors; display duplicate response according to resolved reject/link policy. — `uploadErrorText` maps 415/413/409 (D-P1-03 duplicate shows `existing_document_id`)
+  - [x] Poll or subscribe to `GET /documents/{id}` for queued, rendering, parsing, chunking, embedding, indexed, failed and processed/total/failed page counts. — polls `GET /collections/{id}/documents` @2.5s while any doc non-terminal (terminal = indexed/failed); single-document `GET /documents/{id}` (P1-T06) unchanged
+  - [x] Implement `DELETE /documents/{id}` with clear confirmation and failure handling; prevent accidental deletion while request is pending and refresh dependent views. — two-step confirm, `busy` disables both buttons, 502 keeps row + surfaces error, refresh on success; backend delete order vector→DB→file is retry-safe (commit 74bd38a)
+- **Verify:** Playwright fixtures cover all seven states, partial page failures, invalid/oversized/duplicate upload, delete cancel/confirm/error, and collection isolation. — 8 library e2e specs, all green; oversized (413) covered at unit level (`uploadErrorText`), server 415/409 covered e2e
 - **Acceptance:** users can complete library workflows and see truthful live progress; no success state is shown before server confirmation; destructive action is explicit.
-- **Proof (planned):** [`proof/P6/library_workflows.md`](proof/P6/library_workflows.md), [`proof/P6/library_playwright.log`](proof/P6/library_playwright.log)
+- **Proof:** [`proof/P6/library_workflows.md`](proof/P6/library_workflows.md), [`proof/P6/library_playwright.log`](proof/P6/library_playwright.log)
 
 <a id="p6-t03"></a>
 ### P6-T03 — Implement chat, SSE status, verified answer, and failure states

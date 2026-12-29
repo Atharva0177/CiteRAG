@@ -53,6 +53,20 @@ class DocumentOut(BaseModel):
     trace_id: str
 
 
+class DocumentSummaryOut(BaseModel):
+    """P6-T02 library row: one document's headline state (no page details)."""
+
+    document_id: int
+    sha256: str
+    filename: str
+    status: str
+    page_count: int
+    pages_done: int
+    pages_failed: int
+    created_at: str | None
+    updated_at: str | None
+
+
 def create_router(
     settings: Settings,
     repo: Repository,
@@ -94,6 +108,33 @@ def create_router(
             document_id=doc.id, sha256=doc.sha256, filename=doc.filename,
             status=doc.status, duplicate=False, trace_id=trace_id,
         )
+
+    @router.get("/collections/{collection_id}/documents", response_model=list[DocumentSummaryOut])
+    def list_collection_documents(collection_id: int) -> list[DocumentSummaryOut]:
+        """P6-T02: library listing for one owned collection, oldest first."""
+        user_id = _dev_user(repo, settings)
+        collection = repo.get_collection(collection_id=collection_id, user_id=user_id)
+        if collection is None:
+            raise HTTPException(status_code=404, detail="collection not found")
+        docs = repo.list_documents(collection_id=collection_id, user_id=user_id)
+        rows = []
+        for d in docs:
+            # dev-scale N+1 is fine; pages_failed powers the partial-failure badge
+            pages = repo.list_pages(document_id=d.id)
+            rows.append(
+                DocumentSummaryOut(
+                    document_id=d.id,
+                    sha256=d.sha256,
+                    filename=d.filename,
+                    status=d.status,
+                    page_count=d.page_count,
+                    pages_done=d.pages_done,
+                    pages_failed=sum(1 for p in pages if p.parse_status == "failed"),
+                    created_at=d.created_at.isoformat() if d.created_at else None,
+                    updated_at=d.updated_at.isoformat() if d.updated_at else None,
+                )
+            )
+        return rows
 
     @router.get("/documents/{document_id}", response_model=DocumentStatusOut)
     def get_document_status(document_id: int) -> DocumentStatusOut:

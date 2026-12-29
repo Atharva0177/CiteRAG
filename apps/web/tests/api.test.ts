@@ -93,6 +93,12 @@ describe("createClient", () => {
     expect(fetchMock.mock.calls[1][0]).toBe("http://api.test/documents/9/pages/2/blocks");
   });
 
+  it("lists a collection's documents", async () => {
+    const { client, fetchMock } = capturedClient([]);
+    await client.listDocuments(4);
+    expect(fetchMock.mock.calls[0][0]).toBe("http://api.test/collections/4/documents");
+  });
+
   it("deletes a document with DELETE and resolves void on 204", async () => {
     const fetchMock = vi.fn<
       (input: string, init: RequestInit) => Promise<Response>

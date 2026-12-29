@@ -32,6 +32,7 @@ const SCHEMA_TO_TS: Record<string, string> = {
   ConversationOut: "Conversation",
   ConversationCreate: "ConversationCreate",
   DocumentOut: "UploadResult",
+  DocumentSummaryOut: "DocumentSummary",
   DocumentStatusOut: "DocumentStatus",
   PageStatusOut: "PageStatus",
   CitationBlockOut: "CitationBlock",

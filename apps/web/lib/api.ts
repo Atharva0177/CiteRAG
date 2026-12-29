@@ -16,6 +16,7 @@ import type {
   CollectionCreate,
   Conversation,
   DocumentStatus,
+  DocumentSummary,
   Message,
   PageBlocks,
   UploadResult,
@@ -49,6 +50,7 @@ export interface ApiClient {
   createConversation(collectionId: number): Promise<Conversation>;
   listMessages(conversationId: number): Promise<Message[]>;
   uploadDocument(collectionId: number, file: File): Promise<UploadResult>;
+  listDocuments(collectionId: number): Promise<DocumentSummary[]>;
   getDocument(documentId: number): Promise<DocumentStatus>;
   getPageBlocks(documentId: number, pageNo: number): Promise<PageBlocks>;
   /** Delete one document (204). Index points, DB row, stored original. */
@@ -130,6 +132,9 @@ export function createClient(options: ClientOptions): ApiClient {
         body: form,
       });
     },
+
+    listDocuments: (collectionId) =>
+      request<DocumentSummary[]>(`/collections/${collectionId}/documents`),
 
     getDocument: (documentId) => request<DocumentStatus>(`/documents/${documentId}`),
 
