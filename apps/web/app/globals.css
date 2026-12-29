@@ -1,0 +1,49 @@
+/* P6-T01: minimal accessible base styles — visible focus, skip link. */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: #111;
+  color: #fff;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+header nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  border-bottom: 1px solid #8884;
+}
+
+main {
+  padding: 1rem;
+  max-width: 60rem;
+}
+
+footer {
+  padding: 1rem;
+  border-top: 1px solid #8884;
+  font-size: 0.875rem;
+}

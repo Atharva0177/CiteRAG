@@ -923,18 +923,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p6-t01"></a>
 ### P6-T01 — Build Next.js 15 shell and typed API/SSE client
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-29; lint/typecheck/51 unit+component tests/production build/secret-bundle audit/5 Playwright e2e all green; contract parity enforced by `tests/contract.test.ts` against an offline OpenAPI snapshot) | **Owner:** Atharva
 - **PRD:** §5, §7.7, §9, §12 Secrets | **Depends:** P5 gate
 - **Decisions:** [D-F02](DECISION.md#d-f02), [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
 - **Files:** `apps/web/app/`, `apps/web/components/`, `apps/web/lib/api.ts`, `apps/web/lib/sse.ts`, `apps/web/package.json`, `apps/web/tests/`
 - **Steps:**
-  - [ ] Create Next.js **15 App Router** TypeScript shell with locked dependencies, formatting/lint/typecheck, component/test conventions, and accessible base layout.
-  - [ ] Generate or define typed REST/SSE contracts matching backend schemas, including malformed event, disconnect, retry, refusal, and failure handling.
-  - [ ] Configure API base URL without exposing NIM keys; keep provider credentials and privileged API calls server-side and test built client/server bundles for secrets.
-  - [ ] Set up component tests and Playwright with deterministic API/SSE fixtures for all ingestion and chat states.
+  - [x] Create Next.js **15 App Router** TypeScript shell with locked dependencies, formatting/lint/typecheck, component/test conventions, and accessible base layout.
+  - [x] Generate or define typed REST/SSE contracts matching backend schemas, including malformed event, disconnect, retry, refusal, and failure handling.
+  - [x] Configure API base URL without exposing NIM keys; keep provider credentials and privileged API calls server-side and test built client/server bundles for secrets.
+  - [x] Set up component tests and Playwright with deterministic API/SSE fixtures for all ingestion and chat states.
 - **Verify:** `npm run lint`, `npm run typecheck`, `npm test`, and production build pass; browser network/storage inspection reveals no provider secret.
 - **Acceptance:** typed client handles complete API/event surface without `any` escapes at trust boundaries; locked test tooling runs offline and SSE never fabricates final answers.
-- **Proof (planned):** [`proof/P6/web_bootstrap.md`](proof/P6/web_bootstrap.md), [`proof/P6/secret_bundle_audit.md`](proof/P6/secret_bundle_audit.md)
+- **Proof:** [`proof/P6/web_bootstrap.md`](proof/P6/web_bootstrap.md), [`proof/P6/secret_bundle_audit.md`](proof/P6/secret_bundle_audit.md)
 
 <a id="p6-t02"></a>
 ### P6-T02 — Implement collections, library, upload, delete, and live progress
