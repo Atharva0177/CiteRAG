@@ -94,7 +94,7 @@ def select_audit_sample(
             continue
         ranked = sorted(
             stratum["members"],
-            key=lambda item_id: hashlib.sha256(f"{seed}:{item_id}".encode("utf-8")).hexdigest(),
+            key=lambda item_id: hashlib.sha256(f"{seed}:{item_id}".encode()).hexdigest(),
         )
         selected.extend(ranked[: stratum["selected"]])
     selected.sort()
