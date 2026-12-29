@@ -1,0 +1,652 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              461.39545899086704,
+              526.1045520629883,
+              487.72966370715835
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              961.8936,
+              1096.7958,
+              1016.7938
+            ],
+            "block_id": 282,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Firmware 2.4.1 remains supported throughout the project.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              359.508168539018,
+              525.5092764892579,
+              385.1692945405159
+            ],
+            "bbox_px": [
+              124.8446,
+              749.4842,
+              1095.5548000000001,
+              802.9812
+            ],
+            "block_id": 91,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "firmware release 2.4.1. Do not confuse firmware version 2.4.1 with the cloud API version 3.2.",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              60.479998291015626,
+              554.1120519536561,
+              496.4598284912109,
+              566.5640081773339
+            ],
+            "bbox_px": [
+              126.0856,
+              1155.1843999999999,
+              1034.994,
+              1181.1436
+            ],
+            "block_id": 110,
+            "class": "Caption",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Release 2.4.1 passed all five acceptance tests on hardware revision C.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Firmware 2.4.1 remains supported throughout the project.",
+          "text": "Project Northstar keeps firmware 2.4.1 supported throughout the migration.",
+          "type": "claim"
+        },
+        {
+          "badge": "partial",
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 1,
+          "quote": "firmware release 2.4.1. Do not confuse firmware version 2.4.1 with the cloud API version 3.2.",
+          "text": "The Atlas Sensor Hub specification associates firmware release 2.4.1 with hardware revision C.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 2,
+          "quote": "Release 2.4.1 passed all five acceptance tests on hardware revision C.",
+          "text": "The Atlas Sensor Hub specification associates firmware release 2.4.1 with hardware revision C.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Project Northstar keeps firmware 2.4.1 supported throughout the migration, and the Atlas Sensor Hub specification associates firmware release 2.4.1 with hardware revision C."
+  },
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 391,
+  "created_at": "2026-12-25T15:16:29.723Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The migration plan keeps firmware 2.4.1 supported throughout the project. The Atlas Sensor Hub specification lists hardware revision C with firmware release 2.4.1 for the ASH-2.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          282
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 10,
+        "page_no": 1,
+        "quote": "Firmware 2.4.1 remains supported throughout the project."
+      },
+      {
+        "block_ids": [
+          91
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 4,
+        "page_no": 1,
+        "quote": "Canonical product identifiers: product name Atlas Sensor Hub; model ASH-2; hardware revision C; firmware release"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-087",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Which device firmware version does the Project Northstar migration plan keep supported, and which hardware revision does the Atlas Sensor Hub specification associate with that firmware?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.410521984100342
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              461.39545899086704,
+              526.1045520629883,
+              487.72966370715835
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              961.8936,
+              1096.7958,
+              1016.7938
+            ],
+            "block_id": 282,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Firmware 2.4.1 remains supported throughout the project.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              359.508168539018,
+              525.5092764892579,
+              385.1692945405159
+            ],
+            "bbox_px": [
+              124.8446,
+              749.4842,
+              1095.5548000000001,
+              802.9812
+            ],
+            "block_id": 91,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "firmware release 2.4.1. Do not confuse firmware version 2.4.1 with the cloud API version 3.2.",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              60.479998291015626,
+              554.1120519536561,
+              496.4598284912109,
+              566.5640081773339
+            ],
+            "bbox_px": [
+              126.0856,
+              1155.1843999999999,
+              1034.994,
+              1181.1436
+            ],
+            "block_id": 110,
+            "class": "Caption",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Release 2.4.1 passed all five acceptance tests on hardware revision C.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-88-0",
+        "C4": "table-part-275-0",
+        "C5": "table-part-276-0",
+        "C6": "table-part-94-0",
+        "C7": "table-part-109-0",
+        "C8": "table-part-27-0"
+      },
+      "used_tokens": 1660
+    },
+    "conversation_id": 391,
+    "created_at": "2026-12-25T15:16:17.171Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 4566.128,
+      "reranking": 573.679,
+      "retrieving": 216.392,
+      "rewriting": 618.904,
+      "total": 12498.775,
+      "verifying": 4990.62
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3888.722,
+              "ok": true,
+              "output_chars": 924,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 3,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:16:19.118Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 567.006,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.44758886,
+        "document_id": 10,
+        "lexical_rank": 2,
+        "lexical_score": 0.05378087,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.410521984100342
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.46449608,
+        "document_id": 4,
+        "lexical_rank": 1,
+        "lexical_score": 0.05595627,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5936689376831055
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 3,
+        "dense_score": 0.40140215,
+        "document_id": 4,
+        "lexical_rank": 4,
+        "lexical_score": 0.014304168,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.9783382415771484
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 6,
+        "dense_score": 0.21896303,
+        "document_id": 10,
+        "lexical_rank": 5,
+        "lexical_score": 0.0125161465,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.5047264099121094
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 5,
+        "dense_score": 0.22187266,
+        "document_id": 10,
+        "lexical_rank": 6,
+        "lexical_score": 0.0125161465,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.5268075466156006
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 7,
+        "dense_score": 0.1974746,
+        "document_id": 4,
+        "lexical_rank": 12,
+        "lexical_score": 0.007152084,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.535849094390869
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 8,
+        "dense_score": 0.194912,
+        "document_id": 4,
+        "lexical_rank": 9,
+        "lexical_score": 0.008046094,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.569638967514038
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 9,
+        "dense_score": 0.17451064,
+        "document_id": 1,
+        "lexical_rank": 15,
+        "lexical_score": 0.003576042,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.6405036449432373
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 592.563,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Which device firmware version does the Project Northstar migration plan keep supported, and which hardware revision does the Atlas Sensor Hub specification associate with that firmware?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Which device firmware version does the Project Northstar migration plan keep supported, and which hardware revision does the Atlas Sensor Hub specification associate with that firmware?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "916c0f7dbbbc44319ebc4f086421811b"
+  },
+  "trace_id": "916c0f7dbbbc44319ebc4f086421811b",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 4313.014,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly states Firmware 2.4.1 remains supported throughout the project.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C2 associates 2.4.1 with hardware revision C but the quoted text only notes not to confuse it with cloud API 3.2; the association is stated elsewhere in C2.",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        },
+        {
+          "claim_index": 2,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C2 Release 2.4.1 passed all five acceptance tests on hardware revision C.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:16:23.684Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 explicitly states Firmware 2.4.1 remains supported throughout the project.\"}, {\"claim_index\": 1, \"verdict\": \"partial\", \"reason\": \"C2 associates 2.4.1 with hardware revision C but the quoted text only notes not to confuse it with cloud API 3.2; the association is stated elsewhere in C2.\"}, {\"claim_index\": 2, \"verdict\": \"supported\", \"reason\": \"C2 Release 2.4.1 passed all five acceptance tests on hardware revision C.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

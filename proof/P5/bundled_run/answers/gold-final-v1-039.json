@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              341.7557174363424,
+              527.8308512268067,
+              379.9529345008672
+            ],
+            "bbox_px": [
+              124.8446,
+              712.4748,
+              1100.3947,
+              792.1064
+            ],
+            "block_id": 292,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The migration target is a recovery time objective (RTO) of 60 minutes and a recovery point objective (RPO) of 5 minutes for the telemetry platform.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "The migration target is a recovery time objective (RTO) of 60 minutes and a recovery point objective (RPO) of 5 minutes for the telemetry platform.",
+          "text": "Project Northstar targets an RTO of 60 minutes and an RPO of 5 minutes for the telemetry platform.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Project Northstar targets an RTO of 60 minutes and an RPO of 5 minutes for the telemetry platform."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 421,
+  "created_at": "2026-12-25T15:19:39.172Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The migration target is a recovery time objective (RTO) of 60 minutes and a recovery point objective (RPO) of 5 minutes for the telemetry platform. These are project acceptance targets and do not change customer contract terms unless separately approved.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          292
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 10,
+        "page_no": 2,
+        "quote": "The migration target is a recovery time objective (RTO) of 60 minutes and a recovery point objective (RPO) of 5"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-039",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What RTO and RPO does Project Northstar target for the telemetry platform?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.5694183111190796
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              341.7557174363424,
+              527.8308512268067,
+              379.9529345008672
+            ],
+            "bbox_px": [
+              124.8446,
+              712.4748,
+              1100.3947,
+              792.1064
+            ],
+            "block_id": 292,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The migration target is a recovery time objective (RTO) of 60 minutes and a recovery point objective (RPO) of 5 minutes for the telemetry platform.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-296-0",
+        "C3": "table-part-284-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-289-0",
+        "C6": "chunk-0000",
+        "C7": "chunk-0001",
+        "C8": "table-part-337-0"
+      },
+      "used_tokens": 2543
+    },
+    "conversation_id": 421,
+    "created_at": "2026-12-25T15:19:32.856Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3133.744,
+      "reranking": 493.231,
+      "retrieving": 189.794,
+      "rewriting": 29.187,
+      "total": 6275.198,
+      "verifying": 1455.756
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2609.913,
+              "ok": true,
+              "output_chars": 483,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:19:34.057Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 488.042,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.53037584,
+        "document_id": 10,
+        "lexical_rank": 1,
+        "lexical_score": 0.07502283,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.5694183111190796
+      },
+      {
+        "chunk_id": "table-part-296-0",
+        "dense_rank": 7,
+        "dense_score": 0.20715933,
+        "document_id": 10,
+        "lexical_rank": 2,
+        "lexical_score": 0.02605402,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -3.287109613418579
+      },
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 5,
+        "dense_score": 0.21002649,
+        "document_id": 10,
+        "lexical_rank": 9,
+        "lexical_score": 0.0108558405,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.2998580932617188
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.23559889,
+        "document_id": 4,
+        "lexical_rank": 3,
+        "lexical_score": 0.019540515,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.3158931732177734
+      },
+      {
+        "chunk_id": "table-part-289-0",
+        "dense_rank": 11,
+        "dense_score": 0.16340703,
+        "document_id": 10,
+        "lexical_rank": 17,
+        "lexical_score": 0.008684673,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.4490890502929688
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.2183443,
+        "document_id": 5,
+        "lexical_rank": 5,
+        "lexical_score": 0.0108558405,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.453429937362671
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.27658838,
+        "document_id": 9,
+        "lexical_rank": 4,
+        "lexical_score": 0.017369347,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.4785611629486084
+      },
+      {
+        "chunk_id": "table-part-337-0",
+        "dense_rank": 8,
+        "dense_score": 0.19526312,
+        "document_id": 12,
+        "lexical_rank": 19,
+        "lexical_score": 0.008684673,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.5160510540008545
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What RTO and RPO does Project Northstar target for the telemetry platform?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What RTO and RPO does Project Northstar target for the telemetry platform?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "6ddc920b2306497bba3b5eb0033b6419"
+  },
+  "trace_id": "6ddc920b2306497bba3b5eb0033b6419",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 922.711,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Context explicitly states the RTO and RPO targets for telemetry platform migration.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:19:37.191Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Context explicitly states the RTO and RPO targets for telemetry platform migration.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

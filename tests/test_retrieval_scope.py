@@ -27,7 +27,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.repositories.vector_store import SearchHit, VectorPayload, scope_filter
 from apps.api.services.retrieval import (
     DENSE_TOP_K,
@@ -76,7 +76,7 @@ class FakeGateway:
         self.calls: list[tuple[str, dict]] = []
         self.ok = ok
         self.vector = vector if vector is not None else [0.25, -0.5, 0.75, 0.125]
-        self.model = model or EXPECTED_MODELS["embed"]
+        self.model = model or LOCAL_EMBED_MODEL
 
     def call(self, role: str, body: dict):
         self.calls.append((role, body))
@@ -157,7 +157,7 @@ def test_embed_query_sends_measured_query_input_flags():
     assert len(gateway.calls) == 1
     role, body = gateway.calls[0]
     assert role == "embed"
-    assert body["model"] == EXPECTED_MODELS["embed"]
+    assert body["model"] == LOCAL_EMBED_MODEL
     assert body["input"] == [QUERY]
     assert body["input_type"] == "query", "measured query-input flag (D-P0-04)"
     assert body["modality"] == "text"
@@ -182,9 +182,9 @@ def test_embed_query_gateway_failure_raises_retrieval_error():
     "body",
     [
         {"model": "other/model", "data": [{"index": 0, "embedding": [0.1]}]},
-        {"model": EXPECTED_MODELS["embed"], "data": []},
-        {"model": EXPECTED_MODELS["embed"], "data": [{"index": 1, "embedding": [0.1]}]},
-        {"model": EXPECTED_MODELS["embed"], "data": [{"index": 0, "embedding": []}]},
+        {"model": LOCAL_EMBED_MODEL, "data": []},
+        {"model": LOCAL_EMBED_MODEL, "data": [{"index": 1, "embedding": [0.1]}]},
+        {"model": LOCAL_EMBED_MODEL, "data": [{"index": 0, "embedding": []}]},
         {"nope": True},
     ],
 )
@@ -396,7 +396,7 @@ def test_retrieve_trace_records_scope_and_model():
     )
     assert result.trace["collection_id"] == 1
     assert result.trace["doc_ids"] == [1, 2]
-    assert result.trace["embed_model"] == EXPECTED_MODELS["embed"]
+    assert result.trace["embed_model"] == LOCAL_EMBED_MODEL
     assert result.trace["gateway_calls"] == 1
     assert result.trace["dense_top_k"] == 40
     assert result.trace["lexical_top_k"] == 40

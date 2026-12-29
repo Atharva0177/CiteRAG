@@ -1,0 +1,463 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 95.57522123893806,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              49.97663671875,
+              470.780109813193,
+              543.8529002929687,
+              603.5815065391885
+            ],
+            "bbox_px": [
+              104.16000000000001,
+              981.1876,
+              1133.484,
+              1257.9687999999999
+            ],
+            "block_id": 342,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 12,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "HL-5038 | High | Worker GPU VRAM exhausted during batching. | Reduce max_batch_size in helios.yaml from 64 to 16.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "HL-5038 | High | Worker GPU VRAM exhausted during batching. | Reduce max_batch_size in helios.yaml from 64 to 16.",
+          "text": "HL-5038 indicates worker GPU VRAM exhaustion during batching, and the recommended remediation is to reduce max_batch_size in helios.yaml from 64 to 16.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "HL-5038 indicates worker GPU VRAM exhaustion during batching, and the recommended remediation is to reduce max_batch_size in helios.yaml from 64 to 16."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 262,
+  "created_at": "2026-12-22T14:00:05.225Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "HL-5038 is a High-severity error caused by worker GPU VRAM exhaustion during batching. The recommended action is to reduce max_batch_size in helios.yaml from 64 to 16.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          342
+        ],
+        "chunk_ids": [
+          "table-part-342-0"
+        ],
+        "document_id": 12,
+        "page_no": 1,
+        "quote": "Worker GPU VRAM exhausted during batching."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-049",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What does Helios Engine error HL-5038 indicate and what is the recommended remediation?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.9396623373031616
+    },
+    "citations": [
+      {
+        "best_score": 95.57522123893806,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              49.97663671875,
+              470.780109813193,
+              543.8529002929687,
+              603.5815065391885
+            ],
+            "bbox_px": [
+              104.16000000000001,
+              981.1876,
+              1133.484,
+              1257.9687999999999
+            ],
+            "block_id": 342,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 12,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "HL-5038 | High | Worker GPU VRAM exhausted during batching. | Reduce max_batch_size in helios.yaml from 64 to 16.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-342-0",
+        "C2": "chunk-0000",
+        "C3": "table-part-78-0",
+        "C4": "table-part-116-0",
+        "C5": "table-part-117-0",
+        "C6": "table-part-250-0",
+        "C7": "table-part-125-0",
+        "C8": "table-part-88-0"
+      },
+      "used_tokens": 747
+    },
+    "conversation_id": 262,
+    "created_at": "2026-12-22T13:59:47.102Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3293.142,
+      "reranking": 591.631,
+      "retrieving": 175.038,
+      "rewriting": 26.087,
+      "total": 17971.977,
+      "verifying": 13392.91
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3242.438,
+              "ok": true,
+              "output_chars": 555,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T13:59:48.287Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 586.707,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-342-0",
+        "dense_rank": 1,
+        "dense_score": 0.49340403,
+        "document_id": 12,
+        "lexical_rank": 1,
+        "lexical_score": 0.025541382,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.9396623373031616
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.27920526,
+        "document_id": 12,
+        "lexical_rank": 2,
+        "lexical_score": 0.019842064,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.145918607711792
+      },
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 4,
+        "dense_score": 0.16042775,
+        "document_id": 3,
+        "lexical_rank": 5,
+        "lexical_score": 0.007599089,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 3,
+        "rerank_score": -3.342099905014038
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 14,
+        "dense_score": 0.0671785,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.668353319168091
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 15,
+        "dense_score": 0.0671785,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.668353319168091
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 25,
+        "dense_score": 0.05170859,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.7218356132507324
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 5,
+        "dense_score": 0.126994,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.009498861,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.782963514328003
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 11,
+        "dense_score": 0.075809404,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.806922674179077
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What does Helios Engine error HL-5038 indicate and what is the recommended remediation?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What does Helios Engine error HL-5038 indicate and what is the recommended remediation?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "921186584bb4495a85b2cb323594c8c3"
+  },
+  "trace_id": "921186584bb4495a85b2cb323594c8c3",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 13337.46,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C1 exactly matches the claim about HL-5038's root cause and recommended remediation.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T13:59:51.580Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C1 exactly matches the claim about HL-5038's root cause and recommended remediation.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

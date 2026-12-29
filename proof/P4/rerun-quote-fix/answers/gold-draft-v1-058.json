@@ -1,0 +1,539 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              365.58255220388105,
+              544.3883642578126,
+              428.0278224007687
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              761.9376,
+              1134.6000000000001,
+              892.0844000000001
+            ],
+            "block_id": 316,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Full-time employees accrue Paid Time Off on a bi-weekly basis starting on their first day of employment.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 93.25842696629213,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              49.97663671875,
+              439.2208425303994,
+              543.8529002929687,
+              535.8342794387916
+            ],
+            "bbox_px": [
+              104.16000000000001,
+              915.4126,
+              1133.484,
+              1116.7718
+            ],
+            "block_id": 317,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C4",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "0 to 2 Years | 18 Days (144 hrs) | 5.54 hrs | 5 Days (40 hrs) 3 to 5 Years | 22 Days (176",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Full-time employees accrue Paid Time Off on a bi-weekly basis starting on their first day of employment.",
+          "text": "Full-time employees accrue Paid Time Off on a bi-weekly basis starting on their first day of employment.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C4"
+          ],
+          "claim_index": 1,
+          "quote": "0 to 2 Years | 18 Days (144 hrs) | 5.54 hrs | 5 Days (40 hrs) 3 to 5 Years | 22 Days (176",
+          "text": "Annual accrual is 18 days for employees with 0 to 2 years of tenure, 22 days for 3 to 5 years, and 26 days for 6+ years.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Aetheris Systems employees accrue Paid Time Off bi-weekly starting on their first day of employment, with annual accrual based on tenure tier: 18 days for 0 to 2 years, 22 days for 3 to 5 years, and 26 days for 6+ years."
+  },
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 180,
+  "created_at": "2026-12-21T08:05:59.569Z",
+  "error": null,
+  "git_sha": "c78d3441d68ed58caf9529e1aa242f358ac7d9b5",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "partially_answerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-058",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What is the annual leave allowance in days for Aetheris Systems employees?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.180044174194336
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              365.58255220388105,
+              544.3883642578126,
+              428.0278224007687
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              761.9376,
+              1134.6000000000001,
+              892.0844000000001
+            ],
+            "block_id": 316,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Full-time employees accrue Paid Time Off on a bi-weekly basis starting on their first day of employment.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 93.25842696629213,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              49.97663671875,
+              439.2208425303994,
+              543.8529002929687,
+              535.8342794387916
+            ],
+            "bbox_px": [
+              104.16000000000001,
+              915.4126,
+              1133.484,
+              1116.7718
+            ],
+            "block_id": 317,
+            "class": "Table",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C4",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "0 to 2 Years | 18 Days (144 hrs) | 5.54 hrs | 5 Days (40 hrs) 3 to 5 Years | 22 Days (176",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-12-0",
+        "C3": "table-part-42-0",
+        "C4": "table-part-317-0",
+        "C5": "table-part-4-0",
+        "C6": "chunk-0001",
+        "C7": "chunk-0000",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 2407
+    },
+    "conversation_id": 180,
+    "created_at": "2026-12-21T08:05:50.564Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 4425.676,
+      "reranking": 1112.021,
+      "retrieving": 182.569,
+      "rewriting": 28.492,
+      "total": 8965.341,
+      "verifying": 2261.233
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 4198.397,
+              "ok": true,
+              "output_chars": 935,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T08:05:52.371Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1106.791,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.49532586,
+        "document_id": 11,
+        "lexical_rank": 2,
+        "lexical_score": 0.06129208,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.180044174194336
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 2,
+        "dense_score": 0.4401098,
+        "document_id": 1,
+        "lexical_rank": 6,
+        "lexical_score": 0.044615094,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.354249954223633
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 5,
+        "dense_score": 0.35079917,
+        "document_id": 2,
+        "lexical_rank": 7,
+        "lexical_score": 0.03463958,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.506547689437866
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 6,
+        "dense_score": 0.30210525,
+        "document_id": 11,
+        "lexical_rank": 10,
+        "lexical_score": 0.021814136,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.786871910095215
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 17,
+        "dense_score": 0.12253638,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.010622978210449
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 7,
+        "dense_score": 0.27593416,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.045896083,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.051807165145874
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.3932538,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.06388234,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.207031726837158
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 8,
+        "dense_score": 0.2515846,
+        "document_id": 13,
+        "lexical_rank": 8,
+        "lexical_score": 0.02605402,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.2649340629577637
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is the annual leave allowance in days for Aetheris Systems employees?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is the annual leave allowance in days for Aetheris Systems employees?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ecbcfce53a1345a9a9a52a9c68277d47"
+  },
+  "trace_id": "ecbcfce53a1345a9a9a52a9c68277d47",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 2025.24,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The quote from C1 matches the claim verbatim.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C4 tenure tier table confirms 18 days (0-2 yrs), 22 days (3-5 yrs), and 26 days (6+ yrs).",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T08:05:56.796Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The quote from C1 matches the claim verbatim.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C4 tenure tier table confirms 18 days (0-2 yrs), 22 days (3-5 yrs), and 26 days (6+ yrs).\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

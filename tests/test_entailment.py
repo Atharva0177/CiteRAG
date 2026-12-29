@@ -2,13 +2,13 @@
 
 One batched verify call per answer carries every claim that survived the
 structural + quote gate (P4-T03), with the frozen ``roles.verify`` settings
-(Qwen4-35B-A3B — the measured-latency switch from GLM 5.3-flash recorded in
-D-P4-02, itself the documented switch from the TASKS title's "Mistral Large
-4"). Invalid verifier output is terminal (no repair budget for the verifier);
-transport failures follow the gateway's Lightning fallback, and a failed
-fallback triggers one bounded module-level retry round at the configured
-lower claim batch size. Fail-closed: a claim without a validated verdict can
-never display as supported.
+(Nemotron-3.5-Lightning-30B-A3B — the measured-latency switch from
+qwen/qwen4-35b-a3b recorded in D-P5-04, itself the D-P4-02 switch from GLM
+5.3-flash). Invalid verifier output is terminal (no repair budget for the
+verifier); transport failures follow the gateway's qwen fallback, and a
+failed fallback triggers one bounded module-level retry round at the
+configured lower claim batch size. Fail-closed: a claim without a validated
+verdict can never display as supported.
 
 Zero hosted calls: every test injects a scripted gateway or none at all.
 """
@@ -53,7 +53,7 @@ CHUNK_C1 = (
 QUOTE_0 = "The Atlas Sensor Hub supports up to 32 registered sensor channels."
 QUOTE_1 = "The buffer retains up to 30 days of data at the default sampling interval."
 
-FALLBACK_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
+FALLBACK_MODEL = "qwen/qwen4-35b-a3b"
 FALLBACK_EXECUTED = {
     "triggered": True,
     "fallback_model": FALLBACK_MODEL,
@@ -150,13 +150,23 @@ def single_verdict(index: int, verdict: str = "supported") -> str:
 
 def test_prompt_is_versioned_and_comments_stay_out_of_body():
     prompt = load_verify_prompt()
-    assert prompt.version == "p4-t04-verify-v1"
+    assert prompt.version == "p4-t04-verify-v2"
     assert prompt.template.strip()
     assert not any(line.lstrip().startswith("#") for line in prompt.template.splitlines())
     # The prompt demands the exact verifier JSON shape.
     assert "claim_index" in prompt.template
     for verdict in VERDICTS:
         assert verdict in prompt.template
+
+
+def test_prompt_v2_removes_the_hardcoded_example_index_anchor():
+    # D-P5-05 (084 root cause): Lightning echoed the literal example index 0
+    # from the v1 prompt when the batch did not start at claim 0. The v2
+    # example uses a placeholder, and the sent indices are the only authority.
+    prompt = load_verify_prompt()
+    assert '"claim_index": 0' not in prompt.template
+    assert "<INDEX>" in prompt.template
+    assert "Sent claim indices" in prompt.template
 
 
 def test_prompt_missing_version_header_raises(tmp_path):
@@ -171,7 +181,7 @@ def test_prompt_missing_version_header_raises(tmp_path):
 
 def test_settings_trace_frozen_verify_role():
     settings = load_verify_settings()
-    assert settings.model == "qwen/qwen4-35b-a3b"
+    assert settings.model == "nvidia/nemotron-3.5-lightning-30b-a3b"
     assert settings.max_tokens == 2048
     assert settings.enable_thinking is False
     assert settings.fallback_model == FALLBACK_MODEL
@@ -210,8 +220,8 @@ def test_config_identity_traces_every_frozen_field():
     settings = load_verify_settings()
     identity = verify_config_identity(prompt.version, settings)
     assert identity == {
-        "prompt_version": "p4-t04-verify-v1",
-        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v2",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
         "max_tokens": 2048,
         "enable_thinking": False,
         "fallback_model": FALLBACK_MODEL,
@@ -229,7 +239,7 @@ def test_body_contract_matches_frozen_p0_verify_wire_format():
         claim_results, prompt=load_verify_prompt(), settings=load_verify_settings()
     )
     assert set(body) == {"model", "messages", "max_tokens", "chat_template_kwargs", "stream"}
-    assert body["model"] == "qwen/qwen4-35b-a3b"
+    assert body["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
     assert body["max_tokens"] == 2048
     assert body["chat_template_kwargs"] == {"enable_thinking": False}
     assert body["stream"] is False
@@ -242,6 +252,25 @@ def test_body_contract_matches_frozen_p0_verify_wire_format():
         assert f"{index}. " in user["content"]
     assert QUOTE_0 in user["content"]
     assert "The hub supports 64 registered channels." in user["content"]
+    # D-P5-05: the exact sent indices are enumerated so the model copies them.
+    assert "Sent claim indices: 0, 1, 2" in user["content"]
+
+
+def test_body_sent_indices_reflect_quote_stage_subsets():
+    # The 084 exposure: claim 0 dropped at the quote stage, batch sent [1].
+    # The sent-indices line must list exactly the claims actually sent.
+    payload = payload_of(
+        sentence("Bad quote claim.", "The buffer flies to the moon."),
+        sentence("Good claim.", QUOTE_1),
+    )
+    verified = _verified_results(payload)
+    claims = build_verify_claims(verified, payload, {"C1": CHUNK_C1})
+    assert [c.claim_index for c in claims] == [1]
+    body = build_verify_body(
+        claims, prompt=load_verify_prompt(), settings=load_verify_settings()
+    )
+    user_content = body["messages"][1]["content"]
+    assert "Sent claim indices: 1" in user_content
 
 
 def test_build_verify_claims_skips_quote_stage_failures():
@@ -325,8 +354,8 @@ def test_normal_path_makes_one_batched_call_with_all_claims():
     # Persisted audit: model, raw output, latency, no fallback.
     record = decision.record
     assert record["task"] == "P4-T04"
-    assert record["model"] == "qwen/qwen4-35b-a3b"
-    assert record["prompt_version"] == "p4-t04-verify-v1"
+    assert record["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
+    assert record["prompt_version"] == "p4-t04-verify-v2"
     assert "claim_index" in record["raw_output"]
     assert record["fallback"] is None
     assert record["calls"][0]["ok"] is True

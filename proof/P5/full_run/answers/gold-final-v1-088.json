@@ -1,0 +1,563 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              210.33709837293355,
+              523.1877017517089,
+              266.8757104155781
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              438.5,
+              1090.7149,
+              556.3688
+            ],
+            "block_id": 49,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Employees approved for hybrid or remote work receive a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.26027397260275,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              248.51871009623864,
+              542.6629803710938,
+              325.4391642201676
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              517.9562,
+              1131.0040000000001,
+              678.2718
+            ],
+            "block_id": 314,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Employees approved for Permanent Remote Status receive a one-time home office setup stipend of $1,250 and a monthly internet reimbursement of $75.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Employees approved for hybrid or remote work receive a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200.",
+          "text": "Northwind Technologies provides employees approved for hybrid or remote work a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 1,
+          "quote": "Employees approved for Permanent Remote Status receive a one-time home office setup stipend of $1,250 and a monthly internet reimbursement of $75.",
+          "text": "Aetheris Systems provides employees approved for Permanent Remote Status a one-time home office setup stipend of $1,250 and a monthly internet reimbursement of $75.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Northwind Technologies provides employees approved for hybrid or remote work a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200. Aetheris Systems provides employees approved for Permanent Remote Status a one-time home office setup stipend of $1,250 and a monthly internet reimbursement of $75."
+  },
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 192,
+  "created_at": "2026-12-22T13:26:51.621Z",
+  "error": null,
+  "git_sha": "099a2d80571f031203968df77976ccba9ee5e98c",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Northwind: one-time home office setup allowance of INR 25,000 plus monthly internet reimbursement of INR 1,200 (receipts via Expensify within 30 days; equipment remains company property for 24 months). Aetheris: one-time home office setup stipend of $1,250 plus monthly internet reimbursement of $75, submitted via the ExpenseFlow portal under cost code OPEX-REM-o9.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          49
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 2,
+        "quote": "Employees approved for hybrid or remote work receive a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200."
+      },
+      {
+        "block_ids": [
+          314
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "**$1,250** and a monthly internet reimbursement of $75, submitted via the ExpenseFlow portal under cost"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-088",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Compare the home office support that Northwind Technologies provides for approved hybrid or remote work with what Aetheris Systems provides for Permanent Remote Status employees.",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.6552910804748535
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              210.33709837293355,
+              523.1877017517089,
+              266.8757104155781
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              438.5,
+              1090.7149,
+              556.3688
+            ],
+            "block_id": 49,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Employees approved for hybrid or remote work receive a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.26027397260275,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              248.51871009623864,
+              542.6629803710938,
+              325.4391642201676
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              517.9562,
+              1131.0040000000001,
+              678.2718
+            ],
+            "block_id": 314,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Employees approved for Permanent Remote Status receive a one-time home office setup stipend of $1,250 and a monthly internet reimbursement of $75.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-27-0",
+        "C4": "table-part-28-0",
+        "C5": "chunk-0000",
+        "C6": "chunk-0000",
+        "C7": "table-part-12-0",
+        "C8": "table-part-250-0"
+      },
+      "used_tokens": 2841
+    },
+    "conversation_id": 192,
+    "created_at": "2026-12-22T13:25:11.158Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 14424.576,
+      "reranking": 612.789,
+      "retrieving": 360.059,
+      "rewriting": 679.055,
+      "total": 100418.034,
+      "verifying": 82543.977
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 12398.911,
+              "ok": true,
+              "output_chars": 1196,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-22T13:25:13.227Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 607.489,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.41653413,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.04779105,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.6552910804748535
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.45033684,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.05656465,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.665475845336914
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 4,
+        "dense_score": 0.23981062,
+        "document_id": 1,
+        "lexical_rank": 11,
+        "lexical_score": 0.0037995444,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.299097776412964
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 5,
+        "dense_score": 0.23981062,
+        "document_id": 1,
+        "lexical_rank": 12,
+        "lexical_score": 0.0037995444,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.299097776412964
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.31483126,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.028251164,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.499217987060547
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.18765524,
+        "document_id": 13,
+        "lexical_rank": 6,
+        "lexical_score": 0.011398633,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.652683973312378
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 11,
+        "dense_score": 0.13728651,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6914525032043457
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 12,
+        "dense_score": 0.13103208,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.7119739055633545
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 656.902,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Compare the home office support that Northwind Technologies provides for approved hybrid or remote work with what Aetheris Systems provides for Permanent Remote Status employees.",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Compare home office support provided by Northwind Technologies for approved hybrid or remote work with support provided by Aetheris Systems for Permanent Remote Status employees.",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "502503d2e2984056a6f0d896e8d16860"
+  },
+  "trace_id": "502503d2e2984056a6f0d896e8d16860",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 80568.002,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The quoted text in C1 exactly matches the claim's details: INR 25,000 one-time allowance and INR 1,200 monthly reimbursement.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The quoted text in C2 exactly matches the claim's details: $1,250 one-time stipend and $75 monthly reimbursement.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-22T13:25:27.651Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The quoted text in C1 exactly matches the claim's details: INR 25,000 one-time allowance and INR 1,200 monthly reimbursement.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"The quoted text in C2 exactly matches the claim's details: $1,250 one-time stipend and $75 monthly reimbursement.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

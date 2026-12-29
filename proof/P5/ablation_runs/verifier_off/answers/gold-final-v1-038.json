@@ -1,0 +1,895 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 77.44360902255639,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              119.76944543457032,
+              65.03623081691104,
+              473.77982913208007,
+              109.79596535067132
+            ],
+            "bbox_px": [
+              249.6892,
+              135.58419999999998,
+              987.7119,
+              228.89700000000002
+            ],
+            "block_id": 234,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              90.6604698791504,
+              113.07722408528907,
+              503.4245527038574,
+              126.20225902376012
+            ],
+            "bbox_px": [
+              189.0043,
+              235.7376,
+              1049.5137,
+              263.09999999999997
+            ],
+            "block_id": 235,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              166.92352126876008,
+              519.1398278503418,
+              241.2145844140802
+            ],
+            "bbox_px": [
+              135.7654,
+              347.9936,
+              1082.2761,
+              502.8718
+            ],
+            "block_id": 237,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              409.4842631124271,
+              511.57982806396484,
+              439.0997265633361
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              853.6718000000001,
+              1066.5154,
+              915.4126
+            ],
+            "block_id": 241,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              539.6408595855983,
+              516.818253112793,
+              598.7876516480673
+            ],
+            "bbox_px": [
+              135.7654,
+              1125.0156,
+              1077.4361999999999,
+              1248.3218
+            ],
+            "block_id": 244,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              639.5930487324164,
+              523.1877017517089,
+              714.4730557531807
+            ],
+            "bbox_px": [
+              135.7654,
+              1333.3908,
+              1090.7149,
+              1489.4968
+            ],
+            "block_id": 246,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              506.3414030151368,
+              802.5622325517653,
+              533.0692762756347,
+              813.079087470412
+            ],
+            "bbox_px": [
+              1055.5946000000001,
+              1673.1406,
+              1111.3155,
+              1695.0656000000001
+            ],
+            "block_id": 248,
+            "class": "Text",
+            "html": null,
+            "order_idx": 14,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              240.5415056992868,
+              522.0566781616211,
+              284.6281615182537
+            ],
+            "bbox_px": [
+              135.7654,
+              501.4686,
+              1088.357,
+              593.3782
+            ],
+            "block_id": 251,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              352.3567071943383,
+              527.2355756530762,
+              396.359228173956
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              734.5752,
+              1099.1537,
+              826.3094
+            ],
+            "block_id": 254,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              428.58287164468936,
+              502.82927713012697,
+              487.05658499236495
+            ],
+            "bbox_px": [
+              135.7654,
+              893.4875999999999,
+              1048.2727,
+              1015.3906
+            ],
+            "block_id": 256,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              520.6263858926851,
+              526.1045520629883,
+              610.6506639963008
+            ],
+            "bbox_px": [
+              133.2834,
+              1085.3752,
+              1096.7958,
+              1273.0532
+            ],
+            "block_id": 258,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              642.8743074670341,
+              506.3414030151368,
+              702.0210995295031
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1340.2314,
+              1055.5946000000001,
+              1463.5376
+            ],
+            "block_id": 260,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              742.0692830597096,
+              500.50770239257815,
+              771.6847465106187
+            ],
+            "bbox_px": [
+              135.7654,
+              1547.028,
+              1043.4328,
+              1608.7688
+            ],
+            "block_id": 262,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              505.1508518676757,
+              802.5622325517653,
+              533.6645518493652,
+              813.079087470412
+            ],
+            "bbox_px": [
+              1053.1126,
+              1673.1406,
+              1112.5565,
+              1695.0656000000001
+            ],
+            "block_id": 264,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Credits must be requested within 30 days of the end of the month in which the incident occurred... The maximum credit in any month is",
+        "reason": "best block score 77.4 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Credits must be requested within 30 days of the end of the month in which the incident occurred... The maximum credit in any month is",
+          "text": "Credits must be requested within 30 days of the end of the month in which the incident occurred, and the maximum credit in any month is 50 percent of that month's fees.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Service credits must be requested within 30 days of the end of the month in which the incident occurred, and the maximum credit in any month is 50 percent of that month's fees."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 769,
+  "created_at": "2026-12-26T15:23:01.277Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Credits must be requested within 30 days of the end of the month in which the incident occurred, by opening a support ticket titled SLA Credit Request. The maximum credit in any month is 50 percent of that month's fees.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          244
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 9,
+        "page_no": 1,
+        "quote": "Credits must be requested within 30 days of the end of the month in which the incident occurred"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-038",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Within how long must CloudNest service credits be requested, and what is the monthly credit cap?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.7737905979156494
+    },
+    "citations": [
+      {
+        "best_score": 77.44360902255639,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              119.76944543457032,
+              65.03623081691104,
+              473.77982913208007,
+              109.79596535067132
+            ],
+            "bbox_px": [
+              249.6892,
+              135.58419999999998,
+              987.7119,
+              228.89700000000002
+            ],
+            "block_id": 234,
+            "class": "Title",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              90.6604698791504,
+              113.07722408528907,
+              503.4245527038574,
+              126.20225902376012
+            ],
+            "bbox_px": [
+              189.0043,
+              235.7376,
+              1049.5137,
+              263.09999999999997
+            ],
+            "block_id": 235,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              166.92352126876008,
+              519.1398278503418,
+              241.2145844140802
+            ],
+            "bbox_px": [
+              135.7654,
+              347.9936,
+              1082.2761,
+              502.8718
+            ],
+            "block_id": 237,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              409.4842631124271,
+              511.57982806396484,
+              439.0997265633361
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              853.6718000000001,
+              1066.5154,
+              915.4126
+            ],
+            "block_id": 241,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              539.6408595855983,
+              516.818253112793,
+              598.7876516480673
+            ],
+            "bbox_px": [
+              135.7654,
+              1125.0156,
+              1077.4361999999999,
+              1248.3218
+            ],
+            "block_id": 244,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              639.5930487324164,
+              523.1877017517089,
+              714.4730557531807
+            ],
+            "bbox_px": [
+              135.7654,
+              1333.3908,
+              1090.7149,
+              1489.4968
+            ],
+            "block_id": 246,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              506.3414030151368,
+              802.5622325517653,
+              533.0692762756347,
+              813.079087470412
+            ],
+            "bbox_px": [
+              1055.5946000000001,
+              1673.1406,
+              1111.3155,
+              1695.0656000000001
+            ],
+            "block_id": 248,
+            "class": "Text",
+            "html": null,
+            "order_idx": 14,
+            "page_no": 1
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              240.5415056992868,
+              522.0566781616211,
+              284.6281615182537
+            ],
+            "bbox_px": [
+              135.7654,
+              501.4686,
+              1088.357,
+              593.3782
+            ],
+            "block_id": 251,
+            "class": "Text",
+            "html": null,
+            "order_idx": 2,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              352.3567071943383,
+              527.2355756530762,
+              396.359228173956
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              734.5752,
+              1099.1537,
+              826.3094
+            ],
+            "block_id": 254,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              428.58287164468936,
+              502.82927713012697,
+              487.05658499236495
+            ],
+            "bbox_px": [
+              135.7654,
+              893.4875999999999,
+              1048.2727,
+              1015.3906
+            ],
+            "block_id": 256,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              520.6263858926851,
+              526.1045520629883,
+              610.6506639963008
+            ],
+            "bbox_px": [
+              133.2834,
+              1085.3752,
+              1096.7958,
+              1273.0532
+            ],
+            "block_id": 258,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              642.8743074670341,
+              506.3414030151368,
+              702.0210995295031
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1340.2314,
+              1055.5946000000001,
+              1463.5376
+            ],
+            "block_id": 260,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              742.0692830597096,
+              500.50770239257815,
+              771.6847465106187
+            ],
+            "bbox_px": [
+              135.7654,
+              1547.028,
+              1043.4328,
+              1608.7688
+            ],
+            "block_id": 262,
+            "class": "Text",
+            "html": null,
+            "order_idx": 13,
+            "page_no": 2
+          },
+          {
+            "bbox_pdf": [
+              505.1508518676757,
+              802.5622325517653,
+              533.6645518493652,
+              813.079087470412
+            ],
+            "bbox_px": [
+              1053.1126,
+              1673.1406,
+              1112.5565,
+              1695.0656000000001
+            ],
+            "block_id": 264,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "all_chunk_blocks",
+        "page_end": 2,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Credits must be requested within 30 days of the end of the month in which the incident occurred... The maximum credit in any month is",
+        "reason": "best block score 77.4 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0001",
+        "C3": "table-part-242-0",
+        "C4": "table-part-243-0",
+        "C5": "table-part-239-0",
+        "C6": "table-part-250-0",
+        "C7": "table-part-116-0",
+        "C8": "table-part-117-0"
+      },
+      "used_tokens": 1215
+    },
+    "conversation_id": 769,
+    "created_at": "2026-12-26T15:22:44.120Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 14456.479,
+      "reranking": 1190.314,
+      "retrieving": 219.836,
+      "rewriting": 125.751,
+      "total": 17114.619,
+      "verifying": 0.086
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "verifier-off-eval"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 13403.548,
+              "ok": true,
+              "output_chars": 650,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-26T15:22:46.133Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1185.153,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.48684734,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.06405088,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.7737905979156494
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 4,
+        "dense_score": 0.30116358,
+        "document_id": 9,
+        "lexical_rank": 17,
+        "lexical_score": 0.0067547457,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -3.075794219970703
+      },
+      {
+        "chunk_id": "table-part-242-0",
+        "dense_rank": 2,
+        "dense_score": 0.31557512,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1559507846832275
+      },
+      {
+        "chunk_id": "table-part-243-0",
+        "dense_rank": 3,
+        "dense_score": 0.31557512,
+        "document_id": 9,
+        "lexical_rank": 6,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.1559507846832275
+      },
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 5,
+        "dense_score": 0.22844249,
+        "document_id": 9,
+        "lexical_rank": 18,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.398860216140747
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 19,
+        "dense_score": 0.10793177,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.5099754333496094
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 20,
+        "dense_score": 0.10234015,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.743398904800415
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 21,
+        "dense_score": 0.10234015,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.743398904800415
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Within how long must CloudNest service credits be requested, and what is the monthly credit cap?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Within how long must CloudNest service credits be requested, and what is the monthly credit cap?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ab831035febe4f6d873e865992c37128"
+  },
+  "trace_id": "ab831035febe4f6d873e865992c37128",
+  "verifier_records": [
+    {
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "gateway_calls": 0,
+      "mode": "eval-only",
+      "model": "verifier-off-eval",
+      "note": "P5-T05 verifier-off ablation; not a production verification",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P5-T05",
+      "verifier_off": true
+    }
+  ]
+}

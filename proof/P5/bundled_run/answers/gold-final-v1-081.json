@@ -1,0 +1,250 @@
+{
+  "answer_json": null,
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 441,
+  "created_at": "2026-12-25T15:21:47.644Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Maximum year-end carryover is 10 days (80 hours). Hours exceeding the cap on December 31 are forfeited unless an approved Carryover Exception Form (HR-F112) is filed prior to November 15.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          316
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "forfeited unless an approved Carryover Exception Form (HR-F112) is filed prior to November 15."
+      },
+      {
+        "block_ids": [
+          317
+        ],
+        "chunk_ids": [
+          "table-part-317-0"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "6+ Years & 26 Days (208 hrs) & 8.00 hrs & 10 Days (80 hrs)"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-081",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "For an Aetheris employee with 6+ years of tenure, what is the maximum year-end PTO carryover, and by what date must the Carryover Exception Form be filed to exceed the cap?",
+  "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": false,
+      "gate_enabled": true,
+      "reason": "below_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.491771697998047
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": null,
+    "conversation_id": 441,
+    "created_at": "2026-12-25T15:21:46.169Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 0,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 2,
+      "verify": 0
+    },
+    "latency_ms": {
+      "reranking": 594.509,
+      "retrieving": 208.097,
+      "rewriting": 123.217,
+      "total": 1425.601
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": null,
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 589.247,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Retrieval confidence for that question is below the calibrated abstention threshold; I will not answer without grounding.",
+    "retrieved": [
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 1,
+        "dense_score": 0.44947597,
+        "document_id": 11,
+        "lexical_rank": 2,
+        "lexical_score": 0.024169324,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.491771697998047
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.3386721,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.0546976,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.603541374206543
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 5,
+        "dense_score": 0.18460725,
+        "document_id": 2,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1848621368408203
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 15,
+        "dense_score": 0.10746553,
+        "document_id": 1,
+        "lexical_rank": 15,
+        "lexical_score": 0.0047494303,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.273871660232544
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 6,
+        "dense_score": 0.15622914,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.3499081134796143
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 32,
+        "dense_score": 0.059911087,
+        "document_id": 8,
+        "lexical_rank": 18,
+        "lexical_score": 0.0047494303,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.398745059967041
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.22965252,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.021319667,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.616434335708618
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 8,
+        "dense_score": 0.14881451,
+        "document_id": 2,
+        "lexical_rank": 16,
+        "lexical_score": 0.0047494303,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.65358829498291
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "For an Aetheris employee with 6+ years of tenure, what is the maximum year-end PTO carryover, and by what date must the Carryover Exception Form be filed to exceed the cap?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "For an Aetheris employee with 6+ years of tenure, what is the maximum year-end PTO carryover, and by what date must the Carryover Exception Form be filed to exceed the cap?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "223d323b2058441bb0939245625fbea9"
+  },
+  "trace_id": "223d323b2058441bb0939245625fbea9",
+  "verifier_records": []
+}

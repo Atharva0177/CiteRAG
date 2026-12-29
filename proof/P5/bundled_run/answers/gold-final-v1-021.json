@@ -1,0 +1,474 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              166.92352126876008,
+              517.3540011291504,
+              241.2145844140802
+            ],
+            "bbox_px": [
+              135.7654,
+              347.9936,
+              1078.5531,
+              502.8718
+            ],
+            "block_id": 146,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "We commissioned 640 MW of new solar and wind capacity, bringing our total operational portfolio to 3.2 GW across Rajasthan, Gujarat, Karnataka and Tamil Nadu.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "We commissioned 640 MW of new solar and wind capacity, bringing our total operational portfolio to 3.2 GW across Rajasthan, Gujarat, Karnataka and Tamil Nadu.",
+          "text": "Helios Renewables commissioned 640 MW of new solar and wind capacity in FY2025, bringing its total operational portfolio to 3.2 GW across Rajasthan, Gujarat, Karnataka and Tamil Nadu.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Helios Renewables commissioned 640 MW of new solar and wind capacity in FY2025, bringing its total operational portfolio to 3.2 GW across Rajasthan, Gujarat, Karnataka and Tamil Nadu."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 413,
+  "created_at": "2026-12-25T15:18:44.115Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Helios Renewables commissioned 640 MW of new solar and wind capacity in FY2025, bringing the total operational portfolio to 3.2 GW across Rajasthan, Gujarat, Karnataka and Tamil Nadu.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          146
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 6,
+        "page_no": 1,
+        "quote": "We commissioned 640 MW of new"
+      },
+      {
+        "block_ids": [
+          146
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 6,
+        "page_no": 1,
+        "quote": "bringing our total operational portfolio to 3.2 GW"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-021",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What new capacity did Helios Renewables commission in FY2025, and what is the total operational portfolio?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.1960959434509277
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              166.92352126876008,
+              517.3540011291504,
+              241.2145844140802
+            ],
+            "bbox_px": [
+              135.7654,
+              347.9936,
+              1078.5531,
+              502.8718
+            ],
+            "block_id": 146,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "We commissioned 640 MW of new solar and wind capacity, bringing our total operational portfolio to 3.2 GW across Rajasthan, Gujarat, Karnataka and Tamil Nadu.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-152-0",
+        "C3": "table-part-153-0",
+        "C4": "table-part-148-0",
+        "C5": "table-part-149-0",
+        "C6": "table-part-206-0",
+        "C7": "table-part-275-0",
+        "C8": "table-part-276-0"
+      },
+      "used_tokens": 1059
+    },
+    "conversation_id": 413,
+    "created_at": "2026-12-25T15:18:39.085Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2249.114,
+      "reranking": 587.356,
+      "retrieving": 119.134,
+      "rewriting": 30.565,
+      "total": 4985.739,
+      "verifying": 1076.252
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2171.336,
+              "ok": true,
+              "output_chars": 664,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:18:40.118Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 582.298,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.60929453,
+        "document_id": 6,
+        "lexical_rank": 1,
+        "lexical_score": 0.065612964,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.1960959434509277
+      },
+      {
+        "chunk_id": "table-part-152-0",
+        "dense_rank": 4,
+        "dense_score": 0.281053,
+        "document_id": 6,
+        "lexical_rank": 5,
+        "lexical_score": 0.013509491,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.043691635131836
+      },
+      {
+        "chunk_id": "table-part-153-0",
+        "dense_rank": 5,
+        "dense_score": 0.281053,
+        "document_id": 6,
+        "lexical_rank": 6,
+        "lexical_score": 0.013509491,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.043691635131836
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 2,
+        "dense_score": 0.34396458,
+        "document_id": 6,
+        "lexical_rank": 14,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.252181053161621
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 3,
+        "dense_score": 0.34396458,
+        "document_id": 6,
+        "lexical_rank": 15,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.252181053161621
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 18,
+        "dense_score": 0.08570436,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.7782962322235107
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 16,
+        "dense_score": 0.09582935,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.804076910018921
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 15,
+        "dense_score": 0.09781965,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.8238112926483154
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What new capacity did Helios Renewables commission in FY2025, and what is the total operational portfolio?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What new capacity did Helios Renewables commission in FY2025, and what is the total operational portfolio?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "bf87c8fe2fe94176a1d3d4d6f9afc428"
+  },
+  "trace_id": "bf87c8fe2fe94176a1d3d4d6f9afc428",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 996.055,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Context states portfolio grew by 640 MW to 3.2 GW across listed states.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:18:42.367Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Context states portfolio grew by 640 MW to 3.2 GW across listed states.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

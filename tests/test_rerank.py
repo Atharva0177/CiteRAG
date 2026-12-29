@@ -216,6 +216,45 @@ def test_outcome_records_model_latency_and_call_count():
     assert outcome.input_count == 1
 
 
+def test_served_model_pins_local_identity_when_gateway_supplies_it():
+    """Regression (2026-12-21): the query trace pinned the embed identity to
+    the local served name while the rerank identity was recorded as the
+    requested contract name — even for runs served entirely by the local
+    NVFP4 server. LocalRerankGateway adds ``served_model`` to its synthetic
+    body; it must flow into the outcome and the trace, while a hosted
+    response (no such field) records None."""
+    retrieval = RetrievalResult(
+        query=QUERY, collection_id=1, doc_ids=[1], dense=[], lexical=[],
+        trace={"collection_id": 1, "doc_ids": [1], "embed_model": EXPECTED_MODELS["embed"],
+               "gateway_calls": 1, "dense_top_k": 40, "lexical_top_k": 40},
+    )
+    fused = [make_fused("c1", rrf_rank=1)]
+
+    class LocalFake(FakeGateway):
+        def call(self, role, body):
+            self.calls.append((role, body))
+            return SimpleNamespace(
+                ok=True, status_code=200,
+                body={"model": EXPECTED_MODELS["rerank"],
+                      "served_model": "nemotron-3.5-rerank-8b-local",
+                      "rankings": self.rankings},
+                attempts=1, cache_hit=False, latency_ms=self.latency_ms, error=None, fallback=None,
+            )
+
+    outcome = rerank_mod.rerank_candidates(QUERY, gateway=LocalFake(descending_rankings(1)),
+                                           fused=fused, texts=["t1"])
+    assert outcome.served_model == "nemotron-3.5-rerank-8b-local"
+    trace = rerank_mod.build_query_trace(retrieval, fused, outcome)
+    assert trace["rerank_model"] == EXPECTED_MODELS["rerank"]
+    assert trace["rerank_served_model"] == "nemotron-3.5-rerank-8b-local"
+
+    hosted = rerank_mod.rerank_candidates(QUERY, gateway=FakeGateway(descending_rankings(1)),
+                                          fused=fused, texts=["t1"])
+    assert hosted.served_model is None
+    hosted_trace = rerank_mod.build_query_trace(retrieval, fused, hosted)
+    assert hosted_trace["rerank_served_model"] is None
+
+
 def test_query_trace_persists_every_ranking_stage():
     retrieval = RetrievalResult(
         query=QUERY, collection_id=1, doc_ids=[1], dense=[], lexical=[],

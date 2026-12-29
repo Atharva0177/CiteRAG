@@ -1,0 +1,474 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 97.8021978021978,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              402.24866692839817,
+              532.4740007019043,
+              540.9870170151852
+            ],
+            "bbox_px": [
+              128.4435,
+              838.5874,
+              1110.0745,
+              1127.8220000000001
+            ],
+            "block_id": 109,
+            "class": "Table",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "ASH-T02 | Disconnect WAN for 2 hours | Readings buffered and later synchronized in sequence",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "ASH-T02 | Disconnect WAN for 2 hours | Readings buffered and later synchronized in sequence",
+          "text": "ASH-T02 verifies local buffering during an outage; its pass criterion is that readings are buffered and later synchronized in sequence.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "ASH-T02 verifies local buffering during an outage; its pass criterion is that readings are buffered and later synchronized in sequence."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 435,
+  "created_at": "2026-12-25T15:21:05.678Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "ASH-T02: disconnect the WAN for 2 hours; pass criterion is that readings are buffered and later synchronized in sequence.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          92
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 4,
+        "page_no": 1,
+        "quote": "The device buffers readings locally during an outage and"
+      },
+      {
+        "block_ids": [
+          109
+        ],
+        "chunk_ids": [
+          "table-part-109-0"
+        ],
+        "document_id": 4,
+        "page_no": 2,
+        "quote": "Disconnect WAN for 2 hours & Readings buffered and later synchronized in sequence"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-075",
+  "language": "en",
+  "outcome": "answer",
+  "question": "The Atlas Sensor Hub specification promises local buffering during an outage; which acceptance test verifies this and what is its pass criterion?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.2435545921325684
+    },
+    "citations": [
+      {
+        "best_score": 97.8021978021978,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              402.24866692839817,
+              532.4740007019043,
+              540.9870170151852
+            ],
+            "bbox_px": [
+              128.4435,
+              838.5874,
+              1110.0745,
+              1127.8220000000001
+            ],
+            "block_id": 109,
+            "class": "Table",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "ASH-T02 | Disconnect WAN for 2 hours | Readings buffered and later synchronized in sequence",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-109-0",
+        "C2": "chunk-0000",
+        "C3": "table-part-88-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-94-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-284-0",
+        "C8": "table-part-296-0"
+      },
+      "used_tokens": 2367
+    },
+    "conversation_id": 435,
+    "created_at": "2026-12-25T15:21:00.362Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1604.745,
+      "reranking": 518.339,
+      "retrieving": 74.151,
+      "rewriting": 996.842,
+      "total": 5274.253,
+      "verifying": 1654.622
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1580.979,
+              "ok": true,
+              "output_chars": 501,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:21:02.294Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 513.249,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 1,
+        "dense_score": 0.6063978,
+        "document_id": 4,
+        "lexical_rank": 4,
+        "lexical_score": 0.02153075,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -2.2435545921325684
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.5056839,
+        "document_id": 4,
+        "lexical_rank": 1,
+        "lexical_score": 0.044522215,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5142982006073
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 3,
+        "dense_score": 0.27827218,
+        "document_id": 4,
+        "lexical_rank": 5,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.156369686126709
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.27301538,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.02842622,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.2427639961242676
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 6,
+        "dense_score": 0.19708726,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.388554334640503
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.21180154,
+        "document_id": 10,
+        "lexical_rank": 3,
+        "lexical_score": 0.022797266,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.4219253063201904
+      },
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 8,
+        "dense_score": 0.14937307,
+        "document_id": 10,
+        "lexical_rank": 12,
+        "lexical_score": 0.005066059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.7986538410186768
+      },
+      {
+        "chunk_id": "table-part-296-0",
+        "dense_rank": 7,
+        "dense_score": 0.14980504,
+        "document_id": 10,
+        "lexical_rank": 13,
+        "lexical_score": 0.005066059,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.830000162124634
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 873.028,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "The Atlas Sensor Hub specification promises local buffering during an outage; which acceptance test verifies this and what is its pass criterion?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Which acceptance test verifies local buffering during an outage for the Atlas Sensor Hub, and what is its pass criterion?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ac21bc555cd34977ae6ce2c50cdda550"
+  },
+  "trace_id": "ac21bc555cd34977ae6ce2c50cdda550",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1632.794,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "pass criterion matches claim exactly",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:21:03.899Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"pass criterion matches claim exactly\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

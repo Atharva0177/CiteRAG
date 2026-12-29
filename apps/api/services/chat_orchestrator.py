@@ -37,6 +37,7 @@ from apps.api.config import Settings
 from apps.api.db.repository import Repository
 from apps.api.model_config import load_retrieval
 from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.observability import redact
 from apps.api.privacy import PrivacyPolicyError, load_privacy_policy
 from apps.api.schemas.citations import CitationResolutionOut
@@ -118,17 +119,28 @@ def _label_sort_key(label: str) -> tuple[int, str]:
     return (int(tail) if tail.isdigit() else 0, label)
 
 
-def default_chat_services(settings: Settings) -> ChatServices:
+def default_chat_services(
+    settings: Settings,
+    *,
+    hosted_expected_reason: str | None = None,
+) -> ChatServices:
     """Production wiring (lazy imports; tests inject fakes instead).
 
     Reads ``DATABASE_URL`` from the environment like ``create_app_from_env``;
     Qdrant base URL from ``CITERAG_QDRANT_URL`` (default localhost:6333).
+
+    ``hosted_expected_reason`` pins the ``CITERAG_LIVE_CALL_REASON`` the hosted
+    sender will accept; it defaults to the P0-T04 transport reason. Eval drivers
+    that label their live procedure differently (e.g. P5-T05) must pass it here,
+    or every hosted send is rejected by ``assert_live_reason`` before the network.
     """
     import os
 
     from apps.api.nim_gateway.capabilities import NATIVE_EMBED_DIMENSION
+    from apps.api.nim_gateway.local_embed import EmbedRoutingGateway, LocalEmbedGateway
+    from apps.api.nim_gateway.local_rerank import LocalRerankGateway
     from apps.api.nim_gateway.resilience import HostedCallGateway
-    from apps.api.nim_gateway.transport import HttpxSender
+    from apps.api.nim_gateway.transport import LIVE_REASON, HttpxSender
     from apps.api.repositories.chunks import PsycopgChunkRepository
     from apps.api.repositories.vector_store import QdrantStore
     from apps.api.services.retrieval.lexical import PsycopgLexicalRepository
@@ -138,9 +150,17 @@ def default_chat_services(settings: Settings) -> ChatServices:
     if not dsn:
         raise RuntimeError("DATABASE_URL is required to build production chat services")
     secrets = (settings.nim_api_key,) if settings.nim_api_key else ()
-    gateway = HostedCallGateway(
-        HttpxSender(settings),
-        secrets=secrets,
+    # Embed and rerank route to the local NVFP4 vLLM endpoints (both hosted
+    # endpoints withdrawn, DECISION.md D-P4-04/D-P4-05); every other role
+    # (rewrite, verify, answer) stays hosted.
+    sender_reason = LIVE_REASON if hosted_expected_reason is None else hosted_expected_reason
+    gateway = EmbedRoutingGateway(
+        hosted=HostedCallGateway(
+            HttpxSender(settings, expected_reason=sender_reason),
+            secrets=secrets,
+        ),
+        local_embed=LocalEmbedGateway(),
+        local_rerank=LocalRerankGateway(),
     )
     return ChatServices(
         gateway=gateway,
@@ -267,6 +287,7 @@ def stream_chat(
     collection: Any,
     trace_id: str | None = None,
     abstention_threshold: Any = _UNSET,
+    abstention_threshold_version: Any = _UNSET,
     clock: Any = None,
 ) -> Iterator[dict[str, Any]]:
     """Yield ``{"event": name, "data": {...}}`` frames for one chat turn.
@@ -294,7 +315,7 @@ def stream_chat(
         "outcome": "failure",
         "models": {
             "rewrite": None,
-            "embed": EXPECTED_MODELS["embed"],
+            "embed": LOCAL_EMBED_MODEL,
             "rerank": None,
             "answer": EXPECTED_MODELS["answer"],
             "verify": EXPECTED_MODELS["verify"],
@@ -420,10 +441,18 @@ def stream_chat(
             trace["query_trace"] = dict(retrieval.trace)
 
         # -- abstention gate (P3-T05; NULL threshold = gate disabled) --------
+        # Threshold + version pin travel together from frozen config (P5-T03,
+        # D-P5-01); explicit overrides exist for tests/draft runs only.
+        frozen_retrieval = load_retrieval()
         threshold = (
-            load_retrieval().abstention_threshold
+            frozen_retrieval.abstention_threshold
             if abstention_threshold is _UNSET
             else abstention_threshold
+        )
+        threshold_version = (
+            frozen_retrieval.abstention_threshold_version
+            if abstention_threshold_version is _UNSET
+            else abstention_threshold_version
         )
         ranked = list(outcome.candidates) if outcome is not None else []
         trace["retrieved"] = [
@@ -441,7 +470,9 @@ def stream_chat(
             }
             for candidate in ranked
         ]
-        decision = evaluate_abstention(ranked, threshold=threshold)
+        decision = evaluate_abstention(
+            ranked, threshold=threshold, threshold_version=threshold_version
+        )
         trace["abstention"] = decision.to_dict()
         if not decision.answerable:
             reason = _ABSTENTION_REFUSALS.get(

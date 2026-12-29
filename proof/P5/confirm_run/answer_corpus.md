@@ -1,0 +1,110 @@
+# P4-T08 recorded answer corpus (draft v1 questions)
+
+Generated: 2026-12-23T15:19:34+00:00
+
+- Runs: 100 (65 answers, 34 refusals, 1 failures)
+- Pipeline: production ``stream_chat`` (rewrite → retrieval → rerank → abstention → verified-answer pipeline → citation resolution)
+- Retrieval scope: full collection (production-realistic; gold ``document_scope`` not imposed)
+
+| item | category | language | outcome | claims | removed | regen | gateway | total ms |
+|---|---|---|---|---|---|---|---|---|
+| gold-final-v1-059 | cross_document | en | refusal | - | - | - | 2 | 3220.599 |
+| gold-final-v1-060 | cross_document | en | answer | 2 | - | 0 | 4 | 9815.478 |
+| gold-final-v1-083 | cross_document | en | refusal | - | - | - | 2 | 1447.045 |
+| gold-final-v1-084 | cross_document | en | failure | - | - | 0 | 4 | 11238.455 |
+| gold-final-v1-085 | cross_document | hi | refusal | - | - | - | 2 | 1399.679 |
+| gold-final-v1-086 | cross_document | en | answer | 2 | - | 0 | 4 | 8505.46 |
+| gold-final-v1-087 | cross_document | en | answer | 3 | - | 0 | 5 | 9200.414 |
+| gold-final-v1-088 | cross_document | en | refusal | - | - | - | 3 | 2597.134 |
+| gold-final-v1-089 | cross_document | mr | refusal | - | - | - | 2 | 995.879 |
+| gold-final-v1-090 | cross_document | en | refusal | - | - | - | 2 | 1376.799 |
+| gold-final-v1-002 | factoid | en | refusal | - | - | 0 | 3 | 3014.866 |
+| gold-final-v1-013 | factoid | en | answer | 1 | - | 0 | 5 | 7701.009 |
+| gold-final-v1-017 | factoid | en | answer | 1 | - | 0 | 5 | 8510.65 |
+| gold-final-v1-020 | factoid | en | refusal | - | - | - | 2 | 1342.651 |
+| gold-final-v1-042 | factoid | en | answer | 1 | - | 0 | 5 | 8077.431 |
+| gold-final-v1-043 | factoid | en | answer | 1 | - | 0 | 4 | 28964.755 |
+| gold-final-v1-001 | factoid | en | answer | 1 | - | 0 | 4 | 6508.52 |
+| gold-final-v1-003 | factoid | en | answer | 2 | - | 0 | 4 | 7643.447 |
+| gold-final-v1-004 | factoid | en | answer | 1 | - | 0 | 4 | 7037.518 |
+| gold-final-v1-005 | factoid | en | answer | 1 | - | 0 | 4 | 6159.319 |
+| gold-final-v1-006 | factoid | en | answer | 1 | - | 0 | 4 | 6719.179 |
+| gold-final-v1-007 | factoid | en | answer | 2 | - | 0 | 4 | 16063.392 |
+| gold-final-v1-008 | factoid | en | answer | 1 | - | 0 | 4 | 8294.774 |
+| gold-final-v1-009 | factoid | en | answer | 1 | - | 0 | 4 | 10948.96 |
+| gold-final-v1-012 | factoid | en | answer | 2 | - | 0 | 4 | 8069.138 |
+| gold-final-v1-015 | factoid | en | answer | 2 | - | 0 | 4 | 7379.885 |
+| gold-final-v1-016 | factoid | en | answer | 2 | - | 0 | 4 | 9685.38 |
+| gold-final-v1-018 | factoid | en | answer | 1 | - | 0 | 4 | 5283.681 |
+| gold-final-v1-021 | factoid | en | answer | 1 | - | 0 | 4 | 6360.268 |
+| gold-final-v1-022 | factoid | en | answer | 1 | - | 0 | 4 | 5515.913 |
+| gold-final-v1-023 | factoid | en | answer | 1 | - | 0 | 5 | 8992.775 |
+| gold-final-v1-027 | factoid | en | answer | 1 | - | 0 | 4 | 5727.291 |
+| gold-final-v1-028 | factoid | en | refusal | - | - | - | 2 | 968.678 |
+| gold-final-v1-031 | factoid | en | answer | 1 | - | 0 | 4 | 4957.072 |
+| gold-final-v1-034 | factoid | en | answer | 2 | - | 0 | 4 | 6785.62 |
+| gold-final-v1-038 | factoid | en | refusal | 1 | 1 | 0 | 3 | 6035.625 |
+| gold-final-v1-039 | factoid | en | answer | 1 | - | 0 | 4 | 6126.915 |
+| gold-final-v1-040 | factoid | en | answer | 3 | - | 0 | 4 | 10482.411 |
+| gold-final-v1-045 | factoid | en | answer | 1 | - | 0 | 4 | 8661.187 |
+| gold-final-v1-046 | factoid | en | answer | 1 | - | 0 | 4 | 8641.345 |
+| gold-final-v1-047 | factoid | en | answer | 1 | - | 0 | 4 | 15390.756 |
+| gold-final-v1-048 | factoid | en | answer | 1 | - | 0 | 5 | 6528.481 |
+| gold-final-v1-051 | factoid | en | answer | 1 | - | 0 | 4 | 5611.913 |
+| gold-final-v1-061 | factoid | en | answer | 1 | - | 0 | 4 | 5472.469 |
+| gold-final-v1-019 | multi_passage | en | answer | 1 | - | 0 | 4 | 10513.828 |
+| gold-final-v1-024 | multi_passage | en | refusal | 1 | 1 | 0 | 3 | 6989.843 |
+| gold-final-v1-054 | multi_passage | en | refusal | 1 | 1 | 0 | 3 | 3668.93 |
+| gold-final-v1-072 | multi_passage | en | answer | 1 | - | 0 | 4 | 8041.195 |
+| gold-final-v1-073 | multi_passage | en | answer | 3 | - | 0 | 4 | 13862.131 |
+| gold-final-v1-074 | multi_passage | mr | refusal | - | - | - | 2 | 1219.053 |
+| gold-final-v1-075 | multi_passage | en | answer | 1 | - | 0 | 5 | 5821.316 |
+| gold-final-v1-076 | multi_passage | en | answer | 2 | - | 0 | 4 | 8805.434 |
+| gold-final-v1-077 | multi_passage | hi | answer | 2 | - | 0 | 4 | 6352.792 |
+| gold-final-v1-078 | multi_passage | en | answer | 2 | - | 0 | 4 | 7055.358 |
+| gold-final-v1-079 | multi_passage | mr | answer | 2 | - | 0 | 4 | 7166.817 |
+| gold-final-v1-080 | multi_passage | en | answer | 3 | - | 0 | 4 | 14423.038 |
+| gold-final-v1-081 | multi_passage | en | refusal | - | - | - | 2 | 1327.725 |
+| gold-final-v1-082 | multi_passage | en | refusal | - | - | - | 3 | 2011.256 |
+| gold-final-v1-041 | multi_passage | en | answer | 1 | - | 0 | 4 | 11119.657 |
+| gold-final-v1-010 | table | en | answer | 3 | - | 0 | 4 | 16767.565 |
+| gold-final-v1-011 | table | en | answer | 1 | - | 0 | 4 | 5305.201 |
+| gold-final-v1-030 | table | en | answer | 1 | - | 0 | 4 | 15829.59 |
+| gold-final-v1-032 | table | en | answer | 1 | - | 0 | 4 | 5904.401 |
+| gold-final-v1-033 | table | en | answer | 3 | - | 0 | 4 | 11662.484 |
+| gold-final-v1-058 | table | en | answer | 6 | 1 | 1 | 6 | 15190.397 |
+| gold-final-v1-062 | table | hi | refusal | - | - | - | 3 | 2554.473 |
+| gold-final-v1-066 | table | en | refusal | - | - | - | 3 | 2116.99 |
+| gold-final-v1-067 | table | hi | answer | 1 | - | 0 | 5 | 6430.798 |
+| gold-final-v1-068 | table | en | answer | 1 | - | 0 | 4 | 9557.649 |
+| gold-final-v1-014 | table | en | answer | 1 | - | 0 | 4 | 5402.952 |
+| gold-final-v1-025 | table | en | answer | 1 | - | 0 | 4 | 5937.992 |
+| gold-final-v1-026 | table | en | refusal | - | - | - | 3 | 1626.912 |
+| gold-final-v1-029 | table | en | answer | 1 | - | 0 | 5 | 8609.237 |
+| gold-final-v1-035 | table | en | answer | 1 | - | 0 | 4 | 5211.236 |
+| gold-final-v1-036 | table | en | answer | 1 | - | 0 | 4 | 4956.876 |
+| gold-final-v1-037 | table | en | answer | 1 | - | 0 | 4 | 4262.013 |
+| gold-final-v1-044 | table | en | answer | 1 | - | 0 | 4 | 6001.105 |
+| gold-final-v1-049 | table | en | answer | 1 | - | 0 | 4 | 5258.036 |
+| gold-final-v1-052 | table | en | answer | 1 | - | 0 | 5 | 29259.897 |
+| gold-final-v1-063 | table | hi | answer | 1 | - | 0 | 4 | 4960.146 |
+| gold-final-v1-064 | table | en | refusal | 1 | 1 | 0 | 3 | 5213.894 |
+| gold-final-v1-065 | table | mr | answer | 4 | 1 | 1 | 6 | 10811.974 |
+| gold-final-v1-069 | table | mr | answer | 1 | - | 0 | 4 | 6521.011 |
+| gold-final-v1-070 | table | en | answer | 1 | - | 0 | 5 | 5994.447 |
+| gold-final-v1-071 | table | hi | answer | 1 | - | 0 | 4 | 4953.592 |
+| gold-final-v1-056 | unanswerable | en | refusal | - | - | - | 2 | 994.852 |
+| gold-final-v1-100 | unanswerable | en | refusal | - | - | 0 | 3 | 23437.557 |
+| gold-final-v1-053 | unanswerable | en | refusal | - | - | - | 2 | 1292.373 |
+| gold-final-v1-055 | unanswerable | en | refusal | - | - | - | 2 | 1175.048 |
+| gold-final-v1-057 | unanswerable | en | refusal | - | - | 0 | 3 | 2913.849 |
+| gold-final-v1-091 | unanswerable | en | refusal | - | - | - | 2 | 1024.1 |
+| gold-final-v1-092 | unanswerable | en | refusal | - | - | - | 2 | 1139.444 |
+| gold-final-v1-093 | unanswerable | en | refusal | - | - | - | 2 | 1257.956 |
+| gold-final-v1-094 | unanswerable | en | refusal | - | - | - | 2 | 1219.432 |
+| gold-final-v1-095 | unanswerable | en | refusal | - | - | - | 2 | 1264.273 |
+| gold-final-v1-096 | unanswerable | hi | refusal | - | - | - | 2 | 1261.863 |
+| gold-final-v1-097 | unanswerable | en | refusal | - | - | - | 2 | 873.378 |
+| gold-final-v1-098 | unanswerable | en | refusal | - | - | - | 2 | 1464.646 |
+| gold-final-v1-099 | unanswerable | en | refusal | - | - | - | 2 | 1085.634 |
+| gold-final-v1-101 | unanswerable | en | refusal | - | - | - | 2 | 985.568 |

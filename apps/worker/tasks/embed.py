@@ -362,6 +362,11 @@ def register_tasks(celery_app) -> None:
         import os
 
         from apps.api.config import load_settings
+        from apps.api.nim_gateway.local_embed import (
+            LOCAL_EMBED_MODEL,
+            EmbedRoutingGateway,
+            LocalEmbedGateway,
+        )
         from apps.api.nim_gateway.resilience import HostedCallGateway
         from apps.api.nim_gateway.transport import HttpxSender
         from apps.api.repositories.chunks import PsycopgChunkRepository
@@ -369,10 +374,22 @@ def register_tasks(celery_app) -> None:
         settings = load_settings()
         repo = PsycopgChunkRepository(os.environ["DATABASE_URL"])
         secrets = (settings.nim_api_key,) if settings.nim_api_key else ()
-        with HttpxSender(settings) as sender:
-            gateway = HostedCallGateway(sender, secrets=secrets)
+        with HttpxSender(settings) as sender, LocalEmbedGateway() as local_embed:
+            # Embed routes to the local NVFP4 vLLM endpoint (hosted embed
+            # withdrawn, DECISION.md embed-local record); other roles stay
+            # hosted through the sender.
+            gateway = EmbedRoutingGateway(
+                hosted=HostedCallGateway(sender, secrets=secrets),
+                local_embed=local_embed,
+            )
             items = chunk_inputs_for_document(repo=repo, document_id=document_id)
-            return run_embedding(repo=repo, gateway=gateway, document_id=document_id, items=items)
+            # Cache identity + embed_model provenance say "local": vectors
+            # produced by the NVFP4 endpoint must never masquerade as the
+            # withdrawn hosted model's (D-F09 cache keying).
+            return run_embedding(
+                repo=repo, gateway=gateway, document_id=document_id, items=items,
+                model=LOCAL_EMBED_MODEL,
+            )
 
 
 __all__ = [

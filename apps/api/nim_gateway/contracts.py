@@ -20,7 +20,7 @@ EXPECTED_MODELS = {
     "rerank": "nvidia/nemotron-3.5-rerank-8b",
     "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "verify": "qwen/qwen4-35b-a3b",
+    "verify": "nvidia/nemotron-3.5-lightning-30b-a3b",
 }
 EXPECTED_ROUTES = {
     "embed": "https://integrate.api.nvidia.com/v1/embeddings",
@@ -34,13 +34,14 @@ EXPECTED_ROUTES = {
 # this table by a consistency test). The gateway executes these on the role's
 # own route when the primary fails, so the transport contract must approve
 # them; every other model stays rejected for that role. Provenance: the verify
-# fallback (Lightning-30b) is source-backed in contracts.yaml as the rewrite
-# model on the same chat/completions route; the answer fallback is the PRD's
+# fallback (qwen/qwen4-35b-a3b) is the former verify primary (D-P4-02,
+# 2026-12-19) demoted to the named fallback by the D-P5-04 primary swap; it
+# shares the chat/completions route. The answer fallback is the PRD's
 # documented Super-VL change/withdrawal replacement (D-F03).
 FALLBACK_MODELS: Mapping[str, frozenset[str]] = MappingProxyType(
     {
         "answer": frozenset({"llama-3.3-nemotron-super-49b-v1.5"}),
-        "verify": frozenset({"nvidia/nemotron-3.5-lightning-30b-a3b"}),
+        "verify": frozenset({"qwen/qwen4-35b-a3b"}),
     }
 )
 

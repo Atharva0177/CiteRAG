@@ -1,0 +1,474 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              434.4723103991315,
+              527.8308512268067,
+              494.2921811763939
+            ],
+            "bbox_px": [
+              133.2834,
+              905.7656,
+              1100.3947,
+              1030.4750000000001
+            ],
+            "block_id": 180,
+            "class": "Text",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "After filtering, 58 usable dates remained. Gaps were filled by linear interpolation to a regular 10-day grid of 37 time steps.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "After filtering, 58 usable dates remained. Gaps were filled by linear interpolation to a regular 10-day grid of 37 time steps.",
+          "text": "After filtering scenes with more than 60 percent cloud cover, 58 usable dates remained, and gaps were filled by linear interpolation to a regular 10-day grid of 37 time steps.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "After filtering scenes with more than 60 percent cloud cover, 58 usable dates remained, and gaps were filled by linear interpolation to a regular 10-day grid of 37 time steps."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 416,
+  "created_at": "2026-12-25T15:19:02.846Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "After filtering, 58 usable dates remained. Gaps were filled by linear interpolation to a regular 10-day grid of 37 time steps.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          180
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 7,
+        "page_no": 1,
+        "quote": "After filtering, 58 usable dates"
+      },
+      {
+        "block_ids": [
+          180
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 7,
+        "page_no": 1,
+        "quote": "Gaps were filled by linear interpolation to a regular 10-day grid of 37 time steps."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-027",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How many usable satellite dates remained after cloud filtering in the crop classification study, and how were gaps handled?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.0219359397888184
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              434.4723103991315,
+              527.8308512268067,
+              494.2921811763939
+            ],
+            "bbox_px": [
+              133.2834,
+              905.7656,
+              1100.3947,
+              1030.4750000000001
+            ],
+            "block_id": 180,
+            "class": "Text",
+            "html": null,
+            "order_idx": 8,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "After filtering, 58 usable dates remained. Gaps were filled by linear interpolation to a regular 10-day grid of 37 time steps.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0001",
+        "C3": "table-part-183-0",
+        "C4": "table-part-184-0",
+        "C5": "table-part-195-0",
+        "C6": "table-part-275-0",
+        "C7": "table-part-276-0",
+        "C8": "table-part-88-0"
+      },
+      "used_tokens": 1351
+    },
+    "conversation_id": 416,
+    "created_at": "2026-12-25T15:18:57.646Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2339.259,
+      "reranking": 512.614,
+      "retrieving": 104.383,
+      "rewriting": 26.673,
+      "total": 5149.916,
+      "verifying": 1263.894
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1946.24,
+              "ok": true,
+              "output_chars": 616,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:18:58.712Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 507.521,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.43555683,
+        "document_id": 7,
+        "lexical_rank": 1,
+        "lexical_score": 0.05863822,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.0219359397888184
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.4347539,
+        "document_id": 7,
+        "lexical_rank": 2,
+        "lexical_score": 0.027159706,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.953437328338623
+      },
+      {
+        "chunk_id": "table-part-183-0",
+        "dense_rank": 3,
+        "dense_score": 0.29486084,
+        "document_id": 7,
+        "lexical_rank": 13,
+        "lexical_score": 0.005066059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.4534082412719727
+      },
+      {
+        "chunk_id": "table-part-184-0",
+        "dense_rank": 4,
+        "dense_score": 0.29486084,
+        "document_id": 7,
+        "lexical_rank": 14,
+        "lexical_score": 0.005066059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.4534082412719727
+      },
+      {
+        "chunk_id": "table-part-195-0",
+        "dense_rank": 7,
+        "dense_score": 0.10627961,
+        "document_id": 7,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.631882905960083
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 9,
+        "dense_score": 0.06337212,
+        "document_id": 10,
+        "lexical_rank": 17,
+        "lexical_score": 0.005066059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.7461817264556885
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 10,
+        "dense_score": 0.058522113,
+        "document_id": 10,
+        "lexical_rank": 18,
+        "lexical_score": 0.005066059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.8017866611480713
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 24,
+        "dense_score": 0.024519205,
+        "document_id": 4,
+        "lexical_rank": 9,
+        "lexical_score": 0.005066059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.9302310943603516
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How many usable satellite dates remained after cloud filtering in the crop classification study, and how were gaps handled?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How many usable satellite dates remained after cloud filtering in the crop classification study, and how were gaps handled?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ec012429e48f4e368e7e6737aabcaea9"
+  },
+  "trace_id": "ec012429e48f4e368e7e6737aabcaea9",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 881.589,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote matches source: 58 dates and 37 time steps interpolation.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:19:01.051Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Quote matches source: 58 dates and 37 time steps interpolation.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

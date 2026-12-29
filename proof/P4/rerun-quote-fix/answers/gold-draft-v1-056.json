@@ -1,0 +1,539 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              616.5401027507429,
+              519.1398278503418,
+              673.7517935081808
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              1285.3312,
+              1082.2761,
+              1404.6032
+            ],
+            "block_id": 57,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "The standard notice period is 60 days for employees below Senior level and 90 days for Senior and above.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              616.5401027507429,
+              519.1398278503418,
+              673.7517935081808
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              1285.3312,
+              1082.2761,
+              1404.6032
+            ],
+            "block_id": 57,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Notice may be shortened by mutual agreement.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 0,
+          "quote": "The standard notice period is 60 days for employees below Senior level and 90 days for Senior and above.",
+          "text": "The standard notice period is 60 days for employees below Senior level and 90 days for Senior and above.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 1,
+          "quote": "Notice may be shortened by mutual agreement.",
+          "text": "Notice may be shortened by mutual agreement.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The standard notice period is 60 days for employees below Senior level and 90 days for Senior and above, and notice may be shortened by mutual agreement."
+  },
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 179,
+  "created_at": "2026-12-21T08:05:50.417Z",
+  "error": null,
+  "git_sha": "c78d3441d68ed58caf9529e1aa242f358ac7d9b5",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-056",
+  "language": "en",
+  "outcome": "answer",
+  "question": "According to the Northstar employee handbook, what notice period must an employee give when resigning?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.425351142883301
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              616.5401027507429,
+              519.1398278503418,
+              673.7517935081808
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              1285.3312,
+              1082.2761,
+              1404.6032
+            ],
+            "block_id": 57,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "The standard notice period is 60 days for employees below Senior level and 90 days for Senior and above.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              616.5401027507429,
+              519.1398278503418,
+              673.7517935081808
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              1285.3312,
+              1082.2761,
+              1404.6032
+            ],
+            "block_id": 57,
+            "class": "Text",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Notice may be shortened by mutual agreement.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0001",
+        "C3": "table-part-27-0",
+        "C4": "table-part-28-0",
+        "C5": "table-part-42-0",
+        "C6": "table-part-4-0",
+        "C7": "chunk-0000",
+        "C8": "table-part-12-0"
+      },
+      "used_tokens": 1813
+    },
+    "conversation_id": 179,
+    "created_at": "2026-12-21T08:05:42.696Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3564.038,
+      "reranking": 1355.595,
+      "retrieving": 134.486,
+      "rewriting": 24.095,
+      "total": 7657.842,
+      "verifying": 1999.551
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 3455.538,
+              "ok": true,
+              "output_chars": 654,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T08:05:44.651Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1350.608,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.3905952,
+        "document_id": 1,
+        "lexical_rank": 1,
+        "lexical_score": 0.027441153,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.425351142883301
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 3,
+        "dense_score": 0.30557412,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.01709795,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.660640239715576
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 5,
+        "dense_score": 0.2572661,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -2.759613037109375
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 6,
+        "dense_score": 0.2572661,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -2.759613037109375
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 10,
+        "dense_score": 0.18058653,
+        "document_id": 2,
+        "lexical_rank": 9,
+        "lexical_score": 0.007599089,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.9848275184631348
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 14,
+        "dense_score": 0.122451484,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.019624948501587
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.34751728,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.02659681,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.0489132404327393
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 9,
+        "dense_score": 0.201902,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.058056354522705
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "According to the Northstar employee handbook, what notice period must an employee give when resigning?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "According to the Northstar employee handbook, what notice period must an employee give when resigning?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ff9450360d5a45b2ac723f3424aa85bb"
+  },
+  "trace_id": "ff9450360d5a45b2ac723f3424aa85bb",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1883.692,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C2 contains an identical statement about notice periods.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The context in C2 explicitly states notice may be shortened by mutual agreement.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T08:05:48.215Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"The context in C2 contains an identical statement about notice periods.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"The context in C2 explicitly states notice may be shortened by mutual agreement.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

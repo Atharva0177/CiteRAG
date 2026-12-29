@@ -1,0 +1,651 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              461.39545899086704,
+              530.1524259643555,
+              500.18161993083606
+            ],
+            "bbox_px": [
+              124.8446,
+              961.8936,
+              1105.2346,
+              1042.7530000000002
+            ],
+            "block_id": 10,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Employees may work remotely up to three days per week with manager approval. The default in-office days for the Pune office are Tuesday and Thursday.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.45222929936305,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              157.1230720452684,
+              529.8713412109374,
+              235.3900549065965
+            ],
+            "bbox_px": [
+              98.084,
+              327.47180000000003,
+              1104.3439999999998,
+              490.5938
+            ],
+            "block_id": 313,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Aetheris Systems operates on a 3-2 Hybrid Model. All full-time employees assigned to a regional hub are required to work on-site on Tuesdays, Wednesdays, and",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              157.1230720452684,
+              529.8713412109374,
+              235.3900549065965
+            ],
+            "bbox_px": [
+              98.084,
+              327.47180000000003,
+              1104.3439999999998,
+              490.5938
+            ],
+            "block_id": 313,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Employees residing more than 65 kilometers from an Aetheris hub may apply for Permanent Remote Status (PRS), which requires written approval from both their Department",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 0,
+          "quote": "Employees may work remotely up to three days per week with manager approval. The default in-office days for the Pune office are Tuesday and Thursday.",
+          "text": "Northstar Analytics allows employees to work remotely up to three days per week with manager approval, with default in-office days Tuesday and Thursday for the Pune office, and core collaboration hours of 11:00 a.m. to 3:00 p.m.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "Aetheris Systems operates on a 3-2 Hybrid Model. All full-time employees assigned to a regional hub are required to work on-site on Tuesdays, Wednesdays, and",
+          "text": "Aetheris Systems operates a 3-2 hybrid model requiring on-site work Tuesdays through Thursdays, with Mondays and Fridays as flexible remote days, and core collaboration hours of 10:00 AM to 2:00 PM UTC.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 2,
+          "quote": "Employees residing more than 65 kilometers from an Aetheris hub may apply for Permanent Remote Status (PRS), which requires written approval from both their Department",
+          "text": "Aetheris Systems offers Permanent Remote Status to employees residing more than 65 kilometers from a hub, subject to written approval from both their Department Vice President and the Chief People Officer.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Northstar Analytics allows remote work up to three days per week with manager approval, with default in-office days Tuesday and Thursday for the Pune office, and core collaboration hours 11:00 a.m. to 3:00 p.m. Aetheris Systems operates a 3-2 hybrid model requiring on-site work Tuesdays through Thursdays, with Mondays and Fridays as flexible remote days, core collaboration hours 10:00 AM to 2:00 PM UTC, and Permanent Remote Status available for employees over 65 kilometers from a hub with VP and CPO approval."
+  },
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 151,
+  "created_at": "2026-12-21T08:01:39.057Z",
+  "error": null,
+  "git_sha": "c78d3441d68ed58caf9529e1aa242f358ac7d9b5",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Northstar Analytics: employees may work remotely up to three days per week with manager approval, with Tuesday and Thursday as default in-office days for the Pune office. Aetheris Systems: a 3-2 hybrid model requiring on-site work Tuesdays, Wednesdays, and Thursdays, with Mondays and Fridays as flexible remote workdays.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          10
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "Employees may work remotely up to three days per week with manager approval."
+      },
+      {
+        "block_ids": [
+          313
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "are required to work on-site on Tuesdays, Wednesdays, and Thursdays."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-083",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How do Northstar Analytics and Aetheris Systems each structure remote and hybrid work?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.574188232421875
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              461.39545899086704,
+              530.1524259643555,
+              500.18161993083606
+            ],
+            "bbox_px": [
+              124.8446,
+              961.8936,
+              1105.2346,
+              1042.7530000000002
+            ],
+            "block_id": 10,
+            "class": "Text",
+            "html": null,
+            "order_idx": 9,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 1,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Employees may work remotely up to three days per week with manager approval. The default in-office days for the Pune office are Tuesday and Thursday.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.45222929936305,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              157.1230720452684,
+              529.8713412109374,
+              235.3900549065965
+            ],
+            "bbox_px": [
+              98.084,
+              327.47180000000003,
+              1104.3439999999998,
+              490.5938
+            ],
+            "block_id": 313,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Aetheris Systems operates on a 3-2 Hybrid Model. All full-time employees assigned to a regional hub are required to work on-site on Tuesdays, Wednesdays, and",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              157.1230720452684,
+              529.8713412109374,
+              235.3900549065965
+            ],
+            "bbox_px": [
+              98.084,
+              327.47180000000003,
+              1104.3439999999998,
+              490.5938
+            ],
+            "block_id": 313,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Employees residing more than 65 kilometers from an Aetheris hub may apply for Permanent Remote Status (PRS), which requires written approval from both their Department",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-27-0",
+        "C4": "table-part-28-0",
+        "C5": "chunk-0000",
+        "C6": "chunk-0000",
+        "C7": "chunk-0000",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 4141
+    },
+    "conversation_id": 151,
+    "created_at": "2026-12-21T08:01:21.113Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 8830.205,
+      "reranking": 1080.117,
+      "retrieving": 385.554,
+      "rewriting": 22.282,
+      "total": 16758.094,
+      "verifying": 4204.899
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 6996.919,
+              "ok": true,
+              "output_chars": 2012,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 3,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T08:01:23.044Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1074.856,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.40569952,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.04371821,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.574188232421875
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.37751144,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.02870767,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.69535756111145
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 7,
+        "dense_score": 0.20491864,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.2511346340179443
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 8,
+        "dense_score": 0.20491864,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.2511346340179443
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.32861775,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.028966598,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.410233736038208
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.26031792,
+        "document_id": 13,
+        "lexical_rank": 8,
+        "lexical_score": 0.013509491,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.440272569656372
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 6,
+        "dense_score": 0.23651339,
+        "document_id": 8,
+        "lexical_rank": 4,
+        "lexical_score": 0.020264236,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.5301384925842285
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.2482094,
+        "document_id": 10,
+        "lexical_rank": 6,
+        "lexical_score": 0.015198178,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.7138733863830566
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How do Northstar Analytics and Aetheris Systems each structure remote and hybrid work?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How do Northstar Analytics and Aetheris Systems each structure remote and hybrid work?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "077c28f5c2d84129954349247ab5980f"
+  },
+  "trace_id": "077c28f5c2d84129954349247ab5980f",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 2416.477,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "All elements—3 remote days with manager approval, Pune in-office Tue/Thu, core hours 11am-3pm—are directly stated in C2.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 confirms the 3-2 hybrid model, on-site Tue/Wed/Thu, flexible Mon/Fri, and core collaboration hours 10:00 AM–2:00 PM UTC.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 2,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly states PRS eligibility at >65 km from a hub with approval from Department VP and Chief People Officer.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T08:01:31.874Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"All elements—3 remote days with manager approval, Pune in-office Tue/Thu, core hours 11am-3pm—are directly stated in C2.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C1 confirms the 3-2 hybrid model, on-site Tue/Wed/Thu, flexible Mon/Fri, and core collaboration hours 10:00 AM–2:00 PM UTC.\"}, {\"claim_index\": 2, \"verdict\": \"supported\", \"reason\": \"C1 explicitly states PRS eligibility at >65 km from a hub with approval from Department VP and Chief People Officer.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

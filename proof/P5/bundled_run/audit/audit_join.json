@@ -1,0 +1,114 @@
+{
+  "agreement_rate": 0.8461538461538461,
+  "agreement_rows": [
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-003",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-004",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-010",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-016",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-021",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-025",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-030",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-043",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-048",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-076",
+      "judge_score": 1.0,
+      "language": "en"
+    },
+    {
+      "difference": 0.0,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-077",
+      "judge_score": 1.0,
+      "language": "hi"
+    }
+  ],
+  "agreements": 11,
+  "disagreement_rows": [
+    {
+      "difference": 0.5,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-001",
+      "judge_score": 0.5,
+      "language": "en"
+    },
+    {
+      "difference": 0.5,
+      "human_score": 1.0,
+      "item_id": "gold-final-v1-051",
+      "judge_score": 0.5,
+      "language": "en"
+    }
+  ],
+  "disagreements": 2,
+  "n": 13,
+  "per_language": {
+    "en": {
+      "agreements": 10,
+      "disagreements": 2,
+      "n": 12
+    },
+    "hi": {
+      "agreements": 1,
+      "disagreements": 0,
+      "n": 1
+    }
+  },
+  "threshold": 0.25
+}

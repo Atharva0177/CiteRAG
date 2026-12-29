@@ -1,0 +1,376 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "cd348ae5682c58455f38b83cac106950f7c0a50e217eeed963c4573ee835cdb6",
+  "conversation_id": 320,
+  "created_at": "2026-12-23T15:12:23.735Z",
+  "error": null,
+  "git_sha": "4267a6906be95a48221502c51381467e58b9592a",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Credits must be requested within 30 days of the end of the month in which the incident occurred, by opening a support ticket titled SLA Credit Request. The maximum credit in any month is 50 percent of that month's fees.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          244
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 9,
+        "page_no": 1,
+        "quote": "Credits must be requested within 30 days of the end of the month in which the incident occurred"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-038",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "Within how long must CloudNest service credits be requested, and what is the monthly credit cap?",
+  "refusal_reason": "verification removed all 1 factual claims; the context cannot support a grounded answer",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.7737905979156494
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0001",
+        "C3": "table-part-242-0",
+        "C4": "table-part-243-0",
+        "C5": "table-part-239-0",
+        "C6": "table-part-250-0",
+        "C7": "table-part-116-0",
+        "C8": "table-part-117-0"
+      },
+      "used_tokens": 1215
+    },
+    "conversation_id": 320,
+    "created_at": "2026-12-23T15:12:17.655Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 3686.125,
+      "reranking": 611.569,
+      "retrieving": 221.998,
+      "rewriting": 34.252,
+      "total": 6035.625,
+      "verifying": 1061.151
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": true,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2623.105,
+              "ok": true,
+              "output_chars": 650,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": true,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [
+            {
+              "chunk_ids": [
+                "C1"
+              ],
+              "claim_index": 0,
+              "reason": "quote match 78.2 below threshold 92",
+              "status": "unsupported",
+              "text": "Credits must be requested within 30 days of the end of the month in which the incident occurred, and the maximum credit in any month is 50 percent of that month's fees."
+            }
+          ],
+          "removed_count": 1,
+          "repair_status": "quote_shortened",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-23T15:12:18.943Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "verification removed all 1 factual claims; the context cannot support a grounded answer",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 605.95,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "verification removed all 1 factual claims; the context cannot support a grounded answer",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.48684734,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.06405088,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.7737905979156494
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 4,
+        "dense_score": 0.30116358,
+        "document_id": 9,
+        "lexical_rank": 17,
+        "lexical_score": 0.0067547457,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -3.075794219970703
+      },
+      {
+        "chunk_id": "table-part-242-0",
+        "dense_rank": 2,
+        "dense_score": 0.31557512,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1559507846832275
+      },
+      {
+        "chunk_id": "table-part-243-0",
+        "dense_rank": 3,
+        "dense_score": 0.31557512,
+        "document_id": 9,
+        "lexical_rank": 6,
+        "lexical_score": 0.020264236,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.1559507846832275
+      },
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 5,
+        "dense_score": 0.22844249,
+        "document_id": 9,
+        "lexical_rank": 18,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.398860216140747
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 19,
+        "dense_score": 0.10793177,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.5099754333496094
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 20,
+        "dense_score": 0.10234015,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.743398904800415
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 21,
+        "dense_score": 0.10234015,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.743398904800415
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Within how long must CloudNest service credits be requested, and what is the monthly credit cap?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Within how long must CloudNest service credits be requested, and what is the monthly credit cap?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "0d18dec7e35740978f04e152b67d137b"
+  },
+  "trace_id": "0d18dec7e35740978f04e152b67d137b",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": false,
+          "quote_reason": "quote match 78.2 below threshold 92",
+          "reason": "quote match 78.2 below threshold 92",
+          "stage": "quote",
+          "status": "unsupported",
+          "verdict": null
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-23T15:12:22.629Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

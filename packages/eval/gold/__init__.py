@@ -1,0 +1,1 @@
+"""Gold-set tooling (P3-T06 draft, P5-T01 final derivation)."""

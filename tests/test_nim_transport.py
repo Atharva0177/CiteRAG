@@ -111,12 +111,12 @@ def test_live_sender_builds_auth_internally_and_filters_response_headers():
     sender.close()
 
 
-def test_live_sender_accepts_exact_qwen_verifier_contract():
+def test_live_sender_accepts_exact_lightning_verifier_contract():
     request = build_smoke_requests(load_contracts())["verify"]
 
     def verify_handler(http_request):
         assert http_request.url == httpx.URL(request.url)
-        assert json.loads(http_request.content)["model"] == "qwen/qwen4-35b-a3b"
+        assert json.loads(http_request.content)["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
         return httpx.Response(
             200,
             json={
@@ -130,7 +130,7 @@ def test_live_sender_accepts_exact_qwen_verifier_contract():
     result = sender.send(request)
 
     assert result.status_code == 200
-    assert result.body["model"] == "qwen/qwen4-35b-a3b"
+    assert result.body["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
     sender.close()
 
 
@@ -256,7 +256,7 @@ def test_approved_fallback_model_reaches_handler_for_its_role():
     sender = HttpxSender(settings(), transport=httpx.MockTransport(handler))
     for role, model in (
         ("answer", "llama-3.3-nemotron-super-49b-v1.5"),
-        ("verify", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+        ("verify", "qwen/qwen4-35b-a3b"),
     ):
         request = RequestSpec(
             role=role,

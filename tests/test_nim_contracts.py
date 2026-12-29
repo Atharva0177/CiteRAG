@@ -18,28 +18,28 @@ def test_exact_current_provider_contracts():
         "rerank": "nvidia/nemotron-3.5-rerank-8b",
         "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
         "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "verify": "qwen/qwen4-35b-a3b",
+        "verify": "nvidia/nemotron-3.5-lightning-30b-a3b",
     }
     assert catalog.for_role("rerank").url == (
         "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
     )
     assert all(
-        catalog.for_role(role).source.accessed_on == "2026-12-01" for role in ROLE_NAMES if role != "verify"
+        catalog.for_role(role).source.accessed_on == "2026-12-01" for role in ROLE_NAMES
     )
     verify = catalog.for_role("verify")
-    assert verify.documented_version.startswith("Qwen4-35B-A3B")
-    assert verify.source.overview_url == "https://build.nvidia.com/qwen/qwen4-35b-a3b"
+    assert verify.documented_version.startswith("NVIDIA-Nemotron-3.5-Lightning-30B-A3B")
+    assert verify.source.overview_url == "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b"
     assert verify.source.api_reference_url == (
-        "https://build.nvidia.com/qwen/qwen4-35b-a3b/apireference"
+        "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/apireference"
     )
-    assert verify.source.accessed_on == "2026-12-19"
+    assert verify.source.accessed_on == "2026-12-01"
     assert verify.source.overview_updated_at is None
-    assert verify.source.api_reference_updated_at == "2026-12-19T00:00:00.000Z"
+    assert verify.source.api_reference_updated_at == "2026-11-19T19:39:24.245Z"
     assert dict(verify.request) == {"max_tokens": 2048, "enable_thinking": False}
     assert dict(verify.controls) == {
         "reasoning_field": "chat_template_kwargs.enable_thinking",
         "reasoning_values": [False, True],
-        "structured_output": "json_schema",
+        "structured_output": "overview_only_no_api_reference_field",
     }
 
 

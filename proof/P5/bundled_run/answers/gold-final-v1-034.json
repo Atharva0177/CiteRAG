@@ -1,0 +1,678 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              719.7735506321786,
+              519.1398278503418,
+              757.8866328573542
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1500.547,
+              1082.2761,
+              1580.0032
+            ],
+            "block_id": 218,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              719.7735506321786,
+              519.1398278503418,
+              757.8866328573542
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1500.547,
+              1082.2761,
+              1580.0032
+            ],
+            "block_id": 218,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Claims above ■10,000 require department-head approval.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction.",
+          "text": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "Claims above ■10,000 require department-head approval.",
+          "text": "Claims above ■10,000 require department-head approval.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Expense claims must be submitted within 15 calendar days of the transaction, and claims above ■10,000 require department-head approval."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "593ff18cd4148b2f8425e435ff99e0b678c8170a70732c0551bc258eaaa73d66",
+  "conversation_id": 419,
+  "created_at": "2026-12-25T15:19:26.483Z",
+  "error": null,
+  "git_sha": "30a67d376fc2b258aca07f620965f4dad98d4bd9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction. Claims above INR 10,000 require department-head approval.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          218
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 8,
+        "page_no": 1,
+        "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-034",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Within how many days must expense claims be submitted, and what approval do claims above the threshold need?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.0141944885253906
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              719.7735506321786,
+              519.1398278503418,
+              757.8866328573542
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1500.547,
+              1082.2761,
+              1580.0032
+            ],
+            "block_id": 218,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Expense claims are submitted through the expense portal within 15 calendar days of the transaction.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.28944714355468,
+              719.7735506321786,
+              519.1398278503418,
+              757.8866328573542
+            ],
+            "bbox_px": [
+              123.60359999999999,
+              1500.547,
+              1082.2761,
+              1580.0032
+            ],
+            "block_id": 218,
+            "class": "Text",
+            "html": null,
+            "order_idx": 15,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Claims above ■10,000 require department-head approval.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0000",
+        "C3": "table-part-206-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-211-0",
+        "C6": "table-part-212-0",
+        "C7": "table-part-4-0",
+        "C8": "table-part-27-0"
+      },
+      "used_tokens": 2340
+    },
+    "conversation_id": 419,
+    "created_at": "2026-12-25T15:19:10.324Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 6,
+      "verify": 2
+    },
+    "latency_ms": {
+      "answering": 7064.664000000001,
+      "reranking": 557.786,
+      "retrieving": 224.33,
+      "rewriting": 28.032,
+      "total": 16121.166,
+      "verifying": 7155.661
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2705.142,
+              "ok": true,
+              "output_chars": 973,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": true,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [
+            {
+              "chunk_ids": [
+                "C1"
+              ],
+              "claim_index": 0,
+              "reason": "quote match 77.9 below threshold 92",
+              "status": "unsupported",
+              "text": "Expense claims must be submitted within 15 calendar days of the transaction, and claims above ■10,000 require department-head approval."
+            }
+          ],
+          "removed_count": 1,
+          "repair_status": "quote_shortened",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        },
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1886.53,
+              "ok": true,
+              "output_chars": 646,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 2,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-strict-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-25T15:19:11.617Z",
+      "error": null,
+      "gateway_calls": 4,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 1,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 552.589,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4105622,
+        "document_id": 8,
+        "lexical_rank": 1,
+        "lexical_score": 0.06380029,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.0141944885253906
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.30651474,
+        "document_id": 1,
+        "lexical_rank": 2,
+        "lexical_score": 0.053546373,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.202922821044922
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 9,
+        "dense_score": 0.1558358,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.870436668395996
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.2917787,
+        "document_id": 11,
+        "lexical_rank": 4,
+        "lexical_score": 0.042158995,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.8742852210998535
+      },
+      {
+        "chunk_id": "table-part-211-0",
+        "dense_rank": 2,
+        "dense_score": 0.32334125,
+        "document_id": 8,
+        "lexical_rank": 21,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.928607702255249
+      },
+      {
+        "chunk_id": "table-part-212-0",
+        "dense_rank": 3,
+        "dense_score": 0.32334125,
+        "document_id": 8,
+        "lexical_rank": 22,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -2.928607702255249
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 15,
+        "dense_score": 0.09877181,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.029524326324463
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 6,
+        "dense_score": 0.18315293,
+        "document_id": 1,
+        "lexical_rank": 17,
+        "lexical_score": 0.0067547457,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.0385677814483643
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Within how many days must expense claims be submitted, and what approval do claims above the threshold need?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Within how many days must expense claims be submitted, and what approval do claims above the threshold need?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "f2bdb1172f054562b01948d54fb8ff50"
+  },
+  "trace_id": "f2bdb1172f054562b01948d54fb8ff50",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 3527.994,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": false,
+          "quote_reason": "quote match 77.9 below threshold 92",
+          "reason": "quote match 77.9 below threshold 92",
+          "stage": "quote",
+          "status": "unsupported",
+          "verdict": null
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote directly matches the claim about submission deadline and approval threshold.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:19:16.397Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"Quote directly matches the claim about submission deadline and approval threshold.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1170.731,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote directly matches policy text.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote directly matches policy text.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2026-12-25T15:19:24.268Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Quote directly matches policy text.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"Quote directly matches policy text.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

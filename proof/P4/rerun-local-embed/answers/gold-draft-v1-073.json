@@ -1,0 +1,740 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              491.68400115656954,
+              509.79400134277347,
+              550.8307932190384
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1025.0376,
+              1062.7924,
+              1148.3437999999999
+            ],
+            "block_id": 41,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary caregivers receive 26 weeks of paid parental leave. Secondary caregivers receive 4 weeks.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 94.54545454545455,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Secondary parental | 4 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 3,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "partial"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C3"
+          ],
+          "claim_index": 0,
+          "quote": "Primary caregivers receive 26 weeks of paid parental leave. Secondary caregivers receive 4 weeks.",
+          "text": "The Northwind handbook states primary caregivers receive 26 weeks of paid parental leave and secondary caregivers receive 4 weeks.",
+          "type": "claim"
+        },
+        {
+          "badge": "partial",
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+          "text": "The leave entitlement table lists primary parental leave as 26 weeks and secondary parental leave as 4 weeks, matching the handbook.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 2,
+          "quote": "Secondary parental | 4 weeks | Not applicable | 30 days",
+          "text": "The table also lists secondary parental leave as 4 weeks with 30 days notice required.",
+          "type": "claim"
+        },
+        {
+          "badge": "partial",
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 3,
+          "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+          "text": "The table requires 30 days notice for both primary and secondary parental leave.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Northwind handbook and the leave entitlement table agree on parental leave durations: primary parental leave is 26 weeks and secondary parental leave is 4 weeks in both sources. The table requires 30 days notice for both primary and secondary parental leave."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 133,
+  "created_at": "2026-12-21T06:54:48.934Z",
+  "error": null,
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Yes, both state 26 weeks for primary caregivers and 4 weeks for secondary caregivers. The entitlement table requires 30 days notice for both primary and secondary parental leave.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          41
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Primary caregivers receive 26 weeks of paid parental leave."
+      },
+      {
+        "block_ids": [
+          42
+        ],
+        "chunk_ids": [
+          "table-part-42-0"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Primary parental & 26 weeks & Not applicable & 30 days"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-073",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Do the Northwind leave text and the leave entitlement table agree on parental leave durations, and what notice does the table require for parental leave?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.161174774169922
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              491.68400115656954,
+              509.79400134277347,
+              550.8307932190384
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1025.0376,
+              1062.7924,
+              1148.3437999999999
+            ],
+            "block_id": 41,
+            "class": "Text",
+            "html": null,
+            "order_idx": 10,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary caregivers receive 26 weeks of paid parental leave. Secondary caregivers receive 4 weeks.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 94.54545454545455,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Secondary parental | 4 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 3,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "partial"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-42-0",
+        "C2": "table-part-12-0",
+        "C3": "chunk-0000",
+        "C4": "table-part-27-0",
+        "C5": "table-part-28-0",
+        "C6": "table-part-4-0",
+        "C7": "table-part-317-0",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 1709
+    },
+    "conversation_id": 133,
+    "created_at": "2026-12-21T06:54:33.340Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 9729.391,
+      "reranking": 1201.735,
+      "retrieving": 298.275,
+      "rewriting": 27.492,
+      "total": 15343.757,
+      "verifying": 2897.828
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 9331.372,
+              "ok": true,
+              "output_chars": 1285,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 4,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T06:54:35.280Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1194.749,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 1,
+        "dense_score": 0.57914925,
+        "document_id": 2,
+        "lexical_rank": 3,
+        "lexical_score": 0.022332877,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.161174774169922
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 2,
+        "dense_score": 0.50535655,
+        "document_id": 1,
+        "lexical_rank": 6,
+        "lexical_score": 0.014976961,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5729613304138184
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.4690695,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.042907692,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.669757843017578
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 8,
+        "dense_score": 0.2382004,
+        "document_id": 1,
+        "lexical_rank": 10,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.217121124267578
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 9,
+        "dense_score": 0.2382004,
+        "document_id": 1,
+        "lexical_rank": 11,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.217121124267578
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 17,
+        "dense_score": 0.14075291,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.2890689373016357
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 6,
+        "dense_score": 0.26792133,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.3074846267700195
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.3003076,
+        "document_id": 1,
+        "lexical_rank": 4,
+        "lexical_score": 0.020813059,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.356874465942383
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Do the Northwind leave text and the leave entitlement table agree on parental leave durations, and what notice does the table require for parental leave?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Do the Northwind leave text and the leave entitlement table agree on parental leave durations, and what notice does the table require for parental leave?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "0878685d334140f691c00bce73160f65"
+  },
+  "trace_id": "0878685d334140f691c00bce73160f65",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 2495.281,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C3 contains the exact quote about primary caregivers receiving 26 weeks and secondary caregivers receiving 4 weeks.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The claim cites only the primary parental row from C1 but asserts both primary (26 weeks) and secondary (4 weeks) values, which also requires C1's secondary row.",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        },
+        {
+          "claim_index": 2,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1's secondary parental row shows 4 weeks and 30 days notice, matching the claim exactly.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 3,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "The claim cites only the primary parental row but asserts 30 days notice for both types; the secondary row from C1 is needed but not cited.",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T06:54:45.011Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C3 contains the exact quote about primary caregivers receiving 26 weeks and secondary caregivers receiving 4 weeks.\"}, {\"claim_index\": 1, \"verdict\": \"partial\", \"reason\": \"The claim cites only the primary parental row from C1 but asserts both primary (26 weeks) and secondary (4 weeks) values, which also requires C1's secondary row.\"}, {\"claim_index\": 2, \"verdict\": \"supported\", \"reason\": \"C1's secondary parental row shows 4 weeks and 30 days notice, matching the claim exactly.\"}, {\"claim_index\": 3, \"verdict\": \"partial\", \"reason\": \"The claim cites only the primary parental row but asserts 30 days notice for both types; the secondary row from C1 is needed but not cited.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

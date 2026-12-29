@@ -14,7 +14,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Protocol
 
-from apps.api.nim_gateway.contracts import EXPECTED_MODELS
+from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
 from apps.api.services.retrieval import (
     DENSE_TOP_K,
     LEXICAL_TOP_K,
@@ -89,7 +89,7 @@ def retrieve(
     trace: dict[str, Any] = {
         "collection_id": collection_id,
         "doc_ids": effective,
-        "embed_model": EXPECTED_MODELS["embed"],
+        "embed_model": LOCAL_EMBED_MODEL,
         "gateway_calls": 0,
         "dense_top_k": dense_top_k,
         "lexical_top_k": lexical_top_k,

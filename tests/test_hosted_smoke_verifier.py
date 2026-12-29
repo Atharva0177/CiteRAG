@@ -49,13 +49,13 @@ def test_original_ultra_evidence_remains_verifiable():
     assert results["verify"]["requested_model"] == "nvidia/nemotron-3-ultra-550b-a55b"
 
 
-def test_current_qwen_evidence_verifies_from_explicit_paths(tmp_path):
+def test_current_verify_evidence_verifies_from_explicit_paths(tmp_path):
     report, responses = write_current_proof(tmp_path)
 
     results = verify_hosted_smoke.verify(report, responses)
 
     assert [results[role]["outcome"] for role in ROLE_NAMES] == ["passed"] * 5
-    assert results["verify"]["requested_model"] == "qwen/qwen4-35b-a3b"
+    assert results["verify"]["requested_model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
 
 
 def test_cli_accepts_explicit_current_paths(tmp_path):

@@ -1,4 +1,44 @@
-# Retrieval gold set — `draft_v1`
+# Retrieval gold set — `draft_v1` / `final_v1`
+
+## `final_v1` (P5-T01)
+
+The final set is **derived, never hand-edited**: `finalize_gold.py` copies every `draft_v1`
+item (IDs renumbered `gold-final-v1-NNN`, tag `final_v1`) and applies the label-accuracy
+review corrections from [`proof/P5/label_review.md`](../../../proof/P5/label_review.md):
+one relabel (`gold-draft-v1-058` `unanswerable` → `table`/answerable — the stored
+tenure-tier PTO table, doc 11 block 317, states the annual accrual in days, which answers
+the question; the draft's "single figure" reading was over-literal), one removal
+(`gold-final-v1-050` — redundant with `052`: same Aetheris Q3 2026 revenue fact, weaker
+figure-free quote anchor), and one addition (`gold-final-v1-101` — verified genuinely
+unanswerable Northstar home-office-allowance near-miss; the INR 25,000 allowance exists
+only in the Northwind handbook, doc 2, so answering from it would be a
+company-attribution error).
+
+Composition after review: 34 factoid / 26 table / 15 multi_passage / 10 cross_document /
+**15 unanswerable** — the D-F11 ≥15% floor is **met** (15/100). The floor restoration is a
+swap, not a pure addition, because 15/101 = 14.85% would still miss the floor and 101
+items would exceed the 60–100 size bound. Frozen SHA-256 and the full record:
+[`proof/P5/final_gold_set.md`](../../../proof/P5/final_gold_set.md). The hi/mr
+document-language gap (draft README, Known gaps §1) carries over unchanged.
+
+**2026-12-24 citation-source revision (rev 3, D-P5-06):** the row-22 corpus audit
+(citation-precision gate FAIL, 88/94) classified every unmatched chip and missing gold
+identity against stored PG block/chunk text; 14 items' `expected_sources` were revised via
+`REVIEWED_EDITS` — ten twin expansions (parser double-ingested duplicate tables), three
+new equivalent-representation/narrative sources (052 chart-353, 065/086 narrative blocks),
+and the 002/059 compound-entry splits. No quote, answer, category, or answerability
+changes; `025` intentionally stays table-strict (its narrative citation is a model miss).
+Classification, evidence, and the owner-review addendum:
+[`proof/P5/label_review.md`](../../../proof/P5/label_review.md) appendix. Categories and
+composition are unchanged, so the D-F11 mix above still holds.
+
+Validate with:
+
+```bash
+python packages/eval/gold/finalize_gold.py            # write final_v1.jsonl, print sha256
+python packages/eval/gold/finalize_gold.py --check    # verify bytes match derivation
+python packages/eval/gold/validate_draft.py --dataset packages/eval/gold/final_v1.jsonl --dataset-tag final_v1
+```
 
 Version tag: `draft_v1` (matches `draft_v1.jsonl` and item id prefix `gold-draft-v1-NNN`).
 Item contract: [`schema.json`](schema.json). Validator: [`validate_draft.py`](validate_draft.py).

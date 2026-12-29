@@ -1,0 +1,297 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 127,
+  "created_at": "2026-12-21T06:53:50.752Z",
+  "error": "paragraphs[0][0]: quote has 32 words (max 25)",
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2 days per month. Up to 10 unused days may be carried forward to the next year, and carried-forward days must be used by 31 March, after which they expire without encashment.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          37
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-draft-v1-006",
+  "language": "en",
+  "outcome": "failure",
+  "question": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.547647476196289
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-42-0",
+        "C3": "table-part-317-0",
+        "C4": "table-part-12-0",
+        "C5": "chunk-0000",
+        "C6": "chunk-0001",
+        "C7": "table-part-4-0",
+        "C8": "table-part-27-0"
+      },
+      "used_tokens": 1851
+    },
+    "conversation_id": 127,
+    "created_at": "2026-12-21T06:53:43.277Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "paragraphs[0][0]: quote has 32 words (max 25)",
+    "gateway_calls": {
+      "answer": 2,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 5040.322,
+      "reranking": 1270.178,
+      "retrieving": 489.161,
+      "rewriting": 138.679,
+      "total": 7329.703
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2481.959,
+              "ok": true,
+              "output_chars": 858,
+              "phase": "initial",
+              "status_code": 200
+            },
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2551.571,
+              "ok": true,
+              "output_chars": 858,
+              "phase": "repair",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "failed",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "repair_invalid",
+          "total_claims": null,
+          "verifier_status": null
+        }
+      ],
+      "created_at": "2026-12-21T06:53:45.567Z",
+      "error": "paragraphs[0][0]: quote has 32 words (max 25)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1263.27,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.5598562,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.075899825,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.547647476196289
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 4,
+        "dense_score": 0.37509722,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.020813059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.4968953132629395
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 5,
+        "dense_score": 0.37170938,
+        "document_id": 11,
+        "lexical_rank": 13,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.5488362312316895
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 3,
+        "dense_score": 0.38512012,
+        "document_id": 1,
+        "lexical_rank": 7,
+        "lexical_score": 0.016496778,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.754579782485962
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.3852868,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.038278244,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.952188491821289
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 7,
+        "dense_score": 0.22861938,
+        "document_id": 2,
+        "lexical_rank": 4,
+        "lexical_score": 0.029552009,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.07340669631958
+      },
+      {
+        "chunk_id": "table-part-4-0",
+        "dense_rank": 14,
+        "dense_score": 0.14204162,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.1317059993743896
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 8,
+        "dense_score": 0.22480205,
+        "document_id": 1,
+        "lexical_rank": 10,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.27299165725708
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "c7a7998f46b84220a3fb8b29cde1a26a"
+  },
+  "trace_id": "c7a7998f46b84220a3fb8b29cde1a26a",
+  "verifier_records": []
+}

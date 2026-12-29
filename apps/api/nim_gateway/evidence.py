@@ -171,14 +171,15 @@ def write_live_report(
             ),
             "",
             (
-                "Qwen4-35B-A3B (verify) API reference lists `response_format` (`text`, `json_object`, "
-                "`json_schema`) and a `chat_template_kwargs.enable_thinking` switch (default `true`); "
-                "`max_tokens` defaults to `1024` and counts reasoning tokens against the cap, with a "
-                "1,048,576-token combined context window. This procedure sends `enable_thinking: false` "
-                "and keeps verifier JSON prompted and manually validated without Markdown-fence "
-                "stripping, array-to-object conversion, or repair: the prompted shape is what the "
-                "D-P4-02 stage-1 probe validated (HTTP 200, 1.2 s, schema-PASS). `max_tokens=2048` is "
-                "a smoke-only overall cap, not a dedicated reasoning budget."
+                "Nemotron-3.5-Lightning-30B-A3B (verify, switched 2026-12-22 from qwen/qwen4-35b-a3b "
+                "per measured latency, D-P5-04) API reference lists a `chat_template_kwargs.enable_thinking` "
+                "switch (default `true`); reasoning tokens count against the `max_tokens` cap. This "
+                "procedure sends `enable_thinking: false` and keeps verifier JSON prompted and manually "
+                "validated without Markdown-fence stripping, array-to-object conversion, or repair: the "
+                "prompted shape is what the D-P5-04 probe validated on the current verify model "
+                "(HTTP 200, schema-PASS, verdicts matched the qwen baseline; "
+                "proof/P5/verify_lightning_probe.json). `max_tokens=2048` is a smoke-only overall cap, "
+                "not a dedicated reasoning budget."
             ),
             "",
             "## Offline check output",

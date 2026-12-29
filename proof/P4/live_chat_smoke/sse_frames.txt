@@ -1,0 +1,18 @@
+event: rewriting
+data: {"stage":"rewriting","trace_id":"4aae1fae6cd4444d868f2306709891fb"}
+
+event: retrieving
+data: {"stage":"retrieving","trace_id":"4aae1fae6cd4444d868f2306709891fb"}
+
+event: reranking
+data: {"stage":"reranking","trace_id":"4aae1fae6cd4444d868f2306709891fb"}
+
+event: answering
+data: {"attempt":1,"stage":"answering","trace_id":"4aae1fae6cd4444d868f2306709891fb"}
+
+event: verifying
+data: {"attempt":1,"stage":"verifying","trace_id":"4aae1fae6cd4444d868f2306709891fb"}
+
+event: refusal
+data: {"message_id":369,"reason":"Context does not specify which policy applies to Northstar Analytics employees; C1 only states the handbook applies to Northstar employees without leave details, while C3/C4/C5 contain conflicting leave tables without clear company attribution.","trace_id":"4aae1fae6cd4444d868f2306709891fb"}
+

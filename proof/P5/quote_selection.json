@@ -1,0 +1,23 @@
+{
+  "corpus_sha256": "fa427e00e7c8ba96ee32db0f0fa6286b43c98081deb4fbf7e8266a0625495426",
+  "decision": "D-P5-02",
+  "incumbent": 92.0,
+  "kept_incumbent": true,
+  "n_invalid": 80,
+  "n_pairs": 443,
+  "n_valid": 363,
+  "point": {
+    "f1": 1.0,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "n_invalid": 80,
+    "n_valid": 363,
+    "precision": 1.0,
+    "recall": 1.0,
+    "threshold": 92.0
+  },
+  "selection_rule": "argmin (false_accepts, false_rejects, |threshold - incumbent|); false accepts dominate (FR-VER-2 / D-F08 safety first); incumbent must sit on the curve",
+  "task": "P5-T04",
+  "threshold": 92.0,
+  "version": "p5-t04-v1"
+}

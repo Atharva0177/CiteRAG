@@ -1,0 +1,6 @@
+query: dim=4096 latency_ms=240.47 usage={'total_tokens': 14}
+passages: n=2 dims=[4096, 4096] latency_ms=20.814
+query-vs-document cosine: 0.5676
+determinism cosine: 1.000000
+batch-32: ok latency_ms=165.635
+LIVE SMOKE PASS

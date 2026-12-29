@@ -1,0 +1,655 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              145.3008675560225,
+              522.0566781616211,
+              218.91885198654924
+            ],
+            "bbox_px": [
+              135.7654,
+              302.9158,
+              1088.357,
+              456.39079999999996
+            ],
+            "block_id": 63,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "The storage tank capacity is 8 litres and the purification rate is 18 litres per hour.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 92.98245614035088,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              45.089148332214364,
+              209.13817691220783,
+              524.7139883227538,
+              459.4300691436704
+            ],
+            "bbox_px": [
+              93.99954500000001,
+              436.00055,
+              1093.896824,
+              957.796256
+            ],
+            "block_id": 64,
+            "class": "Table",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Storage capacity | 8 litres Purification rate | 18 L/hour",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 92.98245614035088,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              69.17102166748046,
+              224.13521202619802,
+              523.7829773254394,
+              444.98916531777826
+            ],
+            "bbox_px": [
+              144.2042,
+              467.26560000000006,
+              1091.9559,
+              927.6906
+            ],
+            "block_id": 65,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Storage capacity | 8 litres Purification rate | 18 L/hour",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "The storage tank capacity is 8 litres and the purification rate is 18 litres per hour.",
+          "text": "The AquaPure X200 has a storage tank capacity of 8 litres and a purification rate of 18 litres per hour.",
+          "type": "claim"
+        }
+      ],
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 1,
+          "quote": "Storage capacity | 8 litres Purification rate | 18 L/hour",
+          "text": "The AquaPure X200 has a storage tank capacity of 8 litres and a purification rate of 18 litres per hour.",
+          "type": "claim"
+        }
+      ],
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C3"
+          ],
+          "claim_index": 2,
+          "quote": "Storage capacity | 8 litres Purification rate | 18 L/hour",
+          "text": "The AquaPure X200 has a storage tank capacity of 8 litres and a purification rate of 18 litres per hour.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The AquaPure X200 has a storage tank capacity of 8 litres and a purification rate of 18 litres per hour."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 134,
+  "created_at": "2026-12-21T06:54:56.852Z",
+  "error": null,
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The storage tank capacity is 8 litres and the purification rate is 18 litres per hour. The unit is designed for municipal and borewell water with Total Dissolved Solids (TDS) up to 2,000 ppm.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          64
+        ],
+        "chunk_ids": [
+          "table-part-64-0"
+        ],
+        "document_id": 3,
+        "page_no": 1,
+        "quote": "Storage capacity & 8 litres"
+      },
+      {
+        "block_ids": [
+          63
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 3,
+        "page_no": 1,
+        "quote": "The storage tank capacity"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-010",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What is the storage tank capacity and purification rate of the AquaPure X200?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.3251762390136719
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              145.3008675560225,
+              522.0566781616211,
+              218.91885198654924
+            ],
+            "bbox_px": [
+              135.7654,
+              302.9158,
+              1088.357,
+              456.39079999999996
+            ],
+            "block_id": 63,
+            "class": "Text",
+            "html": null,
+            "order_idx": 3,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "The storage tank capacity is 8 litres and the purification rate is 18 litres per hour.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 92.98245614035088,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              45.089148332214364,
+              209.13817691220783,
+              524.7139883227538,
+              459.4300691436704
+            ],
+            "bbox_px": [
+              93.99954500000001,
+              436.00055,
+              1093.896824,
+              957.796256
+            ],
+            "block_id": 64,
+            "class": "Table",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Storage capacity | 8 litres Purification rate | 18 L/hour",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 92.98245614035088,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              69.17102166748046,
+              224.13521202619802,
+              523.7829773254394,
+              444.98916531777826
+            ],
+            "bbox_px": [
+              144.2042,
+              467.26560000000006,
+              1091.9559,
+              927.6906
+            ],
+            "block_id": 65,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1
+          }
+        ],
+        "chunk_id": "C3",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Storage capacity | 8 litres Purification rate | 18 L/hour",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-64-0",
+        "C3": "table-part-65-0",
+        "C4": "table-part-69-0",
+        "C5": "table-part-78-0",
+        "C6": "table-part-317-0",
+        "C7": "table-part-94-0",
+        "C8": "table-part-239-0"
+      },
+      "used_tokens": 1240
+    },
+    "conversation_id": 134,
+    "created_at": "2026-12-21T06:54:48.958Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3073.751,
+      "reranking": 1348.018,
+      "retrieving": 652.956,
+      "rewriting": 27.919,
+      "total": 7847.262,
+      "verifying": 1830.102
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2937.898,
+              "ok": true,
+              "output_chars": 890,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 3,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T06:54:51.285Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1341.091,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.5401857,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.07543362,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.3251762390136719
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 1,
+        "dense_score": 0.5609251,
+        "document_id": 3,
+        "lexical_rank": 2,
+        "lexical_score": 0.043423362,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -1.7192134857177734
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 2,
+        "dense_score": 0.5609251,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.043423362,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -1.7192134857177734
+      },
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 4,
+        "dense_score": 0.2557388,
+        "document_id": 3,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.0114338397979736
+      },
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 5,
+        "dense_score": 0.24961755,
+        "document_id": 3,
+        "lexical_rank": 10,
+        "lexical_score": 0.008684673,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 5,
+        "rerank_score": -3.1380722522735596
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 8,
+        "dense_score": 0.10717093,
+        "document_id": 11,
+        "lexical_rank": 15,
+        "lexical_score": 0.008684673,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.8609519004821777
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 6,
+        "dense_score": 0.15180117,
+        "document_id": 4,
+        "lexical_rank": 11,
+        "lexical_score": 0.008684673,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.864748477935791
+      },
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 19,
+        "dense_score": 0.057967637,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.9041824340820312
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is the storage tank capacity and purification rate of the AquaPure X200?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is the storage tank capacity and purification rate of the AquaPure X200?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "59f6240d07544fc99e2a11c0640b61bb"
+  },
+  "trace_id": "59f6240d07544fc99e2a11c0640b61bb",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1691.81,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly states storage tank capacity is 8 litres and purification rate is 18 litres per hour.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C2 specification table confirms storage capacity of 8 litres and purification rate of 18 L/hour.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 2,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C3 specification table confirms storage capacity of 8 litres and purification rate of 18 L/hour.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T06:54:54.359Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 explicitly states storage tank capacity is 8 litres and purification rate is 18 litres per hour.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C2 specification table confirms storage capacity of 8 litres and purification rate of 18 L/hour.\"}, {\"claim_index\": 2, \"verdict\": \"supported\", \"reason\": \"C3 specification table confirms storage capacity of 8 litres and purification rate of 18 L/hour.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

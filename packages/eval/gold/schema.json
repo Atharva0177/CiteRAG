@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Atharva0177/CiteRAG/packages/eval/gold/schema.json",
-  "title": "CiteRAG retrieval gold item (draft v1)",
-  "description": "One retrieval gold item. Draft v1 is NOT the final 60-100 question set (D-F11): composition gaps are documented in README.md and P5 expansion requirements remain unclaimed. Every expected source must resolve to stored provenance (documents/pages/blocks/chunks in PostgreSQL) — validated by validate_draft.py, never by hand.",
+  "title": "CiteRAG retrieval gold item (draft v1 / final v1)",
+  "description": "One retrieval gold item. The dataset tag selects the version: draft_v1 (P3-T06 draft, immutable) or final_v1 (P5-T01 final set, derived from the draft by finalize_gold.py with the label-accuracy review corrections in proof/P5/label_review.md). Every expected source must resolve to stored provenance (documents/pages/blocks/chunks in PostgreSQL) — validated by validate_draft.py (--dataset-tag final_v1 for the final set), never by hand.",
   "type": "object",
   "required": [
     "id",
@@ -21,13 +21,13 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^gold-draft-v1-[0-9]{3}$",
-      "description": "Stable item ID; never reused or renumbered across dataset versions."
+      "pattern": "^gold-(draft|final)-v1-[0-9]{3}$",
+      "description": "Stable item ID; never reused or renumbered across dataset versions. draft_v1 items are immutable (P3-T06); final_v1 items are derived by finalize_gold.py with the P5-T01 reviewed label edits."
     },
     "dataset": {
       "type": "string",
-      "const": "draft_v1",
-      "description": "Dataset version tag; matches the draft_v1.jsonl filename."
+      "enum": ["draft_v1", "final_v1"],
+      "description": "Dataset version tag; matches the <tag>.jsonl filename."
     },
     "question": {
       "type": "string",

@@ -1,0 +1,401 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              301.7075339061359,
+              524.9140009155274,
+              358.9192246635738
+            ],
+            "bbox_px": [
+              135.7654,
+              628.9843999999999,
+              1094.3138000000001,
+              748.2564
+            ],
+            "block_id": 51,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "On-call engineers receive a stipend of INR 3,500 per on-call week and one compensatory day off for every two weeks on call.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "On-call engineers receive a stipend of INR 3,500 per on-call week and one compensatory day off for every two weeks on call.",
+          "text": "On-call engineers at Northwind receive a stipend of INR 3,500 per on-call week and one compensatory day off for every two weeks on call.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "On-call engineers at Northwind receive a stipend of INR 3,500 per on-call week and one compensatory day off for every two weeks on call."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 758,
+  "created_at": "2026-12-26T15:21:19.217Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "On-call engineers receive a stipend of INR 3,500 per on-call week and one compensatory day off for every two weeks on call.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          51
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 2,
+        "quote": "On-call engineers receive a stipend of INR 3,500 per on-call week and one compensatory day off for every two weeks on call."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-009",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What do on-call engineers at Northwind receive for each on-call week?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -2.3377394676208496
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              301.7075339061359,
+              524.9140009155274,
+              358.9192246635738
+            ],
+            "bbox_px": [
+              135.7654,
+              628.9843999999999,
+              1094.3138000000001,
+              748.2564
+            ],
+            "block_id": 51,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "On-call engineers receive a stipend of INR 3,500 per on-call week and one compensatory day off for every two weeks on call.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-317-0",
+        "C3": "table-part-27-0",
+        "C4": "table-part-28-0",
+        "C5": "table-part-250-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-12-0",
+        "C8": "table-part-42-0"
+      },
+      "used_tokens": 1755
+    },
+    "conversation_id": 758,
+    "created_at": "2026-12-26T15:21:13.590Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 2909.189,
+      "reranking": 1040.573,
+      "retrieving": 212.072,
+      "rewriting": 25.369,
+      "total": 5487.986,
+      "verifying": 0.121
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "verifier-off-eval"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2208.332,
+              "ok": true,
+              "output_chars": 535,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-26T15:21:15.457Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1035.61,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.34166214,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.06436428,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.3377394676208496
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 9,
+        "dense_score": 0.1821777,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.4853460788726807
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 6,
+        "dense_score": 0.20335466,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.4854626655578613
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 7,
+        "dense_score": 0.20335466,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.4854626655578613
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 14,
+        "dense_score": 0.14964458,
+        "document_id": 9,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.511011838912964
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.28628728,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.022797266,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.5724053382873535
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 16,
+        "dense_score": 0.14764471,
+        "document_id": 1,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.6653456687927246
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 24,
+        "dense_score": 0.109890625,
+        "document_id": 2,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.671699047088623
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What do on-call engineers at Northwind receive for each on-call week?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What do on-call engineers at Northwind receive for each on-call week?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "f40e9acf9864414ca92435020a460a9f"
+  },
+  "trace_id": "f40e9acf9864414ca92435020a460a9f",
+  "verifier_records": [
+    {
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "gateway_calls": 0,
+      "mode": "eval-only",
+      "model": "verifier-off-eval",
+      "note": "P5-T05 verifier-off ablation; not a production verification",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P5-T05",
+      "verifier_off": true
+    }
+  ]
+}

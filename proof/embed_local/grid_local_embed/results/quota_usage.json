@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-12-21T06:26:52.805519+00:00",
+  "embed_model": "nemotron-3.5-embed-8b-local",
+  "http_attempts": 0,
+  "ledger": {},
+  "max_hosted_calls": 304,
+  "plan": {
+    "embed_batch_calls": 4,
+    "rerank_calls": 300,
+    "total_hosted_calls": 304
+  },
+  "rerank_model": "nemotron-3.5-rerank-8b-local",
+  "total_wall_s": 51.9
+}

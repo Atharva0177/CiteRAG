@@ -29,7 +29,7 @@ def test_models_yaml_loads_and_matches_measured_constants() -> None:
     assert raw["privacy"]["confidential_hosted_indexing"] == "blocked"
     assert set(raw["roles"]) == {"rewrite", "answer", "verify"}
     assert raw["roles"]["answer"]["fallback"]["model"] == "llama-3.3-nemotron-super-49b-v1.5"
-    assert raw["roles"]["verify"]["fallback"]["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
+    assert raw["roles"]["verify"]["fallback"]["model"] == "qwen/qwen4-35b-a3b"
 
 
 def test_retrieval_yaml_loads_and_keeps_30_to_8_semantics() -> None:

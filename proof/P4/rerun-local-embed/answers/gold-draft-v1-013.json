@@ -1,0 +1,551 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              76.89924316514451,
+              516.818253112793,
+              121.57484285955559
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              160.3156,
+              1077.4361999999999,
+              253.45299999999997
+            ],
+            "block_id": 72,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The display shows a \"FILTER\" warning icon when 90 percent of a filter life is consumed.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              76.89924316514451,
+              516.818253112793,
+              121.57484285955559
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              160.3156,
+              1077.4361999999999,
+              253.45299999999997
+            ],
+            "block_id": 72,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "After replacing any filter, press and hold the RESET button for 5 seconds until the icon clears.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "The display shows a \"FILTER\" warning icon when 90 percent of a filter life is consumed.",
+          "text": "The FILTER warning icon appears when 90 percent of a filter life is consumed.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "After replacing any filter, press and hold the RESET button for 5 seconds until the icon clears.",
+          "text": "After replacing any filter, press and hold the RESET button for 5 seconds until the icon clears.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The FILTER warning icon appears when 90 percent of a filter life is consumed, and it is cleared by pressing and holding the RESET button for 5 seconds after replacing any filter."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "5c3f1c0e2fa68c220485716e93d138b5a59d47501e385b5dc88813396e5df8ef",
+  "conversation_id": 118,
+  "created_at": "2026-12-21T06:52:18.425Z",
+  "error": null,
+  "git_sha": "b145d96a490b493bdd7fc7182a178ac3706e2ca9",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The display shows a FILTER warning icon when 90 percent of a filter life is consumed. After replacing any filter, press and hold the RESET button for 5 seconds until the icon clears. If water usage is high (above 40 litres per day), filters may need replacing earlier.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          72
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 3,
+        "page_no": 2,
+        "quote": "press and hold the RESET button for 5 seconds until the icon clears"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-draft-v1-013",
+  "language": "en",
+  "outcome": "answer",
+  "question": "When does the AquaPure X200 show the FILTER warning icon, and how is it cleared after replacing a filter?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.7915955781936646
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              76.89924316514451,
+              516.818253112793,
+              121.57484285955559
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              160.3156,
+              1077.4361999999999,
+              253.45299999999997
+            ],
+            "block_id": 72,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The display shows a \"FILTER\" warning icon when 90 percent of a filter life is consumed.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.71842333984374,
+              76.89924316514451,
+              516.818253112793,
+              121.57484285955559
+            ],
+            "bbox_px": [
+              137.00639999999999,
+              160.3156,
+              1077.4361999999999,
+              253.45299999999997
+            ],
+            "block_id": 72,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "After replacing any filter, press and hold the RESET button for 5 seconds until the icon clears.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-78-0",
+        "C3": "table-part-64-0",
+        "C4": "table-part-65-0",
+        "C5": "table-part-69-0",
+        "C6": "table-part-206-0",
+        "C7": "table-part-88-0",
+        "C8": "table-part-116-0"
+      },
+      "used_tokens": 1155
+    },
+    "conversation_id": 118,
+    "created_at": "2026-12-21T06:52:09.547Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2851.498,
+      "reranking": 1303.976,
+      "retrieving": 315.222,
+      "rewriting": 975.82,
+      "total": 8723.216,
+      "verifying": 1890.98
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "qwen/qwen4-35b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2266.82,
+              "ok": true,
+              "output_chars": 741,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-21T06:52:12.492Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1299.083,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.46761328,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.057920065,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.7915955781936646
+      },
+      {
+        "chunk_id": "table-part-78-0",
+        "dense_rank": 5,
+        "dense_score": 0.30013943,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.013509491,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 2,
+        "rerank_score": -3.0012013912200928
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 3,
+        "dense_score": 0.33116615,
+        "document_id": 3,
+        "lexical_rank": 8,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.027888536453247
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 4,
+        "dense_score": 0.33116615,
+        "document_id": 3,
+        "lexical_rank": 9,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.027888536453247
+      },
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 2,
+        "dense_score": 0.34973657,
+        "document_id": 3,
+        "lexical_rank": 5,
+        "lexical_score": 0.008443432,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.088655948638916
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 12,
+        "dense_score": 0.04958239,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.8838436603546143
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 17,
+        "dense_score": 0.04449003,
+        "document_id": 4,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.8940446376800537
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 19,
+        "dense_score": 0.042780504,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.8957183361053467
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 952.143,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "When does the AquaPure X200 show the FILTER warning icon, and how is it cleared after replacing a filter?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "When does the AquaPure X200 show the FILTER warning icon, and how is it cleared after replacing a filter?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "774fdfe56b18488da9e29b5d2414c61b"
+  },
+  "trace_id": "774fdfe56b18488da9e29b5d2414c61b",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1296.22,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote and claim match verbatim text in C1 about the FILTER warning icon at 90 percent filter life consumed.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote and claim match verbatim text in C1 about pressing and holding RESET for 5 seconds after filter replacement.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "max_tokens": 2048,
+        "model": "qwen/qwen4-35b-a3b",
+        "prompt_version": "p4-t04-verify-v1"
+      },
+      "created_at": "2026-12-21T06:52:15.343Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "qwen/qwen4-35b-a3b",
+      "prompt_version": "p4-t04-verify-v1",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Quote and claim match verbatim text in C1 about the FILTER warning icon at 90 percent filter life consumed.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"Quote and claim match verbatim text in C1 about pressing and holding RESET for 5 seconds after filter replacement.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

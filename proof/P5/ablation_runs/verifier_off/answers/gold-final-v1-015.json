@@ -1,0 +1,490 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              533.0692762756347,
+              95.99785169740687
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1111.3155,
+              200.13139999999999
+            ],
+            "block_id": 100,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              533.0692762756347,
+              95.99785169740687
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1111.3155,
+              200.13139999999999
+            ],
+            "block_id": 100,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "At 100%, it drops the oldest successfully acknowledged readings first; unacknowledged records are retained until space is required.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels.",
+          "text": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "At 100%, it drops the oldest successfully acknowledged readings first; unacknowledged records are retained until space is required.",
+          "text": "At 100% capacity, the device drops the oldest successfully acknowledged readings first; unacknowledged records are retained until space is required.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels. At 100% capacity, the device drops the oldest successfully acknowledged readings first while retaining unacknowledged records until space is required."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "85abc36119dd8947ec84ea74517824dc6422703e9e0865bdbf7d00f1d266e89c",
+  "conversation_id": 760,
+  "created_at": "2026-12-26T15:21:34.777Z",
+  "error": null,
+  "git_sha": "8cdb60091128430650dbdb2eb1bf0008259fda80",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels. At 100% capacity it drops the oldest successfully acknowledged readings first; unacknowledged records are retained until space is required. At 95% capacity the device raises a storage-pressure warning.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          100
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 4,
+        "page_no": 2,
+        "quote": "At 100%, it drops the oldest successfully acknowledged readings first; unacknowledged records are retained until space is required."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-015",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How long does the Atlas Sensor Hub buffer retain data, and what happens when the buffer reaches 100 percent?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": true,
+      "reason": "at_or_above_threshold",
+      "threshold": -2.423404,
+      "threshold_version": "p5-t03-v1",
+      "top_score": -1.7777670621871948
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              533.0692762756347,
+              95.99785169740687
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1111.3155,
+              200.13139999999999
+            ],
+            "block_id": 100,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "The buffer retains up to 30 days of data at the default sampling interval for 32 channels.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              533.0692762756347,
+              95.99785169740687
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1111.3155,
+              200.13139999999999
+            ],
+            "block_id": 100,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 4,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "At 100%, it drops the oldest successfully acknowledged readings first; unacknowledged records are retained until space is required.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-109-0",
+        "C3": "table-part-88-0",
+        "C4": "chunk-0000",
+        "C5": "table-part-94-0",
+        "C6": "chunk-0000",
+        "C7": "table-part-296-0",
+        "C8": "table-part-137-0"
+      },
+      "used_tokens": 2334
+    },
+    "conversation_id": 760,
+    "created_at": "2026-12-26T15:21:26.882Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 5261.345,
+      "reranking": 1166.406,
+      "retrieving": 226.841,
+      "rewriting": 25.157,
+      "total": 7846.586,
+      "verifying": 0.086
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "verifier-off-eval"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 4645.692,
+              "ok": true,
+              "output_chars": 905,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2026-12-26T15:21:28.790Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1161.507,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.4959765,
+        "document_id": 4,
+        "lexical_rank": 1,
+        "lexical_score": 0.04718804,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.7777670621871948
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 2,
+        "dense_score": 0.30539984,
+        "document_id": 4,
+        "lexical_rank": 14,
+        "lexical_score": 0.00552661,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.8744959831237793
+      },
+      {
+        "chunk_id": "table-part-88-0",
+        "dense_rank": 3,
+        "dense_score": 0.28569674,
+        "document_id": 4,
+        "lexical_rank": 6,
+        "lexical_score": 0.01657983,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.881944417953491
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 4,
+        "dense_score": 0.27611512,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.02962877,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.188715696334839
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 5,
+        "dense_score": 0.22205049,
+        "document_id": 4,
+        "lexical_rank": 15,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2934155464172363
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.15242775,
+        "document_id": 10,
+        "lexical_rank": 3,
+        "lexical_score": 0.024869746,
+        "page_end": 3,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.524430513381958
+      },
+      {
+        "chunk_id": "table-part-296-0",
+        "dense_rank": 32,
+        "dense_score": 0.073390506,
+        "document_id": 10,
+        "lexical_rank": 20,
+        "lexical_score": 0.00552661,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.795985460281372
+      },
+      {
+        "chunk_id": "table-part-137-0",
+        "dense_rank": 12,
+        "dense_score": 0.11437236,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.7976932525634766
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How long does the Atlas Sensor Hub buffer retain data, and what happens when the buffer reaches 100 percent?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How long does the Atlas Sensor Hub buffer retain data, and what happens when the buffer reaches 100 percent?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "bb1c415dcb784e07884d07771588bfcd"
+  },
+  "trace_id": "bb1c415dcb784e07884d07771588bfcd",
+  "verifier_records": [
+    {
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "verifier_off evaluation stub (P5-T05): no entailment check performed",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "gateway_calls": 0,
+      "mode": "eval-only",
+      "model": "verifier-off-eval",
+      "note": "P5-T05 verifier-off ablation; not a production verification",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P5-T05",
+      "verifier_off": true
+    }
+  ]
+}

@@ -47,13 +47,13 @@ roles:
     status: active
     fallback: {model: llama-3.3-nemotron-super-49b-v1.5, trigger: "HTTP 404/410 change or withdrawal"}
   verify:
-    model: qwen/qwen4-35b-a3b  # hosted catalog id (build page slug qwen4-35b-a3b)
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
     url: https://integrate.api.nvidia.com/v1/chat/completions
-    request: {max_tokens: 2048, enable_thinking: false}  # 2026-12-19 D-P4-02: GLM measured 527s (run 3, high) and 4x180s read timeouts (run 4, low); qwen stage-1 probe 1.2s, schema-PASS, verdict matched; thinking off (API default true; reasoning tokens count against max_tokens)
+    request: {max_tokens: 2048, enable_thinking: false}  # 2026-12-22 D-P5-04: qwen measured p50 19.5s / p95 53.4s / max 88.9s over 84 batched verify calls (eval_runs row 21; latency p95 gate 78.6s FAIL); Lightning probe with the real verify prompt + 3 claims: 3.49s with thinking off vs 16.78s without, schema-PASS, verdicts matched qwen (proof/P5/verify_lightning_probe.json); thinking off (API default true; reasoning tokens count against max_tokens)
     status: active
-    switched_from: z-ai/glm-5.3-flash (measured verify latency; Atharva 2026-12-19; D-P4-02; before that mistral-large-4-1t-a52b deprecating 2026-12-14)
-    note: Qwen4-35B-A3B API reference lists response_format (text/json_object/json_schema) and chat_template_kwargs.enable_thinking (default true); no reasoning_effort parameter; max_tokens default 1024 includes reasoning tokens; context 1048576 tokens; page exposes no stable update timestamp (access-date convention)
-    fallback: {model: nvidia/nemotron-3.5-lightning-30b-a3b, trigger: "timeout or HTTP 429; lower claim batch size", claim_batch_size: 2}  # claim_batch_size added P4-T04 (one bounded retry round at this size after the gateway's Lightning fallback also fails)
+    switched_from: qwen/qwen4-35b-a3b (measured verify latency; Atharva 2026-12-22; D-P5-04; before that z-ai/glm-5.3-flash 2026-12-19 D-P4-02, mistral-large-4-1t-a52b deprecating 2026-12-14)
+    note: Nemotron-3.5-Lightning-30B-A3B (NVFP4) API reference lists chat_template_kwargs.enable_thinking (default true); reasoning tokens count against max_tokens; verifier JSON stays prompted and manually validated (same policy as D-P4-02); same model and route as the rewrite role
+    fallback: {model: qwen/qwen4-35b-a3b, trigger: "timeout or HTTP 429; lower claim batch size", claim_batch_size: 2}  # D-P5-04 swap: the former primary becomes the named fallback; claim_batch_size semantics unchanged from P4-T04 (one bounded retry round at this size after the gateway's fallback also fails)
 gateway:
   live_reason_required: true
   min_start_interval_seconds: 1.6
