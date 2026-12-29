@@ -51,6 +51,8 @@ export interface ApiClient {
   uploadDocument(collectionId: number, file: File): Promise<UploadResult>;
   getDocument(documentId: number): Promise<DocumentStatus>;
   getPageBlocks(documentId: number, pageNo: number): Promise<PageBlocks>;
+  /** Delete one document (204). Index points, DB row, stored original. */
+  deleteDocument(documentId: number): Promise<void>;
   /** Absolute URL of the original file (viewer/pdf.js source, FR-UI-4). */
   documentFileUrl(documentId: number): string;
 }
@@ -133,6 +135,9 @@ export function createClient(options: ClientOptions): ApiClient {
 
     getPageBlocks: (documentId, pageNo) =>
       request<PageBlocks>(`/documents/${documentId}/pages/${pageNo}/blocks`),
+
+    deleteDocument: (documentId) =>
+      request<void>(`/documents/${documentId}`, { method: "DELETE" }),
 
     documentFileUrl: (documentId) => `${base}/documents/${documentId}/file`,
   };

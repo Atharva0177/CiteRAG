@@ -88,6 +88,16 @@ class FakeRepo:
     def get_document_by_id(self, *, document_id: int) -> Document | None:
         return self.documents.get(document_id)
 
+    def delete_document(self, *, document_id: int, user_id: int) -> bool:
+        d = self.documents.get(document_id)
+        if d is None:
+            return False
+        c = self.collections.get(d.collection_id)
+        if c is None or c.user_id != user_id:
+            return False
+        del self.documents[document_id]
+        return True
+
     def list_pages(self, *, document_id: int) -> list:
         return getattr(self, "pages_list", {}).get(document_id, [])
 

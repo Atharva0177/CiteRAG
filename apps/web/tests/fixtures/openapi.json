@@ -800,6 +800,40 @@
       }
     },
     "/documents/{document_id}": {
+      "delete": {
+        "description": "P6-T02: remove one owned document \u2014 index points, DB row, stored original.\n\nDeletion order is deliberate: Qdrant points first (scoped and\nidempotent), then the DB row (FK cascade removes pages/blocks/chunks),\nthen the stored original. Any failure before the DB write leaves a\nfully retryable state \u2014 a 502 from an unreachable index store never\nhalf-deletes the document. Deleting a queued document that was never\nindexed is fine: the scoped filter simply matches zero points.",
+        "operationId": "delete_document_documents__document_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "title": "Document Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Document",
+        "tags": [
+          "documents"
+        ]
+      },
       "get": {
         "operationId": "get_document_status_documents__document_id__get",
         "parameters": [

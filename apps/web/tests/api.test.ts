@@ -93,6 +93,20 @@ describe("createClient", () => {
     expect(fetchMock.mock.calls[1][0]).toBe("http://api.test/documents/9/pages/2/blocks");
   });
 
+  it("deletes a document with DELETE and resolves void on 204", async () => {
+    const fetchMock = vi.fn<
+      (input: string, init: RequestInit) => Promise<Response>
+    >(async () => new Response(null, { status: 204 }));
+    const client = createClient({
+      baseUrl: "http://api.test",
+      fetch: fetchMock as unknown as typeof fetch,
+    });
+    await expect(client.deleteDocument(9)).resolves.toBeUndefined();
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("http://api.test/documents/9");
+    expect(init.method).toBe("DELETE");
+  });
+
   it("maps 404/422/500 to typed ApiError with status and detail", async () => {
     const { client } = capturedClient({ detail: "collection 7 not found" }, 404);
     await expect(client.getDocument(7)).rejects.toMatchObject({

@@ -28,6 +28,8 @@ class Repository(Protocol):
 
     def create_document(self, *, collection_id: int, filename: str, sha256: str) -> Document: ...
 
+    def delete_document(self, *, document_id: int, user_id: int) -> bool: ...
+
     def add_page(
         self,
         *,
@@ -233,6 +235,25 @@ class PsycopgRepository:
             ).fetchone()
             conn.commit()
             return _row_to_document(row)
+
+    def delete_document(self, *, document_id: int, user_id: int) -> bool:
+        """Delete one owned document; True when a row was removed.
+
+        Ownership-scoped by joining collections (same rule as get_document).
+        The P1-T01 schema cascades: pages -> blocks and embedding-cache
+        chunks (0004) hang off documents/pages with ON DELETE CASCADE, so one
+        statement removes every PostgreSQL trace of the document.
+        """
+
+        with self._connect() as conn:
+            row = conn.execute(
+                "DELETE FROM documents d USING collections c "
+                "WHERE d.collection_id = c.id AND d.id = %s AND c.user_id = %s "
+                "RETURNING d.id",
+                (document_id, user_id),
+            ).fetchone()
+            conn.commit()
+            return row is not None
 
     def add_page(
         self,
