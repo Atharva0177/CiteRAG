@@ -1,13 +1,15 @@
 "use client";
 
-import type { StatusStage } from "../../lib/sse";
-
 /**
- * P6-T01: chat status line (FR-UI-2/5) — the accessible live region T03
- * drives from SSE events. Pure state→text mapping so every chat state is
- * unit-testable offline with the deterministic fixtures in
- * tests/fixtures/api-mocks.ts.
+ * P6-T01 → P6-T03: chat status line (FR-UI-2/5) — the accessible live region
+ * driven from SSE stage events. T01 shipped the pure state→text mapping
+ * (`statusLineText`/`ChatUiState`) over the deterministic fixtures in
+ * tests/fixtures/api-mocks.ts; T03 drives the component from real stage
+ * progress: completed stages then the stage currently in flight.
  */
+
+import { STATUS_STAGES, type StatusStage } from "../../lib/sse";
+
 export type ChatUiState =
   | { kind: "idle" }
   | { kind: "stage"; stage: StatusStage }
@@ -50,10 +52,37 @@ export function statusLineText(state: ChatUiState): string {
   }
 }
 
-export function StatusLine({ state }: { state: ChatUiState }) {
+const STAGE_LABELS: Record<StatusStage, string> = {
+  rewriting: "Rewriting",
+  retrieving: "Retrieving",
+  reranking: "Reranking",
+  answering: "Answering",
+  verifying: "Verifying",
+};
+
+/** Known stages get a short label; unknown ones pass through instead of hiding. */
+export function stageLabel(stage: string): string {
+  return (STAGE_LABELS as Record<string, string>)[stage] ?? stage;
+}
+
+export interface StatusLineProps {
+  /** Stages already completed this turn, in wire order. */
+  completed: StatusStage[];
+  /** The stage currently in flight, or null before the first stage arrives. */
+  stage: StatusStage | null;
+}
+
+export function StatusLine({ completed, stage }: StatusLineProps) {
+  const parts = completed.map((s) => `${stageLabel(s)} ✓`);
+  if (stage !== null && !completed.includes(stage)) {
+    parts.push(`${stageLabel(stage)}…`);
+  }
+  const text = parts.length > 0 ? parts.join(" → ") : "Working on your question…";
   return (
     <p role="status" aria-live="polite" data-testid="status-line">
-      {statusLineText(state)}
+      {text}
     </p>
   );
 }
+
+export { STATUS_STAGES };

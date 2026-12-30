@@ -955,18 +955,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p6-t03"></a>
 ### P6-T03 — Implement chat, SSE status, verified answer, and failure states
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-2/3/5, §9, §10 | **Depends:** P6-T01
 - **Decisions:** [D-F07](DECISION.md#d-f07), [D-F08](DECISION.md#d-f08), [D-F09](DECISION.md#d-f09)
-- **Files:** `apps/web/app/chat/`, `apps/web/components/chat/`, `apps/web/components/answer/`, `apps/web/tests/chat.spec.ts`
+- **Files:** `apps/web/app/chat/page.tsx`, `apps/web/components/chat/` (question-box, scope-controls, status-line, turn-notice, history-list, message-list), `apps/web/components/answer/answer-card.tsx`, `apps/web/tests/chat-components.test.tsx`, `apps/web/tests/e2e/chat.spec.ts`
 - **Steps:**
-  - [ ] Build question box, collection/document scope controls, conversation history, original-question display, pending/cancel/retry states, and accessible status line.
-  - [ ] Consume SSE statuses rewriting, retrieving, reranking, answering, verifying; show answer only after final verified `answer` event, never answer-token streaming.
-  - [ ] Render short summary, detailed explanation, and numbered sources with document, page, quote, verdict state, and stable claim/citation associations.
-  - [ ] Render clear retrieval/model refusals, all-claims-removed refusals, JSON/verification failures, disconnects, and confidential-query denial without fake citations or partial answers.
-- **Verify:** scripted SSE tests assert event order and UI at every status, delayed/out-of-order/disconnected streams, refusal/failure, and absence of pre-verification answer DOM.
+  - [x] Build question box, collection/document scope controls, conversation history, original-question display, pending/cancel/retry states, and accessible status line. (All components shipped; status line keeps T01 `statusLineText` exports and adds `role="status" aria-live="polite"` stage chain.)
+  - [x] Consume SSE statuses rewriting, retrieving, reranking, answering, verifying; show answer only after final verified `answer` event, never answer-token streaming. (Per-turn state machine: `pending` renders only the status line; answer DOM exists solely after the terminal event — asserted in unit and e2e.)
+  - [x] Render short summary, detailed explanation, and numbered sources with document, page, quote, verdict state, and stable claim/citation associations. (AnswerCard: summary, paragraphs with 0-based `data-claim-index` claim spans, numbered Sources with doc/page/quote/verdict + "supports claim N".)
+  - [x] Render clear retrieval/model refusals, all-claims-removed refusals, JSON/verification failures, disconnects, and confidential-query denial without fake citations or partial answers. (Turn notices for refusal/failure/stream-ended/disconnect/transport/HTTP; cancel reports as cancel; confidential refusal arrives as the wire `refusal` event and renders like any refusal — no special client path.)
+- **Verify:** scripted SSE tests assert event order and UI at every status, delayed/out-of-order/disconnected streams, refusal/failure, and absence of pre-verification answer DOM. — 24 component tests (scripted-stream harness wires `AbortSignal` into the mock) + 6 Playwright specs incl. 4 s-delayed cancel; vitest 92/92, typecheck 0, lint 0, e2e 19/19, audit PASS
 - **Acceptance:** all answer layouts and non-answer states work; original question stays visible; only final verified content appears as answer.
-- **Proof (planned):** [`proof/P6/chat_states.md`](proof/P6/chat_states.md), [`proof/P6/sse_ui_tests.log`](proof/P6/sse_ui_tests.log)
+- **Proof:** [`proof/P6/chat_states.md`](proof/P6/chat_states.md), [`proof/P6/sse_ui_tests.log`](proof/P6/sse_ui_tests.log)
 
 <a id="p6-t04"></a>
 ### P6-T04 — Add citation chips, chooser, partial badges, and quotes

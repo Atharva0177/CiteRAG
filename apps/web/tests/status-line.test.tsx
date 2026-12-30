@@ -61,6 +61,21 @@ describe("statusLineText — every chat state", () => {
   });
 
   it("exposes the line as an assertive-free polite live region", () => {
+    // P6-T03: the component takes stage progress; every mapped state still
+    // renders through the same polite live region.
+    const props = [
+      { completed: [], stage: null },
+      { completed: [], stage: "verifying" as const },
+      { completed: [...STATUS_STAGES], stage: null },
+    ];
+    for (const p of props) {
+      const { unmount } = render(<StatusLine completed={p.completed} stage={p.stage} />);
+      const line = screen.getByTestId("status-line");
+      expect(line.getAttribute("aria-live")).toBe("polite");
+      expect(line.getAttribute("role")).toBe("status");
+      unmount();
+    }
+    // every ChatUiState still maps to truthful text
     const states: ChatUiState[] = [
       { kind: "idle" },
       { kind: "stage", stage: "verifying" },
@@ -71,11 +86,7 @@ describe("statusLineText — every chat state", () => {
       { kind: "disconnected" },
     ];
     for (const state of states) {
-      const { unmount } = render(<StatusLine state={state} />);
-      const line = screen.getByTestId("status-line");
-      expect(line.getAttribute("aria-live")).toBe("polite");
-      expect(line.getAttribute("role")).toBe("status");
-      unmount();
+      expect(statusLineText(state).length).toBeGreaterThan(0);
     }
   });
 
