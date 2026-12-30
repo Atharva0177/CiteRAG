@@ -11,70 +11,7 @@ import {
   CHAT_SSE_STATES,
   REFUSAL_PAYLOAD,
 } from "../fixtures/api-mocks";
-
-const API = "http://127.0.0.1:8000";
-
-const COLLECTIONS = [
-  { id: 1, name: "public-papers", confidential: false },
-  { id: 2, name: "internal-notes", confidential: true },
-];
-
-/** Route the REST surface the chat page needs; /chat is routed per test. */
-async function mockChatSurface(context: import("@playwright/test").BrowserContext) {
-  await context.route(`${API}/collections`, (route) =>
-    route.request().method() === "POST"
-      ? route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify(COLLECTIONS[0]) })
-      : route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(COLLECTIONS) }),
-  );
-  await context.route(new RegExp(`${API}/collections/\\d+/documents$`), (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify([
-        {
-          document_id: 11,
-          sha256: "ab".repeat(32),
-          filename: "recall.pdf",
-          status: "indexed",
-          page_count: 3,
-          pages_done: 3,
-          pages_failed: 0,
-          created_at: null,
-          updated_at: null,
-        },
-      ]),
-    }),
-  );
-  await context.route(`${API}/conversations`, (route) =>
-    route.fulfill({
-      status: 201,
-      contentType: "application/json",
-      body: JSON.stringify({ id: 7, collection_id: 1, created_at: null }),
-    }),
-  );
-  await context.route(new RegExp(`${API}/conversations/\\d+/messages$`), (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
-  );
-}
-
-function sseRoute(body: string) {
-  return (route: import("@playwright/test").Route) =>
-    route.fulfill({
-      status: 200,
-      headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" },
-      body,
-    });
-}
-
-async function openChat(page: import("@playwright/test").Page) {
-  await page.goto("/chat");
-  await expect(page.getByTestId("collection-select")).toBeVisible();
-}
-
-async function ask(page: import("@playwright/test").Page, question: string) {
-  await page.getByTestId("question-input").fill(question);
-  await page.getByTestId("ask-button").click();
-}
+import { API, ask, mockChatSurface, openChat, sseRoute } from "./chat-helpers";
 
 test("a verified answer renders with its summary and sources; the question stays visible", async ({
   page,

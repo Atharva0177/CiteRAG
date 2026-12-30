@@ -161,8 +161,21 @@ export type SentenceType = "claim" | "connective";
 export interface AnswerSentence {
   text: string;
   type: SentenceType;
+  /**
+   * `"partial"` for retained partial claims (FR-UI-5); null otherwise. The
+   * wire always sends it; optional because persisted `answer_json` rows from
+   * before T04 may lack it — the UI falls back to the citation verdict.
+   */
+  badge?: string | null;
   chunk_ids: string[];
   quote: string | null;
+  /**
+   * Position among claim sentences in document order (P4-T07
+   * `enumerate_claims`), matching `CitationResolution.claim_index`; null for
+   * connectives. Optional for the same persistence reason — the UI falls
+   * back to counting claims in wire order.
+   */
+  claim_index?: number | null;
 }
 
 // --- Chat (POST /chat SSE) ---------------------------------------------------

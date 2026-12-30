@@ -971,18 +971,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p6-t04"></a>
 ### P6-T04 — Add citation chips, chooser, partial badges, and quotes
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-3–5, §16 risk 5 | **Depends:** P6-T03
 - **Decisions:** [D-F07](DECISION.md#d-f07), [D-F08](DECISION.md#d-f08)
-- **Files:** `apps/web/components/citations/`, `apps/web/components/answer/claim.tsx`, `apps/web/tests/citations.spec.ts`
+- **Files:** `apps/web/components/citations/` (citation-chip, citation-chooser), `apps/web/components/answer/claim.tsx`, `apps/web/components/answer/answer-card.tsx`, `apps/web/lib/types.ts`, `apps/web/tests/citations-components.test.tsx`, `apps/web/tests/e2e/citations.spec.ts`, `apps/web/tests/e2e/chat-helpers.ts`
 - **Steps:**
-  - [ ] Render numbered inline citation chips associated with each surviving claim and matching numbered source entries.
-  - [ ] Open a keyboard/screen-reader-accessible chooser when one sentence has multiple citations; preserve selected citation through viewer navigation.
-  - [ ] Display visible `partial` badges without implying full support; show exact quote beside source/page and eventual highlight to address coarse block granularity.
-  - [ ] Hide removed unsupported claims from normal answer presentation while keeping failures/refusals clear and preventing orphaned chips.
-- **Verify:** component/Playwright tests cover one/multiple/missing citations, chooser keyboard navigation, partial verdict, long multilingual quotes, and source wrapping.
+  - [x] Render numbered inline citation chips associated with each surviving claim and matching numbered source entries. (Chip number = position in displayed citations, wire order; `data-citation-number` ↔ `data-source-number` one-to-one; claim association via wire `claim_index` with a wire-order fallback for pre-T04 persisted answers.)
+  - [x] Open a keyboard/screen-reader-accessible chooser when one sentence has multiple citations; preserve selected citation through viewer navigation. (WAI-ARIA listbox: arrows/Home/End, Enter/Space choose, Escape dismiss, focus return to trigger; selection key persists in AnswerCard state and `onOpenCitation` callback carries it to the T05 viewer.)
+  - [x] Display visible `partial` badges without implying full support; show exact quote beside source/page and eventual highlight to address coarse block granularity. (Badge text exactly "Partially supported" from wire `badge` with citation-verdict fallback; source entries keep document/page + verbatim quote, long/multilingual wrapping via CSS; block-level highlight lands in T05.)
+  - [x] Hide removed unsupported claims from normal answer presentation while keeping failures/refusals clear and preventing orphaned chips. (Defensive layer over the backend removal policy: all-removed claim text + chips + source hide together; numbers stay contiguous; refusal/failure notices untouched.)
+- **Verify:** component/Playwright tests cover one/multiple/missing citations, chooser keyboard navigation, partial verdict, long multilingual quotes, and source wrapping. — 14 vitest specs (RED-first: 12 failed pre-implementation) + 3 e2e specs; vitest 106/106, typecheck 0, lint 0, e2e 22/22, audit PASS
 - **Acceptance:** every factual claim has usable citation UI; multiple citations are unambiguous; quote and partial state remain visible next to source navigation.
-- **Proof (planned):** [`proof/P6/citation_interactions.md`](proof/P6/citation_interactions.md), [`proof/P6/citation_accessibility.md`](proof/P6/citation_accessibility.md)
+- **Proof:** [`proof/P6/citation_interactions.md`](proof/P6/citation_interactions.md), [`proof/P6/citation_accessibility.md`](proof/P6/citation_accessibility.md)
 
 <a id="p6-t05"></a>
 ### P6-T05 — Navigate pdf.js and highlight exact stored block regions

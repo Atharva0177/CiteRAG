@@ -47,3 +47,19 @@ footer {
   border-top: 1px solid #8884;
   font-size: 0.875rem;
 }
+
+/* P6-T04: long and multilingual quotes must wrap inside source entries,
+   and the citation chooser reads as a block beside the claim sentence. */
+[data-testid="source-quote"] {
+  overflow-wrap: anywhere;
+  margin: 0.25rem 0;
+}
+
+[data-testid="citation-chooser"] {
+  display: block;
+}
+
+[data-testid="citation-chooser"] [role="option"] {
+  display: block;
+  cursor: pointer;
+}
