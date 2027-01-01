@@ -7,3 +7,5 @@
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+# P6-T05: pdf.js worker copied from node_modules at install time (postinstall).
+/public/pdf.worker.min.mjs

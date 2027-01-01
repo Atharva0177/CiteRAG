@@ -987,18 +987,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p6-t05"></a>
 ### P6-T05 — Navigate pdf.js and highlight exact stored block regions
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §5, §7.7 FR-UI-4, §7.1 FR-ING-5, §14 P6 | **Depends:** P6-T04, P4-T06
 - **Decisions:** [D-F02](DECISION.md#d-f02), [D-F04](DECISION.md#d-f04), [D-F08](DECISION.md#d-f08)
-- **Files:** `apps/web/components/pdf/viewer.tsx`, `apps/web/components/pdf/highlight.tsx`, `apps/web/lib/pdf_geometry.ts`, `apps/web/tests/pdf_highlight.spec.ts`
+- **Files:** `apps/web/components/pdf/viewer.tsx`, `apps/web/components/pdf/highlight.tsx`, `apps/web/lib/pdf_geometry.ts`, `apps/web/tests/pdf-highlight.test.ts`, `apps/web/tests/pdf-viewer.test.tsx`, `apps/web/tests/e2e/pdf-viewer.spec.ts`, `apps/web/scripts/copy-pdf-worker.mjs`
 - **Steps:**
-  - [ ] Integrate pdf.js with authenticated original-file loading, page navigation, zoom/resize, loading/error states, and safe cleanup of document/worker resources.
-  - [ ] On citation click, navigate to cited page, load stored blocks, transform `bbox_pdf` into viewport coordinates, and draw highlighted block overlay.
-  - [ ] Handle pdf.js viewport scale/rotation, CSS/device pixel ratio, multi-block fallback, multi-page tables, and repeated navigation without stale overlays.
-  - [ ] Display verbatim quote beside highlight; preserve block—not word-level—granularity and make source page/region obvious.
-- **Verify:** geometry unit tests and Playwright screenshots/assertions cover portrait/landscape, rotation, zoom/resize, downscaled scans, multiple blocks, and cross-page citations.
+  - [x] Integrate pdf.js with authenticated original-file loading, page navigation, zoom/resize, loading/error states, and safe cleanup of document/worker resources. (pdfjs-dist 6.5.438 lockfile-pinned; worker copied into `public/` by postinstall script, never CDN; `PDFDocumentLoadingTask.destroy()` on unmount/retry; loading/error+retry states; zoom ×1.25 clamped [0.5, 4]. Auth middleware on `/documents/{id}/file` tracked for P7 — noted honestly in proof.)
+  - [x] On citation click, navigate to cited page, load stored blocks, transform `bbox_pdf` into viewport coordinates, and draw highlighted block overlay. (Chip click → chat page derives `pageNo`/`highlightBlockId`/`fileUrl`; overlay rect = `bbox_pdf × viewport.scale`, top-left origin — D-F04 provenance documented in `lib/pdf_geometry.ts`.)
+  - [x] Handle pdf.js viewport scale/rotation, CSS/device pixel ratio, multi-block fallback, multi-page tables, and repeated navigation without stale overlays. (Dpr via render transform, never layout; `/Rotate` folded into display space by pdf.js viewport; per-page overlay grouping, malformed bbox draws no box; page swaps rebuild overlays — e2e asserts no stale page-1 boxes.)
+  - [x] Display verbatim quote beside highlight; preserve block—not word-level—granularity and make source page/region obvious. (Quote `<aside>` beside canvas; block-level by design; overlays carry `data-page`/`data-block-id` + aria-label "Cited region, block N, page M".)
+- **Verify:** geometry unit tests and Playwright screenshots/assertions cover portrait/landscape, rotation, zoom/resize, downscaled scans, multiple blocks, and cross-page citations. — 10 geometry + 11 viewer vitest specs (RED-first) + 5 e2e specs on a real generated fixture (two page-1 rectangles, `/Rotate 90` page 2); vitest 127/127, typecheck 0, lint 0, e2e 27/27, audit PASS 78 files
 - **Acceptance:** click lands on correct page and highlight matches stored PDF coordinates at supported zoom/rotation; no highlight silently selects wrong block.
-- **Proof (planned):** [`proof/P6/pdf_geometry_tests.md`](proof/P6/pdf_geometry_tests.md), [`proof/P6/highlight_examples/`](proof/P6/highlight_examples/)
+- **Proof:** [`proof/P6/pdf_geometry_tests.md`](proof/P6/pdf_geometry_tests.md), [`proof/P6/highlight_examples/`](proof/P6/highlight_examples/)
 
 <a id="p6-t06"></a>
 ### P6-T06 — Render sanitized table HTML beside highlighted page

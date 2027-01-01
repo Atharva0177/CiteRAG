@@ -16,13 +16,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { HistoryList } from "@/components/chat/history-list";
 import { MessageList, type ChatTurn } from "@/components/chat/message-list";
+import { PdfViewer } from "@/components/pdf/viewer";
 import { QuestionBox } from "@/components/chat/question-box";
 import { ScopeControls } from "@/components/chat/scope-controls";
 import { createClient } from "@/lib/api";
 import { loadConfig } from "@/lib/config";
 import { streamChat } from "@/lib/sse";
 import type { StatusStage } from "@/lib/sse";
-import type { Collection, DocumentSummary, Message } from "@/lib/types";
+import type { CitationResolution, Collection, DocumentSummary, Message } from "@/lib/types";
 
 export default function ChatPage() {
   const config = useMemo(() => loadConfig(process.env), []);
@@ -38,6 +39,8 @@ export default function ChatPage() {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const abortRef = useRef<AbortController | null>(null);
   const turnSeq = useRef(0);
+  // P6-T05: the citation currently open in the pdf.js viewer, if any.
+  const [openCitation, setOpenCitation] = useState<CitationResolution | null>(null);
 
   const pending = turns.some((turn) => turn.phase === "pending");
 
@@ -161,6 +164,29 @@ export default function ChatPage() {
     );
   }, []);
 
+  // P6-T05: opening a citation streams its document into the viewer. A
+  // citation without a document_id has no file to show — stay honest and
+  // keep the chip selection instead of opening an empty viewer.
+  const handleOpenCitation = useCallback((citation: CitationResolution) => {
+    setOpenCitation(citation.document_id === null ? null : citation);
+  }, []);
+
+  const viewer = useMemo(() => {
+    if (openCitation === null || openCitation.document_id === null) return null;
+    const blocks = openCitation.blocks ?? [];
+    const targetPage = openCitation.page_number ?? blocks[0]?.page_no ?? 1;
+    const targetBlock =
+      blocks.find((block) => block.page_no === targetPage) ?? blocks[0] ?? null;
+    return {
+      documentId: openCitation.document_id,
+      pageNo: targetPage,
+      blocks,
+      highlightBlockId: targetBlock?.block_id ?? null,
+      quote: openCitation.quote,
+      fileUrl: client.documentFileUrl(openCitation.document_id),
+    };
+  }, [client, openCitation]);
+
   return (
     <>
       <h1>Chat</h1>
@@ -179,7 +205,23 @@ export default function ChatPage() {
       )}
       <QuestionBox pending={pending} onSubmit={(q) => void handleAsk(q)} onCancel={handleCancel} />
       <HistoryList messages={history} />
-      <MessageList turns={turns} onRetry={(q) => void handleAsk(q)} />
+      <MessageList
+        turns={turns}
+        onRetry={(q) => void handleAsk(q)}
+        onOpenCitation={handleOpenCitation}
+      />
+      {viewer !== null && (
+        <PdfViewer
+          key={viewer.documentId}
+          documentId={viewer.documentId}
+          pageNo={viewer.pageNo}
+          blocks={viewer.blocks}
+          highlightBlockId={viewer.highlightBlockId}
+          quote={viewer.quote}
+          fileUrl={viewer.fileUrl}
+          onClose={() => setOpenCitation(null)}
+        />
+      )}
     </>
   );
 }

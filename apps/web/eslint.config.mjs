@@ -17,6 +17,9 @@ const config = [
       "playwright-report/**",
       "test-results/**",
       "next-env.d.ts",
+      // public/ holds only the generated pdf.js worker (copied by
+      // scripts/copy-pdf-worker.mjs) — minified vendor code, not ours.
+      "public/**",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),

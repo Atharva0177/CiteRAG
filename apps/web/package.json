@@ -14,10 +14,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
-    "audit:secrets": "node scripts/audit-secrets.mjs"
+    "audit:secrets": "node scripts/audit-secrets.mjs",
+    "postinstall": "node scripts/copy-pdf-worker.mjs"
   },
   "dependencies": {
     "next": "15.5.31",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -25,10 +27,10 @@
     "@eslint/eslintrc": "3.3.7",
     "@playwright/test": "1.66.1",
     "@testing-library/dom": "10.4.2",
-    "@vitejs/plugin-react": "6.4.0",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
+    "@vitejs/plugin-react": "6.4.0",
     "eslint": "9.39.5",
     "eslint-config-next": "15.5.31",
     "jsdom": "31.3.0",

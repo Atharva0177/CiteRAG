@@ -63,3 +63,37 @@ footer {
   display: block;
   cursor: pointer;
 }
+
+/* P6-T05: pdf.js viewer — overlays sit on the rendered page (display space,
+   D-F04); the cited region gets a visible tint + border, other blocks stay
+   invisible boxes so geometry tests can measure them without visual noise. */
+[data-testid="pdf-viewer"] {
+  margin: 0.75rem 0;
+  border: 1px solid #8884;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+[data-testid="viewer-toolbar"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+[data-testid="block-overlay"] {
+  border: 2px solid transparent;
+}
+
+[data-testid="block-overlay"][data-highlighted="true"] {
+  border-color: #b45309;
+  background: rgba(251, 191, 36, 0.25);
+}
+
+[data-testid="viewer-quote"] {
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0.5rem;
+  border-left: 3px solid #8884;
+  overflow-wrap: anywhere;
+}

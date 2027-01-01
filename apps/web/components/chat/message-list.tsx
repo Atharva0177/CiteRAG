@@ -13,6 +13,7 @@ import { AnswerCard } from "@/components/answer/answer-card";
 import { StatusLine } from "@/components/chat/status-line";
 import { TurnNotice, turnNoticeText } from "@/components/chat/turn-notice";
 import type { ChatStreamResult, StatusStage } from "@/lib/sse";
+import type { CitationResolution } from "@/lib/types";
 
 export interface ChatTurn {
   id: number;
@@ -27,9 +28,11 @@ export interface ChatTurn {
 export interface MessageListProps {
   turns: ChatTurn[];
   onRetry: (question: string) => void;
+  /** P6-T05: opens the pdf.js viewer for a cited document region. */
+  onOpenCitation?: (citation: CitationResolution, claimIndex: number) => void;
 }
 
-export function MessageList({ turns, onRetry }: MessageListProps) {
+export function MessageList({ turns, onRetry, onOpenCitation }: MessageListProps) {
   if (turns.length === 0) return null;
   return (
     <ol data-testid="message-list" aria-label="Current conversation turns">
@@ -39,7 +42,7 @@ export function MessageList({ turns, onRetry }: MessageListProps) {
           {turn.phase === "pending" ? (
             <StatusLine completed={turn.completed} stage={turn.stage} />
           ) : turn.result?.kind === "answer" ? (
-            <AnswerCard data={turn.result.data} />
+            <AnswerCard data={turn.result.data} onOpenCitation={onOpenCitation} />
           ) : turn.result?.kind === "refusal" ? (
             <TurnNotice variant="notice" text={`Refused: ${turn.result.reason}`} />
           ) : turn.result !== null ? (
