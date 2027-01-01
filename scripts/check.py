@@ -16,6 +16,7 @@ _PROVIDER_CREDENTIAL = re.compile(r"nvapi-[A-Za-z0-9_-]{20,}")
 _PRIVATE_KEY = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
 _SKIPPED_DIRECTORIES = {
     ".git",
+    ".next",
     ".pytest_cache",
     ".ruff_cache",
     ".venv",
@@ -27,7 +28,16 @@ _SKIPPED_DIRECTORIES = {
     "venv",
 }
 _SCANNED_SUFFIXES = {".example", ".js", ".json", ".md", ".mjs", ".py", ".toml", ".ts", ".tsx", ".yaml", ".yml"}
-_BROWSER_SUFFIXES = {".css", ".html", ".js", ".jsx", ".json", ".mjs", ".ts", ".tsx"}
+# Browser source dirs that get bundled into the client (mirrors the scanned
+# dirs in apps/web/tests/secret.test.ts). Built bundles are audited separately
+# by apps/web/scripts/audit-secrets.mjs, so this guard covers source only.
+_BROWSER_SOURCE_DIRS = ("lib", "app", "components")
+_BROWSER_CODE_SUFFIXES = {".ts", ".tsx", ".js", ".mjs"}
+# lib/config.ts declares the forbidden credential NAMES as a guard list (data);
+# it never reads them from process.env, so naming them there is not a leak.
+_BROWSER_SECRET_EXEMPT = {Path("lib") / "config.ts"}
+_FORBIDDEN_ENV_ACCESS = re.compile(r"process\.env\.(?:NVIDIA_[A-Z_]*|NIM_[A-Z_]*|DATABASE_URL)\b")
+_FORBIDDEN_KEY_LITERAL = re.compile(r"nvapi-[A-Za-z0-9]{8,}")
 
 
 class CheckError(RuntimeError):
@@ -85,8 +95,35 @@ def offline_environment(environ: Mapping[str, str] | None = None) -> dict[str, s
     return env
 
 
+def _git_ignored(paths: list[Path]) -> set[Path]:
+    """Subset of `paths` that git ignores (generated/vendored artifacts).
+
+    The hygiene scan targets committed source. Gitignored files — build output
+    (`.next`), vendored minified bundles copied into `public/`, caches — are
+    regenerated, never committed, and carrying their formatting is not a source
+    defect, so they must not be scanned.
+
+    Uses `git ls-files --others --ignored` (stdout) rather than
+    `git check-ignore --stdin`: the audit runs under `conda run`, which does not
+    forward a child's stdin, so a `--stdin` probe silently reads nothing. A
+    single stdout call resolves the whole ignored set; git is already a
+    dependency via `git diff --check` in main().
+    """
+    if not paths:
+        return set()
+    proc = subprocess.run(
+        ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    ignored = set(proc.stdout.split("\0"))
+    return {path for path in paths if path.relative_to(ROOT).as_posix() in ignored}
+
+
 def _source_files() -> list[Path]:
-    return [
+    candidates = [
         path
         for path in ROOT.rglob("*")
         if not _SKIPPED_DIRECTORIES.intersection(path.relative_to(ROOT).parts)
@@ -94,13 +131,35 @@ def _source_files() -> list[Path]:
         and (not path.name.startswith(".env") or path.name == ".env.example")
         and path.suffix in _SCANNED_SUFFIXES
     ]
+    ignored = _git_ignored(candidates)
+    return [path for path in candidates if path not in ignored]
 
 
 def _check_browser_sources() -> None:
+    """Fast offline guard: browser source must not read provider credentials.
+
+    Mirrors the authoritative source-level audit in apps/web/tests/secret.test.ts
+    (built bundles are audited separately by apps/web/scripts/audit-secrets.mjs).
+    Flags `process.env` reads of the NVIDIA/NIM/DATABASE_URL names and embedded
+    `nvapi-` key literals in client source. lib/config.ts is exempt because it
+    declares the forbidden names as a guard list, never reading them.
+    """
     web_root = ROOT / "apps" / "web"
-    for path in web_root.rglob("*"):
-        if path.is_file() and path.suffix in _BROWSER_SUFFIXES and "NVIDIA_API_KEY" in path.read_text(encoding="utf-8"):
-            raise CheckError(f"Server credential name appears in browser source: {path.relative_to(ROOT)}")
+    for dirname in _BROWSER_SOURCE_DIRS:
+        root = web_root / dirname
+        if not root.is_dir():
+            continue
+        for path in root.rglob("*"):
+            if not path.is_file() or path.suffix not in _BROWSER_CODE_SUFFIXES:
+                continue
+            rel = path.relative_to(web_root)
+            if rel in _BROWSER_SECRET_EXEMPT:
+                continue
+            text = path.read_text(encoding="utf-8")
+            if _FORBIDDEN_ENV_ACCESS.search(text):
+                raise CheckError(f"Browser source reads a provider credential from process.env: {rel}")
+            if _FORBIDDEN_KEY_LITERAL.search(text):
+                raise CheckError(f"Browser source embeds a provider key literal: {rel}")
 
 
 def _run(command: list[str], env: Mapping[str, str]) -> None:
