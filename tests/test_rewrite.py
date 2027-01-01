@@ -406,6 +406,43 @@ def test_identical_rewrite_request_is_cached_and_spends_no_second_send():
     assert first.standalone_query == second.standalone_query == "Why does a GPU make matrix work faster?"
 
 
+def test_standalone_question_keeps_original_when_model_answers_instead():
+    # Incident 2027-01-01: with prior turns present the rewrite model
+    # ANSWERED the question instead of restating it ("how long is the meal
+    # break" -> "45 minutes"; "what is the meal reimbursement" -> a
+    # fabricated "capped at 150,000 KRW per month"), and retrieval then ran
+    # against the answer fragment. A question that is already standalone
+    # must never be replaced by model output (frozen prompt rule 5), however
+    # plausible — the original question is the safe retrieval query.
+    decision = rewrite_question(
+        "how long is the meal break",
+        case("pronoun_follow_up")["history"],
+        gateway=_gateway_with_response(
+            {"choices": [{"message": {"content": "45 minutes"}}]}
+        ),
+    )
+    assert decision.performed is False
+    assert decision.status == "standalone_question_kept"
+    assert decision.trigger == "prior_turns"
+    assert decision.standalone_query == "how long is the meal break"
+    assert decision.original_question == "how long is the meal break"
+    assert decision.gateway_calls == 1
+
+
+def test_under_specified_question_still_uses_model_output():
+    # Contrast guard: an anaphoric/follow-up question with the SAME
+    # answer-shaped model output keeps the rewrite (that is its job).
+    decision = rewrite_question(
+        "and how about that?",
+        case("pronoun_follow_up")["history"],
+        gateway=_gateway_with_response(
+            {"choices": [{"message": {"content": "standard working hours"}}]}
+        ),
+    )
+    assert decision.performed is True
+    assert decision.standalone_query == "standard working hours"
+
+
 # ---------------------------------------------------------------------------
 # PostgreSQL: migration 0006 persistence lifecycle (CITTERAG_PG_DSN gated)
 # ---------------------------------------------------------------------------
