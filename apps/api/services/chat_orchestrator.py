@@ -361,9 +361,20 @@ def stream_chat(
         # -- stage: rewriting (P3-T01 conditional rewrite) -------------------
         stage_started = time.perf_counter()
         yield {"event": "rewriting", "data": {"trace_id": trace_id, "stage": "rewriting"}}
+        # Rewrite-history hygiene (incident 2027-01-01): only grounded
+        # assistant answers may enter the rewrite context. Refusal/failure
+        # boilerplate persisted as assistant rows is system text, not
+        # conversation — feeding it to the rewriter let the model echo the
+        # boilerplate back as the "standalone query" and poison retrieval
+        # on every subsequent turn.
         history = [
             {"role": message.role, "content": message.content}
             for message in repo.list_messages(conversation_id=body.conversation_id)
+            if message.role != "assistant"
+            or (
+                isinstance(message.trace_json, dict)
+                and message.trace_json.get("outcome") == "answer"
+            )
         ]
         rewrite = rewrite_question(body.question, history, gateway=gateway)
         latency["rewriting"] = _ms(stage_started)
