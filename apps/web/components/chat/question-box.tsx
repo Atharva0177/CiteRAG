@@ -11,11 +11,18 @@ import { useState } from "react";
 
 export interface QuestionBoxProps {
   pending: boolean;
+  /**
+   * P6-T07: false until the page has a conversation to ask into. Asking
+   * before that used to fall into handleAsk's guard and silently swallow the
+   * question (input cleared, no turn, no request); the button now stays
+   * disabled so the question can never be lost without a visible reason.
+   */
+  ready: boolean;
   onSubmit: (question: string) => void;
   onCancel: () => void;
 }
 
-export function QuestionBox({ pending, onSubmit, onCancel }: QuestionBoxProps) {
+export function QuestionBox({ pending, ready, onSubmit, onCancel }: QuestionBoxProps) {
   const [value, setValue] = useState("");
   const trimmed = value.trim();
 
@@ -24,7 +31,7 @@ export function QuestionBox({ pending, onSubmit, onCancel }: QuestionBoxProps) {
       data-testid="question-box"
       onSubmit={(e) => {
         e.preventDefault();
-        if (pending || trimmed.length === 0) return;
+        if (pending || !ready || trimmed.length === 0) return;
         onSubmit(trimmed);
         setValue("");
       }}
@@ -38,7 +45,7 @@ export function QuestionBox({ pending, onSubmit, onCancel }: QuestionBoxProps) {
         placeholder="Ask about your documents…"
         onChange={(e) => setValue(e.target.value)}
       />
-      <button type="submit" data-testid="ask-button" disabled={pending || trimmed.length === 0}>
+      <button type="submit" data-testid="ask-button" disabled={pending || !ready || trimmed.length === 0}>
         Ask
       </button>
       {pending && (

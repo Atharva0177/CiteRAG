@@ -10,6 +10,10 @@
  * - every fragment passes the strict allowlist sanitizer first; when no
  *   table structure survives, the panel falls back to flattened text
  *   (honest, never a wrong or unsafe render);
+ * - P6-T07/UC2: table blocks parsed without structured HTML (html is NULL —
+ *   the case corpus-wide for the frozen gold documents) fall back to the
+ *   stored block text, so the panel stays honest instead of silently empty;
+ *   narrative blocks in the same chunk never use this fallback;
  * - wide tables scroll horizontally; the verbatim quote and page/block
  *   context stay visible beside the table.
  */
@@ -29,12 +33,25 @@ export interface TablePanelProps {
 
 export function TablePanel({ blocks, currentPage, quote, onClose }: TablePanelProps) {
   const sections = blocks
-    .filter((block) => block.page_no === currentPage && block.html !== null)
-    .map((block) => ({
-      block,
-      safeHtml: sanitizeTableHtml(block.html),
-      fallbackText: tablePlainText(block.html),
-    }))
+    .filter((block) => block.page_no === currentPage)
+    .map((block) => {
+      if (block.html === null) {
+        // No stored HTML (the frozen gold corpus was parsed before table
+        // HTML extraction): fall back to the block's own text, and only for
+        // table blocks — narrative text is not a table render.
+        const isTable = block.class.toLowerCase() === "table";
+        return {
+          block,
+          safeHtml: null,
+          fallbackText: isTable ? (block.text ?? "").trim() : "",
+        };
+      }
+      return {
+        block,
+        safeHtml: sanitizeTableHtml(block.html),
+        fallbackText: tablePlainText(block.html),
+      };
+    })
     .filter((section) => section.safeHtml !== null || section.fallbackText !== "");
 
   if (sections.length === 0) return null;

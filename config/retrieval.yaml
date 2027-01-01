@@ -10,13 +10,19 @@ retrieval:
   embed_batch_size: 32       # observed batch limit >=32 (P0-T05 slots 1-6)
   context_token_budget: 8000 # configurable product default (P3-T04, FR-RET-6);
                              # whole-chunk inclusion policy; recalibrate with P5
-  abstention_threshold: -2.423404   # P5-T03 calibrated (D-P5-01): selection-curve operating
-                             # point on the 100-item final_v1 live run; fit-split refusal
-                             # accuracy 4/4, holdout 11/11, all 15/15 = 1.0; coverage
-                             # 0.788 (en 0.811 / hi 0.667 / mr 0.600) — tradeoff documented
-                             # in proof/P5/abstention_calibration.md. Valid only for the
-                             # current reranker/score scale; recalibrate on rerank changes.
-  abstention_threshold_version: p5-t03-v1   # pin: threshold + provenance travel together
+  abstention_threshold: -2.471109   # recal 2027-01-01 (D-P5-01 rev-2): supersedes p5-t03-v1
+                             # (-2.423404) after live incident — correct-chunk retrieval at
+                             # -2.456682 refused by 0.0333 inside the documented band.
+                             # Revised rule: max all-split coverage s.t. all-split refusal
+                             # accuracy >= 0.90 (PRD §4) and harmful-flip margin >= 0.05
+                             # (fit-split-only pinning was an artifact of 4 fit unanswerables).
+                             # At this point: coverage 0.8235, refusal accuracy 14/15 = 0.9333
+                             # (sole FA gold-final-v1-056: source model answered it; old gate
+                             # masked that model error), holdout 1.0, margin 0.0589.
+                             # Evidence: proof/P5/abstention_recalibration_2027-01-01.md.
+                             # Valid only for the current reranker/score scale; recalibrate
+                             # on rerank changes.
+  abstention_threshold_version: recal-2027-01-01-v1   # pin: threshold + provenance travel together
 chunking:
   safe_max_chars_per_input: 60000   # margin below observed 65536-char hard cap
   hard_cap_chars_observed: 65536

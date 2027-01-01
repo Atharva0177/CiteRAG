@@ -542,6 +542,24 @@ def test_answer_event_carries_display_and_citation_chips():
     assert chip["blocks"][0]["page_no"] == 1
 
 
+def test_citation_chip_block_payload_preserves_block_text():
+    """P6-T07/UC2: the gold corpus stores table blocks with html=NULL (the
+    December parser emitted no structured HTML). The side panel's honest
+    fallback renders the stored block text, so the chip wire payload must
+    carry it — otherwise the panel can never open on real citations."""
+    table_text = "\\begin{tabular}{cc}\nTenure & Accrual \\\\\n3 to 5 & 22 days \\\\\n\\end{tabular}"
+    row = (CHUNK_ID, 1, 1, 0, "Table", table_text, None, BBOX_NORM, BBOX_PX, BBOX_PDF)
+    gateway = happy_gateway()
+    repo = make_repo()
+    services = make_services(gateway, chunk_repo=FakeChunkRepo(block_rows=[row]))
+    events = run_stream(gateway=gateway, repo=repo, services=services)
+    chip = events[-1]["data"]["citations"][0]
+    assert chip["match"] == "all_chunk_blocks"  # no block matches the quote text
+    assert chip["blocks"][0]["class"] == "Table"
+    assert chip["blocks"][0]["html"] is None
+    assert chip["blocks"][0]["text"] == table_text
+
+
 def test_partial_claim_survives_with_visible_badge():
     gateway = happy_gateway(verify=[chat_result(verify_text(1, partial=(0,)))])
     repo = make_repo()
@@ -961,3 +979,70 @@ def test_router_streams_sse_wire_format_with_answer_last():
     assert all(payload["trace_id"] for payload in payloads)
     assert "summary" in payloads[-1]
     assert any("summary" in payload for payload in payloads[:-1]) is False
+
+
+# ---------------------------------------------------------------------------
+# Rewrite-history hygiene (incident 2027-01-01): assistant refusal/failure
+# boilerplate must never enter the query-rewrite context. A persisted
+# abstention refusal was previously fed to the rewriter as ordinary assistant
+# history, which echoed the boilerplate back as the "standalone query" and
+# poisoned retrieval on every subsequent turn of the conversation.
+# ---------------------------------------------------------------------------
+
+REFUSAL_BOILERPLATE = (
+    "Retrieval confidence for that question is below the calibrated "
+    "abstention threshold; I will not answer without grounding."
+)
+
+
+def seed_mixed_history(repo: FakeRepo) -> None:
+    repo.add_message(
+        conversation_id=1, role="user", content="what is the meal reimbursement"
+    )
+    repo.add_message(
+        conversation_id=1, role="assistant", content=REFUSAL_BOILERPLATE,
+        trace_json={"outcome": "refusal", "refusal_reason": REFUSAL_BOILERPLATE},
+    )
+    repo.add_message(
+        conversation_id=1, role="assistant", content="The hub supports 32 channels.",
+        answer_json={"summary": "The hub supports 32 channels."},
+        trace_json={"outcome": "answer"},
+    )
+    repo.add_message(
+        conversation_id=1, role="assistant",
+        content="The pipeline could not complete; no answer was generated.",
+        trace_json={"outcome": "failure"},
+    )
+
+
+def test_rewrite_history_excludes_refusal_and_failure_boilerplate():
+    gateway = happy_gateway(rewrite=[chat_result("Atlas sensor hub channels")])
+    repo = make_repo()
+    seed_mixed_history(repo)
+    events = run_stream(gateway=gateway, repo=repo)
+
+    rewrite_bodies = [body for role, body in gateway.calls if role == "rewrite"]
+    assert len(rewrite_bodies) == 1
+    sent_contents = [m["content"] for m in rewrite_bodies[0]["messages"]]
+    # Boilerplate refusal/failure never reaches the rewriter...
+    assert REFUSAL_BOILERPLATE not in sent_contents
+    assert "The pipeline could not complete; no answer was generated." not in sent_contents
+    # ...while real user questions and grounded assistant answers do.
+    assert "what is the meal reimbursement" in sent_contents
+    assert "The hub supports 32 channels." in sent_contents
+    assert QUESTION in sent_contents  # the latest question is always last
+
+    assert event_names(events)[-1] == "answer"
+
+
+def test_rewrite_skipped_when_history_is_only_refusal_boilerplate():
+    # No "rewrite" script: any gateway rewrite call raises inside RoleGateway.
+    gateway = happy_gateway()
+    repo = make_repo()
+    repo.add_message(
+        conversation_id=1, role="assistant", content=REFUSAL_BOILERPLATE,
+        trace_json={"outcome": "refusal"},
+    )
+    events = run_stream(gateway=gateway, repo=repo)
+    assert "rewrite" not in gateway.roles()
+    assert event_names(events)[-1] == "answer"

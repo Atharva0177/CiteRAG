@@ -304,6 +304,28 @@ def rewrite_question(
             gateway_calls=1,
         )
 
+    # Frozen prompt rule 5: a standalone question must be repeated unchanged.
+    # Incident 2027-01-01: with prior turns in history the rewrite model
+    # sometimes ANSWERS the question instead ("how long is the meal break"
+    # -> "45 minutes"; "what is the meal reimbursement" -> a fabricated
+    # "capped at 150,000 KRW per month"), and retrieval then runs against
+    # the answer fragment. For a question that is already standalone the
+    # original IS the safe query — discard the model output, never trust it.
+    if not looks_under_specified(question):
+        return RewriteDecision(
+            performed=False,
+            status="standalone_question_kept",
+            trigger=trigger,
+            reason="question already standalone; rewrite output discarded",
+            original_question=question,
+            standalone_query=question,
+            model=settings.model,
+            prompt_version=prompt.version,
+            usage=None,
+            latency_ms=result.latency_ms,
+            gateway_calls=1,
+        )
+
     usage = result.body.get("usage") if isinstance(result.body, dict) else None
     return RewriteDecision(
         performed=True,

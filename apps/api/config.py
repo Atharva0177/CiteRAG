@@ -24,6 +24,14 @@ class Settings:
     nim_api_key: str | None = field(default=None, repr=False)
     allow_live_nim: bool = False
     live_call_reason: str = ""
+    # P6-T07: the local web app (Next.js dev/prod server on :3100) calls this
+    # API cross-origin from the browser. Explicit allowlist — any other Origin
+    # gets no CORS headers and is blocked by the browser. Not a YAML key:
+    # production origin policy belongs with the P7-T01 auth work.
+    cors_allowed_origins: tuple[str, ...] = (
+        "http://127.0.0.1:3100",
+        "http://localhost:3100",
+    )
 
 
 def _parse_bool(name: str, value: str) -> bool:

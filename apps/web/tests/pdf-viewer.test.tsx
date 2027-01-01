@@ -65,6 +65,7 @@ function block(blockId: number, pageNo: number, bboxPdf: unknown): ResolvedBlock
     bbox_pdf: bboxPdf,
     bbox_px: null,
     html: null,
+    text: null,
   };
 }
 

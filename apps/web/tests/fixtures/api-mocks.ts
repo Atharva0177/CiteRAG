@@ -53,6 +53,7 @@ export const ANSWER_PAYLOAD = {
           bbox_pdf: [0.1, 0.2, 0.5, 0.3],
           bbox_px: [10, 20, 50, 30],
           html: null,
+          text: null,
         },
       ],
     },

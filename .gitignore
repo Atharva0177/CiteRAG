@@ -22,6 +22,11 @@ coverage/
 playwright-report/
 test-results/
 
+# Local test/reference corpus (source PDFs for the frozen gold documents;
+# not committed — may contain sensitive sample documents, and no eval script
+# reads this directory. The gold corpus lives in the citerag_gold database.)
+Test_RAG/
+
 # Editor and OS files
 .DS_Store
 Thumbs.db

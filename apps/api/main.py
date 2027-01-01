@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from apps.api.config import Settings, load_settings
 from apps.api.db.repository import PsycopgRepository, Repository
@@ -31,6 +32,16 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(title="citerag", version="0.1.0")
     app.state.repo = repo
+    # P6-T07: the local web app calls this API cross-origin from the browser
+    # (web on :3100 → API on :8000). Explicit allowlist only — Origins outside
+    # settings.cors_allowed_origins get no CORS headers and are blocked by the
+    # browser. No credentials are sent by the web client (dev identity).
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.cors_allowed_origins),
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["*"],
+    )
     app.include_router(collections.create_router(settings, repo))
     app.include_router(conversations.create_router(settings, repo))
     app.include_router(

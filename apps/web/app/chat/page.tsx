@@ -203,7 +203,12 @@ export default function ChatPage() {
           {scopeError}
         </p>
       )}
-      <QuestionBox pending={pending} onSubmit={(q) => void handleAsk(q)} onCancel={handleCancel} />
+      <QuestionBox
+        pending={pending}
+        ready={conversationId !== null && collectionId !== null}
+        onSubmit={(q) => void handleAsk(q)}
+        onCancel={handleCancel}
+      />
       <HistoryList messages={history} />
       <MessageList
         turns={turns}

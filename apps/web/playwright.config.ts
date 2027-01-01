@@ -13,6 +13,9 @@ export default defineConfig({
   use: {
     ...devices["Desktop Chrome"],
     baseURL: "http://127.0.0.1:3100",
+    // P6-T07: live UC recordings are captured as video (proof artifacts);
+    // mocked CI runs stay video-free.
+    video: process.env.LIVE_RECORDING === "1" ? "on" : "off",
   },
   webServer: {
     command: "npm run start",
