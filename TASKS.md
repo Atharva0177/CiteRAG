@@ -1003,18 +1003,18 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p6-t06"></a>
 ### P6-T06 — Render sanitized table HTML beside highlighted page
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-6, §7.2 FR-CHK-4, §3 UC2 | **Depends:** P6-T05
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F08](DECISION.md#d-f08)
-- **Files:** `apps/web/components/pdf/table_panel.tsx`, `apps/web/lib/sanitize_html.ts`, `apps/web/tests/table_panel.spec.ts`
+- **Files:** `apps/web/components/pdf/table_panel.tsx`, `apps/web/lib/sanitize_html.ts`, `apps/web/tests/sanitize_html.test.ts`, `apps/web/tests/table_panel.test.tsx`, `apps/web/tests/e2e/table-panel.spec.ts`
 - **Steps:**
-  - [ ] For table citations, render stored table HTML in a responsive side panel next to highlighted PDF page while preserving quote and page/region context.
-  - [ ] Sanitize stored HTML with an allowlist for table structure; remove scripts, event handlers, active URLs, foreign objects, and unsafe CSS before rendering.
-  - [ ] Keep table headers/rows/cells aligned after chunk row splitting and repeated headers; support wide-table scrolling and multilingual content.
-  - [ ] Provide accessible table semantics, panel close/mobile behavior, and fallback to flattened text if safe HTML cannot be rendered.
-- **Verify:** XSS fixtures and Playwright tests cover malicious HTML, split tables, wide/multilingual tables, missing HTML, side-panel layout, and citation switching.
+  - [x] For table citations, render stored table HTML in a responsive side panel next to highlighted PDF page while preserving quote and page/region context. (`TablePanel` in viewer `viewer-body` flex-wrap layout — side-by-side wide, stacked narrow; follows page navigation; quote + "Table · page N · block M" context beside each table.)
+  - [x] Sanitize stored HTML with an allowlist for table structure; remove scripts, event handlers, active URLs, foreign objects, and unsafe CSS before rendering. (`lib/sanitize_html.ts`: native-DOMParser allowlist walker, no new dep — table/thead/tbody/tfoot/tr/th/td + validated colspan/rowspan/scope only; script/style/iframe/object/embed etc. removed with content; other elements unwrapped to text; no table surviving → null → flattened-text fallback.)
+  - [x] Keep table headers/rows/cells aligned after chunk row splitting and repeated headers; support wide-table scrolling and multilingual content. (Each stored part renders as its own section — repeated headers never merged; `overflow-x: auto` scroll wrapper; Devanagari/Bengali fixtures intact.)
+  - [x] Provide accessible table semantics, panel close/mobile behavior, and fallback to flattened text if safe HTML cannot be rendered. (th/td + aria-label per section; independent `table-close` (viewer stays, reset on load/retry); `tablePlainText` row-wise fallback when no safe table renders.)
+- **Verify:** XSS fixtures and Playwright tests cover malicious HTML, split tables, wide/multilingual tables, missing HTML, side-panel layout, and citation switching. — 14 sanitize + 13 panel vitest specs (RED-first) + 3 e2e specs (live-DOM XSS assertions: no script/onclick/iframe, `window.__xss` unset, no dialog); vitest 154/154, typecheck 0, lint 0, e2e 30/30, audit PASS 78 files
 - **Acceptance:** table citation opens exact cited table/chunk beside correct page; unsafe markup never executes; repeated headers and source region remain understandable.
-- **Proof (planned):** [`proof/P6/table_side_panel.md`](proof/P6/table_side_panel.md), [`proof/P6/table_sanitization_tests.log`](proof/P6/table_sanitization_tests.log)
+- **Proof:** [`proof/P6/table_side_panel.md`](proof/P6/table_side_panel.md), [`proof/P6/table_sanitization_tests.log`](proof/P6/table_sanitization_tests.log)
 
 <a id="p6-t07"></a>
 ### P6-T07 — Validate UC1–UC5 and 20-citation highlight gate
