@@ -94,6 +94,9 @@ class ResolvedBlock:
     bbox_pdf: Any = None
     bbox_px: Any = None
     html: str | None = None
+    # P6-T07/UC2: table blocks in the gold corpus carry html=NULL; the side
+    # panel's honest text fallback needs the stored block text on the wire.
+    text: str = ""
 
 
 @dataclass(frozen=True)
@@ -131,6 +134,7 @@ def _resolved(block: ChunkBlock) -> ResolvedBlock:
         bbox_pdf=block.bbox_pdf,
         bbox_px=block.bbox_px,
         html=block.html,
+        text=block.text,
     )
 
 

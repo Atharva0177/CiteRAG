@@ -55,6 +55,8 @@ class ResolvedBlockOut(BaseModel):
     bbox_pdf: Any = None
     bbox_px: Any = None
     html: str | None = None
+    # P6-T07/UC2: honest text fallback source when html is NULL.
+    text: str | None = None
 
 
 class CitationResolutionOut(BaseModel):

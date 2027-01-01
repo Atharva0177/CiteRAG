@@ -36,7 +36,7 @@ vi.mock("pdfjs-dist", () => ({
   getDocument: pdfMocks.getDocument,
 }));
 
-function tableBlock(blockId: number, pageNo: number, html: string | null): ResolvedBlock {
+function tableBlock(blockId: number, pageNo: number, html: string | null, text: string | null = null): ResolvedBlock {
   return {
     block_id: blockId,
     page_no: pageNo,
@@ -45,6 +45,7 @@ function tableBlock(blockId: number, pageNo: number, html: string | null): Resol
     bbox_pdf: [60, 100, 240, 180],
     bbox_px: null,
     html,
+    text,
   };
 }
 
@@ -144,6 +145,45 @@ describe("TablePanel", () => {
     expect(blocks[1].querySelectorAll("th")).toHaveLength(2);
     expect(blocks[0].textContent).toContain("1");
     expect(blocks[1].textContent).toContain("4");
+  });
+
+  it("renders the stored block text as an honest fallback when html is NULL", () => {
+    // P6-T07/UC2: every table block in the gold corpus was parsed without
+    // structured HTML (blocks.html is NULL corpus-wide). The panel must not
+    // stay empty — the stored block text is the honest fallback source.
+    const latex =
+      "\\begin{tabular}{cccc}\nTenure & Accrual \\\\\n3 to 5 & 22 days \\\\\n\\end{tabular}";
+    render(<TablePanel blocks={[tableBlock(317, 1, null, latex)]} currentPage={1} quote={null} />);
+    const fallback = screen.getByTestId("table-fallback");
+    expect(fallback.textContent).toContain("3 to 5");
+    expect(fallback.textContent).toContain("22 days");
+    expect(screen.queryByTestId("table-block")).toBeNull();
+  });
+
+  it("renders nothing for a table block with neither html nor text", () => {
+    const { container } = render(
+      <TablePanel blocks={[tableBlock(317, 1, null)]} currentPage={1} quote={null} />,
+    );
+    expect(container.firstChild).toBeNull();
+  });
+
+  it("never falls back to non-table block text", () => {
+    // Row-split/continuation chunks can carry narrative blocks; their text is
+    // not a table render and must not appear in the table panel.
+    const narrative: ResolvedBlock = {
+      block_id: 63,
+      page_no: 1,
+      order_idx: 0,
+      class: "Text",
+      bbox_pdf: [60, 100, 240, 180],
+      bbox_px: null,
+      html: null,
+      text: "Employees accrue 22 days per year.",
+    };
+    const { container } = render(
+      <TablePanel blocks={[narrative]} currentPage={1} quote={null} />,
+    );
+    expect(container.firstChild).toBeNull();
   });
 
   it("renders nothing when the current page has no table blocks", () => {

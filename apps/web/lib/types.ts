@@ -136,6 +136,8 @@ export interface ResolvedBlock {
   bbox_pdf: unknown;
   bbox_px: unknown;
   html: string | null;
+  /** Stored block text — honest fallback for table blocks parsed without HTML. */
+  text: string | null;
 }
 
 export interface CitationResolution {

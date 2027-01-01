@@ -171,7 +171,7 @@ const STAGE_CHUNKS = ["rewriting", "retrieving", "reranking", "answering", "veri
 describe("QuestionBox", () => {
   it("asks with trimmed text and refuses empty submissions", () => {
     const submitted: string[] = [];
-    render(<QuestionBox pending={false} onSubmit={(q) => submitted.push(q)} onCancel={() => undefined} />);
+    render(<QuestionBox pending={false} ready={true} onSubmit={(q) => submitted.push(q)} onCancel={() => undefined} />);
     const askButton = screen.getByTestId("ask-button") as HTMLButtonElement;
     expect(askButton.disabled).toBe(true);
     fireEvent.change(screen.getByTestId("question-input"), { target: { value: "  What is Recall@8?  " } });
@@ -185,6 +185,7 @@ describe("QuestionBox", () => {
     render(
       <QuestionBox
         pending={true}
+        ready={true}
         onSubmit={() => undefined}
         onCancel={() => {
           cancelled += 1;
@@ -194,6 +195,86 @@ describe("QuestionBox", () => {
     expect((screen.getByTestId("ask-button") as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByTestId("cancel-button"));
     expect(cancelled).toBe(1);
+  });
+
+  it("keeps asking disabled until the conversation is ready, even with typed text", () => {
+    // P6-T07 live-recording race: Ask used to fire into handleAsk's
+    // conversationId === null guard and silently swallow the question — the
+    // input cleared, no turn rendered, nothing POSTed. The button must stay
+    // disabled until the page has a conversation to ask into.
+    render(
+      <QuestionBox
+        pending={false}
+        ready={false}
+        onSubmit={() => undefined}
+        onCancel={() => undefined}
+      />,
+    );
+    fireEvent.change(screen.getByTestId("question-input"), { target: { value: "What is Recall@8?" } });
+    expect((screen.getByTestId("ask-button") as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe("ChatPage — conversation readiness", () => {
+  it("clicking Ask before the conversation resolves neither drops the question nor posts", async () => {
+    // Reproduces the live UC1 failure: collections load (select visible) but
+    // POST /conversations is still in flight when the question is typed and
+    // Ask clicked. Before the fix this silently cleared the input and never
+    // POSTed /chat — an honest UI must block asking until ready, then work.
+    let resolveConversation: ((value: Response) => void) | null = null;
+    const bodies: unknown[] = [];
+    const fetchMock = vi.fn(
+      async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
+        const url = String(input);
+        const json = (body: unknown, status = 200) =>
+          new Response(JSON.stringify(body), {
+            status,
+            headers: { "Content-Type": "application/json" },
+          });
+        if (url.endsWith("/chat")) {
+          bodies.push(JSON.parse(String(init?.body ?? "{}")));
+          return controlledStream().response; // left undriven: turn stays pending
+        }
+        if (url.endsWith("/collections")) return json(COLLECTIONS);
+        if (/\/collections\/\d+\/documents$/.test(url)) return json(DOCUMENTS);
+        if (url.endsWith("/conversations")) {
+          return new Promise<Response>((resolve) => {
+            resolveConversation = resolve;
+          });
+        }
+        if (/\/conversations\/\d+\/messages$/.test(url)) return json([]);
+        return json({ detail: `unexpected ${url}` }, 404);
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ChatPage />);
+    await waitFor(() => expect(screen.getByTestId("collection-select")).toBeTruthy());
+    await flush();
+    await waitFor(() => expect(resolveConversation).not.toBeNull());
+
+    fireEvent.change(screen.getByTestId("question-input"), { target: { value: "What is Recall@8?" } });
+    const askButton = screen.getByTestId("ask-button") as HTMLButtonElement;
+    expect(askButton.disabled).toBe(true); // conversation still loading
+    fireEvent.click(askButton);
+    await flush();
+    expect(bodies).toEqual([]); // nothing posted, nothing silently lost
+
+    // Conversation resolves → asking becomes possible → the same click works.
+    await act(async () => {
+      resolveConversation?.(
+        new Response(JSON.stringify({ id: 7, collection_id: 1, created_at: null }), {
+          status: 201,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+    });
+    await waitFor(() =>
+      expect((screen.getByTestId("ask-button") as HTMLButtonElement).disabled).toBe(false),
+    );
+    fireEvent.click(askButton);
+    await flush();
+    expect(bodies).toHaveLength(1);
+    expect(bodies[0]).toMatchObject({ collection_id: 1, conversation_id: 7, question: "What is Recall@8?" });
   });
 });
 
