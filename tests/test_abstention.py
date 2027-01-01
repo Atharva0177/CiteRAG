@@ -137,8 +137,9 @@ def test_calibration_trace_is_ready_for_later_labels():
     assert ranks == [1, 2]
 
 
-CALIBRATED_THRESHOLD = -2.423404  # P5-T03 selection curve, D-P5-01 resolution
-CALIBRATED_VERSION = "p5-t03-v1"
+CALIBRATED_THRESHOLD = -2.471109  # recal 2027-01-01 (D-P5-01 rev-2); supersedes p5-t03-v1 (-2.423404)
+CALIBRATED_VERSION = "recal-2027-01-01-v1"
+RECAL_SELECTION_PATH = ROOT / "proof/P5/abstention_recalibration_selection.json"
 
 
 def _raw_retrieval() -> dict:
@@ -156,10 +157,12 @@ def test_production_config_pins_calibrated_threshold_and_version():
 
 
 def test_selected_threshold_replays_offline_over_labeled_run():
-    # P5-T03 Verify: the offline gate replays the pinned value over every
-    # labeled item of the source run — no network, no quota.
+    # P5-T03 Verify + 2027-01-01 recalibration: the offline gate replays the
+    # pinned value over every labeled item of the source run — no network,
+    # no quota. The selection artifact is the recalibration's (D-P5-01 rev-2);
+    # the historical p5-t03 selection JSON stays committed as-is.
     scores_path = ROOT / "proof/P5/abstention_labeled_scores.jsonl"
-    selection_path = ROOT / "proof/P5/abstention_selection.json"
+    selection_path = RECAL_SELECTION_PATH
     assert scores_path.exists(), "run packages/eval/calibrate_abstention.py first"
     labeled = [json.loads(line) for line in
                scores_path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -178,13 +181,14 @@ def test_selected_threshold_replays_offline_over_labeled_run():
     assert unanswerable == 15
     assert refused / unanswerable >= 0.90  # PRD §4 refusal-accuracy gate
     # coverage tradeoff is documented, not hidden: the replay asserts it too
+    # (recal-2027-01-01-v1: all-split coverage 0.8235, refusal accuracy 14/15)
     answered = sum(
         1 for r in labeled
         if r["label"] == "answerable"
         and r["top_score"] is not None and r["top_score"] >= CALIBRATED_THRESHOLD
         and r["source_outcome"] == "answer"
     )
-    assert answered / 85 == pytest.approx(0.788235, abs=1e-4)
+    assert answered / 85 == pytest.approx(0.823529, abs=1e-4)
 
 
 def test_loader_rejects_non_numeric_or_non_finite_threshold(tmp_path):
