@@ -1,0 +1,40 @@
+{
+  "name": "@citerag/web",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "24.13.0",
+    "npm": "11.6.2"
+  },
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "audit:secrets": "node scripts/audit-secrets.mjs",
+    "postinstall": "node scripts/copy-pdf-worker.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "pdfjs-dist": "^6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
+    "@playwright/test": "1.66.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.31",
+    "jsdom": "31.3.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

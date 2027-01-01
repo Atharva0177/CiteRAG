@@ -19,15 +19,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, File, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from apps.api.config import Settings
 from apps.api.db.repository import Repository
+from apps.api.repositories.vector_store import VectorStore, VectorStoreError
 from apps.api.routers.collections import _dev_user
 from apps.api.schemas.citations import CitationBlockOut, PageBlocksOut
 from apps.api.schemas.documents import DocumentStatusOut, PageStatusOut
+from apps.api.services.retrieval.service import DEFAULT_QDRANT_COLLECTION
 from apps.api.services.storage import UploadRejected, store_original, validate_upload
 from apps.worker.observability import new_trace_id
 
@@ -51,7 +53,28 @@ class DocumentOut(BaseModel):
     trace_id: str
 
 
-def create_router(settings: Settings, repo: Repository, *, storage_root: Path) -> APIRouter:
+class DocumentSummaryOut(BaseModel):
+    """P6-T02 library row: one document's headline state (no page details)."""
+
+    document_id: int
+    sha256: str
+    filename: str
+    status: str
+    page_count: int
+    pages_done: int
+    pages_failed: int
+    created_at: str | None
+    updated_at: str | None
+
+
+def create_router(
+    settings: Settings,
+    repo: Repository,
+    *,
+    storage_root: Path,
+    vector_store: VectorStore | None = None,
+    qdrant_collection: str = DEFAULT_QDRANT_COLLECTION,
+) -> APIRouter:
     router = APIRouter(tags=["documents"])
 
     @router.post("/collections/{collection_id}/documents", status_code=201)
@@ -85,6 +108,33 @@ def create_router(settings: Settings, repo: Repository, *, storage_root: Path) -
             document_id=doc.id, sha256=doc.sha256, filename=doc.filename,
             status=doc.status, duplicate=False, trace_id=trace_id,
         )
+
+    @router.get("/collections/{collection_id}/documents", response_model=list[DocumentSummaryOut])
+    def list_collection_documents(collection_id: int) -> list[DocumentSummaryOut]:
+        """P6-T02: library listing for one owned collection, oldest first."""
+        user_id = _dev_user(repo, settings)
+        collection = repo.get_collection(collection_id=collection_id, user_id=user_id)
+        if collection is None:
+            raise HTTPException(status_code=404, detail="collection not found")
+        docs = repo.list_documents(collection_id=collection_id, user_id=user_id)
+        rows = []
+        for d in docs:
+            # dev-scale N+1 is fine; pages_failed powers the partial-failure badge
+            pages = repo.list_pages(document_id=d.id)
+            rows.append(
+                DocumentSummaryOut(
+                    document_id=d.id,
+                    sha256=d.sha256,
+                    filename=d.filename,
+                    status=d.status,
+                    page_count=d.page_count,
+                    pages_done=d.pages_done,
+                    pages_failed=sum(1 for p in pages if p.parse_status == "failed"),
+                    created_at=d.created_at.isoformat() if d.created_at else None,
+                    updated_at=d.updated_at.isoformat() if d.updated_at else None,
+                )
+            )
+        return rows
 
     @router.get("/documents/{document_id}", response_model=DocumentStatusOut)
     def get_document_status(document_id: int) -> DocumentStatusOut:
@@ -169,5 +219,41 @@ def create_router(settings: Settings, repo: Repository, *, storage_root: Path) -
             filename=doc.filename,
             content_disposition_type="attachment",
         )
+
+    @router.delete("/documents/{document_id}", status_code=204)
+    def delete_document(document_id: int) -> Response:
+        """P6-T02: remove one owned document — index points, DB row, stored original.
+
+        Deletion order is deliberate: Qdrant points first (scoped and
+        idempotent), then the DB row (FK cascade removes pages/blocks/chunks),
+        then the stored original. Any failure before the DB write leaves a
+        fully retryable state — a 502 from an unreachable index store never
+        half-deletes the document. Deleting a queued document that was never
+        indexed is fine: the scoped filter simply matches zero points.
+        """
+        user_id = _dev_user(repo, settings)
+        doc = repo.get_document(document_id=document_id, user_id=user_id)
+        if doc is None:
+            raise HTTPException(status_code=404, detail="document not found")
+
+        if vector_store is not None:
+            try:
+                vector_store.delete_document(
+                    qdrant_collection, collection_id=doc.collection_id, doc_id=doc.id
+                )
+            except VectorStoreError as exc:
+                raise HTTPException(
+                    status_code=502,
+                    detail=f"index delete failed; document not deleted, retry is safe: {exc}",
+                ) from exc
+
+        if not repo.delete_document(document_id=document_id, user_id=user_id):
+            raise HTTPException(status_code=404, detail="document not found")
+
+        directory = storage_root / "uploads" / doc.sha256[:2]
+        for path in sorted(directory.glob(f"{doc.sha256}.*")) if directory.is_dir() else []:
+            path.unlink(missing_ok=True)  # already-gone originals stay idempotent
+
+        return Response(status_code=204)
 
     return router
