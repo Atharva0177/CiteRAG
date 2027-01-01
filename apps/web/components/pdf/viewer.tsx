@@ -21,6 +21,7 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from "pdfjs
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BlockOverlay } from "@/components/pdf/highlight";
+import { TablePanel } from "@/components/pdf/table_panel";
 import { blockViewportRect, blocksByPage } from "@/lib/pdf_geometry";
 import type { ResolvedBlock } from "@/lib/types";
 
@@ -61,6 +62,9 @@ export function PdfViewer({
   const [numPages, setNumPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(() => Math.max(1, pageNo));
   const [scale, setScale] = useState(1);
+  // P6-T06: the table side panel can be dismissed independently of the
+  // viewer; a fresh document (or retry) brings it back.
+  const [tableDismissed, setTableDismissed] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Load: fetch the file once per (fileUrl, reloadKey). The loading task owns
@@ -70,6 +74,7 @@ export function PdfViewer({
     let task: PDFDocumentLoadingTask | null = null;
     setStatus("loading");
     setErrorMsg(null);
+    setTableDismissed(false);
     void (async () => {
       try {
         const res = await fetch(fileUrl);
@@ -228,18 +233,33 @@ export function PdfViewer({
       )}
       {status === "ready" && (
         <div
-          data-testid="pdf-canvas-wrap"
-          style={{ position: "relative", display: "inline-block" }}
+          data-testid="viewer-body"
+          style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "flex-start" }}
         >
-          <canvas ref={canvasRef} data-testid="pdf-canvas" />
-          {overlays.map(({ block, rect, highlighted }) => (
-            <BlockOverlay
-              key={`${block.page_no}:${block.block_id}`}
-              block={block}
-              rect={rect}
-              highlighted={highlighted}
-            />
-          ))}
+          <div
+            data-testid="pdf-canvas-wrap"
+            style={{ position: "relative", display: "inline-block" }}
+          >
+            <canvas ref={canvasRef} data-testid="pdf-canvas" />
+            {overlays.map(({ block, rect, highlighted }) => (
+              <BlockOverlay
+                key={`${block.page_no}:${block.block_id}`}
+                block={block}
+                rect={rect}
+                highlighted={highlighted}
+              />
+            ))}
+          </div>
+          {!tableDismissed && (
+            <div style={{ flex: "1 1 320px", minWidth: 0 }}>
+              <TablePanel
+                blocks={blocks}
+                currentPage={currentPage}
+                quote={quote}
+                onClose={() => setTableDismissed(true)}
+              />
+            </div>
+          )}
         </div>
       )}
       {quote !== null && quote !== "" && <aside data-testid="viewer-quote">{quote}</aside>}
