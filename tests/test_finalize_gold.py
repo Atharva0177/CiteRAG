@@ -14,12 +14,16 @@ import pytest
 
 from packages.eval.gold import finalize_gold
 from packages.eval.gold.finalize_gold import (
+    DRAFT_PATH,
+    FINAL_PATH,
     REVIEWED_ADDITIONS,
     REVIEWED_EDITS,
     REVIEWED_REMOVALS,
     build_final_items,
     composition,
+    load_block_chunk_map,
     render,
+    repin_expected_sources,
 )
 
 
@@ -86,11 +90,21 @@ def test_renumber_maps_draft_ids_to_final_ids() -> None:
 
 
 def test_reviewed_edit_applied_to_058_only() -> None:
-    items = {i["id"]: i for i in build_final_items(_FAKE_DRAFT)}
+    # 2027-01-02 re-pin (D-P5-08): build output carries the reviewed edit with its
+    # chunk_ids remapped through the committed block->chunk artifact.
+    block_map = load_block_chunk_map()
+    items = {i["id"]: i for i in build_final_items(_FAKE_DRAFT, block_chunk_map=block_map)}
     edited = items["gold-final-v1-058"]
     assert edited["category"] == "table"
     assert edited["expected_answer"] == REVIEWED_EDITS["gold-draft-v1-058"]["expected_answer"]
-    assert edited["expected_sources"] == REVIEWED_EDITS["gold-draft-v1-058"]["expected_sources"]
+    expected_srcs = []
+    for src in REVIEWED_EDITS["gold-draft-v1-058"]["expected_sources"]:
+        repinned = dict(src)
+        repinned["chunk_ids"] = sorted(
+            {c for b in src["block_ids"] for _, c in block_map[str(b)]}
+        )
+        expected_srcs.append(repinned)
+    assert edited["expected_sources"] == expected_srcs
     assert edited["answerability"] == {"page": "answerable", "chunk": "answerable"}
     # unedited item passes through untouched apart from id/tag
     assert items["gold-final-v1-001"]["category"] == "factoid"
@@ -271,3 +285,110 @@ def test_059_doc1_side_split_doc2_side_kept() -> None:
         (1, [13]),
         (2, [37]),
     ]
+
+
+# --- 2027-01-02 fact-level index re-pin (D-P5-08) ------------------------------------
+# The re-ingest replaced the 56-chunk index with 102 fact-level chunks while reusing the
+# per-document chunk-id namespace for different content. Gold expected_sources pin block
+# ids (chunk-invariant); the re-pin remaps each source's chunk_ids to the chunks that
+# carry those blocks in the current index, via the committed block->chunk artifact
+# (packages/eval/gold/block_chunk_map.json, sha256 b26e6318...6810, extracted 2027-01-02
+# from chunk_blocks JOIN chunks on the landed index). Quotes, answers, labels, and
+# answerability are untouched by the re-pin.
+
+
+_REPIN_MAP = {
+    "5": [[1, "chunk-0002"], [1, "chunk-0003"]],
+    "6": [[1, "chunk-0002"]],
+    "317": [[11, "table-part-317-0"]],
+    "316": [[11, "chunk-0002"], [11, "chunk-0003"]],
+}
+
+
+def _repin_source_item(block_ids: list[int], chunk_ids: list[str], doc: int = 1) -> dict:
+    return {
+        "id": "gold-final-v1-900",
+        "expected_sources": [
+            {
+                "document_id": doc,
+                "page_no": 1,
+                "block_ids": block_ids,
+                "chunk_ids": chunk_ids,
+                "quote": "q",
+            }
+        ],
+    }
+
+
+def test_repin_unions_block_chunk_mappings() -> None:
+    item = _repin_source_item([5, 6], ["chunk-9999"])
+    repin_expected_sources(item, _REPIN_MAP)
+    assert item["expected_sources"][0]["chunk_ids"] == ["chunk-0002", "chunk-0003"]
+
+
+def test_repin_fail_closed_on_unmapped_block() -> None:
+    item = _repin_source_item([77], ["chunk-0000"])
+    with pytest.raises(ValueError, match="not in block-chunk map"):
+        repin_expected_sources(item, _REPIN_MAP)
+
+
+def test_repin_fail_closed_on_doc_mismatch() -> None:
+    item = _repin_source_item([5], ["chunk-0000"], doc=1)
+    with pytest.raises(ValueError, match="document mismatch"):
+        repin_expected_sources(item, {"5": [[2, "chunk-0000"]]})
+
+
+def test_repin_noop_when_already_pinned() -> None:
+    item = _repin_source_item([5], ["chunk-0002", "chunk-0003"])
+    repin_expected_sources(item, _REPIN_MAP)
+    assert item["expected_sources"][0]["chunk_ids"] == ["chunk-0002", "chunk-0003"]
+
+
+def test_repin_skips_items_without_sources() -> None:
+    item = {"id": "gold-final-v1-101", "expected_sources": []}
+    repin_expected_sources(item, {})  # empty map: no-op, no raise
+    assert item["expected_sources"] == []
+
+
+def test_build_final_items_applies_repin_on_real_artifact() -> None:
+    # Real committed artifact (frozen): 058's block 317 stays on table-part-317-0;
+    # block 316 moves from the stale chunk-0000 pin to chunk-0002/0003. The other
+    # fake-draft edits (002/010/...) repin through the same artifact — all their
+    # blocks are covered (audit 2027-01-02: 0 missing, 0 doc mismatches).
+    items = {i["id"]: i for i in build_final_items(_FAKE_DRAFT)}
+    srcs = items["gold-final-v1-058"]["expected_sources"]
+    assert srcs[0]["chunk_ids"] == ["table-part-317-0"]
+    assert srcs[1]["chunk_ids"] == ["chunk-0002", "chunk-0003"]
+
+
+def test_load_block_chunk_map_shape() -> None:
+    block_map = load_block_chunk_map()
+    assert block_map
+    for key, pairs in block_map.items():
+        assert isinstance(key, str) and key.isdigit()
+        for pair in pairs:
+            assert isinstance(pair, list) and len(pair) == 2
+            assert isinstance(pair[0], int) and isinstance(pair[1], str)
+
+
+def test_committed_gold_matches_repin_rederivation() -> None:
+    """The committed final_v1.jsonl is exactly draft + reviewed edits + re-pin."""
+    draft_lines = DRAFT_PATH.read_text(encoding="utf-8").splitlines()
+    items = build_final_items(draft_lines)  # default: committed artifact
+    assert len(items) == 100
+    n_sources = sum(len(i["expected_sources"]) for i in items)
+    assert n_sources == 125
+    assert render(items).encode("utf-8") == FINAL_PATH.read_bytes()
+
+
+def test_repin_covers_every_gold_block() -> None:
+    """Every block pinned by the regenerated gold exists in the committed artifact."""
+    block_map = load_block_chunk_map()
+    draft_lines = DRAFT_PATH.read_text(encoding="utf-8").splitlines()
+    items = build_final_items(draft_lines, block_chunk_map=block_map)
+    for item in items:
+        for src in item["expected_sources"]:
+            for block in src["block_ids"]:
+                assert str(block) in block_map, (item["id"], block)
+            expected = sorted({c for b in src["block_ids"] for _, c in block_map[str(b)]})
+            assert src["chunk_ids"] == expected

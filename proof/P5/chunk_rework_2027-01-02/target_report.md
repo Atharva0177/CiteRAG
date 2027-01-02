@@ -89,3 +89,34 @@ The first `run_full.py` invocation passed `--config` as a file
 sha256 `e3b0c442…`. Row 34 (created this session, identical metrics otherwise) was
 deleted; row 35 re-stored with `--config config` and correct config hash
 `26b68d16…`. No hosted quota was consumed by either run (LLM-free harness).
+
+---
+
+## Rev-4 addendum (2027-01-02, D-P5-08) — dispositions superseded by owner decision
+
+Owner approved the gold re-pin ("fix all the listed issues" → "Re-pin gold now"). The
+instrument misses above (MRR, citation precision) are fixed at the instrument level:
+`final_v1.jsonl` rev-4 (sha256 `ff67d68b…`) remaps every source's `chunk_ids` through
+the preserved block layer — quotes, answers, labels byte-identical; 72/125 sources
+changed. Record: [final_gold_set.md rev-4](../final_gold_set.md),
+[proof/P5/gold_repin_2027-01-02/](../gold_repin_2027-01-02/), D-P5-08 in
+[DECISION.md](../../../DECISION.md).
+
+**Offline re-score preview** (LLM-free, this row-35 gate-off corpus vs rev-4 gold,
+`rescore_repinned_preview.json`):
+
+| Metric | Row-35 (old gold) | Re-score (rev-4 gold) | Target | Preview verdict |
+|---|---|---|---|---|
+| MRR | 0.6927 FAIL | **0.9569** | ≥ 0.75 | PASS |
+| Citation precision | 0.5000 FAIL | **0.9483** (110/116) | ≥ 0.95 | FAIL by 0.0017 |
+| Citation coverage | 0.4815 | 0.6642 | — | diagnostic |
+| recall@8 chunk / page | 1.0 / 1.0 | 0.9882 / 1.0 | ≥ 0.90 | PASS |
+| Refusal accuracy | 0.8667 FAIL | 0.8667 (unchanged) | ≥ 0.90 | pending gated run |
+
+The 6 unmatched precision chips include the gate-off false acceptances **056/098**
+(unanswerable items have empty `expected_sources` — any citation from them is unmatched
+by construction) and 019. The owner-approved **gated confirmation run** (same question,
+"Run gated confirmation") refuses 056/098 by construction, removing their chips; it is
+the authoritative measurement for refusal accuracy and final precision. Until that row
+exists, the preview is diagnostic only — row 35 above stays the recorded baseline and
+was not edited.

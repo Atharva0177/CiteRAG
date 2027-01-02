@@ -170,3 +170,67 @@ Revised items enter the P5-T01 human sample: **052** (chart equivalence), **065/
 (narrative additions), **002/059** (splits), **062** (representative twin expansion, hi).
 The **025 strictness** decision (table-pinned; precision miss accepted) is flagged for
 sign-off. Twin expansions are mechanical exact-duplicate verifications.
+
+---
+
+## Rev 4 (2027-01-02): fact-level index re-pin (D-P5-08)
+
+The chunk-granularity re-ingest (`feat/chunk-rework-reingest`) replaced the 56-chunk
+index with 102 fact-level chunks while reusing the per-document chunk-id namespace
+(`chunk-0000`, `chunk-0001`, …) for different content. Gold `expected_sources` pin
+**block ids**, which the re-ingest preserved exactly (parse diff 363/363 blocks vs the
+backup snapshot), but their `chunk_ids` strings pointed at the superseded index. Rev-4
+remaps every source's `chunk_ids` to the chunks carrying its expected blocks in the
+landed index. Owner decision 2027-01-02 ("fix all the listed issues" → "Re-pin gold
+now").
+
+- **SHA-256 (rev 4):** `ff67d68b8094c29d1653c29f434d22f44b13bb83af35905c91218084d668489d`
+  — supersedes rev-3 (`af5fdfbe…`) for all forward evaluation. Rev-3 bytes remain the
+  historical provenance of eval_runs rows 23–24 and the rev-3 abstention selection
+  artifact (which records gold sha `df68b75b…` — the pre-re-ingest export used for
+  calibration; see the abstention note below). Rev-2/rev-1 shas unchanged as history.
+- **Items:** 100; composition unchanged (34 factoid / 26 table / 15 multi_passage /
+  10 cross_document / 15 unanswerable); languages unchanged (en 88, hi 7, mr 5).
+- **Derivation:** same `finalize_gold.py` pipeline plus a deterministic re-pin step:
+  `repin_expected_sources` maps each source's `block_ids` through the committed
+  [`block_chunk_map.json`](../../packages/eval/gold/block_chunk_map.json) artifact
+  (sha256 `b26e63189d121bbaadc62a6e0f3b046c9bf47a0af91b4b5dc613f301b37b6810`, 215
+  blocks, extracted 2027-01-02 from `chunk_blocks JOIN chunks` on the landed index at
+  commit `02cf1bc`). Fail-closed on unmapped blocks or document mismatches. Sources
+  whose blocks span several chunks take the union of carrying chunks (same
+  either-occurrence-matches semantics as the D-P5-06 twin expansions).
+- **Change surface (verified by field diff old vs new):** `expected_sources` only;
+  within sources, `chunk_ids` only — **72 of 125 sources changed**, 53 already
+  correct. Quotes, expected answers, categories, answerability labels, and review
+  notes are byte-identical. No quote, answer, or label was altered, so the set is not
+  a label revision in the D-P5-06 sense.
+- **Validation:** `finalize_gold.py --check` matches; `validate_draft.py` resolves
+  provenance against live PostgreSQL (100 items valid, 13 documents — every pinned
+  chunk exists for its document); `tests/test_finalize_gold.py` 63 passed (re-pin
+  tests added RED-first, including the full re-derivation invariant).
+- **Offline re-score preview** (LLM-free, row-35 gate-off corpus against rev-4 gold,
+  [`gold_repin_2027-01-02/rescore_repinned_preview.json`](../gold_repin_2027-01-02/rescore_repinned_preview.json)):
+  MRR **0.9569** (was 0.6927), citation precision **0.9483** = 110/116 (was 0.50),
+  citation coverage 0.6642 (was 0.4815), recall@8 chunk 0.9882 / page 1.0 (chunk
+  recall dipped below 1.0 on multi-passage items whose second expected chunk sits
+  outside top-8). The 6 unmatched precision chips include the gate-off false
+  acceptances 056/098 (unanswerable items have empty `expected_sources`, so any
+  citation from them is unmatched by construction) and 019. The authoritative numbers
+  come from the bundled **gated** live re-evaluation (owner-approved 2027-01-02),
+  which should also lift refusal accuracy off the gate-off artifact — pending.
+- **Abstention note:** the rev-3 threshold selection (`recal-2027-01-02-v1`,
+  -2.471866) is unaffected by the re-pin: abstention selection consumes answerability
+  labels and retrieval scores, never `expected_sources`. The selection artifact's
+  recorded gold sha points at the calibration-era export; the labels it selected on
+  are byte-identical in rev-4.
+- **Quote-calibration scope disposition (D-P5-02 trigger):** the trigger names "a
+  gold-set revision" as requiring fresh quote recalibration. The re-pin changes no
+  quote, no chunk text, and nothing the production quote matcher consumes (answer
+  quotes vs retrieved chunk text); it remaps evaluation-side identity strings only.
+  The re-ingest plan (owner-approved) already dispositioned the larger chunking
+  change the same way — global constraints froze `recal_v3/` as "quote recal,
+  unrelated" — and the row-35 run exercised the live quote gate on the new chunks
+  (unsupported-claim rate 0.0156, citation recall 1.0, removals correct). Disposition:
+  no fresh quote recalibration for the re-pin; recorded here and in D-P5-08 rather
+  than silently skipped. If the owner later requires the letter of the trigger, the
+  pair builder can be reconstructed from the D-P5-02 recipe as a follow-up.

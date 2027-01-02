@@ -4,8 +4,16 @@ The final gold set (D-F11) is *derived*, never hand-edited: every item is copied
 ``draft_v1`` with its ID renumbered (``gold-draft-v1-NNN`` → ``gold-final-v1-NNN``) and
 the dataset tag flipped, then the label-accuracy review corrections in
 ``REVIEWED_EDITS``, ``REVIEWED_REMOVALS``, and ``REVIEWED_ADDITIONS`` (proof/P5/
-label_review.md) are applied on top. Determinism: same inputs produce byte-identical
-output (sorted keys, stable line order, LF line endings).
+label_review.md) are applied on top.
+
+2027-01-02 re-pin (D-P5-08): on top of the reviewed edits, every source's ``chunk_ids``
+is remapped to the chunks carrying its ``block_ids`` in the current index, via the
+committed ``block_chunk_map.json`` artifact (block -> [[document_id, chunk_id], ...],
+extracted from ``chunk_blocks JOIN chunks`` on the landed fact-level index). Expected
+blocks are chunk-invariant; the old pins were stale strings from the superseded 56-chunk
+index whose id namespace is reused by the new index for different content. Quotes,
+expected answers, categories, and answerability labels are untouched. Determinism: same
+inputs produce byte-identical output (sorted keys, stable line order, LF line endings).
 
 Usage:
     python packages/eval/gold/finalize_gold.py [--check]
@@ -26,6 +34,61 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DRAFT_PATH = HERE / "draft_v1.jsonl"
 FINAL_PATH = HERE / "final_v1.jsonl"
+# D-P5-08 re-pin artifact: {block_id: [[document_id, chunk_id], ...]} for the landed
+# fact-level index (2027-01-02, 215 blocks, sha256 b26e6318...6810). Committed; the
+# derivation is deterministic given draft + edits + this snapshot.
+BLOCK_CHUNK_MAP_PATH = HERE / "block_chunk_map.json"
+
+
+def load_block_chunk_map(path: Path | str | None = None) -> dict[str, list[list]]:
+    """Load and normalize the committed block->chunk artifact."""
+    target = Path(path) if path is not None else BLOCK_CHUNK_MAP_PATH
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    return {
+        str(key): [[int(doc), str(chunk)] for doc, chunk in pairs]
+        for key, pairs in raw.items()
+    }
+
+
+def repin_expected_sources(item: dict, block_chunk_map: dict[str, list[list]]) -> None:
+    """Remap every source's chunk_ids to the chunks carrying its expected blocks.
+
+    Fail-closed: a block missing from the artifact, or a mapped pair whose document
+    disagrees with the source's document_id, raises instead of guessing. Sources with
+    no block_ids (none exist in the frozen gold; kept for contract completeness) pass
+    through unchanged. Items with empty expected_sources are a no-op.
+    """
+    sources = item.get("expected_sources") or []
+    if not sources:
+        return
+    # Copy-on-write: build_final_items shares source dicts/lists with the module-level
+    # REVIEWED_EDITS data (item.update(...)), so the repin must never mutate them in
+    # place — the edit data stays byte-identical for the static tests.
+    new_sources: list[dict] = []
+    for src in sources:
+        blocks = src.get("block_ids") or []
+        if not blocks:
+            new_sources.append(src)
+            continue
+        doc = src["document_id"]
+        mapped: set[str] = set()
+        for block in blocks:
+            key = str(block)
+            if key not in block_chunk_map:
+                raise ValueError(
+                    f"{item.get('id', '?')}: block {block} not in block-chunk map"
+                )
+            for mapped_doc, chunk_id in block_chunk_map[key]:
+                if mapped_doc != doc:
+                    raise ValueError(
+                        f"{item.get('id', '?')}: document mismatch for block {block}: "
+                        f"map says doc {mapped_doc}, source says doc {doc}"
+                    )
+                mapped.add(chunk_id)
+        new_src = dict(src)
+        new_src["chunk_ids"] = sorted(mapped)
+        new_sources.append(new_src)
+    item["expected_sources"] = new_sources
 
 # Label-accuracy review corrections (P5-T01, proof/P5/label_review.md). Keyed by the
 # DRAFT id; values are field replacements applied after the ID/tag renumber. Besides the
@@ -525,7 +588,11 @@ def _renumber(item_id: str) -> str:
     return "gold-final-v1-" + item_id[len("gold-draft-v1-"):]
 
 
-def build_final_items(draft_lines: list[str]) -> list[dict]:
+def build_final_items(
+    draft_lines: list[str], *, block_chunk_map: dict[str, list[list]] | None = None
+) -> list[dict]:
+    if block_chunk_map is None:
+        block_chunk_map = load_block_chunk_map()
     items: list[dict] = []
     edited: set[str] = set()
     removed: set[str] = set()
@@ -559,6 +626,9 @@ def build_final_items(draft_lines: list[str]) -> list[dict]:
             raise ValueError(f"reviewed addition id collision: {addition['id']}")
         known_ids.add(addition["id"])
         items.append(dict(addition))
+    # D-P5-08 re-pin: remap chunk_ids through the committed block->chunk artifact.
+    for item in items:
+        repin_expected_sources(item, block_chunk_map)
     return items
 
 
