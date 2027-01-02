@@ -100,6 +100,27 @@ def test_chunk_document_produces_fact_level_chunks():
     assert links == []  # no table blocks in the fixture
 
 
+def test_recreate_collection_issues_delete_then_ensure():
+    calls: list[tuple[str, str]] = []
+
+    class _FakeStore:
+        def ensure_collection(self, collection):
+            calls.append(("ensure", collection))
+
+    def _delete(url):
+        calls.append(("delete", url))
+        return 200
+
+    driver.recreate_collection(
+        "http://fake:6333", "citerag_gold_chunks",
+        store_factory=lambda url, **kw: _FakeStore(), delete=_delete,
+    )
+    assert calls == [
+        ("delete", "http://fake:6333/collections/citerag_gold_chunks"),
+        ("ensure", "citerag_gold_chunks"),
+    ]
+
+
 def test_local_only_gateway_refuses_hosted_roles():
     import pytest
 

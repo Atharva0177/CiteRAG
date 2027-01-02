@@ -273,6 +273,65 @@ def phase_embed(dsn: str) -> None:
         )
 
 
+def recreate_collection(url: str, collection: str, *, store_factory=None,
+                        delete=None) -> None:
+    """DELETE the collection, then ensure_collection recreates it empty.
+
+    Required before landing the gold index: the 56 old points reference chunk
+    ids that no longer exist, and _reconcile fails the land on orphaned points.
+    ``delete`` and ``store_factory`` are the injectable seams used by tests;
+    production issues the urllib DELETE. A 404 means "already gone".
+    """
+    import urllib.error
+    import urllib.request
+
+    if store_factory is None:
+        from apps.api.nim_gateway.capabilities import NATIVE_EMBED_DIMENSION
+        from apps.api.repositories.vector_store import QdrantStore
+
+        def store_factory(url, **kw):  # noqa: F811
+            return QdrantStore(url, dimension=NATIVE_EMBED_DIMENSION, timeout=120.0)
+
+    if delete is None:
+
+        def delete(target):  # noqa: F811
+            request = urllib.request.Request(target, method="DELETE")
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    return response.status
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:
+                    return 404
+                raise
+
+    delete(f"{url}/collections/{collection}")
+    store = store_factory(url)
+    store.ensure_collection(collection)
+
+
+def phase_land(dsn: str) -> None:
+    """Recreate the gold collection, then re-embed-miss + land + flip status.
+
+    Lands BOTH collections (reembed_local default): retrieval reads
+    ``citterag_chunks`` (DEFAULT_QDRANT_COLLECTION), so landing only the gold
+    index would leave search on stale vectors. ``citterag_chunks`` is landed
+    in place — its _reconcile is the orphan gate (no recreate: recreating
+    would silently hide orphans). Old chunk ids are a per-document subset of
+    new ones (diff-clean parse -> deterministic table/chart ids; more text
+    chunks at 250), so in-place overwrite produces no orphans; if that
+    assumption breaks, reconcile fails loudly and the run stops.
+    """
+    import subprocess
+
+    recreate_collection(QDRANT_URL, COLLECTION)
+    result = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts" / "reembed_local.py"), "--apply"],
+        cwd=str(REPO_ROOT),
+    )
+    if result.returncode != 0:
+        raise SystemExit(f"reembed_local --apply failed with {result.returncode}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--phase", required=True,
@@ -290,6 +349,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.phase == "embed":
         phase_embed(PG_DSN)
+        return 0
+    if args.phase == "land":
+        phase_land(PG_DSN)
         return 0
     raise SystemExit(f"phase {args.phase!r} not implemented yet")
 

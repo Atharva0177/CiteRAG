@@ -356,7 +356,7 @@ def _dry_run(repo: PsycopgChunkRepository, doc_ids: list[int], batch_limit: int)
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
@@ -367,7 +367,17 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="embed batch size (default: the frozen gateway embed_batch_limit)",
     )
-    args = parser.parse_args(argv)
+    parser.add_argument(
+        "--collections",
+        nargs="+",
+        default=None,
+        help="restrict landing to these collections (default: all of COLLECTIONS)",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parse_args(argv)
 
     batch_limit = args.batch_limit
     if batch_limit is None:
@@ -412,8 +422,9 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     # Phase 2: re-land every collection under the existing point ids.
+    collections = tuple(args.collections) if args.collections else COLLECTIONS
     store = QdrantStore(QDRANT_URL, dimension=NATIVE_EMBED_DIMENSION, timeout=120.0)
-    for collection in COLLECTIONS:
+    for collection in collections:
         store.ensure_collection(collection)
         landed = 0
         for doc_id in doc_ids:

@@ -804,13 +804,21 @@ def test_recreate_collection_issues_delete_then_ensure():
         def ensure_collection(self, collection):
             calls.append(("ensure", collection))
 
-    driver.recreate_collection("http://fake:6333", "citerag_gold_chunks",
-                               store_factory=lambda url, **kw: _FakeStore(),
-                               delete_url=f"{url}/collections/citerag_gold_chunks")
-    assert calls == [("ensure", "citerag_gold_chunks")]
+    def _delete(url):
+        calls.append(("delete", url))
+        return 200
+
+    driver.recreate_collection(
+        "http://fake:6333", "citerag_gold_chunks",
+        store_factory=lambda url, **kw: _FakeStore(), delete=_delete,
+    )
+    assert calls == [
+        ("delete", "http://fake:6333/collections/citerag_gold_chunks"),
+        ("ensure", "citerag_gold_chunks"),
+    ]
 ```
 
-(Implementation must call the delete through an injectable callable so the test
+(The implementation takes `delete` as the single injectable seam so the test
 records ordering without network; see Step 5.)
 
 - [ ] **Step 5: Implement `recreate_collection` + `phase_land`**
@@ -851,23 +859,32 @@ def recreate_collection(url: str, collection: str, *, store_factory=None,
 
 
 def phase_land(dsn: str) -> None:
-    """Recreate the gold collection, then re-embed-miss + land + flip status."""
+    """Recreate the gold collection, then re-embed-miss + land + flip status.
+
+    Lands BOTH collections (reembed_local default): retrieval reads
+    ``citterag_chunks`` (DEFAULT_QDRANT_COLLECTION), so landing only the gold
+    index would leave search on stale vectors. ``citterag_chunks`` is landed
+    in place — its _reconcile is the orphan gate (no recreate: recreating
+    would silently hide orphans). Old chunk ids are a per-document subset of
+    new ones (diff-clean parse -> deterministic table/chart ids; more text
+    chunks at 250), so in-place overwrite produces no orphans; if that
+    assumption breaks, reconcile fails loudly and the run stops.
+    """
     import subprocess
 
     recreate_collection(QDRANT_URL, COLLECTION)
     result = subprocess.run(
-        [sys.executable, str(REPO_ROOT / "scripts" / "reembed_local.py"),
-         "--apply", "--collections", COLLECTION],
+        [sys.executable, str(REPO_ROOT / "scripts" / "reembed_local.py"), "--apply"],
         cwd=str(REPO_ROOT),
     )
     if result.returncode != 0:
         raise SystemExit(f"reembed_local --apply failed with {result.returncode}")
 ```
 
-Note: the test in Step 4 passes both `store_factory` and `delete_url` — align the
-signature so `delete` is the injectable (the test above passes a `delete`-shaped
-callable; if you keep `delete_url`, adapt the test to pass `delete=` directly).
-Keep exactly one injectable seam; the production path uses the urllib DELETE.
+Note: `delete` and `store_factory` are the two injectable seams the test uses;
+the production path issues the urllib DELETE against
+`{url}/collections/{collection}`. A 404 from DELETE means "already gone" and is
+swallowed; any other failure propagates.
 
 - [ ] **Step 6: Run tests + lint + commit**
 
