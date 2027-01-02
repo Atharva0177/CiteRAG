@@ -64,12 +64,38 @@ def build_chunk_config():
     )
 
 
+RESET_SQL = """
+TRUNCATE chunk_blocks, chunks, blocks RESTART IDENTITY;
+UPDATE pages SET parse_status = 'pending', raw_output = NULL, parse_ms = NULL, error = NULL;
+UPDATE documents SET status = 'parsing', error = NULL;
+"""
+
+
+def phase_reset(dsn: str) -> None:
+    """Truncate derived tables and reset parse state. Pages/documents rows kept.
+
+    Multi-table TRUNCATE satisfies the FKs in one statement and is the only form
+    that restarts identity, so blocks/chunks ids are reissued from 1 exactly as
+    today (gold expected_sources[].block_ids stay meaningful).
+    """
+    if not BACKUP_SQL.is_file():
+        raise SystemExit(f"refusing to reset without a backup: {BACKUP_SQL} missing")
+    import psycopg
+
+    with psycopg.connect(dsn) as conn:
+        conn.execute(RESET_SQL)
+        conn.commit()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--phase", required=True,
                         choices=["backup", "reset", "parse", "diff", "chunk",
                                  "embed", "land", "verify"])
     args = parser.parse_args(argv)
+    if args.phase == "reset":
+        phase_reset(PG_DSN)
+        return 0
     raise SystemExit(f"phase {args.phase!r} not implemented yet")
 
 
