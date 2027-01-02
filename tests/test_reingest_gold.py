@@ -44,3 +44,29 @@ def test_reset_refuses_without_backup(tmp_path, monkeypatch):
     monkeypatch.setattr(driver, "BACKUP_SQL", tmp_path / "missing.sql")
     with pytest.raises(SystemExit, match="backup"):
         driver.phase_reset("postgresql://unused@invalid/db")
+
+
+def test_normalized_text_hash_ignores_whitespace_only():
+    assert driver.normalized_text_hash("a  b\tc\nd") == driver.normalized_text_hash("a b c d")
+    assert driver.normalized_text_hash("a b") != driver.normalized_text_hash("a c")
+
+
+def test_parse_diff_report_clean_when_identical():
+    rows = [(1, 0, "Text", "hello world"), (1, 1, "Title", "Handbook")]
+    report = driver.parse_diff_report(rows, list(rows))
+    assert report["clean"] is True
+    assert report["documents"]["1"]["expected_blocks"] == 2
+    assert report["documents"]["1"]["actual_blocks"] == 2
+
+
+def test_parse_diff_report_detects_count_and_content_delta():
+    expected = [(1, 0, "Text", "hello world"), (1, 1, "Title", "Handbook")]
+    actual = [(1, 0, "Text", "hello world"), (1, 1, "Title", "Handbook!")]
+    report = driver.parse_diff_report(expected, actual)
+    assert report["clean"] is False
+    assert report["documents"]["1"]["match"] is False
+    actual2 = [(1, 0, "Text", "hello world")]
+    report2 = driver.parse_diff_report(expected, actual2)
+    assert report2["clean"] is False
+    assert report2["documents"]["1"]["expected_blocks"] == 2
+    assert report2["documents"]["1"]["actual_blocks"] == 1

@@ -87,6 +87,86 @@ def phase_reset(dsn: str) -> None:
         conn.commit()
 
 
+def normalized_text_hash(text: str) -> str:
+    import hashlib
+    import re
+
+    return hashlib.sha256(
+        re.sub(r"\s+", " ", text or "").strip().encode("utf-8")
+    ).hexdigest()
+
+
+def parse_diff_report(expected, actual):
+    """Compare (document_id, order_idx, class, text) rows; clean iff every
+    document matches on count and ordered (order_idx, class, hash) triples."""
+
+    def index(rows):
+        by_doc: dict[int, list] = {}
+        for doc_id, order_idx, class_, text in rows:
+            by_doc.setdefault(int(doc_id), []).append(
+                (int(order_idx), class_, normalized_text_hash(text))
+            )
+        return {d: sorted(v) for d, v in by_doc.items()}
+
+    exp, act = index(expected), index(actual)
+    report: dict = {"clean": True, "documents": {}}
+    for doc_id in sorted(set(exp) | set(act)):
+        e, a = exp.get(doc_id, []), act.get(doc_id, [])
+        doc_report = {"expected_blocks": len(e), "actual_blocks": len(a), "match": e == a}
+        if e != a:
+            report["clean"] = False
+            doc_report["first_differences"] = [
+                {"position": i, "expected": e[i] if i < len(e) else None,
+                 "actual": a[i] if i < len(a) else None}
+                for i in range(min(len(e), len(a)))
+                if e[i] != a[i]
+            ][:5]
+        report["documents"][str(doc_id)] = doc_report
+    return report
+
+
+def _load_blocks_snapshot(path):
+    import json
+
+    rows = []
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            rows.append((row["document_id"], row["order_idx"], row["class"], row["text"]))
+    return rows
+
+
+def phase_diff(dsn: str) -> None:
+    """Gate: stop before chunking if the re-parse is not identical to the backup."""
+    import json
+
+    import psycopg
+
+    if not BACKUP_BLOCKS.is_file():
+        raise SystemExit(f"refusing to diff without the backup snapshot: {BACKUP_BLOCKS} missing")
+    expected = _load_blocks_snapshot(BACKUP_BLOCKS)
+    with psycopg.connect(dsn) as conn:
+        actual_rows = conn.execute(
+            "SELECT p.document_id, b.order_idx, b.class, b.text "
+            "FROM blocks b JOIN pages p ON p.id = b.page_id "
+            "JOIN documents d ON d.id = p.document_id "
+            "WHERE d.collection_id = %s ORDER BY p.document_id, b.order_idx",
+            (COLLECTION_ID,),
+        ).fetchall()
+    actual = [(int(r[0]), int(r[1]), r[2], r[3]) for r in actual_rows]
+    report = parse_diff_report(expected, actual)
+    ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
+    out = ARTIFACT_DIR / "parse_diff_report.json"
+    out.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    if not report["clean"]:
+        dirty = [d for d, v in report["documents"].items() if not v["match"]]
+        raise SystemExit(f"PARSE DIFF: documents {dirty} changed — STOP, do not chunk (see {out})")
+    print(f"parse diff clean for all documents; report at {out}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--phase", required=True,
@@ -95,6 +175,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.phase == "reset":
         phase_reset(PG_DSN)
+        return 0
+    if args.phase == "diff":
+        phase_diff(PG_DSN)
         return 0
     raise SystemExit(f"phase {args.phase!r} not implemented yet")
 
