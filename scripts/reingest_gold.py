@@ -167,6 +167,54 @@ def phase_diff(dsn: str) -> None:
     print(f"parse diff clean for all documents; report at {out}")
 
 
+def chunk_document(repo, document_id: int, config=None):
+    """Plan chunks for one document at the fact-level config."""
+    from apps.worker.tasks.embed import plan_chunk_inputs
+
+    if config is None:
+        config = build_chunk_config()
+    return plan_chunk_inputs(repo=repo, document_id=document_id, config=config)
+
+
+def phase_chunk(dsn: str, doc_ids=None, *, connect=None, chunker=None, repo=None) -> None:
+    """Delete each document's old chunk rows, then upsert the 250-token chunks.
+
+    Old rows must be deleted first: chunk counts and ids change (1-2 chunks/doc
+    becomes 3-5), and leftover rows would land as orphans in the land phase.
+    ``connect``/``chunker``/``repo`` are injectable seams for offline tests.
+    """
+    if connect is None:
+        import psycopg
+
+        connect = psycopg.connect
+    if chunker is None:
+        chunker = chunk_document
+    if repo is None:
+        from apps.api.repositories.chunks import PsycopgChunkRepository
+
+        repo = PsycopgChunkRepository(dsn)
+    if doc_ids is None:
+        with connect(dsn) as conn:
+            doc_ids = [int(r[0]) for r in conn.execute(
+                "SELECT id FROM documents WHERE collection_id = %s ORDER BY id",
+                (COLLECTION_ID,),
+            ).fetchall()]
+    for document_id in doc_ids:
+        with connect(dsn) as conn:
+            conn.execute(
+                "DELETE FROM chunk_blocks WHERE chunk_id IN "
+                "(SELECT id FROM chunks WHERE document_id = %s)",
+                (document_id,),
+            )
+            conn.execute("DELETE FROM chunks WHERE document_id = %s", (document_id,))
+            conn.commit()
+        items, links = chunker(repo, document_id)
+        repo.upsert_chunks(document_id=document_id, items=items)
+        if links:
+            repo.link_continuations(document_id=document_id, links=list(links))
+        print(f"doc {document_id}: {len(items)} chunks upserted", flush=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--phase", required=True,
@@ -178,6 +226,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.phase == "diff":
         phase_diff(PG_DSN)
+        return 0
+    if args.phase == "chunk":
+        phase_chunk(PG_DSN)
         return 0
     raise SystemExit(f"phase {args.phase!r} not implemented yet")
 

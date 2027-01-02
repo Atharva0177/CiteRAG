@@ -59,6 +59,89 @@ def test_parse_diff_report_clean_when_identical():
     assert report["documents"]["1"]["actual_blocks"] == 2
 
 
+class _FakeRepo:
+    """list_document_blocks + upsert recording; rows match plan_chunk_inputs shape."""
+
+    def __init__(self, rows):
+        self._rows = rows
+        self.upserted: list[tuple[int, list]] = []
+        self.linked: list[tuple[int, list]] = []
+
+    def list_document_blocks(self, *, document_id):
+        assert document_id == 7
+        return self._rows
+
+    def upsert_chunks(self, *, document_id, items):
+        self.upserted.append((document_id, list(items)))
+        return []
+
+    def link_continuations(self, *, document_id, links):
+        self.linked.append((document_id, list(links)))
+
+
+def _fixture_blocks(n=8, reps=12):
+    # 8 text blocks x 60 words ~ 480 tokens total => >= 2 chunks at max 250.
+    return [
+        (100 + i, 1, 1, i, "Text",
+         (f"sentence about policy number {i}. ") * reps,
+         None, None, None, None)
+        for i in range(n)
+    ]
+
+
+def test_chunk_document_produces_fact_level_chunks():
+    from packages.chunking.models import ChunkingConfig
+
+    config = ChunkingConfig(min_tokens=150, max_tokens=250, overlap_ratio=0.12, counter=None)
+    repo = _FakeRepo(_fixture_blocks())
+    items, links = driver.chunk_document(repo, document_id=7, config=config)
+    assert len(items) >= 2
+    assert all(item.token_count <= 250 for item in items)
+    assert links == []  # no table blocks in the fixture
+
+
+def test_phase_chunk_deletes_then_upserts():
+    calls: list[str] = []
+
+    class _Conn:
+        def execute(self, sql, params=None):
+            calls.append(" ".join(sql.split())[:40])
+            return self
+
+        def commit(self):
+            calls.append("commit")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def _connect(dsn):
+        return _Conn()
+
+    class _RecordingRepo(_FakeRepo):
+        def upsert_chunks(self, *, document_id, items):
+            calls.append(f"upsert doc {document_id} items {len(items)}")
+            return super().upsert_chunks(document_id=document_id, items=items)
+
+    repo = _RecordingRepo([])
+
+    def _chunker(r, document_id, config=None):
+        calls.append("chunk")
+        return ([object()], [])
+
+    driver.phase_chunk("postgresql://fake", doc_ids=[7], connect=_connect,
+                       chunker=_chunker, repo=repo)
+    assert any(c.startswith("DELETE FROM chunk_blocks") for c in calls)
+    assert any(c.startswith("DELETE FROM chunks ") for c in calls)
+    delete_idx = next(i for i, c in enumerate(calls)
+                      if c.startswith("DELETE FROM chunk_blocks"))
+    chunk_idx = calls.index("chunk")
+    upsert_idx = next(i for i, c in enumerate(calls) if c.startswith("upsert doc 7"))
+    assert delete_idx < chunk_idx < upsert_idx
+
+
 def test_parse_diff_report_detects_count_and_content_delta():
     expected = [(1, 0, "Text", "hello world"), (1, 1, "Title", "Handbook")]
     actual = [(1, 0, "Text", "hello world"), (1, 1, "Title", "Handbook!")]
