@@ -273,6 +273,134 @@ def phase_embed(dsn: str) -> None:
         )
 
 
+PG_DUMP_EXE = Path("D:/PostgreSQL/18/bin/pg_dump.exe")
+BACKUP_TABLES = ("documents", "pages", "blocks", "chunks", "chunk_blocks", "embed_cache")
+
+
+def _snapshot_collection(name: str, out_dir: Path) -> Path:
+    """Create a Qdrant collection snapshot and download it under out_dir."""
+    import json
+    import shutil
+    import urllib.request
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    request = urllib.request.Request(f"{QDRANT_URL}/collections/{name}/snapshots", method="POST")
+    with urllib.request.urlopen(request, timeout=60) as response:
+        location = json.loads(response.read())["result"]["location"]
+    url = location if location.startswith("http") else f"{QDRANT_URL}{location}"
+    dest = out_dir / Path(location).name
+    with urllib.request.urlopen(url, timeout=600) as response, open(dest, "wb") as out:
+        shutil.copyfileobj(response, out)
+    return dest
+
+
+def phase_backup(dsn: str) -> None:
+    """pg_dump the gold tables, export the blocks snapshot, snapshot Qdrant.
+
+    The blocks snapshot is the diff gate's baseline; the SQL dump and the
+    Qdrant snapshots are the rollback path (spec §11). Both Qdrant collections
+    are snapshotted: citerag_gold_chunks is recreated at land time, but
+    citterag_chunks — what retrieval actually reads — is landed in place, so
+    without its snapshot there would be no rollback for the search index.
+    """
+    import hashlib
+    import json
+    import subprocess
+
+    import psycopg
+
+    BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+    cmd = [str(PG_DUMP_EXE), f"--dbname={dsn}", "--no-owner"]
+    for table in BACKUP_TABLES:
+        cmd += ["-t", table]
+    with open(BACKUP_SQL, "wb") as out:
+        result = subprocess.run(cmd, stdout=out, stderr=subprocess.PIPE)
+    if result.returncode != 0:
+        raise SystemExit(f"pg_dump failed ({result.returncode}): {result.stderr.decode(errors='replace')[:400]}")
+    dump_sha = hashlib.sha256(BACKUP_SQL.read_bytes()).hexdigest()
+
+    with psycopg.connect(dsn) as conn:
+        rows = conn.execute(
+            "SELECT p.document_id, b.order_idx, b.class, b.text "
+            "FROM blocks b JOIN pages p ON p.id = b.page_id "
+            "JOIN documents d ON d.id = p.document_id "
+            "WHERE d.collection_id = %s ORDER BY p.document_id, b.order_idx",
+            (COLLECTION_ID,),
+        ).fetchall()
+        counts = {
+            table: int(conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0])
+            for table in BACKUP_TABLES
+        }
+    with open(BACKUP_BLOCKS, "w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(
+                {"document_id": int(row[0]), "order_idx": int(row[1]),
+                 "class": row[2], "text": row[3]},
+                ensure_ascii=False,
+            ) + "\n")
+
+    gold_snap = _snapshot_collection(COLLECTION, QDRANT_SNAPSHOT_DIR)
+    search_snap = _snapshot_collection(
+        "citterag_chunks", BACKUP_DIR / "qdrant_citterag_chunks_2027-01-02"
+    )
+    print(f"counts={counts}")
+    print(f"blocks_snapshot_rows={len(rows)}")
+    print(f"dump={BACKUP_SQL} sha256={dump_sha}")
+    print(f"qdrant_snapshots: {gold_snap} | {search_snap}")
+
+
+def phase_parse(dsn: str) -> None:
+    """Re-parse every document through the WSL2 Nemotron-3.5-Parse server.
+
+    Pages are kept (reset only flips parse_status), so run_ingestion skips
+    rendering and parses the existing storage/renders PNGs. The chat API and
+    both NVFP4 servers must be stopped: the parse server binds 127.0.0.1:8000
+    (same port as the chat API via WSL forwarding) and needs ~11.4 GiB VRAM.
+    Resumable: pages already 'done' are skipped; an outage pauses the doc.
+    """
+    import os
+
+    import psycopg
+
+    from apps.api.db.repository import PsycopgRepository
+    from apps.parse_service.client import build_parser
+    from apps.worker.tasks.ingest import run_ingestion
+
+    parse_url = os.environ.get("PARSE_SERVICE_URL", "http://127.0.0.1:8000/v1")
+    renders_root = REPO_ROOT / "storage" / "renders"
+    corpus_root = REPO_ROOT / "Test_RAG"
+    repo = PsycopgRepository(dsn)
+    with psycopg.connect(dsn) as conn:
+        docs = conn.execute(
+            "SELECT id, filename FROM documents WHERE collection_id = %s ORDER BY id",
+            (COLLECTION_ID,),
+        ).fetchall()
+    for document_id, filename in docs:
+        source = corpus_root / filename
+        summary = run_ingestion(
+            repo=repo,
+            document_id=int(document_id),
+            source_path=source,
+            parser_factory=lambda: build_parser(parse_url),
+            renders_root=renders_root,
+            confidential=False,
+        )
+        if summary.get("paused"):
+            raise SystemExit(
+                f"doc {document_id}: parse service outage — paused (resumable); "
+                f"fix the server and re-run: {summary.get('error')}"
+            )
+        print(
+            f"doc {document_id}: pages_done={summary.get('pages_done')}/"
+            f"{summary.get('page_count')} completed={summary.get('completed')}",
+            flush=True,
+        )
+        if not summary.get("completed"):
+            raise SystemExit(
+                f"doc {document_id}: not completed — inspect failed pages before continuing"
+            )
+
+
 def recreate_collection(url: str, collection: str, *, store_factory=None,
                         delete=None) -> None:
     """DELETE the collection, then ensure_collection recreates it empty.
@@ -338,8 +466,14 @@ def main(argv: list[str] | None = None) -> int:
                         choices=["backup", "reset", "parse", "diff", "chunk",
                                  "embed", "land", "verify"])
     args = parser.parse_args(argv)
+    if args.phase == "backup":
+        phase_backup(PG_DSN)
+        return 0
     if args.phase == "reset":
         phase_reset(PG_DSN)
+        return 0
+    if args.phase == "parse":
+        phase_parse(PG_DSN)
         return 0
     if args.phase == "diff":
         phase_diff(PG_DSN)
