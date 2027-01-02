@@ -1,0 +1,567 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              57.88476947223132,
+              528.4261268005372,
+              94.6516942678201
+            ],
+            "bbox_px": [
+              128.4435,
+              120.6752,
+              1101.6357,
+              197.32500000000002
+            ],
+            "block_id": 221,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2,
+            "text": "Domestic travel meal reimbursement is capped at ■900 per day. Local app-based taxi rides expected to exceed ■1,500 require manager pre-approval. Alcohol, personal entertainment, traffic fines, and expenses for accompanying family members are not reimbursable."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Alcohol, personal entertainment, traffic fines, and expenses for accompanying family members are not reimbursable.",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              102.5603691666424,
+              529.0214023742676,
+              126.20225902376012
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              213.8126,
+              1102.8767,
+              263.09999999999997
+            ],
+            "block_id": 222,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2,
+            "text": "An employee cannot approve their own expense claim. The claimant’s manager approves business purpose; Finance validates policy compliance and supporting evidence."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "An employee cannot approve their own expense claim. The claimant’s manager approves business purpose; Finance validates policy compliance and supporting evidence.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": "partial",
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Alcohol, personal entertainment, traffic fines, and expenses for accompanying family members are not reimbursable.",
+          "text": "Alcohol is not reimbursable under Northstar Analytics policy.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "An employee cannot approve their own expense claim. The claimant’s manager approves business purpose; Finance validates policy compliance and supporting evidence.",
+          "text": "An employee cannot approve their own expense claim; the claimant’s manager approves business purpose and Finance validates policy compliance.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Alcohol is not reimbursable under Northstar Analytics policy, and an employee cannot approve their own expense claim; the claimant’s manager approves business purpose while Finance validates policy compliance."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1108,
+  "created_at": "2027-01-02T11:26:15.365Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "No on both counts: alcohol, personal entertainment, traffic fines, and expenses for accompanying family members are not reimbursable, and an employee cannot approve their own expense claim (the claimant's manager approves business purpose; Finance validates compliance and evidence).",
+    "expected_sources": [
+      {
+        "block_ids": [
+          221
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 8,
+        "page_no": 2,
+        "quote": "Alcohol, personal entertainment, traffic fines, and expenses for accompanying family members are not reimbursable."
+      },
+      {
+        "block_ids": [
+          222
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 8,
+        "page_no": 2,
+        "quote": "An employee cannot approve their own expense claim."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-079",
+  "language": "mr",
+  "outcome": "answer",
+  "question": "Northstar Analytics धोरणानुसार मद्यपानांचा खर्च reimbursable आहे का, आणि कर्मचारी स्वतःच्या expense claim ची approval स्वतः करू शकतो का?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.530106782913208
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              57.88476947223132,
+              528.4261268005372,
+              94.6516942678201
+            ],
+            "bbox_px": [
+              128.4435,
+              120.6752,
+              1101.6357,
+              197.32500000000002
+            ],
+            "block_id": 221,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 2,
+            "text": "Domestic travel meal reimbursement is capped at ■900 per day. Local app-based taxi rides expected to exceed ■1,500 require manager pre-approval. Alcohol, personal entertainment, traffic fines, and expenses for accompanying family members are not reimbursable."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "Alcohol, personal entertainment, traffic fines, and expenses for accompanying family members are not reimbursable.",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.01574630737304,
+              102.5603691666424,
+              529.0214023742676,
+              126.20225902376012
+            ],
+            "bbox_px": [
+              127.20249999999999,
+              213.8126,
+              1102.8767,
+              263.09999999999997
+            ],
+            "block_id": 222,
+            "class": "Text",
+            "html": null,
+            "order_idx": 1,
+            "page_no": 2,
+            "text": "An employee cannot approve their own expense claim. The claimant’s manager approves business purpose; Finance validates policy compliance and supporting evidence."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 8,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 1,
+        "quote": "An employee cannot approve their own expense claim. The claimant’s manager approves business purpose; Finance validates policy compliance and supporting evidence.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0001",
+        "C2": "chunk-0002",
+        "C3": "chunk-0000",
+        "C4": "chunk-0004",
+        "C5": "chunk-0002",
+        "C6": "chunk-0000",
+        "C7": "table-part-27-0",
+        "C8": "table-part-28-0"
+      },
+      "used_tokens": 1324
+    },
+    "conversation_id": 1108,
+    "created_at": "2027-01-02T11:26:09.389Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2219.0,
+      "reranking": 1137.667,
+      "retrieving": 126.582,
+      "rewriting": 25.649,
+      "total": 5936.153,
+      "verifying": 1742.812
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1488.48,
+              "ok": true,
+              "output_chars": 892,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:26:10.956Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1132.488,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 1,
+        "dense_score": 0.4263695,
+        "document_id": 8,
+        "lexical_rank": 1,
+        "lexical_score": 0.020022994,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.530106782913208
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 2,
+        "dense_score": 0.41390008,
+        "document_id": 1,
+        "lexical_rank": 2,
+        "lexical_score": 0.015198178,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.561833143234253
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.38369644,
+        "document_id": 8,
+        "lexical_rank": 4,
+        "lexical_score": 0.014112594,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.834290027618408
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 6,
+        "dense_score": 0.2994792,
+        "document_id": 11,
+        "lexical_rank": 7,
+        "lexical_score": 0.009770257,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.947643756866455
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 4,
+        "dense_score": 0.37118214,
+        "document_id": 8,
+        "lexical_rank": 3,
+        "lexical_score": 0.0145950755,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -2.9567785263061523
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.33969086,
+        "document_id": 1,
+        "lexical_rank": 8,
+        "lexical_score": 0.008684673,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.020004987716675
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 8,
+        "dense_score": 0.2726999,
+        "document_id": 1,
+        "lexical_rank": 13,
+        "lexical_score": 0.0043423367,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.1060588359832764
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 9,
+        "dense_score": 0.2726999,
+        "document_id": 1,
+        "lexical_rank": 14,
+        "lexical_score": 0.0043423367,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.1060588359832764
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Northstar Analytics धोरणानुसार मद्यपानांचा खर्च reimbursable आहे का, आणि कर्मचारी स्वतःच्या expense claim ची approval स्वतः करू शकतो का?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Northstar Analytics धोरणानुसार मद्यपानांचा खर्च reimbursable आहे का, आणि कर्मचारी स्वतःच्या expense claim ची approval स्वतः करू शकतो का?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "7f5b9e0e1fc1409a86f445a616522d12"
+  },
+  "trace_id": "7f5b9e0e1fc1409a86f445a616522d12",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 997.399,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 lists alcohol among non-reimbursable items but does not state it as a blanket policy rule",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 explicitly states both parts of the claim",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:26:13.175Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"partial\", \"reason\": \"C1 lists alcohol among non-reimbursable items but does not state it as a blanket policy rule\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C1 explicitly states both parts of the claim\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

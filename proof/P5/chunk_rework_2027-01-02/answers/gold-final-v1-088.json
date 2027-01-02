@@ -1,0 +1,394 @@
+{
+  "answer_json": null,
+  "category": "cross_document",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1061,
+  "created_at": "2027-01-02T11:22:04.160Z",
+  "error": "verifier_failed: omitted claim indices [0] (one-to-one coverage required)",
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Northwind: one-time home office setup allowance of INR 25,000 plus monthly internet reimbursement of INR 1,200 (receipts via Expensify within 30 days; equipment remains company property for 24 months). Aetheris: one-time home office setup stipend of $1,250 plus monthly internet reimbursement of $75, submitted via the ExpenseFlow portal under cost code OPEX-REM-o9.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          49
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 2,
+        "quote": "Employees approved for hybrid or remote work receive a one-time home office setup allowance of INR 25,000 and a monthly internet reimbursement of INR 1,200."
+      },
+      {
+        "block_ids": [
+          314
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 1,
+        "quote": "**$1,250** and a monthly internet reimbursement of $75, submitted via the ExpenseFlow portal under cost"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-088",
+  "language": "en",
+  "outcome": "failure",
+  "question": "Compare the home office support that Northwind Technologies provides for approved hybrid or remote work with what Aetheris Systems provides for Permanent Remote Status employees.",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.266766309738159
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0001",
+        "C2": "chunk-0002",
+        "C3": "chunk-0000",
+        "C4": "chunk-0002",
+        "C5": "chunk-0003",
+        "C6": "chunk-0000",
+        "C7": "table-part-27-0",
+        "C8": "table-part-28-0"
+      },
+      "used_tokens": 1224
+    },
+    "conversation_id": 1061,
+    "created_at": "2027-01-02T11:21:56.944Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "error": "verifier_failed: omitted claim indices [0] (one-to-one coverage required)",
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3271.717,
+      "reranking": 1010.307,
+      "retrieving": 152.782,
+      "rewriting": 651.013,
+      "total": 7176.811,
+      "verifying": 1659.717
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "failure",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": null,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2828.342,
+              "ok": true,
+              "output_chars": 1744,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "failure",
+          "over_threshold": null,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": null,
+          "repair_status": "quote_shortened",
+          "total_claims": null,
+          "verifier_status": "failed"
+        }
+      ],
+      "created_at": "2027-01-02T11:21:59.190Z",
+      "error": "verifier_failed: omitted claim indices [0] (one-to-one coverage required)",
+      "gateway_calls": 2,
+      "outcome": "failure",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1005.131,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 1,
+        "dense_score": 0.5600493,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.048576113,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.266766309738159
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 4,
+        "dense_score": 0.3652232,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.037071943,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.6512670516967773
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.49374622,
+        "document_id": 11,
+        "lexical_rank": 3,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.7133960723876953
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 3,
+        "dense_score": 0.3853344,
+        "document_id": 11,
+        "lexical_rank": 4,
+        "lexical_score": 0.032718297,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.8595175743103027
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 7,
+        "dense_score": 0.25233337,
+        "document_id": 2,
+        "lexical_rank": 9,
+        "lexical_score": 0.01234852,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.2889370918273926
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.34073722,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.022797266,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.2923598289489746
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 9,
+        "dense_score": 0.23981062,
+        "document_id": 1,
+        "lexical_rank": 28,
+        "lexical_score": 0.0037995444,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.299097776412964
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 10,
+        "dense_score": 0.23981062,
+        "document_id": 1,
+        "lexical_rank": 29,
+        "lexical_score": 0.0037995444,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.299097776412964
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 621.315,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Compare the home office support that Northwind Technologies provides for approved hybrid or remote work with what Aetheris Systems provides for Permanent Remote Status employees.",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Compare home office support provided by Northwind Technologies for approved hybrid or remote work with support provided by Aetheris Systems for Permanent Remote Status employees.",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "d40d222b7ce4422a9ed376585951e65a"
+  },
+  "trace_id": "d40d222b7ce4422a9ed376585951e65a",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1217.742,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "omitted claim indices [0] (one-to-one coverage required)",
+          "stage": "entailment",
+          "status": "unavailable",
+          "verdict": null
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "omitted claim indices [0] (one-to-one coverage required)",
+          "stage": "entailment",
+          "status": "unavailable",
+          "verdict": null
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:22:02.461Z",
+      "error_message": "omitted claim indices [0] (one-to-one coverage required)",
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"partial\", \"reason\": \"mentions additional conditions not stated in claim\"}], \"results\": [{\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"cited chunks fully match claim\"}]}",
+      "schema_version": 1,
+      "status": "failed",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

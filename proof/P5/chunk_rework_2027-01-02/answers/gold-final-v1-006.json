@@ -1,0 +1,556 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              308.27005137537145,
+              524.3782528991699,
+              382.5611145206916
+            ],
+            "bbox_px": [
+              133.2834,
+              642.6656,
+              1093.1969,
+              797.5438
+            ],
+            "block_id": 37,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1,
+            "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2\ndays per month. Up to 10 unused days may be carried forward to the next year. Carried-forward\ndays must be used by 31 March, after which they expire without encashment. Leave requests of 3\ndays or fewer need 2 working days of notice. Requests longer than 5 consecutive days need 14\ndays of notice and written manager approval."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              308.27005137537145,
+              524.3782528991699,
+              382.5611145206916
+            ],
+            "bbox_px": [
+              133.2834,
+              642.6656,
+              1093.1969,
+              797.5438
+            ],
+            "block_id": 37,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1,
+            "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2\ndays per month. Up to 10 unused days may be carried forward to the next year. Carried-forward\ndays must be used by 31 March, after which they expire without encashment. Leave requests of 3\ndays or fewer need 2 working days of notice. Requests longer than 5 consecutive days need 14\ndays of notice and written manager approval."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Up to 10 unused days may be carried forward to the next year.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
+          "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "Up to 10 unused days may be carried forward to the next year.",
+          "text": "Up to 10 unused days may be carried forward to the next year.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Northwind Technologies full-time employees receive 24 days of paid annual leave per calendar year, and up to 10 unused days may be carried forward to the next year."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1074,
+  "created_at": "2027-01-02T11:23:04.030Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2 days per month. Up to 10 unused days may be carried forward to the next year, and carried-forward days must be used by 31 March, after which they expire without encashment.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          37
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-006",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.2420092821121216
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              308.27005137537145,
+              524.3782528991699,
+              382.5611145206916
+            ],
+            "bbox_px": [
+              133.2834,
+              642.6656,
+              1093.1969,
+              797.5438
+            ],
+            "block_id": 37,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1,
+            "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2\ndays per month. Up to 10 unused days may be carried forward to the next year. Carried-forward\ndays must be used by 31 March, after which they expire without encashment. Leave requests of 3\ndays or fewer need 2 working days of notice. Requests longer than 5 consecutive days need 14\ndays of notice and written manager approval."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2 days per month.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              63.93259661865235,
+              308.27005137537145,
+              524.3782528991699,
+              382.5611145206916
+            ],
+            "bbox_px": [
+              133.2834,
+              642.6656,
+              1093.1969,
+              797.5438
+            ],
+            "block_id": 37,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 1,
+            "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, accrued at 2\ndays per month. Up to 10 unused days may be carried forward to the next year. Carried-forward\ndays must be used by 31 March, after which they expire without encashment. Leave requests of 3\ndays or fewer need 2 working days of notice. Requests longer than 5 consecutive days need 14\ndays of notice and written manager approval."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Up to 10 unused days may be carried forward to the next year.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0001",
+        "C3": "table-part-42-0",
+        "C4": "table-part-317-0",
+        "C5": "chunk-0003",
+        "C6": "table-part-12-0",
+        "C7": "chunk-0004",
+        "C8": "chunk-0001"
+      },
+      "used_tokens": 1370
+    },
+    "conversation_id": 1074,
+    "created_at": "2027-01-02T11:22:58.626Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2591.456,
+      "reranking": 1182.398,
+      "retrieving": 124.367,
+      "rewriting": 25.407,
+      "total": 5359.662,
+      "verifying": 1097.569
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2412.677,
+              "ok": true,
+              "output_chars": 711,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:23:00.149Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1177.049,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.63227427,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.057288684,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.2420092821121216
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.4936211,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.05736158,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.099752902984619
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 6,
+        "dense_score": 0.37509722,
+        "document_id": 2,
+        "lexical_rank": 7,
+        "lexical_score": 0.020813059,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.4968953132629395
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 7,
+        "dense_score": 0.37170938,
+        "document_id": 11,
+        "lexical_rank": 31,
+        "lexical_score": 0.006079271,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.5488362312316895
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 3,
+        "dense_score": 0.42659128,
+        "document_id": 11,
+        "lexical_rank": 3,
+        "lexical_score": 0.037309837,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.597598075866699
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 5,
+        "dense_score": 0.38512012,
+        "document_id": 1,
+        "lexical_rank": 8,
+        "lexical_score": 0.016496778,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -2.754579782485962
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 8,
+        "dense_score": 0.32350963,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.030227486,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -2.802666187286377
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 4,
+        "dense_score": 0.40383273,
+        "document_id": 1,
+        "lexical_rank": 4,
+        "lexical_score": 0.036306757,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -2.836876630783081
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How much paid annual leave do Northwind Technologies employees receive, and how much can be carried forward?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "3f59473fa15a45dcb74f0bd86a49c454"
+  },
+  "trace_id": "3f59473fa15a45dcb74f0bd86a49c454",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 910.487,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote matches handbook leave entitlement exactly.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote matches carried-forward day policy exactly.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:23:02.740Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Quote matches handbook leave entitlement exactly.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"Quote matches carried-forward day policy exactly.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

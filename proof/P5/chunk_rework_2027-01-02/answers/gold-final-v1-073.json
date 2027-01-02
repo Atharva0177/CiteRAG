@@ -1,0 +1,822 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 41.66666666666667,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+        "reason": "best block score 41.7 below threshold 92",
+        "verdict": "partial"
+      },
+      {
+        "best_score": 97.22222222222221,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              635.8140381906817,
+              543.2579403320314,
+              697.5860440188696
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1325.147,
+              1132.2440000000001,
+              1453.8906
+            ],
+            "block_id": 320,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "Primary caregivers are eligible for **16 weeks of 100% paid parental leave** following birth, adoption, or\nfoster placement, provided the employee has completed at least 6 months of continuous service.\nSecondary caregivers receive **6 weeks of 100% paid parental leave**. Leave may be taken continuously\nor in two blocks within the first 12 months."
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.22222222222221,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              635.8140381906817,
+              543.2579403320314,
+              697.5860440188696
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1325.147,
+              1132.2440000000001,
+              1453.8906
+            ],
+            "block_id": 320,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "Primary caregivers are eligible for **16 weeks of 100% paid parental leave** following birth, adoption, or\nfoster placement, provided the employee has completed at least 6 months of continuous service.\nSecondary caregivers receive **6 weeks of 100% paid parental leave**. Leave may be taken continuously\nor in two blocks within the first 12 months."
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 3,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "partial"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": "partial",
+          "chunk_ids": [
+            "C1",
+            "C5"
+          ],
+          "claim_index": 0,
+          "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+          "text": "The Northwind leave text and the leave entitlement table disagree on parental leave durations.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+          "text": "The table lists 26 weeks for primary parental leave and 4 weeks for secondary parental leave.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C5"
+          ],
+          "claim_index": 2,
+          "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+          "text": "The Northwind text lists 16 weeks for primary parental leave and 6 weeks for secondary parental leave.",
+          "type": "claim"
+        },
+        {
+          "badge": "partial",
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 3,
+          "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+          "text": "The table requires 30 days notice for both primary and secondary parental leave.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Northwind leave text and the leave entitlement table disagree on parental leave durations; the table lists 26 weeks for primary and 4 weeks for secondary parental leave, while the Northwind text lists 16 weeks for primary and 6 weeks for secondary parental leave. The table requires 30 days notice for both primary and secondary parental leave."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1102,
+  "created_at": "2027-01-02T11:25:38.051Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Yes, both state 26 weeks for primary caregivers and 4 weeks for secondary caregivers. The entitlement table requires 30 days notice for both primary and secondary parental leave.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          41
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Primary caregivers receive 26 weeks of paid parental leave."
+      },
+      {
+        "block_ids": [
+          42
+        ],
+        "chunk_ids": [
+          "table-part-42-0"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Primary parental & 26 weeks & Not applicable & 30 days"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-073",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Do the Northwind leave text and the leave entitlement table agree on parental leave durations, and what notice does the table require for parental leave?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.161174774169922
+    },
+    "citations": [
+      {
+        "best_score": 41.66666666666667,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+        "reason": "best block score 41.7 below threshold 92",
+        "verdict": "partial"
+      },
+      {
+        "best_score": 97.22222222222221,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              635.8140381906817,
+              543.2579403320314,
+              697.5860440188696
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1325.147,
+              1132.2440000000001,
+              1453.8906
+            ],
+            "block_id": 320,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "Primary caregivers are eligible for **16 weeks of 100% paid parental leave** following birth, adoption, or\nfoster placement, provided the employee has completed at least 6 months of continuous service.\nSecondary caregivers receive **6 weeks of 100% paid parental leave**. Leave may be taken continuously\nor in two blocks within the first 12 months."
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+        "reason": null,
+        "verdict": "partial"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.22222222222221,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.656292871093754,
+              635.8140381906817,
+              543.2579403320314,
+              697.5860440188696
+            ],
+            "bbox_px": [
+              99.32400000000001,
+              1325.147,
+              1132.2440000000001,
+              1453.8906
+            ],
+            "block_id": 320,
+            "class": "Text",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "Primary caregivers are eligible for **16 weeks of 100% paid parental leave** following birth, adoption, or\nfoster placement, provided the employee has completed at least 6 months of continuous service.\nSecondary caregivers receive **6 weeks of 100% paid parental leave**. Leave may be taken continuously\nor in two blocks within the first 12 months."
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 3,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Primary parental | 26 weeks | Not applicable | 30 days",
+        "reason": null,
+        "verdict": "partial"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-42-0",
+        "C2": "table-part-12-0",
+        "C3": "chunk-0001",
+        "C4": "chunk-0000",
+        "C5": "chunk-0003",
+        "C6": "chunk-0004",
+        "C7": "table-part-27-0",
+        "C8": "table-part-28-0"
+      },
+      "used_tokens": 1150
+    },
+    "conversation_id": 1102,
+    "created_at": "2027-01-02T11:25:30.949Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 2920.491,
+      "reranking": 1015.179,
+      "retrieving": 166.555,
+      "rewriting": 27.928,
+      "total": 6982.124,
+      "verifying": 1957.272
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2650.917,
+              "ok": true,
+              "output_chars": 1310,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 4,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:25:32.638Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1010.279,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 1,
+        "dense_score": 0.57914925,
+        "document_id": 2,
+        "lexical_rank": 3,
+        "lexical_score": 0.022332877,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.161174774169922
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 3,
+        "dense_score": 0.50535655,
+        "document_id": 1,
+        "lexical_rank": 6,
+        "lexical_score": 0.014976961,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.5729613304138184
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.5235748,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.029118296,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.6794581413269043
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.44506598,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.023852695,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.8925862312316895
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 4,
+        "dense_score": 0.45488396,
+        "document_id": 11,
+        "lexical_rank": 4,
+        "lexical_score": 0.016496778,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.9221413135528564
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 7,
+        "dense_score": 0.32141986,
+        "document_id": 2,
+        "lexical_rank": 5,
+        "lexical_score": 0.015198177,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.176344394683838
+      },
+      {
+        "chunk_id": "table-part-27-0",
+        "dense_rank": 13,
+        "dense_score": 0.2382004,
+        "document_id": 1,
+        "lexical_rank": 14,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.217121124267578
+      },
+      {
+        "chunk_id": "table-part-28-0",
+        "dense_rank": 14,
+        "dense_score": 0.2382004,
+        "document_id": 1,
+        "lexical_rank": 15,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.217121124267578
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Do the Northwind leave text and the leave entitlement table agree on parental leave durations, and what notice does the table require for parental leave?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Do the Northwind leave text and the leave entitlement table agree on parental leave durations, and what notice does the table require for parental leave?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "8c1060dc9e08444d90a17aad3d90e5fe"
+  },
+  "trace_id": "8c1060dc9e08444d90a17aad3d90e5fe",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1697.105,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "table shows 26 weeks, text shows 16 weeks for primary",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "matches table entries exactly",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 2,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "matches text excerpt exactly",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 3,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "table shows 30 days notice for primary only, not secondary",
+          "stage": "entailment",
+          "status": "partial",
+          "verdict": "partial"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:25:35.558Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\n  \"results\": [\n    {\"claim_index\": 0, \"verdict\": \"partial\", \"reason\": \"table shows 26 weeks, text shows 16 weeks for primary\"},\n    {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"matches table entries exactly\"},\n    {\"claim_index\": 2, \"verdict\": \"supported\", \"reason\": \"matches text excerpt exactly\"},\n    {\"claim_index\": 3, \"verdict\": \"partial\", \"reason\": \"table shows 30 days notice for primary only, not secondary\"}\n  ]\n}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

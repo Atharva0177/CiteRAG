@@ -1,0 +1,467 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 90.69767441860465,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              54.20341264160156,
+              266.6990272529448,
+              515.4592389779663,
+              473.4410439404882
+            ],
+            "bbox_px": [
+              113.000496,
+              556.00046,
+              1074.602997,
+              987.005618
+            ],
+            "block_id": 148,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Metric (INR crore)} & \\thead{FY2025} & \\thead{FY2024} & \\thead{Change}\\\\\nRevenue from operations & 4,820 & 3,950 & +22.0\\%\\\\\nEBITDA & 3,615 & 2,880 & +25.5\\%\\\\\nEBITDA margin & 75.0\\% & 72.9\\% & +2.1 pts\\\\\nProfit after tax (PAT) & 812 & 590 & +37.6\\%\\\\\nEarnings per share (INR) & 11.6 & 8.7 & +33.3\\%\\\\\nNet debt & 14,200 & 12,650 & +12.3\\%\\\\\nNet debt / EBITDA & 3.9x & 4.4x & Improved\\\\\nCapital expenditure & 3,100 & 2,450 & +26.5\\%\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Profit after tax (PAT) | 812 | 590 | +37.6%",
+        "reason": "best block score 90.7 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Profit after tax (PAT) | 812 | 590 | +37.6%",
+          "text": "Helios Renewables' FY2025 Profit after tax (PAT) was INR 812 crore, up from INR 590 crore in FY2024, an increase of 37.6 percent.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Helios Renewables' FY2025 Profit after tax (PAT) was INR 812 crore, up from INR 590 crore in FY2024, an increase of 37.6 percent."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1125,
+  "created_at": "2027-01-02T11:27:36.791Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "PAT was INR 812 crore in FY2025, up from INR 590 crore in FY2024, a change of +37.6%.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          148,
+          149
+        ],
+        "chunk_ids": [
+          "table-part-148-0",
+          "table-part-149-0"
+        ],
+        "document_id": 6,
+        "page_no": 1,
+        "quote": "Profit after tax (PAT) & 812 & 590 & +37.6\\%"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-067",
+  "language": "hi",
+  "outcome": "answer",
+  "question": "Helios Renewables की FY2025 में Profit after tax (PAT) कितना था और इसमें पिछले वर्ष की तुलना में कितनी वृद्धि हुई?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.432542324066162
+    },
+    "citations": [
+      {
+        "best_score": 90.69767441860465,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              54.20341264160156,
+              266.6990272529448,
+              515.4592389779663,
+              473.4410439404882
+            ],
+            "bbox_px": [
+              113.000496,
+              556.00046,
+              1074.602997,
+              987.005618
+            ],
+            "block_id": 148,
+            "class": "Table",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Metric (INR crore)} & \\thead{FY2025} & \\thead{FY2024} & \\thead{Change}\\\\\nRevenue from operations & 4,820 & 3,950 & +22.0\\%\\\\\nEBITDA & 3,615 & 2,880 & +25.5\\%\\\\\nEBITDA margin & 75.0\\% & 72.9\\% & +2.1 pts\\\\\nProfit after tax (PAT) & 812 & 590 & +37.6\\%\\\\\nEarnings per share (INR) & 11.6 & 8.7 & +33.3\\%\\\\\nNet debt & 14,200 & 12,650 & +12.3\\%\\\\\nNet debt / EBITDA & 3.9x & 4.4x & Improved\\\\\nCapital expenditure & 3,100 & 2,450 & +26.5\\%\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Profit after tax (PAT) | 812 | 590 | +37.6%",
+        "reason": "best block score 90.7 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-148-0",
+        "C2": "table-part-149-0",
+        "C3": "chunk-0000",
+        "C4": "chunk-0002",
+        "C5": "chunk-0001",
+        "C6": "chunk-0004",
+        "C7": "chunk-0003",
+        "C8": "table-part-152-0"
+      },
+      "used_tokens": 1228
+    },
+    "conversation_id": 1125,
+    "created_at": "2027-01-02T11:27:31.099Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1775.22,
+      "reranking": 983.648,
+      "retrieving": 132.583,
+      "rewriting": 1131.929,
+      "total": 5653.98,
+      "verifying": 1177.05
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1761.036,
+              "ok": true,
+              "output_chars": 441,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:27:33.751Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 977.888,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 2,
+        "dense_score": 0.4694873,
+        "document_id": 6,
+        "lexical_rank": 4,
+        "lexical_score": 0.022797266,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.432542324066162
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 3,
+        "dense_score": 0.4694873,
+        "document_id": 6,
+        "lexical_rank": 5,
+        "lexical_score": 0.022797266,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.432542324066162
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.5364422,
+        "document_id": 6,
+        "lexical_rank": 1,
+        "lexical_score": 0.037718922,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.465463638305664
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 10,
+        "dense_score": 0.23493901,
+        "document_id": 6,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.0874741077423096
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 9,
+        "dense_score": 0.24348378,
+        "document_id": 6,
+        "lexical_rank": 6,
+        "lexical_score": 0.015198178,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.094599962234497
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 7,
+        "dense_score": 0.26519176,
+        "document_id": 6,
+        "lexical_rank": 17,
+        "lexical_score": 0.007599089,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.1079142093658447
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 11,
+        "dense_score": 0.23157062,
+        "document_id": 6,
+        "lexical_rank": 7,
+        "lexical_score": 0.015198178,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.1690878868103027
+      },
+      {
+        "chunk_id": "table-part-152-0",
+        "dense_rank": 16,
+        "dense_score": 0.15044908,
+        "document_id": 6,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.510068416595459
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 1109.758,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "Helios Renewables की FY2025 में Profit after tax (PAT) कितना था और इसमें पिछले वर्ष की तुलना में कितनी वृद्धि हुई?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Helios Renewables FY2025 Profit after tax and year-over-year growth comparison",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "ce0436db86204326bcb9a88811c30479"
+  },
+  "trace_id": "ce0436db86204326bcb9a88811c30479",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1163.256,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "FY2025 PAT of 812 crore matches chunk C1 data",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:27:35.526Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"FY2025 PAT of 812 crore matches chunk C1 data\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

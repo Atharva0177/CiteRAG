@@ -1,0 +1,23 @@
+{
+  "task": "recal-2027-01-02",
+  "decision": "D-P5-01 rev-3",
+  "supersedes": {
+    "version": "recal-2027-01-01-v1",
+    "threshold": -2.471109
+  },
+  "incident": {
+    "date": "2027-01-02",
+    "summary": "Six false refusals on the P6-T07 scenario battery over 01_employee_handbook.pdf: doc 1 chunk-0000 was a single 654-token blob (context dilution + rank-1 misselection). Full re-ingest re-parsed (WSL2 Nemotron-3.5-Parse double pass) and re-chunked at max_tokens=250 (56 -> 102 chunks, max 253 tokens), then abstention was recalibrated on the fact-level index under the unchanged rev-2 rule.",
+    "evidence": "proof/P5/chunk_rework_2027-01-02/"
+  },
+  "rule_revised_because": "Rule unchanged from rev-2 (maximize all-split coverage subject to all-split refusal accuracy >= 0.90 and harmful-flip margin >= 0.05); recalibration required because the fact-level re-chunk changed the rerank score distribution — the rev-2 threshold is only valid for the score scale it was calibrated on.",
+  "corpus_path": "proof/P5/chunk_rework_2027-01-02/corpus.jsonl",
+  "artifacts": {
+    "labeled_scores": "proof/P5/chunk_rework_2027-01-02/abstention_labeled_scores.jsonl",
+    "curve_csv": "proof/P5/chunk_rework_2027-01-02/abstention_curve.csv",
+    "corpus": "proof/P5/chunk_rework_2027-01-02/corpus.jsonl",
+    "report": "proof/P5/chunk_rework_2027-01-02/abstention_recalibration_2027-01-02.md"
+  },
+  "battery_precheck": "Deferred to Task 11 live battery: the 7 battery + 3 incident questions are not gold items, so the calibration corpus carries no retrieval traces for them. The selected point (-2.471866) is within 0.000757 of the rev-2 point (-2.471109) whose battery behaviour is documented; Task 11 records pre/post outcomes in battery_results.json. No threshold was hand-picked outside the rule.",
+  "source_run_notes": "Gate-disabled live run (--gate-off, 100/100 items gate_disabled_uninitialized): 79 answers, 18 refusals, 3 failures (transient verifier/answer JSON errors on gold-final-v1-083/086/088, all cross_document). One audit violation recorded: gold-final-v1-034 removed_claim_displayed (product-quality flag, answerable item answered at top_score -1.702552; does not affect calibration inputs)."
+}

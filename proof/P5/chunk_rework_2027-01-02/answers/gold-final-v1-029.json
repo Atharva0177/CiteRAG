@@ -1,0 +1,467 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 88.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.305519584045406,
+              579.4467347784793,
+              525.1479442160035,
+              742.5084669211124
+            ],
+            "bbox_px": [
+              123.63710699999999,
+              1208.000848,
+              1094.801513,
+              1547.943588
+            ],
+            "block_id": 183,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Crop} & \\thead{Parcels} & \\thead{Share} & \\thead{Typical Sowing Window}\\\\\nSugarcane & 1,105 & 26.2\\% & January to March, or July to August\\\\\nMaize & 812 & 19.3\\% & June to July\\\\\nSoybean & 734 & 17.4\\% & June to July\\\\\nOnion & 621 & 14.7\\% & October to December (rabi)\\\\\nWheat & 514 & 12.2\\% & November to December\\\\\nGrapes & 426 & 10.1\\% & Perennial, pruning in October\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Sugarcane | 1,105 | 26.2%",
+        "reason": "best block score 88.0 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Sugarcane | 1,105 | 26.2%",
+          "text": "Sugarcane had 1,105 parcels surveyed and a share of 26.2%.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Sugarcane had 1,105 parcels surveyed and a share of 26.2%."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1115,
+  "created_at": "2027-01-02T11:26:50.089Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The table lists 1,105 sugarcane parcels, a share of 26.2 percent, with a typical sowing window of January to March, or July to August.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          183,
+          184
+        ],
+        "chunk_ids": [
+          "table-part-183-0",
+          "table-part-184-0"
+        ],
+        "document_id": 7,
+        "page_no": 1,
+        "quote": "Sugarcane & 1,105 & 26.2\\% & January to March, or July to August"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-029",
+  "language": "en",
+  "outcome": "answer",
+  "question": "According to the ground-truth table, how many sugarcane parcels were surveyed and what is their share?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.985877275466919
+    },
+    "citations": [
+      {
+        "best_score": 88.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.305519584045406,
+              579.4467347784793,
+              525.1479442160035,
+              742.5084669211124
+            ],
+            "bbox_px": [
+              123.63710699999999,
+              1208.000848,
+              1094.801513,
+              1547.943588
+            ],
+            "block_id": 183,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Crop} & \\thead{Parcels} & \\thead{Share} & \\thead{Typical Sowing Window}\\\\\nSugarcane & 1,105 & 26.2\\% & January to March, or July to August\\\\\nMaize & 812 & 19.3\\% & June to July\\\\\nSoybean & 734 & 17.4\\% & June to July\\\\\nOnion & 621 & 14.7\\% & October to December (rabi)\\\\\nWheat & 514 & 12.2\\% & November to December\\\\\nGrapes & 426 & 10.1\\% & Perennial, pruning in October\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 7,
+        "match": "all_chunk_blocks",
+        "page_end": 1,
+        "page_number": null,
+        "page_start": 1,
+        "quote": "Sugarcane | 1,105 | 26.2%",
+        "reason": "best block score 88.0 below threshold 92",
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-183-0",
+        "C2": "table-part-184-0",
+        "C3": "chunk-0003",
+        "C4": "chunk-0007",
+        "C5": "chunk-0006",
+        "C6": "chunk-0001",
+        "C7": "chunk-0002",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 1292
+    },
+    "conversation_id": 1115,
+    "created_at": "2027-01-02T11:26:44.732Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1680.736,
+      "reranking": 1099.513,
+      "retrieving": 182.894,
+      "rewriting": 530.583,
+      "total": 5317.363,
+      "verifying": 1443.192
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1673.156,
+              "ok": true,
+              "output_chars": 281,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:26:46.887Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1094.604,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-183-0",
+        "dense_rank": 1,
+        "dense_score": 0.40671092,
+        "document_id": 7,
+        "lexical_rank": 2,
+        "lexical_score": 0.030396355,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.985877275466919
+      },
+      {
+        "chunk_id": "table-part-184-0",
+        "dense_rank": 2,
+        "dense_score": 0.40671092,
+        "document_id": 7,
+        "lexical_rank": 3,
+        "lexical_score": 0.030396355,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -1.985877275466919
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 3,
+        "dense_score": 0.25858817,
+        "document_id": 7,
+        "lexical_rank": 14,
+        "lexical_score": 0.010132118,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.9284136295318604
+      },
+      {
+        "chunk_id": "chunk-0007",
+        "dense_rank": 6,
+        "dense_score": 0.1723617,
+        "document_id": 7,
+        "lexical_rank": 15,
+        "lexical_score": 0.010132118,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.3047409057617188
+      },
+      {
+        "chunk_id": "chunk-0006",
+        "dense_rank": 5,
+        "dense_score": 0.17681073,
+        "document_id": 7,
+        "lexical_rank": 1,
+        "lexical_score": 0.030396355,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.360837936401367
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 7,
+        "dense_score": 0.16697499,
+        "document_id": 7,
+        "lexical_rank": 13,
+        "lexical_score": 0.010132118,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.4467756748199463
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 4,
+        "dense_score": 0.19284318,
+        "document_id": 7,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.4811277389526367
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 8,
+        "dense_score": 0.10900093,
+        "document_id": 7,
+        "lexical_rank": 12,
+        "lexical_score": 0.010132118,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.615973711013794
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 507.457,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "According to the ground-truth table, how many sugarcane parcels were surveyed and what is their share?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How many sugarcane parcels were surveyed and what is their share?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "94756c1e853b430c87667b646aa1e552"
+  },
+  "trace_id": "94756c1e853b430c87667b646aa1e552",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1436.065,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 confirms 1,105 parcels and 26.2% share for Sugarcane",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:26:48.568Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 confirms 1,105 parcels and 26.2% share for Sugarcane\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

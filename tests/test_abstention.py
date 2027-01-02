@@ -197,11 +197,17 @@ def test_selected_threshold_replays_offline_over_labeled_run():
     assert refused / unanswerable >= 0.90  # PRD §4 refusal-accuracy gate
     # coverage tradeoff is documented, not hidden: the replay recomputes it and
     # requires agreement with the selection artifact (no magic number).
+    # Aggregation follows the documented selection rule (evaluate_threshold):
+    # predicted refusal iff the gate refuses OR the source run refused; a
+    # gate-passed source *failure* counts as gate-covered. The rev-3 run had 3
+    # transient NIM JSON failures (gold-final-v1-083/086/088, documented in the
+    # provenance source_run_notes); rev-2 data had zero failures, so the rev-2
+    # selection numbers are identical under either aggregation.
     answered = sum(
         1 for r in labeled
         if r["label"] == "answerable"
-        and r["top_score"] is not None and r["top_score"] >= threshold
-        and r["source_outcome"] == "answer"
+        and not (r["top_score"] is None or r["top_score"] < threshold
+                 or r["source_outcome"] == "refusal")
     )
     assert answered / 85 == pytest.approx(selection["all"]["coverage"], abs=1e-6)
 

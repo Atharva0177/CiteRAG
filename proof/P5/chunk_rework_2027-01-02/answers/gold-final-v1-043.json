@@ -1,0 +1,476 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              524.9140009155274,
+              95.32477298261348
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1094.3138000000001,
+              198.7282
+            ],
+            "block_id": 302,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 3,
+            "text": "Decision D-014 (12 December 2026): retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates. Decision D-017 (19 December 2026): use a warm-standby rather than active-active topology for the first release because operational simplicity is prioritized over write locality."
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 3,
+        "page_start": 2,
+        "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C2"
+          ],
+          "claim_index": 0,
+          "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates.",
+          "text": "Project Northstar retains cloud API version 3.2 during migration to avoid requiring simultaneous device updates.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Project Northstar retains cloud API version 3.2 during migration to avoid requiring simultaneous device updates."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1069,
+  "created_at": "2027-01-02T11:22:41.593Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Decision D-014 (12 December 2026) retains cloud API version 3.2 during migration to avoid requiring simultaneous device updates. Firmware 2.4.1 remains supported throughout the project.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          302
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 10,
+        "page_no": 3,
+        "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates"
+      },
+      {
+        "block_ids": [
+          282
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 10,
+        "page_no": 1,
+        "quote": "Firmware 2.4.1 remains supported throughout the project."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-043",
+  "language": "en",
+  "outcome": "answer",
+  "question": "Which cloud API version does Project Northstar retain during migration, and why?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.085216522216797
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              57.21169075743793,
+              524.9140009155274,
+              95.32477298261348
+            ],
+            "bbox_px": [
+              124.8446,
+              119.272,
+              1094.3138000000001,
+              198.7282
+            ],
+            "block_id": 302,
+            "class": "Text",
+            "html": null,
+            "order_idx": 0,
+            "page_no": 3,
+            "text": "Decision D-014 (12 December 2026): retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates. Decision D-017 (19 December 2026): use a warm-standby rather than active-active topology for the first release because operational simplicity is prioritized over write locality."
+          }
+        ],
+        "chunk_id": "C2",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 3,
+        "page_number": 3,
+        "page_start": 2,
+        "quote": "retain cloud API version 3.2 during migration to avoid requiring simultaneous device updates.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0003",
+        "C3": "chunk-0001",
+        "C4": "chunk-0002",
+        "C5": "chunk-0002",
+        "C6": "chunk-0000",
+        "C7": "table-part-296-0",
+        "C8": "table-part-284-0"
+      },
+      "used_tokens": 1485
+    },
+    "conversation_id": 1069,
+    "created_at": "2027-01-02T11:22:37.238Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1657.915,
+      "reranking": 1083.165,
+      "retrieving": 136.456,
+      "rewriting": 22.286,
+      "total": 4095.597,
+      "verifying": 742.948
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1642.745,
+              "ok": true,
+              "output_chars": 457,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:22:38.714Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1077.483,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.5332869,
+        "document_id": 10,
+        "lexical_rank": 1,
+        "lexical_score": 0.068256706,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.085216522216797
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 2,
+        "dense_score": 0.3117134,
+        "document_id": 10,
+        "lexical_rank": 2,
+        "lexical_score": 0.05210804,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.251582145690918
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 4,
+        "dense_score": 0.27614695,
+        "document_id": 10,
+        "lexical_rank": 7,
+        "lexical_score": 0.022676645,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.2784905433654785
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 6,
+        "dense_score": 0.26128057,
+        "document_id": 4,
+        "lexical_rank": 4,
+        "lexical_score": 0.03136132,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.3190135955810547
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 3,
+        "dense_score": 0.30145353,
+        "document_id": 10,
+        "lexical_rank": 5,
+        "lexical_score": 0.028225187,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.385653495788574
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 9,
+        "dense_score": 0.19983542,
+        "document_id": 4,
+        "lexical_rank": 3,
+        "lexical_score": 0.03908103,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.4299111366271973
+      },
+      {
+        "chunk_id": "table-part-296-0",
+        "dense_rank": 8,
+        "dense_score": 0.23278277,
+        "document_id": 10,
+        "lexical_rank": 10,
+        "lexical_score": 0.019540515,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.471102237701416
+      },
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 7,
+        "dense_score": 0.2570524,
+        "document_id": 10,
+        "lexical_rank": 16,
+        "lexical_score": 0.0108558405,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.5059313774108887
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Which cloud API version does Project Northstar retain during migration, and why?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Which cloud API version does Project Northstar retain during migration, and why?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "b3faf06703134a5fb66a5b6d04817f89"
+  },
+  "trace_id": "b3faf06703134a5fb66a5b6d04817f89",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 728.015,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Context explicitly states retaining version 3.2 avoids simultaneous device updates.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:22:40.372Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Context explicitly states retaining version 3.2 avoids simultaneous device updates.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

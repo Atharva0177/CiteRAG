@@ -1,0 +1,749 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the supplied bracket and four 8",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve slowly and check for leaks before powering",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "On first use, discard the first 20 litres of purified water while the filters flush.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 3,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Installation should be performed by an authorised technician.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the supplied bracket and four 8",
+          "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket using the supplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including water.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve slowly and check for leaks before powering",
+          "text": "Connect the inlet tube to the feed water line using the 1/2 inch adapter, open the feed valve slowly, and check for leaks before powering on.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 2,
+          "quote": "On first use, discard the first 20 litres of purified water while the filters flush.",
+          "text": "On first use, discard the first 20 litres of purified water while the filters flush.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 3,
+          "quote": "Installation should be performed by an authorised technician.",
+          "text": "Installation should be performed by an authorised technician.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Mount the unit on a wall within 1.5 metres of a water inlet and grounded 3-pin socket using the supplied bracket and four 8 mm anchors; ensure the wall supports at least 25 kg including water; connect the inlet tube with the 1/2 inch adapter; open the feed valve slowly and check for leaks before powering on; discard the first 20 litres of purified water on first use while filters flush; installation should be performed by an authorised technician."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1078,
+  "created_at": "2027-01-02T11:23:27.596Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The unit must be mounted within 1.5 metres of a water inlet and a grounded 3-pin socket, and the wall must support at least 25 kg including water. On first use, the first 20 litres of purified water must be discarded while the filters flush. Installation should be performed by an authorised technician.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          67
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 3,
+        "page_no": 1,
+        "quote": "ensure the wall can support at least 25 kg including"
+      },
+      {
+        "block_ids": [
+          67
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 3,
+        "page_no": 1,
+        "quote": "discard the first 20 litres of purified"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-012",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What are the installation requirements for the AquaPure X200 regarding wall support and first use?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.2866462469100952
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the supplied bracket and four 8",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve slowly and check for leaks before powering",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "On first use, discard the first 20 litres of purified water while the filters flush.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              493.61910246160045,
+              527.8308512268067,
+              583.643380565216
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              1029.0718,
+              1100.3947,
+              1216.7498
+            ],
+            "block_id": 67,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Mount the unit on a wall within 1.5 metres of a water inlet and a grounded 3-pin socket. Use the\nsupplied bracket and four 8 mm anchors, and ensure the wall can support at least 25 kg including\nwater. Connect the inlet tube to the feed water line using the 1/2 inch adapter. Open the feed valve\nslowly and check for leaks before powering on. On first use, discard the first 20 litres of purified\nwater while the filters flush. Installation should be performed by an authorised technician. The free\ninstallation service can be booked at 1800-555-0142."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 3,
+        "continues_from": null,
+        "document_id": 3,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Installation should be performed by an authorised technician.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0001",
+        "C2": "chunk-0002",
+        "C3": "chunk-0000",
+        "C4": "table-part-64-0",
+        "C5": "table-part-65-0",
+        "C6": "chunk-0003",
+        "C7": "chunk-0004",
+        "C8": "chunk-0005"
+      },
+      "used_tokens": 1399
+    },
+    "conversation_id": 1078,
+    "created_at": "2027-01-02T11:23:20.005Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 3179.081,
+      "reranking": 924.629,
+      "retrieving": 220.197,
+      "rewriting": 21.563,
+      "total": 7424.715,
+      "verifying": 2234.914
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 2667.27,
+              "ok": true,
+              "output_chars": 1758,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 4,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:23:21.556Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 919.53,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 1,
+        "dense_score": 0.6921296,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.054788493,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.2866462469100952
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 3,
+        "dense_score": 0.5025704,
+        "document_id": 3,
+        "lexical_rank": 2,
+        "lexical_score": 0.040528473,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -1.7902836799621582
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.5136134,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.024392135,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.558474063873291
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 4,
+        "dense_score": 0.40474057,
+        "document_id": 3,
+        "lexical_rank": 18,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.873568534851074
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 5,
+        "dense_score": 0.40474057,
+        "document_id": 3,
+        "lexical_rank": 19,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.873568534851074
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 6,
+        "dense_score": 0.3143233,
+        "document_id": 3,
+        "lexical_rank": 16,
+        "lexical_score": 0.0067547457,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -2.977205753326416
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 7,
+        "dense_score": 0.3110749,
+        "document_id": 3,
+        "lexical_rank": 17,
+        "lexical_score": 0.0067547457,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 7,
+        "rerank_score": -3.0178732872009277
+      },
+      {
+        "chunk_id": "chunk-0005",
+        "dense_rank": 8,
+        "dense_score": 0.2674348,
+        "document_id": 3,
+        "lexical_rank": 4,
+        "lexical_score": 0.015198178,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 8,
+        "rerank_score": -3.0847008228302
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What are the installation requirements for the AquaPure X200 regarding wall support and first use?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What are the installation requirements for the AquaPure X200 regarding wall support and first use?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "3781d85ce85f4d36be68a00ea81734d3"
+  },
+  "trace_id": "3781d85ce85f4d36be68a00ea81734d3",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1704.983,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "direct quote match on mounting position, bracket, anchors, and weight requirement",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "direct quote match on adapter, valve, leak check, and power sequence",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 2,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "direct quote match on discarding first 20 litres for filter flush",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 3,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "direct quote match on authorised technician installation requirement",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:23:24.735Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"direct quote match on mounting position, bracket, anchors, and weight requirement\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"direct quote match on adapter, valve, leak check, and power sequence\"}, {\"claim_index\": 2, \"verdict\": \"supported\", \"reason\": \"direct quote match on discarding first 20 litres for filter flush\"}, {\"claim_index\": 3, \"verdict\": \"supported\", \"reason\": \"direct quote match on authorised technician installation requirement\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

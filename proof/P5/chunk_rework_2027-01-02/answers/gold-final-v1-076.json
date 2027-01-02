@@ -1,0 +1,567 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              354.29180849936927,
+              503.4245527038574,
+              380.5418783763114
+            ],
+            "bbox_px": [
+              124.8446,
+              738.6093999999999,
+              1049.5137,
+              793.3342
+            ],
+            "block_id": 120,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Severity: SEV-2. Customer data loss was not confirmed. The local device buffer preserved readings during the\ningestion interruption; delayed synchronization completed after service recovery."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Customer data loss was not confirmed. The local device buffer preserved readings during the ingestion interruption; delayed synchronization completed after service recovery.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 98.11320754716981,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              509.4364522592451,
+              531.9382526855469,
+              681.660468407003
+            ],
+            "bbox_px": [
+              128.4435,
+              1062.047,
+              1108.9576,
+              1421.0908
+            ],
+            "block_id": 125,
+            "class": "Table",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cc}\n\\thead{Time (UTC)} & \\thead{Event}\\\\\n09:12 & Ingestion error rate exceeded the 5\\% alert threshold.\\\\\n09:18 & On-call engineer acknowledged the alert.\\\\\n09:31 & Incident declared SEV-2; customer support notified.\\\\\n09:47 & Investigation isolated elevated database connection wait time.\\\\\n10:16 & A recent connection-pool configuration change identified as the likely trigger.\\\\\n10:42 & Rollback initiated in the ingestion service.\\\\\n11:08 & Error rate returned below 1\\%; backlog drain began.\\\\\n11:46 & Backlog cleared and incident marked resolved.\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "11:46 | Backlog cleared and incident marked resolved.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Customer data loss was not confirmed. The local device buffer preserved readings during the ingestion interruption; delayed synchronization completed after service recovery.",
+          "text": "The INC-2026-071 report confirmed that customer data loss was not confirmed and that the local device buffer preserved readings during the ingestion interruption, with delayed synchronization completing after service recovery.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C5"
+          ],
+          "claim_index": 1,
+          "quote": "11:46 | Backlog cleared and incident marked resolved.",
+          "text": "The incident was marked resolved at 11:46 UTC on 12 October 2026.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The INC-2026-071 report confirmed that customer data loss was not confirmed and that the local device buffer preserved readings during the ingestion interruption, with delayed synchronization completing after service recovery; the incident was marked resolved at 11:46 UTC on 12 October 2026."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1105,
+  "created_at": "2027-01-02T11:25:59.294Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Customer data loss was not confirmed; the local device buffer preserved readings during the ingestion interruption and delayed synchronization completed after service recovery. The incident was marked resolved at 11:46 UTC when the backlog cleared.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          120
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 5,
+        "page_no": 1,
+        "quote": "The local device buffer preserved readings during the"
+      },
+      {
+        "block_ids": [
+          125
+        ],
+        "chunk_ids": [
+          "table-part-125-0"
+        ],
+        "document_id": 5,
+        "page_no": 1,
+        "quote": "11:46 & Backlog cleared and incident marked resolved"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-076",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What did the INC-2026-071 report confirm about data loss and the device buffer, and when was the incident marked resolved?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.2931928634643555
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              59.88472271728516,
+              354.29180849936927,
+              503.4245527038574,
+              380.5418783763114
+            ],
+            "bbox_px": [
+              124.8446,
+              738.6093999999999,
+              1049.5137,
+              793.3342
+            ],
+            "block_id": 120,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 1,
+            "text": "Severity: SEV-2. Customer data loss was not confirmed. The local device buffer preserved readings during the\ningestion interruption; delayed synchronization completed after service recovery."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Customer data loss was not confirmed. The local device buffer preserved readings during the ingestion interruption; delayed synchronization completed after service recovery.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 98.11320754716981,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              509.4364522592451,
+              531.9382526855469,
+              681.660468407003
+            ],
+            "bbox_px": [
+              128.4435,
+              1062.047,
+              1108.9576,
+              1421.0908
+            ],
+            "block_id": 125,
+            "class": "Table",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cc}\n\\thead{Time (UTC)} & \\thead{Event}\\\\\n09:12 & Ingestion error rate exceeded the 5\\% alert threshold.\\\\\n09:18 & On-call engineer acknowledged the alert.\\\\\n09:31 & Incident declared SEV-2; customer support notified.\\\\\n09:47 & Investigation isolated elevated database connection wait time.\\\\\n10:16 & A recent connection-pool configuration change identified as the likely trigger.\\\\\n10:42 & Rollback initiated in the ingestion service.\\\\\n11:08 & Error rate returned below 1\\%; backlog drain began.\\\\\n11:46 & Backlog cleared and incident marked resolved.\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C5",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 5,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "11:46 | Backlog cleared and incident marked resolved.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0002",
+        "C3": "table-part-116-0",
+        "C4": "table-part-117-0",
+        "C5": "table-part-125-0",
+        "C6": "table-part-109-0",
+        "C7": "chunk-0001",
+        "C8": "chunk-0001"
+      },
+      "used_tokens": 1115
+    },
+    "conversation_id": 1105,
+    "created_at": "2027-01-02T11:25:48.728Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 6465.153,
+      "reranking": 1248.334,
+      "retrieving": 114.698,
+      "rewriting": 25.798,
+      "total": 10526.858,
+      "verifying": 2186.773
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 6236.511,
+              "ok": true,
+              "output_chars": 1014,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 2,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:25:50.263Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1243.247,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.41984895,
+        "document_id": 5,
+        "lexical_rank": 1,
+        "lexical_score": 0.043624397,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.2931928634643555
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 1,
+        "dense_score": 0.44059902,
+        "document_id": 5,
+        "lexical_rank": 2,
+        "lexical_score": 0.034758795,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.541485548019409
+      },
+      {
+        "chunk_id": "table-part-116-0",
+        "dense_rank": 3,
+        "dense_score": 0.40171236,
+        "document_id": 5,
+        "lexical_rank": 3,
+        "lexical_score": 0.027863326,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.953016996383667
+      },
+      {
+        "chunk_id": "table-part-117-0",
+        "dense_rank": 4,
+        "dense_score": 0.40171236,
+        "document_id": 5,
+        "lexical_rank": 4,
+        "lexical_score": 0.027863326,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.953016996383667
+      },
+      {
+        "chunk_id": "table-part-125-0",
+        "dense_rank": 5,
+        "dense_score": 0.26632303,
+        "document_id": 5,
+        "lexical_rank": 9,
+        "lexical_score": 0.016464693,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.380755662918091
+      },
+      {
+        "chunk_id": "table-part-109-0",
+        "dense_rank": 13,
+        "dense_score": 0.1764437,
+        "document_id": 4,
+        "lexical_rank": 10,
+        "lexical_score": 0.012665148,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.3899192810058594
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 9,
+        "dense_score": 0.20548856,
+        "document_id": 5,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.447305202484131
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 8,
+        "dense_score": 0.2078548,
+        "document_id": 4,
+        "lexical_rank": 6,
+        "lexical_score": 0.018294102,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.529118537902832
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What did the INC-2026-071 report confirm about data loss and the device buffer, and when was the incident marked resolved?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What did the INC-2026-071 report confirm about data loss and the device buffer, and when was the incident marked resolved?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "e497967951a847b0a33e13b29b14b9da"
+  },
+  "trace_id": "e497967951a847b0a33e13b29b14b9da",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1966.076,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Context explicitly states data loss was not confirmed and local buffer preserved readings with delayed sync after recovery.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C5 timestamp 11:46 confirms incident marked resolved at that time on 12 October 2026.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:25:56.729Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Context explicitly states data loss was not confirmed and local buffer preserved readings with delayed sync after recovery.\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"C5 timestamp 11:46 confirms incident marked resolved at that time on 12 October 2026.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

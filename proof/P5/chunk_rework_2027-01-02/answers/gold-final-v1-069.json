@@ -1,0 +1,465 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 97.77777777777777,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              521.8884084829227,
+              532.4740007019043,
+              709.2566957135319
+            ],
+            "bbox_px": [
+              128.4435,
+              1088.0062,
+              1110.0745,
+              1478.6219999999998
+            ],
+            "block_id": 284,
+            "class": "Table",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1,
+            "text": "\\begin{tabular}{ccc}\n\\thead{Milestone} & \\thead{Target date} & \\thead{Exit evidence}\\\\\nM1 — Architecture and threat model approved & 30 Jan 2027 & Signed architecture decision record and threat model\\\\\nM2 — Standby environment provisioned & 28 Feb 2027 & Infrastructure tests and access review passed\\\\\nM3 — Data replication validated & 31 Mar 2027 & 24-hour replication test with lag below 60 seconds\\\\\nM4 — Internal traffic cutover & 30 Apr 2027 & Internal services operate in target topology for 7 days\\\\\nM5 — Pilot customer migration & 31 May 2027 & Five pilot sites complete 14 days without a severity-1 incident\\\\\nM6 — General migration complete & 30 Jun 2027 & All eligible tenants migrated and rollback window closed\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "M3 — Data replication validated | 31 Mar 2027",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "M3 — Data replication validated | 31 Mar 2027",
+          "text": "M3 — Data replication validated has a target date of 31 Mar 2027.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "M3 — Data replication validated has a target date of 31 Mar 2027."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1136,
+  "created_at": "2027-01-02T11:28:35.316Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "31 Mar 2027, with exit evidence of a 24-hour replication test with lag below 60 seconds.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          284
+        ],
+        "chunk_ids": [
+          "table-part-284-0"
+        ],
+        "document_id": 10,
+        "page_no": 1,
+        "quote": "Data replication validated & 31 Mar 2027 & 24-hour replication test with lag below 60 seconds"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-069",
+  "language": "mr",
+  "outcome": "answer",
+  "question": "Project Northstar मधील M3 (डेटा रेप्लिकेशन पडताळणी) साठी अंतिम दिनांक कोणता?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.2443411350250244
+    },
+    "citations": [
+      {
+        "best_score": 97.77777777777777,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              61.61102188110352,
+              521.8884084829227,
+              532.4740007019043,
+              709.2566957135319
+            ],
+            "bbox_px": [
+              128.4435,
+              1088.0062,
+              1110.0745,
+              1478.6219999999998
+            ],
+            "block_id": 284,
+            "class": "Table",
+            "html": null,
+            "order_idx": 12,
+            "page_no": 1,
+            "text": "\\begin{tabular}{ccc}\n\\thead{Milestone} & \\thead{Target date} & \\thead{Exit evidence}\\\\\nM1 — Architecture and threat model approved & 30 Jan 2027 & Signed architecture decision record and threat model\\\\\nM2 — Standby environment provisioned & 28 Feb 2027 & Infrastructure tests and access review passed\\\\\nM3 — Data replication validated & 31 Mar 2027 & 24-hour replication test with lag below 60 seconds\\\\\nM4 — Internal traffic cutover & 30 Apr 2027 & Internal services operate in target topology for 7 days\\\\\nM5 — Pilot customer migration & 31 May 2027 & Five pilot sites complete 14 days without a severity-1 incident\\\\\nM6 — General migration complete & 30 Jun 2027 & All eligible tenants migrated and rollback window closed\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 10,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "M3 — Data replication validated | 31 Mar 2027",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-284-0",
+        "C2": "chunk-0000",
+        "C3": "chunk-0001",
+        "C4": "chunk-0002",
+        "C5": "table-part-276-0",
+        "C6": "table-part-275-0",
+        "C7": "table-part-289-0",
+        "C8": "chunk-0003"
+      },
+      "used_tokens": 1109
+    },
+    "conversation_id": 1136,
+    "created_at": "2027-01-02T11:28:31.540Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 932.177,
+      "reranking": 728.387,
+      "retrieving": 133.975,
+      "rewriting": 130.083,
+      "total": 3727.159,
+      "verifying": 1095.001
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 910.895,
+              "ok": true,
+              "output_chars": 315,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:28:33.171Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 722.563,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-284-0",
+        "dense_rank": 1,
+        "dense_score": 0.4056078,
+        "document_id": 10,
+        "lexical_rank": 12,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.2443411350250244
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.30124262,
+        "document_id": 10,
+        "lexical_rank": 1,
+        "lexical_score": 0.014997071,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.840588092803955
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 5,
+        "dense_score": 0.21466896,
+        "document_id": 10,
+        "lexical_rank": 2,
+        "lexical_score": 0.006908262,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1494834423065186
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 3,
+        "dense_score": 0.22470278,
+        "document_id": 10,
+        "lexical_rank": 10,
+        "lexical_score": 0.00552661,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.2051870822906494
+      },
+      {
+        "chunk_id": "table-part-276-0",
+        "dense_rank": 12,
+        "dense_score": 0.13745333,
+        "document_id": 10,
+        "lexical_rank": 4,
+        "lexical_score": 0.006908262,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.316702365875244
+      },
+      {
+        "chunk_id": "table-part-275-0",
+        "dense_rank": 11,
+        "dense_score": 0.1388574,
+        "document_id": 10,
+        "lexical_rank": 3,
+        "lexical_score": 0.006908262,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.320594310760498
+      },
+      {
+        "chunk_id": "table-part-289-0",
+        "dense_rank": 4,
+        "dense_score": 0.2232542,
+        "document_id": 10,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.349342107772827
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 8,
+        "dense_score": 0.1601401,
+        "document_id": 10,
+        "lexical_rank": 11,
+        "lexical_score": 0.00552661,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.415958881378174
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "Project Northstar मधील M3 (डेटा रेप्लिकेशन पडताळणी) साठी अंतिम दिनांक कोणता?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "Project Northstar मधील M3 (डेटा रेप्लिकेशन पडताळणी) साठी अंतिम दिनांक कोणता?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "504615478c61467592ba07853db7e0ec"
+  },
+  "trace_id": "504615478c61467592ba07853db7e0ec",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1074.301,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 confirms target date 31 Mar 2027",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:28:34.103Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 confirms target date 31 Mar 2027\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

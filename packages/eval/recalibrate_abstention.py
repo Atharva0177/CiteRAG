@@ -117,8 +117,16 @@ def _margin_ok(margin: float | None) -> bool:
 
 def select_recalibrated_threshold(
     rows: Sequence[LabeledScore], *, target: float = DEFAULT_TARGET,
+    scores_path: Path | str | None = None, provenance: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Apply the revised rule; returns the selection payload dict."""
+    """Apply the revised rule; returns the selection payload dict.
+
+    ``scores_path`` records where the rows came from (defaults to the rev-2
+    committed artifact). ``provenance`` deep-merges over the rev-2 historical
+    constants so a later revision (e.g. rev-3 on a new corpus) can stamp its
+    own task/decision/incident/corpus/artifacts without editing history.
+    """
+    scores_file = Path(scores_path) if scores_path is not None else SCORES_PATH
     fit, holdout = fit_holdout_split(rows)
     all_rows = sorted(list(fit) + list(holdout), key=lambda r: r.item_id)
     eligible: list[tuple[float, ThresholdMetrics]] = []
@@ -152,7 +160,7 @@ def select_recalibrated_threshold(
         key=lambda d: d["top_score"],
         reverse=True,
     )
-    return {
+    payload: dict[str, Any] = {
         "task": "recal-2027-01-01",
         "decision": "D-P5-01 rev-2",
         "supersedes": {"version": "p5-t03-v1", "threshold": -2.423404},
@@ -179,8 +187,8 @@ def select_recalibrated_threshold(
             f"tie-break: fewer false refusals, then larger threshold"
         ),
         "corpus_path": "proof/P5/full_run/corpus.jsonl",
-        "scores_path": str(SCORES_PATH),
-        "scores_sha256": hashlib.sha256(SCORES_PATH.read_bytes()).hexdigest(),
+        "scores_path": str(scores_file),
+        "scores_sha256": hashlib.sha256(scores_file.read_bytes()).hexdigest(),
         "n_items": len(all_rows),
         "n_answerable": sum(1 for r in all_rows if r.label == "answerable"),
         "n_unanswerable": sum(1 for r in all_rows if r.label == "unanswerable"),
@@ -196,11 +204,24 @@ def select_recalibrated_threshold(
             "harmful_unanswerables": harmful,
         },
         "artifacts": {
-            "labeled_scores": str(SCORES_PATH),
+            "labeled_scores": str(scores_file),
             "curve_csv": "proof/P5/abstention_curve.csv",
             "report": "proof/P5/abstention_recalibration_2027-01-01.md",
         },
     }
+    if provenance:
+        _deep_merge(payload, provenance)
+    return payload
+
+
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    """Recursively merge ``override`` into ``base`` (dicts merge, others replace)."""
+    for key, value in override.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            _deep_merge(base[key], value)
+        else:
+            base[key] = value
+    return base
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -208,10 +229,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--scores", default=str(SCORES_PATH))
     parser.add_argument("--out", default=str(OUT_PATH))
     parser.add_argument("--target", type=float, default=DEFAULT_TARGET)
+    parser.add_argument("--provenance", default=None,
+                        help="JSON file deep-merged over the rev-2 historical "
+                             "constants (task/decision/incident/corpus/artifacts) "
+                             "so a later revision stamps its own provenance")
     args = parser.parse_args(argv)
 
     rows = load_labeled_scores_jsonl(args.scores)
-    payload = select_recalibrated_threshold(rows, target=args.target)
+    provenance = None
+    if args.provenance:
+        provenance = json.loads(Path(args.provenance).read_text(encoding="utf-8"))
+    payload = select_recalibrated_threshold(
+        rows, target=args.target, scores_path=args.scores, provenance=provenance,
+    )
     out = Path(args.out)
     out.write_text(
         json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n",

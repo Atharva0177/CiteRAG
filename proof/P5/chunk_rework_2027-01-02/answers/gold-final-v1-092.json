@@ -1,0 +1,344 @@
+{
+  "answer_json": null,
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1145,
+  "created_at": "2027-01-02T11:29:03.936Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-092",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What is Northwind Technologies' annual revenue?",
+  "refusal_reason": "The context does not provide Northwind Technologies' annual revenue; it only includes quarterly revenue figures, ARR, and regional revenue breakdowns.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.738987684249878
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0002",
+        "C2": "chart-353",
+        "C3": "chunk-0003",
+        "C4": "table-part-354-0",
+        "C5": "table-part-148-0",
+        "C6": "table-part-149-0",
+        "C7": "chunk-0000",
+        "C8": "chunk-0004"
+      },
+      "used_tokens": 1195
+    },
+    "conversation_id": 1145,
+    "created_at": "2027-01-02T11:29:01.092Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 978.877,
+      "reranking": 1108.48,
+      "retrieving": 156.83,
+      "rewriting": 23.125,
+      "total": 2674.92,
+      "verifying": 5.457
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 972.463,
+              "ok": true,
+              "output_chars": 222,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:29:02.783Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "The context does not provide Northwind Technologies' annual revenue; it only includes quarterly revenue figures, ARR, and regional revenue breakdowns.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1100.527,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "The context does not provide Northwind Technologies' annual revenue; it only includes quarterly revenue figures, ARR, and regional revenue breakdowns.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 2,
+        "dense_score": 0.27424976,
+        "document_id": 13,
+        "lexical_rank": 5,
+        "lexical_score": 0.0341959,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.738987684249878
+      },
+      {
+        "chunk_id": "chart-353",
+        "dense_rank": 14,
+        "dense_score": 0.1550625,
+        "document_id": 13,
+        "lexical_rank": 10,
+        "lexical_score": 0.018997721,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.923060894012451
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 8,
+        "dense_score": 0.18809418,
+        "document_id": 13,
+        "lexical_rank": 21,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.9440832138061523
+      },
+      {
+        "chunk_id": "table-part-354-0",
+        "dense_rank": 11,
+        "dense_score": 0.16099589,
+        "document_id": 13,
+        "lexical_rank": 12,
+        "lexical_score": 0.018997721,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.0128378868103027
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 17,
+        "dense_score": 0.15024352,
+        "document_id": 6,
+        "lexical_rank": 16,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2024149894714355
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 18,
+        "dense_score": 0.15024352,
+        "document_id": 6,
+        "lexical_rank": 17,
+        "lexical_score": 0.015198178,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.2024149894714355
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.3116948,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.05319362,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.204749822616577
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 7,
+        "dense_score": 0.19081444,
+        "document_id": 2,
+        "lexical_rank": 7,
+        "lexical_score": 0.020686409,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.3113183975219727
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is Northwind Technologies' annual revenue?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is Northwind Technologies' annual revenue?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "b8ff9a958fc9419eadfbde46e9aaedec"
+  },
+  "trace_id": "b8ff9a958fc9419eadfbde46e9aaedec",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:29:03.762Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

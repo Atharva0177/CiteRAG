@@ -1,0 +1,344 @@
+{
+  "answer_json": null,
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1143,
+  "created_at": "2027-01-02T11:28:58.589Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-057",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What was the total revenue of Aetheris Systems for the full fiscal year 2026?",
+  "refusal_reason": "The context provides Q3 2026 revenue and Q4 2026 guidance, but does not provide Q1 2026 revenue or full fiscal year 2026 total revenue.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.924800992012024
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0001",
+        "C2": "chunk-0000",
+        "C3": "table-part-354-0",
+        "C4": "chart-353",
+        "C5": "chunk-0002",
+        "C6": "chunk-0003",
+        "C7": "chunk-0000",
+        "C8": "chunk-0005"
+      },
+      "used_tokens": 1240
+    },
+    "conversation_id": 1143,
+    "created_at": "2027-01-02T11:28:56.289Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 673.617,
+      "reranking": 1135.359,
+      "retrieving": 141.746,
+      "rewriting": 24.742,
+      "total": 2256.791,
+      "verifying": 4.996
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 668.357,
+              "ok": true,
+              "output_chars": 207,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:28:57.867Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "The context provides Q3 2026 revenue and Q4 2026 guidance, but does not provide Q1 2026 revenue or full fiscal year 2026 total revenue.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1130.506,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "The context provides Q3 2026 revenue and Q4 2026 guidance, but does not provide Q1 2026 revenue or full fiscal year 2026 total revenue.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 1,
+        "dense_score": 0.5647185,
+        "document_id": 13,
+        "lexical_rank": 1,
+        "lexical_score": 0.05129385,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.924800992012024
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.5548991,
+        "document_id": 13,
+        "lexical_rank": 2,
+        "lexical_score": 0.05023842,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -1.9649019241333008
+      },
+      {
+        "chunk_id": "table-part-354-0",
+        "dense_rank": 4,
+        "dense_score": 0.34485558,
+        "document_id": 13,
+        "lexical_rank": 7,
+        "lexical_score": 0.02659681,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.673367977142334
+      },
+      {
+        "chunk_id": "chart-353",
+        "dense_rank": 3,
+        "dense_score": 0.34658855,
+        "document_id": 13,
+        "lexical_rank": 5,
+        "lexical_score": 0.02659681,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.686924457550049
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 6,
+        "dense_score": 0.32230383,
+        "document_id": 13,
+        "lexical_rank": 6,
+        "lexical_score": 0.02659681,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.7876930236816406
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 5,
+        "dense_score": 0.3446896,
+        "document_id": 13,
+        "lexical_rank": 9,
+        "lexical_score": 0.02469704,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -2.8500795364379883
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.2900296,
+        "document_id": 11,
+        "lexical_rank": 3,
+        "lexical_score": 0.03609567,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.1482603549957275
+      },
+      {
+        "chunk_id": "chunk-0005",
+        "dense_rank": 13,
+        "dense_score": 0.18136023,
+        "document_id": 11,
+        "lexical_rank": 21,
+        "lexical_score": 0.015198178,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.2242932319641113
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What was the total revenue of Aetheris Systems for the full fiscal year 2026?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What was the total revenue of Aetheris Systems for the full fiscal year 2026?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "9dae37f7dd1a4064aae8a2b86df9292e"
+  },
+  "trace_id": "9dae37f7dd1a4064aae8a2b86df9292e",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:28:58.541Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

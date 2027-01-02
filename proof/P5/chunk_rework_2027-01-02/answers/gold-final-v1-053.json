@@ -1,0 +1,344 @@
+{
+  "answer_json": null,
+  "category": "unanswerable",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1141,
+  "created_at": "2027-01-02T11:28:53.991Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "unanswerable",
+      "page": "unanswerable"
+    },
+    "expected_answer": null,
+    "expected_sources": [],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-053",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What is the price of replacement filters for the AquaPure X200?",
+  "refusal_reason": "The context does not contain any price information for replacement filters for the AquaPure X200.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.6866579055786133
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "chunk-0001",
+        "C3": "table-part-69-0",
+        "C4": "table-part-64-0",
+        "C5": "table-part-65-0",
+        "C6": "chunk-0002",
+        "C7": "chunk-0003",
+        "C8": "chunk-0005"
+      },
+      "used_tokens": 1258
+    },
+    "conversation_id": 1141,
+    "created_at": "2027-01-02T11:28:51.475Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 809.523,
+      "reranking": 934.189,
+      "retrieving": 136.73,
+      "rewriting": 131.445,
+      "total": 2470.023,
+      "verifying": 5.303
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 804.658,
+              "ok": true,
+              "output_chars": 169,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:28:53.131Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "The context does not contain any price information for replacement filters for the AquaPure X200.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 929.438,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "The context does not contain any price information for replacement filters for the AquaPure X200.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.45627514,
+        "document_id": 3,
+        "lexical_rank": 2,
+        "lexical_score": 0.031747304,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.6866579055786133
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.4048205,
+        "document_id": 3,
+        "lexical_rank": 1,
+        "lexical_score": 0.036475625,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.7137808799743652
+      },
+      {
+        "chunk_id": "table-part-69-0",
+        "dense_rank": 5,
+        "dense_score": 0.34724134,
+        "document_id": 3,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.7419703006744385
+      },
+      {
+        "chunk_id": "table-part-64-0",
+        "dense_rank": 3,
+        "dense_score": 0.36302036,
+        "document_id": 3,
+        "lexical_rank": 7,
+        "lexical_score": 0.012158542,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.8361053466796875
+      },
+      {
+        "chunk_id": "table-part-65-0",
+        "dense_rank": 4,
+        "dense_score": 0.36302036,
+        "document_id": 3,
+        "lexical_rank": 8,
+        "lexical_score": 0.012158542,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.8361053466796875
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 7,
+        "dense_score": 0.29106683,
+        "document_id": 3,
+        "lexical_rank": 4,
+        "lexical_score": 0.015198177,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -2.9447617530822754
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 6,
+        "dense_score": 0.30199492,
+        "document_id": 3,
+        "lexical_rank": 5,
+        "lexical_score": 0.012158542,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -2.9974656105041504
+      },
+      {
+        "chunk_id": "chunk-0005",
+        "dense_rank": 8,
+        "dense_score": 0.23732977,
+        "document_id": 3,
+        "lexical_rank": 3,
+        "lexical_score": 0.024317084,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 8,
+        "rerank_score": -3.01651930809021
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is the price of replacement filters for the AquaPure X200?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is the price of replacement filters for the AquaPure X200?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "cacf01021cc242cdad177b801ac9ad03"
+  },
+  "trace_id": "cacf01021cc242cdad177b801ac9ad03",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:28:53.941Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

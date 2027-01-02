@@ -1,0 +1,130 @@
+{
+  "all": {
+    "coverage": 0.8235294117647058,
+    "false_acceptances": 1,
+    "false_refusals": 10,
+    "n_answerable": 85,
+    "n_unanswerable": 15,
+    "refusal_accuracy": 0.9333333333333333,
+    "split": "all",
+    "threshold": -2.471866,
+    "unanswerable_refused": 14
+  },
+  "artifacts": {
+    "corpus": "proof/P5/chunk_rework_2027-01-02/corpus.jsonl",
+    "curve_csv": "proof/P5/chunk_rework_2027-01-02/abstention_curve.csv",
+    "labeled_scores": "proof/P5/chunk_rework_2027-01-02/abstention_labeled_scores.jsonl",
+    "report": "proof/P5/chunk_rework_2027-01-02/abstention_recalibration_2027-01-02.md"
+  },
+  "battery_precheck": "Deferred to Task 11 live battery: the 7 battery + 3 incident questions are not gold items, so the calibration corpus carries no retrieval traces for them. The selected point (-2.471866) is within 0.000757 of the rev-2 point (-2.471109) whose battery behaviour is documented; Task 11 records pre/post outcomes in battery_results.json. No threshold was hand-picked outside the rule.",
+  "by_language": {
+    "en": {
+      "coverage": 0.8513513513513513,
+      "false_acceptances": 1,
+      "false_refusals": 6,
+      "n_answerable": 74,
+      "n_unanswerable": 14,
+      "refusal_accuracy": 0.9285714285714286,
+      "split": "language",
+      "threshold": -2.471866,
+      "unanswerable_refused": 13
+    },
+    "hi": {
+      "coverage": 0.8333333333333334,
+      "false_acceptances": 0,
+      "false_refusals": 1,
+      "n_answerable": 6,
+      "n_unanswerable": 1,
+      "refusal_accuracy": 1.0,
+      "split": "language",
+      "threshold": -2.471866,
+      "unanswerable_refused": 1
+    },
+    "mr": {
+      "coverage": 0.4,
+      "false_acceptances": 0,
+      "false_refusals": 3,
+      "n_answerable": 5,
+      "n_unanswerable": 0,
+      "refusal_accuracy": null,
+      "split": "language",
+      "threshold": -2.471866,
+      "unanswerable_refused": 0
+    }
+  },
+  "corpus_path": "proof/P5/chunk_rework_2027-01-02/corpus.jsonl",
+  "decision": "D-P5-01 rev-3",
+  "fit": {
+    "coverage": 0.8333333333333334,
+    "false_acceptances": 1,
+    "false_refusals": 4,
+    "n_answerable": 42,
+    "n_unanswerable": 4,
+    "refusal_accuracy": 0.75,
+    "split": "fit",
+    "threshold": -2.471866,
+    "unanswerable_refused": 3
+  },
+  "holdout": {
+    "coverage": 0.813953488372093,
+    "false_acceptances": 0,
+    "false_refusals": 6,
+    "n_answerable": 43,
+    "n_unanswerable": 11,
+    "refusal_accuracy": 1.0,
+    "split": "holdout",
+    "threshold": -2.471866,
+    "unanswerable_refused": 11
+  },
+  "incident": {
+    "conversation_id": 944,
+    "date": "2027-01-02",
+    "evidence": "proof/P5/chunk_rework_2027-01-02/",
+    "message_ids": [
+      1794,
+      1795,
+      1796,
+      1797,
+      1798,
+      1799
+    ],
+    "miss_margin": 0.033278,
+    "note": "correct chunk retrieved (doc 1 chunk-0000, rank 1 dense/lexical/rerank, contains 'a 45-minute meal break'); refusal was purely the gate band",
+    "old_threshold": -2.423404,
+    "question": "how long is the meal break",
+    "summary": "Six false refusals on the P6-T07 scenario battery over 01_employee_handbook.pdf: doc 1 chunk-0000 was a single 654-token blob (context dilution + rank-1 misselection). Full re-ingest re-parsed (WSL2 Nemotron-3.5-Parse double pass) and re-chunked at max_tokens=250 (56 -> 102 chunks, max 253 tokens), then abstention was recalibrated on the fact-level index under the unchanged rev-2 rule.",
+    "top_score": -2.456681728363037
+  },
+  "margin_analysis": {
+    "harmful_unanswerables": [
+      {
+        "item_id": "gold-final-v1-056",
+        "top_score": -2.3311967849731445
+      },
+      {
+        "item_id": "gold-final-v1-098",
+        "top_score": -2.5299837589263916
+      }
+    ],
+    "margin_at_selected": 0.058118,
+    "min_margin": 0.05
+  },
+  "n_answerable": 85,
+  "n_items": 100,
+  "n_unanswerable": 15,
+  "rule_revised_because": "Rule unchanged from rev-2 (maximize all-split coverage subject to all-split refusal accuracy >= 0.90 and harmful-flip margin >= 0.05); recalibration required because the fact-level re-chunk changed the rerank score distribution — the rev-2 threshold is only valid for the score scale it was calibrated on.",
+  "scores_path": "proof\\P5\\chunk_rework_2027-01-02\\abstention_labeled_scores.jsonl",
+  "scores_sha256": "d624df371c9c25e0817e649629dea3f6e85146d942b9ded603488c6da392641c",
+  "selected_threshold": -2.471866,
+  "selection_rule": "maximize all-split coverage subject to all-split refusal accuracy >= 0.9 and harmful-flip margin >= 0.05; tie-break: fewer false refusals, then larger threshold",
+  "source_run_notes": "Gate-disabled live run (--gate-off, 100/100 items gate_disabled_uninitialized): 79 answers, 18 refusals, 3 failures (transient verifier/answer JSON errors on gold-final-v1-083/086/088, all cross_document). One audit violation recorded: gold-final-v1-034 removed_claim_displayed (product-quality flag, answerable item answered at top_score -1.702552; does not affect calibration inputs).",
+  "split_counts": {
+    "fit": 46,
+    "holdout": 54
+  },
+  "supersedes": {
+    "threshold": -2.471109,
+    "version": "recal-2027-01-01-v1"
+  },
+  "task": "recal-2027-01-02"
+}
