@@ -66,7 +66,7 @@ def build_chunk_config():
 
 RESET_SQL = """
 TRUNCATE chunk_blocks, chunks, blocks RESTART IDENTITY;
-UPDATE pages SET parse_status = 'pending', raw_output = NULL, parse_ms = NULL, error = NULL;
+UPDATE pages SET parse_status = 'queued', retry_count = 0, raw_output = NULL, parse_ms = NULL, error = NULL;
 UPDATE documents SET status = 'parsing', error = NULL;
 """
 
@@ -285,10 +285,13 @@ def _snapshot_collection(name: str, out_dir: Path) -> Path:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     request = urllib.request.Request(f"{QDRANT_URL}/collections/{name}/snapshots", method="POST")
-    with urllib.request.urlopen(request, timeout=60) as response:
-        location = json.loads(response.read())["result"]["location"]
-    url = location if location.startswith("http") else f"{QDRANT_URL}{location}"
-    dest = out_dir / Path(location).name
+    with urllib.request.urlopen(request, timeout=120) as response:
+        result = json.loads(response.read())["result"]
+    # Qdrant 1.20 returns result.name (no location field); the download route
+    # is GET /collections/{collection}/snapshots/{snapshot_name}.
+    snapshot_name = result["name"]
+    url = f"{QDRANT_URL}/collections/{name}/snapshots/{snapshot_name}"
+    dest = out_dir / snapshot_name
     with urllib.request.urlopen(url, timeout=600) as response, open(dest, "wb") as out:
         shutil.copyfileobj(response, out)
     return dest
