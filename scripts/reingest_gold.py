@@ -215,6 +215,64 @@ def phase_chunk(dsn: str, doc_ids=None, *, connect=None, chunker=None, repo=None
         print(f"doc {document_id}: {len(items)} chunks upserted", flush=True)
 
 
+class LocalOnlyGateway:
+    """Embed/rerank route to the local NVFP4 endpoints; every other role raises.
+
+    The re-ingest spends zero hosted quota by construction: if any code path
+    tries a hosted role, the run aborts instead of charging NIM quota.
+    """
+
+    def __init__(self):
+        from apps.api.nim_gateway.local_embed import LocalEmbedGateway
+        from apps.api.nim_gateway.local_rerank import LocalRerankGateway
+
+        self._embed = LocalEmbedGateway()
+        self._rerank = LocalRerankGateway()
+
+    def call(self, role, body):
+        if role == "embed":
+            return self._embed.call(role, body)
+        if role == "rerank":
+            return self._rerank.call(role, body)
+        raise AssertionError(f"re-ingest must not spend hosted calls (role={role})")
+
+
+def phase_embed(dsn: str) -> None:
+    """Re-embed every pending chunk through the local endpoint only.
+
+    run_embedding is idempotent: cache hits skip re-embedding, and the upsert
+    it performs is the same one the chunk phase wrote (embed fields reset to
+    pending, then filled).
+    """
+    import psycopg
+
+    from apps.api.nim_gateway.local_embed import LOCAL_EMBED_MODEL
+    from apps.api.repositories.chunks import PsycopgChunkRepository
+    from apps.worker.tasks.embed import run_embedding
+
+    repo = PsycopgChunkRepository(dsn)
+    gateway = LocalOnlyGateway()
+    with psycopg.connect(dsn) as conn:
+        doc_ids = [int(r[0]) for r in conn.execute(
+            "SELECT id FROM documents WHERE collection_id = %s ORDER BY id",
+            (COLLECTION_ID,),
+        ).fetchall()]
+    for document_id in doc_ids:
+        items, links = chunk_document(repo, document_id)
+        summary = run_embedding(
+            repo=repo, gateway=gateway, document_id=document_id,
+            items=items, model=LOCAL_EMBED_MODEL, continuation_links=links,
+        )
+        errors = summary.get("errors") or []
+        if errors:
+            raise SystemExit(f"doc {document_id}: embedding failed: {errors[:3]}")
+        print(
+            f"doc {document_id}: embedded={summary.get('embedded')} "
+            f"cache_hits={summary.get('cache_hits')}",
+            flush=True,
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--phase", required=True,
@@ -229,6 +287,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.phase == "chunk":
         phase_chunk(PG_DSN)
+        return 0
+    if args.phase == "embed":
+        phase_embed(PG_DSN)
         return 0
     raise SystemExit(f"phase {args.phase!r} not implemented yet")
 

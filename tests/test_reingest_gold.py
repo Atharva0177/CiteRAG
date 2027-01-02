@@ -100,6 +100,16 @@ def test_chunk_document_produces_fact_level_chunks():
     assert links == []  # no table blocks in the fixture
 
 
+def test_local_only_gateway_refuses_hosted_roles():
+    import pytest
+
+    gateway = driver.LocalOnlyGateway()
+    with pytest.raises(AssertionError):
+        gateway.call("answer", {})
+    with pytest.raises(AssertionError):
+        gateway.call("verify", {})
+
+
 def test_phase_chunk_deletes_then_upserts():
     calls: list[str] = []
 
