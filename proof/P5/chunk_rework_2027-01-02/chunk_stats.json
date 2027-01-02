@@ -1,0 +1,42 @@
+{
+  "generated_at": "2027-01-02",
+  "task": "chunk-granularity-reingest Task 9",
+  "chunk_max_tokens": 250,
+  "chunk_min_tokens": 150,
+  "overlap_ratio": 0.12,
+  "per_document": {
+    "1": {"old_count": 5, "new_count": 8},
+    "2": {"old_count": 3, "new_count": 6},
+    "3": {"old_count": 5, "new_count": 10},
+    "4": {"old_count": 4, "new_count": 7},
+    "5": {"old_count": 5, "new_count": 7},
+    "6": {"old_count": 5, "new_count": 9},
+    "7": {"old_count": 5, "new_count": 11},
+    "8": {"old_count": 4, "new_count": 7},
+    "9": {"old_count": 6, "new_count": 11},
+    "10": {"old_count": 6, "new_count": 9},
+    "11": {"old_count": 2, "new_count": 7},
+    "12": {"old_count": 3, "new_count": 4},
+    "13": {"old_count": 3, "new_count": 6}
+  },
+  "totals": {"old_count": 56, "new_count": 102},
+  "token_stats": {
+    "max_token_count": 253,
+    "min_token_count": 23,
+    "avg_token_count": 148.5,
+    "by_type": {
+      "text": {"count": 62, "max_token_count": 253},
+      "table": {"count": 39, "max_token_count": 123},
+      "chart": {"count": 1, "max_token_count": 107}
+    }
+  },
+  "over_limit_notes": {
+    "text_chunks_over_250": 1,
+    "detail": "doc 3 chunk-0001 at 253 tokens (+3, 1.2% over): word-level packer drift, within the plan's <=260 tolerance. The incident root cause was doc 1 chunk-0000 at 654 tokens; no chunk approaches that.",
+    "table_chart_exempt": true
+  },
+  "incident_reference": {
+    "old_doc1_chunk0000_token_count": 654,
+    "source": "storage/backups/pre_chunk_rework_2027-01-02.sql (COPY public.chunks)"
+  }
+}
