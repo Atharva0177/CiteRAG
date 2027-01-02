@@ -452,6 +452,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="continue from out-dir/raw_judgments_partial.jsonl: keep final rows "
         "(ok/parse_error), retry transport_error items",
     )
+    parser.add_argument(
+        "--settings",
+        default=None,
+        help="optional settings YAML for the live procedure (e.g. a gitignored "
+        "storage/*-live.yaml with fixtures_only: false, per the P3-T08/P5-T05 "
+        "pattern); defaults to config/settings.yaml",
+    )
     args = parser.parse_args(argv)
 
     out_dir = Path(args.out_dir)
@@ -464,7 +471,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not args.live:
             print("judge runs need --live (authorized procedure) or --replay (offline)", file=sys.stderr)
             return 2
-        settings = load_settings()
+        settings = load_settings(args.settings) if args.settings else load_settings()
         assert_judge_live_allowed(settings)
         from packages.eval.run_full import load_jsonl
 
