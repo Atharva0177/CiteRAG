@@ -466,6 +466,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - [x] Identical file reingestion spends zero embedding calls; dense and `simple` lexical stores pass scoped multilingual tests. (P2-T08: reingestion 0 sends / 16 cache hits, `quota_usage.md` PASS; P2-T07: 18/18 rank-1 EN/HI/MR in Qdrant dense + `simple` tsvector lexical.)
 - [x] P2 proof and acceptance checks pass before P3 begins. (P2-T01…T08 proofs committed on stacked PR branches; `scripts/check.py` + CI offline checks green on `aff267f`.)
 
+**Re-ingest addendum (2027-01-02, D-F05 rev-2):** fact-level index rebuilt — full re-ingest of `citerag_gold` from source PDFs. Chunk max 800 → 250 tokens (56 → 102 chunks, measured max 253); parse double-pass 27/27 pages, diff gate clean (363/363 blocks vs backup snapshot); local NVFP4 re-embed 102/102 (zero hosted calls); both Qdrant collections 102 points, 13 documents indexed. Trigger: document 1's handbook parsed into a single 654-token blob → six false refusals on the 2027-01-02 scenario battery (conversation 953). Evidence: `proof/P5/chunk_rework_2027-01-02/` (`chunk_stats.json`, parse-diff report), commits `2fdc1b2`…`dff4628` on `feat/chunk-rework-reingest`.
+
 ## P3 — Retrieval
 
 **Entry:** P2 gate passed. **Exit:** draft retrieval metrics and ablations meet gate or have approved diagnosis/fix plan.
@@ -915,6 +917,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - [x] Worst-15 error analysis is complete; every miss has cause, user impact, decision, and follow-up. — `worst_15.md` + `target_decisions.md` (no §4 gate miss; 5 residual limitations decided)
 - [x] D-P5-01 and D-P5-02 are resolved; D-P5-03 records misses/recalibration. No target was silently changed. — D-P5-03 resolved 2026-12-28 (no miss, no recalibration; delegated owner sign-off disclosed)
 - [x] Production verifier remains mandatory; P5 proof is committed before P6 begins. — verify prompt `p4-t04-verify-v2` + Lightning verify pinned; config unchanged
+
+**Re-proof addendum (2027-01-02, D-P5-01 rev-3 + chunk rework):** threshold recalibrated on the fact-level index to **-2.471866** (`recal-2027-01-02-v1`), rule unchanged (max all-split coverage s.t. all-split RA ≥ 0.90 + harmful-flip margin ≥ 0.05); Δ from rev-2 = 0.000757. §4 re-proof: eval_runs row **35** (baseline row 24 untouched; flawed row 34 deleted — `--config` passed as file yielded empty config hash): recall@8 chunk 1.0 / page 1.0, MRR 0.6927, citation precision 0.50 / recall 1.0, unsupported 0.0156, refusal accuracy 0.8667 (gate-off calibration corpus; production-gated 0.9333), p95 11.32 s. Target report exits 1 as expected — **3 misses dispositioned** (stale gold chunk pins after re-chunk; gate-off refusal metric), no target edited. Judge (P5-T06, qwen4-35b-a3b per D-P5-07): 79/79, correctness 0.8924. Citation audit all 100 rows: 89/100 PASS, 11 FAILs dispositioned. Live battery (10 items): rev-3 pin verified 10/10 traces; Pune + 3/3 incident questions answered; **5 of the 6 formerly-refused battery questions remain gate refusals — acceptance NOT fully met**, reported as quantized-reranker evidence, no tuning. Evidence: `proof/P5/chunk_rework_2027-01-02/` (`metrics.json`, `target_report.md`, `citation_audit*`, `battery_results.json`, `battery_summary.md`), commit `257c2bd`.
 
 ## P6 — Web UI
 
