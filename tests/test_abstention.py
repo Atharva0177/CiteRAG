@@ -137,58 +137,73 @@ def test_calibration_trace_is_ready_for_later_labels():
     assert ranks == [1, 2]
 
 
-CALIBRATED_THRESHOLD = -2.471109  # recal 2027-01-01 (D-P5-01 rev-2); supersedes p5-t03-v1 (-2.423404)
-CALIBRATED_VERSION = "recal-2027-01-01-v1"
-RECAL_SELECTION_PATH = ROOT / "proof/P5/abstention_recalibration_selection.json"
+CALIBRATED_VERSION = "recal-2027-01-02-v1"  # chunk-rework rev-3; supersedes recal-2027-01-01-v1 (-2.471109)
+RECAL_SELECTION_PATH = (
+    ROOT / "proof" / "P5" / "chunk_rework_2027-01-02" / "abstention_recalibration_selection_rev3.json"
+)
+REV3_SCORES_PATH = (
+    ROOT / "proof" / "P5" / "chunk_rework_2027-01-02" / "abstention_labeled_scores.jsonl"
+)
 
 
 def _raw_retrieval() -> dict:
     return yaml.safe_load((ROOT / "config/retrieval.yaml").read_text(encoding="utf-8"))
 
 
+def _configured_threshold() -> float:
+    """The rev-3 threshold is config-owned; no literal pin — the value is
+    selected by the recalibration run (D-P5-01 rev-3) and the selection
+    artifact must agree with it (asserted in the replay test)."""
+    return float(_raw_retrieval()["retrieval"]["abstention_threshold"])
+
+
 def test_production_config_pins_calibrated_threshold_and_version():
     frozen = load_retrieval(ROOT / "config/retrieval.yaml")
-    assert frozen.abstention_threshold == CALIBRATED_THRESHOLD
+    assert frozen.abstention_threshold == _configured_threshold()
     assert frozen.abstention_threshold_version == CALIBRATED_VERSION
     raw = _raw_retrieval()["retrieval"]
     # explicit keys, not absent-by-accident
-    assert raw["abstention_threshold"] == CALIBRATED_THRESHOLD
+    assert raw["abstention_threshold"] == _configured_threshold()
     assert raw["abstention_threshold_version"] == CALIBRATED_VERSION
 
 
 def test_selected_threshold_replays_offline_over_labeled_run():
-    # P5-T03 Verify + 2027-01-01 recalibration: the offline gate replays the
-    # pinned value over every labeled item of the source run — no network,
-    # no quota. The selection artifact is the recalibration's (D-P5-01 rev-2);
-    # the historical p5-t03 selection JSON stays committed as-is.
-    scores_path = ROOT / "proof/P5/abstention_labeled_scores.jsonl"
+    # Chunk-rework rev-3 (2027-01-02): the offline gate replays the configured
+    # threshold over every labeled item of the rev-3 run — no network, no
+    # quota. The rev-2 artifacts (proof/P5/abstention_labeled_scores.jsonl and
+    # abstention_recalibration_selection.json) stay committed and byte-frozen;
+    # the rev-3 selection JSON is the new artifact of record.
+    scores_path = REV3_SCORES_PATH
     selection_path = RECAL_SELECTION_PATH
-    assert scores_path.exists(), "run packages/eval/calibrate_abstention.py first"
+    assert scores_path.exists(), "run the rev-3 gold + join first (plan Task 10)"
+    threshold = _configured_threshold()
     labeled = [json.loads(line) for line in
                scores_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(labeled) == 100  # every labeled item is replayed
     selection = json.loads(selection_path.read_text(encoding="utf-8"))
-    assert selection["selected_threshold"] == CALIBRATED_THRESHOLD  # pin == selection
+    # config == selection artifact == replayed value (consistency, no literal pin)
+    assert selection["selected_threshold"] == pytest.approx(threshold)
+    assert selection.get("threshold_version", CALIBRATED_VERSION) == CALIBRATED_VERSION
     refused = 0
     unanswerable = 0
     for r in labeled:
         top = r["top_score"]
-        gate_refuses = top is None or top < CALIBRATED_THRESHOLD
+        gate_refuses = top is None or top < threshold
         predicted_refusal = gate_refuses or r["source_outcome"] == "refusal"
         if r["label"] == "unanswerable":
             unanswerable += 1
             refused += int(predicted_refusal)
     assert unanswerable == 15
     assert refused / unanswerable >= 0.90  # PRD §4 refusal-accuracy gate
-    # coverage tradeoff is documented, not hidden: the replay asserts it too
-    # (recal-2027-01-01-v1: all-split coverage 0.8235, refusal accuracy 14/15)
+    # coverage tradeoff is documented, not hidden: the replay recomputes it and
+    # requires agreement with the selection artifact (no magic number).
     answered = sum(
         1 for r in labeled
         if r["label"] == "answerable"
-        and r["top_score"] is not None and r["top_score"] >= CALIBRATED_THRESHOLD
+        and r["top_score"] is not None and r["top_score"] >= threshold
         and r["source_outcome"] == "answer"
     )
-    assert answered / 85 == pytest.approx(0.823529, abs=1e-4)
+    assert answered / 85 == pytest.approx(selection["all"]["coverage"], abs=1e-6)
 
 
 def test_loader_rejects_non_numeric_or_non_finite_threshold(tmp_path):
