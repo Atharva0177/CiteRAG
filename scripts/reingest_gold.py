@@ -352,6 +352,41 @@ def phase_backup(dsn: str) -> None:
     print(f"qdrant_snapshots: {gold_snap} | {search_snap}")
 
 
+class RemoteParseAgent:
+    """Proxy parser: sends rendered pages to scripts/parse_agent_wsl.py in WSL.
+
+    ``nemotron_parse`` (the double-pass inference package behind
+    ``build_parser``) exists only in the WSL2 parse venv, but ``run_ingestion``
+    must run on Windows against PostgreSQL. The agent (loopback :8123, started
+    with the parse venv python inside WSL) owns the DocumentParser; this stub
+    owns only transport, so parse_page/validate/postprocess stay production.
+    """
+
+    def __init__(self, base_url: str):
+        self.base_url = base_url.rstrip("/")
+
+    def parse_double(self, image) -> dict:
+        import base64
+        import json
+        import urllib.request
+        from io import BytesIO
+
+        stream = BytesIO()
+        image.save(stream, format="PNG")
+        payload = json.dumps({"image_b64": base64.b64encode(stream.getvalue()).decode("ascii")}).encode()
+        request = urllib.request.Request(
+            f"{self.base_url}/parse",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=3600) as response:
+            body = json.load(response)
+        if "error" in body:
+            raise RuntimeError(f"parse agent: {body['error']}")
+        return body
+
+
 def phase_parse(dsn: str) -> None:
     """Re-parse every document through the WSL2 Nemotron-3.5-Parse server.
 
@@ -360,16 +395,18 @@ def phase_parse(dsn: str) -> None:
     both NVFP4 servers must be stopped: the parse server binds 127.0.0.1:8000
     (same port as the chat API via WSL forwarding) and needs ~11.4 GiB VRAM.
     Resumable: pages already 'done' are skipped; an outage pauses the doc.
+
+    Inference runs in WSL via scripts/parse_agent_wsl.py (nemotron_parse is a
+    WSL-venv-only package); PARSE_AGENT_URL points at that agent, not vLLM.
     """
     import os
 
     import psycopg
 
     from apps.api.db.repository import PsycopgRepository
-    from apps.parse_service.client import build_parser
     from apps.worker.tasks.ingest import run_ingestion
 
-    parse_url = os.environ.get("PARSE_SERVICE_URL", "http://127.0.0.1:8000/v1")
+    agent_url = os.environ.get("PARSE_AGENT_URL", "http://127.0.0.1:8123")
     renders_root = REPO_ROOT / "storage" / "renders"
     corpus_root = REPO_ROOT / "Test_RAG"
     repo = PsycopgRepository(dsn)
@@ -384,7 +421,7 @@ def phase_parse(dsn: str) -> None:
             repo=repo,
             document_id=int(document_id),
             source_path=source,
-            parser_factory=lambda: build_parser(parse_url),
+            parser_factory=lambda: RemoteParseAgent(agent_url),
             renders_root=renders_root,
             confidential=False,
         )
