@@ -423,12 +423,25 @@ def build_live_chat(
     config_hash: str,
     git_sha: str,
     clock: Callable[[], datetime] | None = None,
+    gate_off: bool = False,
 ) -> Callable[[dict[str, Any]], dict[str, Any]]:
-    """Production ``chat`` callable: one fresh conversation per item."""
+    """Production ``chat`` callable: one fresh conversation per item.
+
+    ``gate_off`` passes the orchestrator's explicit abstention overrides
+    (``None`` threshold/version -> the ``gate_disabled_uninitialized`` path,
+    D-P5-01) so a calibration corpus records model/verifier refusals only.
+    The committed frozen config is never touched; the overrides exist for
+    tests and draft runs (see chat_orchestrator's ``_UNSET`` sentinels).
+    """
     from apps.api.schemas.events import ChatRequest
     from apps.api.services.chat_orchestrator import stream_chat
 
     clock = clock or (lambda: datetime.now(UTC))
+    gate_overrides = (
+        {"abstention_threshold": None, "abstention_threshold_version": None}
+        if gate_off
+        else {}
+    )
 
     def chat(item: dict[str, Any]) -> dict[str, Any]:
         conversation = repo.create_conversation(collection_id=collection.id, user_id=user_id)
@@ -446,6 +459,7 @@ def build_live_chat(
             services=services,
             body=body,
             collection=collection,
+            **gate_overrides,
         ))
         if not frames:
             raise RuntimeError(f"stream_chat yielded no frames for {item.get('id')}")
@@ -499,7 +513,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--env-file", default=None, help="optional .env to read silently")
     parser.add_argument("--collection-id", type=int, default=None)
     parser.add_argument("--user-id", type=int, default=None)
+    parser.add_argument("--gate-off", action="store_true",
+                        help="calibration runs only: pass explicit abstention "
+                             "overrides (None) so the gate records "
+                             "gate_disabled_uninitialized instead of the frozen "
+                             "config threshold; the committed config is untouched")
     args = parser.parse_args(argv)
+
+    if args.gate_off and not args.live:
+        print("--gate-off only makes sense with --live", file=sys.stderr)
+        return 2
 
     if args.re_render:
         # Pure re-render over recorded rows: metrics + audit + reports, zero
@@ -594,6 +617,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             user_id=args.user_id,
             config_hash=config_hash(args.config),
             git_sha=git_head_sha(),
+            gate_off=args.gate_off,
         ),
         out_dir=args.out_dir,
         config_hash=config_hash(args.config),
