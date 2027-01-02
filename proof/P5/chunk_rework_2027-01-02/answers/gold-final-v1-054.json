@@ -1,0 +1,387 @@
+{
+  "answer_json": null,
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1100,
+  "created_at": "2027-01-02T11:25:25.612Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The Recovery Point Objective (RPO) is 5 minutes for Business and Enterprise plans, and 6 hours for Starter.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          262
+        ],
+        "chunk_ids": [
+          "chunk-0001"
+        ],
+        "document_id": 9,
+        "page_no": 2,
+        "quote": "The Recovery Point"
+      },
+      {
+        "block_ids": [
+          265
+        ],
+        "chunk_ids": [
+          "chunk-0001"
+        ],
+        "document_id": 9,
+        "page_no": 3,
+        "quote": "is 5 minutes for Business and Enterprise plans and 6 hours for Starter"
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-054",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "What Recovery Point Objective does the CloudNest SLA define for Business and Enterprise plans?",
+  "refusal_reason": "verification removed all 1 factual claims; the context cannot support a grounded answer",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.5478074550628662
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0005",
+        "C2": "chunk-0006",
+        "C3": "chunk-0001",
+        "C4": "chunk-0000",
+        "C5": "table-part-239-0",
+        "C6": "table-part-250-0",
+        "C7": "chunk-0002",
+        "C8": "chunk-0004"
+      },
+      "used_tokens": 1313
+    },
+    "conversation_id": 1100,
+    "created_at": "2027-01-02T11:25:22.646Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 1066.993,
+      "reranking": 1089.251,
+      "retrieving": 257.368,
+      "rewriting": 23.087,
+      "total": 2827.058,
+      "verifying": 130.939
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": true,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 927.755,
+              "ok": true,
+              "output_chars": 385,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": true,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [
+            {
+              "chunk_ids": [
+                "C1"
+              ],
+              "claim_index": 0,
+              "reason": "quote match 91.4 below threshold 92",
+              "status": "unsupported",
+              "text": "The Recovery Point Objective (RPO) is 5 minutes for Business and Enterprise plans."
+            }
+          ],
+          "removed_count": 1,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:25:24.275Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "verification removed all 1 factual claims; the context cannot support a grounded answer",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1084.204,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "verification removed all 1 factual claims; the context cannot support a grounded answer",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0005",
+        "dense_rank": 1,
+        "dense_score": 0.5743567,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.06515514,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -1.5478074550628662
+      },
+      {
+        "chunk_id": "chunk-0006",
+        "dense_rank": 3,
+        "dense_score": 0.38996482,
+        "document_id": 9,
+        "lexical_rank": 6,
+        "lexical_score": 0.020264236,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 2,
+        "rerank_score": -2.714531421661377
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 5,
+        "dense_score": 0.3566703,
+        "document_id": 9,
+        "lexical_rank": 2,
+        "lexical_score": 0.02870767,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.7636513710021973
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 2,
+        "dense_score": 0.4196716,
+        "document_id": 9,
+        "lexical_rank": 7,
+        "lexical_score": 0.01763739,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.806553363800049
+      },
+      {
+        "chunk_id": "table-part-239-0",
+        "dense_rank": 4,
+        "dense_score": 0.37408012,
+        "document_id": 9,
+        "lexical_rank": 9,
+        "lexical_score": 0.013509491,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.858137607574463
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 7,
+        "dense_score": 0.28926244,
+        "document_id": 9,
+        "lexical_rank": 8,
+        "lexical_score": 0.016828699,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.0300703048706055
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 6,
+        "dense_score": 0.30171347,
+        "document_id": 9,
+        "lexical_rank": 4,
+        "lexical_score": 0.021952923,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.1172266006469727
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 12,
+        "dense_score": 0.22017425,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.021952923,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 8,
+        "rerank_score": -3.126481533050537
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What Recovery Point Objective does the CloudNest SLA define for Business and Enterprise plans?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What Recovery Point Objective does the CloudNest SLA define for Business and Enterprise plans?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "9e38b7de48354633ad771a17cd66fd40"
+  },
+  "trace_id": "9e38b7de48354633ad771a17cd66fd40",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": false,
+          "quote_reason": "quote match 91.4 below threshold 92",
+          "reason": "quote match 91.4 below threshold 92",
+          "stage": "quote",
+          "status": "unsupported",
+          "verdict": null
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:25:25.342Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

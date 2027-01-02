@@ -1,0 +1,465 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 96.58119658119658,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              134.82118983209426,
+              535.701948828125,
+              190.02886806546118
+            ],
+            "bbox_px": [
+              98.084,
+              280.99080000000004,
+              1116.4959999999999,
+              396.0532
+            ],
+            "block_id": 335,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1,
+            "text": "Helios Engine v4.2 is a distributed task orchestration runtime designed for low-latency AI inference\npipelines. It separates control-plane state (managed via an embedded Raft consensus cluster) from data-\nplane worker nodes. Standard deployments require a minimum of **3 controller nodes** to maintain\nquorum and avoid split-brain failure states."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 12,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Standard deployments require a minimum of 3 controller nodes to maintain quorum and avoid split-brain failure states.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Standard deployments require a minimum of 3 controller nodes to maintain quorum and avoid split-brain failure states.",
+          "text": "A standard Helios Engine v4.2 deployment requires a minimum of 3 controller nodes to maintain quorum and avoid split-brain failure states.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "A standard Helios Engine v4.2 deployment requires a minimum of 3 controller nodes to maintain quorum and avoid split-brain failure states."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1094,
+  "created_at": "2027-01-02T11:25:00.075Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Standard deployments require a minimum of 3 controller nodes to maintain quorum and avoid split-brain failure states.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          335
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 12,
+        "page_no": 1,
+        "quote": "Standard deployments require a minimum of **3 controller nodes** to maintain"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-047",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How many controller nodes does a standard Helios Engine v4.2 deployment require, and why?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.566172480583191
+    },
+    "citations": [
+      {
+        "best_score": 96.58119658119658,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              47.06133291015625,
+              134.82118983209426,
+              535.701948828125,
+              190.02886806546118
+            ],
+            "bbox_px": [
+              98.084,
+              280.99080000000004,
+              1116.4959999999999,
+              396.0532
+            ],
+            "block_id": 335,
+            "class": "Text",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 1,
+            "text": "Helios Engine v4.2 is a distributed task orchestration runtime designed for low-latency AI inference\npipelines. It separates control-plane state (managed via an embedded Raft consensus cluster) from data-\nplane worker nodes. Standard deployments require a minimum of **3 controller nodes** to maintain\nquorum and avoid split-brain failure states."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 12,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Standard deployments require a minimum of 3 controller nodes to maintain quorum and avoid split-brain failure states.",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0000",
+        "C2": "table-part-337-0",
+        "C3": "table-part-342-0",
+        "C4": "chunk-0001",
+        "C5": "chunk-0000",
+        "C6": "chunk-0001",
+        "C7": "chunk-0003",
+        "C8": "table-part-94-0"
+      },
+      "used_tokens": 1259
+    },
+    "conversation_id": 1094,
+    "created_at": "2027-01-02T11:24:55.201Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1423.25,
+      "reranking": 1106.81,
+      "retrieving": 147.906,
+      "rewriting": 24.768,
+      "total": 4829.226,
+      "verifying": 1726.237
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1277.058,
+              "ok": true,
+              "output_chars": 533,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:24:56.752Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1101.634,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.5967041,
+        "document_id": 12,
+        "lexical_rank": 1,
+        "lexical_score": 0.04171055,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -1.566172480583191
+      },
+      {
+        "chunk_id": "table-part-337-0",
+        "dense_rank": 2,
+        "dense_score": 0.34151086,
+        "document_id": 12,
+        "lexical_rank": 10,
+        "lexical_score": 0.012158542,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -3.0979151725769043
+      },
+      {
+        "chunk_id": "table-part-342-0",
+        "dense_rank": 3,
+        "dense_score": 0.33449912,
+        "document_id": 12,
+        "lexical_rank": 6,
+        "lexical_score": 0.01367836,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1305952072143555
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 4,
+        "dense_score": 0.1950417,
+        "document_id": 12,
+        "lexical_rank": 2,
+        "lexical_score": 0.018237812,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.572661876678467
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 14,
+        "dense_score": 0.10150762,
+        "document_id": 13,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.622366428375244
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 7,
+        "dense_score": 0.13440135,
+        "document_id": 13,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.6852145195007324
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 6,
+        "dense_score": 0.13584153,
+        "document_id": 10,
+        "lexical_rank": 8,
+        "lexical_score": 0.012158542,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.7816343307495117
+      },
+      {
+        "chunk_id": "table-part-94-0",
+        "dense_rank": 11,
+        "dense_score": 0.112857506,
+        "document_id": 4,
+        "lexical_rank": 14,
+        "lexical_score": 0.0075990884,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.7950375080108643
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How many controller nodes does a standard Helios Engine v4.2 deployment require, and why?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How many controller nodes does a standard Helios Engine v4.2 deployment require, and why?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "396c37bd6f5a4c97b0f05fb5edaea96c"
+  },
+  "trace_id": "396c37bd6f5a4c97b0f05fb5edaea96c",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1573.284,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Standard deployment cites minimum 3 controller nodes for quorum and split-brain prevention.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:24:58.175Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Standard deployment cites minimum 3 controller nodes for quorum and split-brain prevention.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

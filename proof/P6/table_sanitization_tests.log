@@ -1,0 +1,35 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+ RUN  v5.1.2 E:/RAG/apps/web
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > keeps a well-formed table with headers and rows 8ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > removes script elements together with their content 2ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > strips event-handler attributes 1ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > strips style attributes and unsafe CSS 1ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > removes foreign objects (iframe/object/embed) with their content 1ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > unwraps non-table containers but keeps their text 2ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > keeps only layout-safe attributes on cells 2ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > drops non-numeric colspan/rowspan values 1ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > repairs malformed markup into a renderable table 1ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > returns null when no table structure survives 1ms
+ ✓ tests/sanitize_html.test.ts > sanitizeTableHtml > returns null for non-string input 0ms
+ ✓ tests/sanitize_html.test.ts > tablePlainText > flattens a table to its cell text — the honest fallback 1ms
+ ✓ tests/sanitize_html.test.ts > tablePlainText > drops script content from the flattened text 1ms
+ ✓ tests/sanitize_html.test.ts > tablePlainText > returns empty string for missing or unusable input 0ms
+ ✓ tests/table_panel.test.tsx > TablePanel > renders the sanitized table for the current page 26ms
+ ✓ tests/table_panel.test.tsx > TablePanel > shows page/region context beside the table 4ms
+ ✓ tests/table_panel.test.tsx > TablePanel > never renders unsafe markup — script content and handlers are gone 5ms
+ ✓ tests/table_panel.test.tsx > TablePanel > wraps wide tables in a horizontally scrollable region 4ms
+ ✓ tests/table_panel.test.tsx > TablePanel > keeps multilingual cell text intact 4ms
+ ✓ tests/table_panel.test.tsx > TablePanel > falls back to flattened text when no safe table can be rendered 3ms
+ ✓ tests/table_panel.test.tsx > TablePanel > shows the verbatim quote beside the table 3ms
+ ✓ tests/table_panel.test.tsx > TablePanel > keeps repeated headers aligned across row-split chunks 6ms
+ ✓ tests/table_panel.test.tsx > TablePanel > renders nothing when the current page has no table blocks 1ms
+ ✓ tests/table_panel.test.tsx > TablePanel > closes via the close button 5ms
+ ✓ tests/table_panel.test.tsx > TablePanel inside PdfViewer > shows the table panel beside the highlighted page 14ms
+ ✓ tests/table_panel.test.tsx > TablePanel inside PdfViewer > hides the panel on a page without table blocks 23ms
+ ✓ tests/table_panel.test.tsx > TablePanel inside PdfViewer > closes the panel without closing the viewer 7ms
+ Test Files  2 passed (2)
+      Tests  27 passed (27)
+   Start at  09:50:46
+   Duration  1.28s (environment 83%, import 9%, tests 6%, transform 1%)

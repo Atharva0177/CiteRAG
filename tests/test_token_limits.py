@@ -96,7 +96,9 @@ def test_chunking_config_loads_versioned_limits():
     assert limits.hard_char_cap_per_input == 65536
     assert limits.safe_max_chars_per_input < limits.hard_char_cap_per_input
     assert limits.batch_max_inputs == 32
-    assert limits.chunk_max_tokens == 800
+    # D-F05 rev 2027-01-02: 800 -> 250 (chunk dilution evidence; spec
+    # 2027-01-02-chunk-granularity-reingest-design.md)
+    assert limits.chunk_max_tokens == 250
     assert limits.table_max_tokens == 1200
     assert limits.tokenizer_repository.startswith("nvidia/")
     assert len(limits.tokenizer_revision) == 40
@@ -236,7 +238,11 @@ def test_limit_checks_are_deterministic():
 # ---------------------------------------------------------------------------
 
 
-def _sentence(n: int, words: int = 20) -> str:
+def _sentence(n: int, words: int = 25) -> str:
+    # 25 words chosen so sentence boundaries align with piece boundaries for
+    # both the old (800) and revised (250) chunk_max_tokens: split_oversized_block
+    # packs at word level, so a 20-word sentence only ended pieces exactly when
+    # 20 divided max_tokens (800/20=40; 250/20=12.5 broke the alignment).
     return " ".join(f"w{i}" for i in range(words)) + "."
 
 

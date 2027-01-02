@@ -1,0 +1,465 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              286.56326282328473,
+              523.7829773254394,
+              328.63068249787136
+            ],
+            "bbox_px": [
+              135.7654,
+              597.4124,
+              1091.9559,
+              685.1124
+            ],
+            "block_id": 163,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2,
+            "text": "We approved a 200 MWh battery energy storage system (BESS) at our Gujarat site, with a capital outlay of INR 480 crore. Commissioning is expected in December 2025. The BESS will allow us to shift solar output into evening peak hours, where tariffs are about 35 percent higher."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "We approved a 200 MWh battery energy storage system (BESS) at our Gujarat site, with a capital outlay of INR 480 crore. Commissioning is expected",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "We approved a 200 MWh battery energy storage system (BESS) at our Gujarat site, with a capital outlay of INR 480 crore. Commissioning is expected",
+          "text": "Helios approved a 200 MWh battery energy storage system (BESS) at its Gujarat site, with a capital outlay of INR 480 crore, and commissioning is expected in December 2025.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Helios approved a 200 MWh battery energy storage system (BESS) at its Gujarat site, with a capital outlay of INR 480 crore, and commissioning is expected in December 2025."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1084,
+  "created_at": "2027-01-02T11:23:56.691Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Helios approved a 200 MWh battery energy storage system (BESS) at the Gujarat site, with a capital outlay of INR 480 crore. Commissioning is expected in December 2025.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          163
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 6,
+        "page_no": 2,
+        "quote": "We approved a 200 MWh battery energy storage system (BESS) at our Gujarat site, with a capital outlay of INR 480 crore."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-023",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What battery energy storage system did Helios approve, what was the capital outlay, and when is it expected in service?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.3737165927886963
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              286.56326282328473,
+              523.7829773254394,
+              328.63068249787136
+            ],
+            "bbox_px": [
+              135.7654,
+              597.4124,
+              1091.9559,
+              685.1124
+            ],
+            "block_id": 163,
+            "class": "Text",
+            "html": null,
+            "order_idx": 6,
+            "page_no": 2,
+            "text": "We approved a 200 MWh battery energy storage system (BESS) at our Gujarat site, with a capital outlay of INR 480 crore. Commissioning is expected in December 2025. The BESS will allow us to shift solar output into evening peak hours, where tariffs are about 35 percent higher."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 6,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "We approved a 200 MWh battery energy storage system (BESS) at our Gujarat site, with a capital outlay of INR 480 crore. Commissioning is expected",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0002",
+        "C2": "chunk-0003",
+        "C3": "chunk-0000",
+        "C4": "chunk-0001",
+        "C5": "chunk-0004",
+        "C6": "table-part-148-0",
+        "C7": "table-part-149-0",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 1385
+    },
+    "conversation_id": 1084,
+    "created_at": "2027-01-02T11:23:50.681Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1725.141,
+      "reranking": 1062.774,
+      "retrieving": 170.614,
+      "rewriting": 928.667,
+      "total": 5971.144,
+      "verifying": 1581.224
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1531.908,
+              "ok": true,
+              "output_chars": 645,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:23:53.211Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1056.885,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 2,
+        "dense_score": 0.37441292,
+        "document_id": 6,
+        "lexical_rank": 2,
+        "lexical_score": 0.03868627,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -2.3737165927886963
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 1,
+        "dense_score": 0.38095987,
+        "document_id": 6,
+        "lexical_rank": 1,
+        "lexical_score": 0.040067926,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.543212890625
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.3338008,
+        "document_id": 6,
+        "lexical_rank": 17,
+        "lexical_score": 0.006908262,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.1260459423065186
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 7,
+        "dense_score": 0.15107928,
+        "document_id": 6,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.609109401702881
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 6,
+        "dense_score": 0.21052685,
+        "document_id": 6,
+        "lexical_rank": 28,
+        "lexical_score": 0.00552661,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 5,
+        "rerank_score": -3.665870189666748
+      },
+      {
+        "chunk_id": "table-part-148-0",
+        "dense_rank": 12,
+        "dense_score": 0.113242686,
+        "document_id": 6,
+        "lexical_rank": 29,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.7699265480041504
+      },
+      {
+        "chunk_id": "table-part-149-0",
+        "dense_rank": 13,
+        "dense_score": 0.113242686,
+        "document_id": 6,
+        "lexical_rank": 30,
+        "lexical_score": 0.00552661,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.7699265480041504
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 9,
+        "dense_score": 0.13402493,
+        "document_id": 13,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.88899827003479
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 905.607,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "What battery energy storage system did Helios approve, what was the capital outlay, and when is it expected in service?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What battery energy storage system did Helios approve, what was the capital outlay, and when is it expected in service?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "86d8dc1ea6ae44379b52dc74c98ca3b0"
+  },
+  "trace_id": "86d8dc1ea6ae44379b52dc74c98ca3b0",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1372.471,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "direct quote match from C1",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:23:54.935Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"direct quote match from C1\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

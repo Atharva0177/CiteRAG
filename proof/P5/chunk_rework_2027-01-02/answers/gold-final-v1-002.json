@@ -1,0 +1,367 @@
+{
+  "answer_json": null,
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1064,
+  "created_at": "2027-01-02T11:22:18.635Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Annual leave is 18 working days. Unused annual leave may carry forward up to 5 days into the next calendar year, and carried-forward leave must be used by 31 March or it expires.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          12
+        ],
+        "chunk_ids": [
+          "table-part-12-0"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "Annual leave & 18 working days"
+      },
+      {
+        "block_ids": [
+          13
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 1,
+        "page_no": 1,
+        "quote": "Unused annual leave may carry forward up to 5 days into the next calendar year."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-002",
+  "language": "en",
+  "outcome": "refusal",
+  "question": "How many days of annual leave do Northstar Analytics employees get, and can unused days be carried forward?",
+  "refusal_reason": "Conflicting annual leave and carry-forward policies across chunks (C1/C8: 24 days, up to 10 days; C4: up to 5 days; C5: tenure-based 18–26 days with 5–10 days carryover; C6: 18 days; C7: PTO with cap) prevent a single definitive answer for Northstar Analytics employees.",
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.2214629650115967
+    },
+    "citations": [],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0001",
+        "C2": "table-part-42-0",
+        "C3": "chunk-0000",
+        "C4": "chunk-0001",
+        "C5": "table-part-317-0",
+        "C6": "table-part-12-0",
+        "C7": "chunk-0003",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 1330
+    },
+    "conversation_id": 1064,
+    "created_at": "2027-01-02T11:22:15.964Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 3,
+      "verify": 0
+    },
+    "latency_ms": {
+      "answering": 981.014,
+      "reranking": 1159.791,
+      "retrieving": 149.142,
+      "rewriting": 22.124,
+      "total": 2631.274,
+      "verifying": 4.703
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "refusal",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 976.188,
+              "ok": true,
+              "output_chars": 342,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "refusal",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 0,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:22:17.609Z",
+      "error": null,
+      "gateway_calls": 1,
+      "outcome": "refusal",
+      "refusal_reason": "Conflicting annual leave and carry-forward policies across chunks (C1/C8: 24 days, up to 10 days; C4: up to 5 days; C5: tenure-based 18–26 days with 5–10 days carryover; C6: 18 days; C7: PTO with cap) prevent a single definitive answer for Northstar Analytics employees.",
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1154.904,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "refusal_reason": "Conflicting annual leave and carry-forward policies across chunks (C1/C8: 24 days, up to 10 days; C4: up to 5 days; C5: tenure-based 18–26 days with 5–10 days carryover; C6: 18 days; C7: PTO with cap) prevent a single definitive answer for Northstar Analytics employees.",
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.45837018,
+        "document_id": 2,
+        "lexical_rank": 1,
+        "lexical_score": 0.050932433,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.2214629650115967
+      },
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 7,
+        "dense_score": 0.34808064,
+        "document_id": 2,
+        "lexical_rank": 6,
+        "lexical_score": 0.02756998,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.4736428260803223
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 3,
+        "dense_score": 0.41951323,
+        "document_id": 1,
+        "lexical_rank": 9,
+        "lexical_score": 0.023488093,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.485057830810547
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 4,
+        "dense_score": 0.40122122,
+        "document_id": 1,
+        "lexical_rank": 3,
+        "lexical_score": 0.046055082,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.5928845405578613
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 8,
+        "dense_score": 0.33617544,
+        "document_id": 11,
+        "lexical_rank": 12,
+        "lexical_score": 0.013881722,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.595674991607666
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 5,
+        "dense_score": 0.38674015,
+        "document_id": 1,
+        "lexical_rank": 10,
+        "lexical_score": 0.022864813,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -2.6053333282470703
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 6,
+        "dense_score": 0.37868735,
+        "document_id": 11,
+        "lexical_rank": 4,
+        "lexical_score": 0.033572618,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -2.6488866806030273
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.49597126,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.04670556,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -2.6957361698150635
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How many days of annual leave do Northstar Analytics employees get, and can unused days be carried forward?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How many days of annual leave do Northstar Analytics employees get, and can unused days be carried forward?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "612f1bffc8a04b88a78bae874c76d717"
+  },
+  "trace_id": "612f1bffc8a04b88a78bae874c76d717",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [],
+      "claims": [],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:22:18.591Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": null,
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

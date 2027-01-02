@@ -1,0 +1,465 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              52.296980566406255,
+              233.3702618004977,
+              538.0222926757812,
+              278.14234231902094
+            ],
+            "bbox_px": [
+              108.99600000000001,
+              486.38419999999996,
+              1121.3319999999999,
+              579.697
+            ],
+            "block_id": 327,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2,
+            "text": "• **Submission Deadline:** All expense reports must be submitted within 30 calendar days of the transaction date. Late submissions are subject to a 10% administrative deduction or outright rejection after 60 days."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "All expense reports must be submitted within 30 calendar days of the transaction date. Late submissions are subject to a 10% administrative deduction or outright",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "All expense reports must be submitted within 30 calendar days of the transaction date. Late submissions are subject to a 10% administrative deduction or outright",
+          "text": "All expense reports must be submitted within 30 calendar days of the transaction date, and late submissions are subject to a 10% administrative deduction or outright rejection after 60 days.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Expense reports must be submitted within 30 calendar days of the transaction date; late submissions face a 10% administrative deduction or outright rejection after 60 days."
+  },
+  "category": "factoid",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1093,
+  "created_at": "2027-01-02T11:24:55.180Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "All expense reports must be submitted within 30 calendar days of the transaction date. Late submissions are subject to a 10% administrative deduction or outright rejection after 60 days.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          327
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 11,
+        "page_no": 2,
+        "quote": "All expense reports must be submitted within 30 calendar days of the transaction date."
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-046",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What is the Aetheris expense submission deadline and the penalty for late submission?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -1.522021770477295
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              52.296980566406255,
+              233.3702618004977,
+              538.0222926757812,
+              278.14234231902094
+            ],
+            "bbox_px": [
+              108.99600000000001,
+              486.38419999999996,
+              1121.3319999999999,
+              579.697
+            ],
+            "block_id": 327,
+            "class": "List-item",
+            "html": null,
+            "order_idx": 4,
+            "page_no": 2,
+            "text": "• **Submission Deadline:** All expense reports must be submitted within 30 calendar days of the transaction date. Late submissions are subject to a 10% administrative deduction or outright rejection after 60 days."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 11,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "All expense reports must be submitted within 30 calendar days of the transaction date. Late submissions are subject to a 10% administrative deduction or outright",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0005",
+        "C2": "chunk-0004",
+        "C3": "chunk-0001",
+        "C4": "chunk-0001",
+        "C5": "chunk-0002",
+        "C6": "chunk-0000",
+        "C7": "chunk-0003",
+        "C8": "table-part-206-0"
+      },
+      "used_tokens": 1345
+    },
+    "conversation_id": 1093,
+    "created_at": "2027-01-02T11:24:51.409Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1219.943,
+      "reranking": 900.319,
+      "retrieving": 142.508,
+      "rewriting": 22.421,
+      "total": 3627.315,
+      "verifying": 797.877
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1204.375,
+              "ok": true,
+              "output_chars": 688,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "quote_shortened",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:24:52.929Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 895.322,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0005",
+        "dense_rank": 1,
+        "dense_score": 0.5096673,
+        "document_id": 11,
+        "lexical_rank": 1,
+        "lexical_score": 0.05066059,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -1.522021770477295
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 2,
+        "dense_score": 0.34716207,
+        "document_id": 11,
+        "lexical_rank": 2,
+        "lexical_score": 0.043061506,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.6000852584838867
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 4,
+        "dense_score": 0.24332966,
+        "document_id": 8,
+        "lexical_rank": 3,
+        "lexical_score": 0.013790939,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -3.0775339603424072
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 3,
+        "dense_score": 0.31034476,
+        "document_id": 11,
+        "lexical_rank": 6,
+        "lexical_score": 0.012665148,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -3.09726619720459
+      },
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 5,
+        "dense_score": 0.23466757,
+        "document_id": 1,
+        "lexical_rank": 4,
+        "lexical_score": 0.012665148,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.2055835723876953
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 7,
+        "dense_score": 0.22623211,
+        "document_id": 11,
+        "lexical_rank": 5,
+        "lexical_score": 0.012665148,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.236056089401245
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 10,
+        "dense_score": 0.17357035,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 7,
+        "rerank_score": -3.32962965965271
+      },
+      {
+        "chunk_id": "table-part-206-0",
+        "dense_rank": 20,
+        "dense_score": 0.110578805,
+        "document_id": 8,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.4067599773406982
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "What is the Aetheris expense submission deadline and the penalty for late submission?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What is the Aetheris expense submission deadline and the penalty for late submission?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "7c714311022148c09929ab6f10a93e79"
+  },
+  "trace_id": "7c714311022148c09929ab6f10a93e79",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 782.597,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "C1 matches the deadline and penalty details exactly.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:24:54.149Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"C1 matches the deadline and penalty details exactly.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

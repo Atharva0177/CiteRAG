@@ -26,7 +26,9 @@ limits:
   hard_char_cap_per_input: 65536   # observed HTTP 400 above this (P0-T05 run 1); evidence only
   safe_max_chars_per_input: 60000  # enforced ceiling; frozen margin below the hard cap (D-P0-04)
   batch_max_inputs: 32             # largest observed passing batch; not a proven hard maximum
-  chunk_max_tokens: 800            # D-F05 text chunk maximum
+  chunk_max_tokens: 250            # D-F05 text chunk maximum; revised 2027-01-02: 800 -> 250
+                                   # (D-F05 rev; chunk dilution evidence, spec
+                                   # 2027-01-02-chunk-granularity-reingest-design.md)
   table_max_tokens: 1200           # D-F05 table split threshold
 
 unknowns_not_assumed:

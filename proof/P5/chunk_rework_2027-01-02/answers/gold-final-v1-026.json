@@ -1,0 +1,465 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Sick leave | 12 days | No | Certificate if over 2 days",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Sick leave | 12 days | No | Certificate if over 2 days",
+          "text": "The Northwind leave table lists sick leave as 12 days and states it does not carry forward.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "The Northwind leave table lists sick leave as 12 days with no carry forward."
+  },
+  "category": "table",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1129,
+  "created_at": "2027-01-02T11:28:08.099Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "The table lists sick leave as 12 days, no carry forward, with a medical certificate required if sick leave exceeds 2 consecutive days.",
+    "expected_sources": [
+      {
+        "block_ids": [
+          42
+        ],
+        "chunk_ids": [
+          "table-part-42-0"
+        ],
+        "document_id": 2,
+        "page_no": 1,
+        "quote": "Sick leave & 12 days & No & Certificate if over 2 days"
+      }
+    ],
+    "review_status": "first_pass"
+  },
+  "item_id": "gold-final-v1-026",
+  "language": "en",
+  "outcome": "answer",
+  "question": "What sick leave allowance does the Northwind leave table list, and does it carry forward?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.518124580383301
+    },
+    "citations": [
+      {
+        "best_score": 94.44444444444444,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              76.73102145385741,
+              555.458209383243,
+              516.818253112793,
+              708.5836169987385
+            ],
+            "bbox_px": [
+              159.96489999999997,
+              1157.9908,
+              1077.4361999999999,
+              1477.2187999999999
+            ],
+            "block_id": 42,
+            "class": "Table",
+            "html": null,
+            "order_idx": 11,
+            "page_no": 1,
+            "text": "\\begin{tabular}{cccc}\n\\thead{Leave Type} & \\thead{Days / Weeks} & \\thead{Carry Forward} & \\thead{Notice Required}\\\\\nAnnual leave & 24 days & Up to 10 days & 2 working days (3 days or fewer)\\\\\nSick leave & 12 days & No & Certificate if over 2 days\\\\\nPrimary parental & 26 weeks & Not applicable & 30 days\\\\\nSecondary parental & 4 weeks & Not applicable & 30 days\\\\\nBereavement & 5 days & No & As soon as possible\\\\\nMarriage leave & 5 days & No & 21 days\\\\\n\\end{tabular}"
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 2,
+        "match": "single_block",
+        "page_end": 1,
+        "page_number": 1,
+        "page_start": 1,
+        "quote": "Sick leave | 12 days | No | Certificate if over 2 days",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "table-part-42-0",
+        "C2": "table-part-12-0",
+        "C3": "chunk-0001",
+        "C4": "chunk-0003",
+        "C5": "chunk-0000",
+        "C6": "table-part-317-0",
+        "C7": "chunk-0001",
+        "C8": "chunk-0000"
+      },
+      "used_tokens": 1330
+    },
+    "conversation_id": 1129,
+    "created_at": "2027-01-02T11:28:04.152Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 1,
+      "total": 5,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 890.114,
+      "reranking": 1196.805,
+      "retrieving": 120.549,
+      "rewriting": 658.332,
+      "total": 3909.127,
+      "verifying": 819.584
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 873.29,
+              "ok": true,
+              "output_chars": 361,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 1,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:28:06.298Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1191.123,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "table-part-42-0",
+        "dense_rank": 4,
+        "dense_score": 0.41220033,
+        "document_id": 2,
+        "lexical_rank": 4,
+        "lexical_score": 0.029880367,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 1,
+        "rerank_score": -2.518124580383301
+      },
+      {
+        "chunk_id": "table-part-12-0",
+        "dense_rank": 3,
+        "dense_score": 0.42158544,
+        "document_id": 1,
+        "lexical_rank": 5,
+        "lexical_score": 0.023395814,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 2,
+        "rerank_score": -2.883617401123047
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 2,
+        "dense_score": 0.4383091,
+        "document_id": 2,
+        "lexical_rank": 2,
+        "lexical_score": 0.035965577,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 3,
+        "rerank_score": -2.8904597759246826
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 5,
+        "dense_score": 0.40536433,
+        "document_id": 11,
+        "lexical_rank": 6,
+        "lexical_score": 0.018329753,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 4,
+        "rerank_score": -2.9725170135498047
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 1,
+        "dense_score": 0.44747216,
+        "document_id": 2,
+        "lexical_rank": 3,
+        "lexical_score": 0.033257738,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -2.99983549118042
+      },
+      {
+        "chunk_id": "table-part-317-0",
+        "dense_rank": 7,
+        "dense_score": 0.30003184,
+        "document_id": 11,
+        "lexical_rank": null,
+        "lexical_score": null,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 6,
+        "rerank_score": -3.3324050903320312
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 6,
+        "dense_score": 0.32560685,
+        "document_id": 1,
+        "lexical_rank": 1,
+        "lexical_score": 0.04034084,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.3903300762176514
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 10,
+        "dense_score": 0.24587375,
+        "document_id": 1,
+        "lexical_rank": 13,
+        "lexical_score": 0.0067547457,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 8,
+        "rerank_score": -3.5389182567596436
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 1,
+      "latency_ms": 636.576,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "original_question": "What sick leave allowance does the Northwind leave table list, and does it carry forward?",
+      "performed": true,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "What sick leave allowance does the Northwind leave table list, and does it carry forward?",
+      "status": "performed",
+      "trigger": "under_specified"
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "181304c0c1c24d0f873aeb9748499250"
+  },
+  "trace_id": "181304c0c1c24d0f873aeb9748499250",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 804.84,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Chunk C1 confirms 12 days and No carry-forward for sick leave.",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:28:07.188Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Chunk C1 confirms 12 days and No carry-forward for sick leave.\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

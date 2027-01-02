@@ -1,0 +1,658 @@
+{
+  "answer_json": {
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              352.3567071943383,
+              527.2355756530762,
+              396.359228173956
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              734.5752,
+              1099.1537,
+              826.3094
+            ],
+            "block_id": 254,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2,
+            "text": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.\nThe on-call engineer acknowledges the alert within 5 minutes and classifies severity. A P1 incident\nautomatically pages the Incident Commander and the on-call Database Lead."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              352.3567071943383,
+              527.2355756530762,
+              396.359228173956
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              734.5752,
+              1099.1537,
+              826.3094
+            ],
+            "block_id": 254,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2,
+            "text": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.\nThe on-call engineer acknowledges the alert within 5 minutes and classifies severity. A P1 incident\nautomatically pages the Incident Commander and the on-call Database Lead."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "The on-call engineer acknowledges the alert within 5 minutes and classifies severity.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.5,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              428.58287164468936,
+              502.82927713012697,
+              487.05658499236495
+            ],
+            "bbox_px": [
+              135.7654,
+              893.4875999999999,
+              1048.2727,
+              1015.3906
+            ],
+            "block_id": 256,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2,
+            "text": "**Incident Commander (IC):** owns coordination and decisions. **Communications Lead:** posts\nupdates to the status page every 30 minutes during P1 and every 60 minutes during P2.\n**Operations Lead:** performs technical mitigation. **Scribe:** records a timeline in the incident\nchannel."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Communications Lead: posts updates to the status page every 30 minutes during P1",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "outcome": "answer",
+    "paragraphs": [
+      [
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 0,
+          "quote": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.",
+          "text": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 1,
+          "quote": "The on-call engineer acknowledges the alert within 5 minutes and classifies severity.",
+          "text": "The on-call engineer acknowledges the alert within 5 minutes and classifies severity.",
+          "type": "claim"
+        },
+        {
+          "badge": null,
+          "chunk_ids": [
+            "C1"
+          ],
+          "claim_index": 2,
+          "quote": "Communications Lead: posts updates to the status page every 30 minutes during P1",
+          "text": "The Communications Lead posts updates to the status page every 30 minutes during P1.",
+          "type": "claim"
+        }
+      ]
+    ],
+    "summary": "Incidents are detected by automated monitoring every 30 seconds or customer reports; the on-call engineer acknowledges within 5 minutes; the Communications Lead posts status page updates every 30 minutes during P1."
+  },
+  "category": "multi_passage",
+  "collection_id": 1,
+  "config_hash": "63fb46b8afc6cb27291a8aabe77c4f050e1b918810e8dd47b897a89e671071fc",
+  "conversation_id": 1109,
+  "created_at": "2027-01-02T11:26:20.611Z",
+  "error": null,
+  "git_sha": "f4c498067092dcbb2e5afac31ac141efc78c473b",
+  "gold": {
+    "answerability": {
+      "chunk": "answerable",
+      "page": "answerable"
+    },
+    "expected_answer": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports, and the on-call engineer acknowledges within 5 minutes. During P1 the Communications Lead posts status-page updates every 30 minutes (every 60 minutes during P2).",
+    "expected_sources": [
+      {
+        "block_ids": [
+          254
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 9,
+        "page_no": 2,
+        "quote": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports."
+      },
+      {
+        "block_ids": [
+          256
+        ],
+        "chunk_ids": [
+          "chunk-0000"
+        ],
+        "document_id": 9,
+        "page_no": 2,
+        "quote": "updates to the status page every 30 minutes during P1 and every 60 minutes during P2."
+      }
+    ],
+    "review_status": "second_pass_approved"
+  },
+  "item_id": "gold-final-v1-080",
+  "language": "en",
+  "outcome": "answer",
+  "question": "How are CloudNest incidents detected and acknowledged, and how often does the Communications Lead post updates during P1?",
+  "refusal_reason": null,
+  "schema_version": 1,
+  "task": "P4-T08",
+  "trace": {
+    "abstention": {
+      "answerable": true,
+      "gate_enabled": false,
+      "reason": "gate_disabled_uninitialized",
+      "threshold": null,
+      "threshold_version": "uncalibrated",
+      "top_score": -2.0214109420776367
+    },
+    "citations": [
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              352.3567071943383,
+              527.2355756530762,
+              396.359228173956
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              734.5752,
+              1099.1537,
+              826.3094
+            ],
+            "block_id": 254,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2,
+            "text": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.\nThe on-call engineer acknowledges the alert within 5 minutes and classifies severity. A P1 incident\nautomatically pages the Incident Commander and the on-call Database Lead."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 0,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 100.0,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              64.5278721923828,
+              352.3567071943383,
+              527.2355756530762,
+              396.359228173956
+            ],
+            "bbox_px": [
+              134.52439999999999,
+              734.5752,
+              1099.1537,
+              826.3094
+            ],
+            "block_id": 254,
+            "class": "Text",
+            "html": null,
+            "order_idx": 5,
+            "page_no": 2,
+            "text": "Incidents are detected by automated monitoring (checks every 30 seconds) or customer reports.\nThe on-call engineer acknowledges the alert within 5 minutes and classifies severity. A P1 incident\nautomatically pages the Incident Commander and the on-call Database Lead."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 1,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "The on-call engineer acknowledges the alert within 5 minutes and classifies severity.",
+        "reason": null,
+        "verdict": "supported"
+      },
+      {
+        "best_score": 97.5,
+        "blocks": [
+          {
+            "bbox_pdf": [
+              65.12314776611328,
+              428.58287164468936,
+              502.82927713012697,
+              487.05658499236495
+            ],
+            "bbox_px": [
+              135.7654,
+              893.4875999999999,
+              1048.2727,
+              1015.3906
+            ],
+            "block_id": 256,
+            "class": "Text",
+            "html": null,
+            "order_idx": 7,
+            "page_no": 2,
+            "text": "**Incident Commander (IC):** owns coordination and decisions. **Communications Lead:** posts\nupdates to the status page every 30 minutes during P1 and every 60 minutes during P2.\n**Operations Lead:** performs technical mitigation. **Scribe:** records a timeline in the incident\nchannel."
+          }
+        ],
+        "chunk_id": "C1",
+        "claim_index": 2,
+        "continues_from": null,
+        "document_id": 9,
+        "match": "single_block",
+        "page_end": 2,
+        "page_number": 2,
+        "page_start": 2,
+        "quote": "Communications Lead: posts updates to the status page every 30 minutes during P1",
+        "reason": null,
+        "verdict": "supported"
+      }
+    ],
+    "collection_id": 1,
+    "context": {
+      "budget_tokens": 8000,
+      "chunks": 8,
+      "labels": {
+        "C1": "chunk-0002",
+        "C2": "chunk-0003",
+        "C3": "chunk-0004",
+        "C4": "chunk-0005",
+        "C5": "chunk-0001",
+        "C6": "table-part-250-0",
+        "C7": "chunk-0000",
+        "C8": "chunk-0006"
+      },
+      "used_tokens": 1481
+    },
+    "conversation_id": 1109,
+    "created_at": "2027-01-02T11:26:15.384Z",
+    "doc_ids_effective": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "doc_ids_requested": null,
+    "gateway_calls": {
+      "answer": 1,
+      "embed": 1,
+      "rerank": 1,
+      "rewrite": 0,
+      "total": 4,
+      "verify": 1
+    },
+    "latency_ms": {
+      "answering": 1818.947,
+      "reranking": 1215.732,
+      "retrieving": 174.487,
+      "rewriting": 135.271,
+      "total": 5183.001,
+      "verifying": 1434.688
+    },
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": null,
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "outcome": "answer",
+    "pipeline": {
+      "attempts": [
+        {
+          "all_removed": false,
+          "answer_calls": [
+            {
+              "error": null,
+              "finish_reason": "stop",
+              "latency_ms": 1652.233,
+              "ok": true,
+              "output_chars": 1004,
+              "phase": "initial",
+              "status_code": 200
+            }
+          ],
+          "answer_status": "ok",
+          "attempt": 1,
+          "outcome": "answer",
+          "over_threshold": false,
+          "prompt_version": "p4-t01-answer-v1",
+          "removed": [],
+          "removed_count": 0,
+          "repair_status": "not_needed",
+          "total_claims": 3,
+          "verifier_status": "ok"
+        }
+      ],
+      "created_at": "2027-01-02T11:26:17.120Z",
+      "error": null,
+      "gateway_calls": 2,
+      "outcome": "answer",
+      "refusal_reason": null,
+      "regenerations": 0,
+      "schema_version": 1,
+      "task": "P4-T05"
+    },
+    "query_trace": {
+      "candidates_top_k": 30,
+      "collection_id": 1,
+      "dense_top_k": 40,
+      "doc_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "embed_model": "nemotron-3.5-embed-8b-local",
+      "fused_count": 30,
+      "gateway_calls": 1,
+      "lexical_top_k": 40,
+      "rerank_gateway_calls": 1,
+      "rerank_input_count": 30,
+      "rerank_latency_ms": 1208.84,
+      "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+      "rerank_output_top_k": 8,
+      "rerank_served_model": "nemotron-3.5-rerank-8b-local",
+      "rrf_k": 60,
+      "total_gateway_calls": 2
+    },
+    "retrieved": [
+      {
+        "chunk_id": "chunk-0002",
+        "dense_rank": 1,
+        "dense_score": 0.5087202,
+        "document_id": 9,
+        "lexical_rank": 1,
+        "lexical_score": 0.04086621,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 1,
+        "rerank_score": -2.0214109420776367
+      },
+      {
+        "chunk_id": "chunk-0003",
+        "dense_rank": 2,
+        "dense_score": 0.40566915,
+        "document_id": 9,
+        "lexical_rank": 2,
+        "lexical_score": 0.025836904,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 2,
+        "rerank_score": -2.3360040187835693
+      },
+      {
+        "chunk_id": "chunk-0004",
+        "dense_rank": 4,
+        "dense_score": 0.32415694,
+        "document_id": 9,
+        "lexical_rank": 5,
+        "lexical_score": 0.012158542,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 3,
+        "rerank_score": -3.0208334922790527
+      },
+      {
+        "chunk_id": "chunk-0005",
+        "dense_rank": 3,
+        "dense_score": 0.37516817,
+        "document_id": 9,
+        "lexical_rank": 3,
+        "lexical_score": 0.018237812,
+        "page_end": 3,
+        "page_start": 2,
+        "rerank_rank": 4,
+        "rerank_score": -3.0832529067993164
+      },
+      {
+        "chunk_id": "chunk-0001",
+        "dense_rank": 7,
+        "dense_score": 0.26762295,
+        "document_id": 9,
+        "lexical_rank": 17,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 1,
+        "rerank_rank": 5,
+        "rerank_score": -3.349775791168213
+      },
+      {
+        "chunk_id": "table-part-250-0",
+        "dense_rank": 12,
+        "dense_score": 0.21659787,
+        "document_id": 9,
+        "lexical_rank": 18,
+        "lexical_score": 0.006079271,
+        "page_end": 2,
+        "page_start": 2,
+        "rerank_rank": 6,
+        "rerank_score": -3.3714303970336914
+      },
+      {
+        "chunk_id": "chunk-0000",
+        "dense_rank": 5,
+        "dense_score": 0.3109378,
+        "document_id": 9,
+        "lexical_rank": 9,
+        "lexical_score": 0.008274564,
+        "page_end": 1,
+        "page_start": 1,
+        "rerank_rank": 7,
+        "rerank_score": -3.3751730918884277
+      },
+      {
+        "chunk_id": "chunk-0006",
+        "dense_rank": 6,
+        "dense_score": 0.30762547,
+        "document_id": 9,
+        "lexical_rank": 6,
+        "lexical_score": 0.012158542,
+        "page_end": 3,
+        "page_start": 3,
+        "rerank_rank": 8,
+        "rerank_score": -3.3820972442626953
+      }
+    ],
+    "rewrite": {
+      "gateway_calls": 0,
+      "latency_ms": null,
+      "model": null,
+      "original_question": "How are CloudNest incidents detected and acknowledged, and how often does the Communications Lead post updates during P1?",
+      "performed": false,
+      "prompt_version": "p3-t01-rewrite-v1",
+      "standalone_query": "How are CloudNest incidents detected and acknowledged, and how often does the Communications Lead post updates during P1?",
+      "status": "not_needed",
+      "trigger": null
+    },
+    "schema_version": 1,
+    "task": "P4-T07",
+    "trace_id": "4bc0b72f4dc14f65864c1b6436c8d50c"
+  },
+  "trace_id": "4bc0b72f4dc14f65864c1b6436c8d50c",
+  "verifier_records": [
+    {
+      "batch_outputs": [],
+      "calls": [
+        {
+          "error": null,
+          "latency_ms": 1262.462,
+          "ok": true,
+          "phase": "batch",
+          "status_code": 200
+        }
+      ],
+      "claims": [
+        {
+          "claim_index": 0,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote directly matches C1 text",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 1,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote directly matches C1 text",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 2,
+          "quote_ok": true,
+          "quote_reason": null,
+          "reason": "Quote directly matches C1 text",
+          "stage": "entailment",
+          "status": "supported",
+          "verdict": "supported"
+        }
+      ],
+      "config_identity": {
+        "enable_thinking": false,
+        "fallback_claim_batch_size": 2,
+        "fallback_model": "qwen/qwen4-35b-a3b",
+        "max_tokens": 2048,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "prompt_version": "p4-t04-verify-v2"
+      },
+      "created_at": "2027-01-02T11:26:18.939Z",
+      "error_message": null,
+      "fallback": null,
+      "fallback_rounds": [],
+      "gateway_calls": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_version": "p4-t04-verify-v2",
+      "raw_output": "{\"results\": [{\"claim_index\": 0, \"verdict\": \"supported\", \"reason\": \"Quote directly matches C1 text\"}, {\"claim_index\": 1, \"verdict\": \"supported\", \"reason\": \"Quote directly matches C1 text\"}, {\"claim_index\": 2, \"verdict\": \"supported\", \"reason\": \"Quote directly matches C1 text\"}]}",
+      "schema_version": 1,
+      "status": "ok",
+      "task": "P4-T04",
+      "verdicts": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "verifier_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "claim_index": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "claim_index",
+                "verdict",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3835 @@
+{
+  "metrics": {
+    "citations": {
+      "coverage": {
+        "coverage": 0.6642335766423357,
+        "covered": 91,
+        "expected": 137,
+        "missing": [
+          [
+            "gold-final-v1-059",
+            1,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-059",
+            1,
+            "table-part-12-0"
+          ],
+          [
+            "gold-final-v1-059",
+            2,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-060",
+            10,
+            "chunk-0000"
+          ],
+          [
+            "gold-final-v1-084",
+            1,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-087",
+            10,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-090",
+            2,
+            "chunk-0004"
+          ],
+          [
+            "gold-final-v1-013",
+            3,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-020",
+            5,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-043",
+            10,
+            "chunk-0000"
+          ],
+          [
+            "gold-final-v1-043",
+            10,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-001",
+            1,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-006",
+            2,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-009",
+            2,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-012",
+            3,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-023",
+            6,
+            "chunk-0003"
+          ],
+          [
+            "gold-final-v1-027",
+            7,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-031",
+            7,
+            "chunk-0006"
+          ],
+          [
+            "gold-final-v1-040",
+            10,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-046",
+            11,
+            "chunk-0004"
+          ],
+          [
+            "gold-final-v1-048",
+            12,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-061",
+            11,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-019",
+            5,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-024",
+            6,
+            "chunk-0003"
+          ],
+          [
+            "gold-final-v1-072",
+            1,
+            "chunk-0000"
+          ],
+          [
+            "gold-final-v1-073",
+            2,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-074",
+            3,
+            "chunk-0005"
+          ],
+          [
+            "gold-final-v1-075",
+            4,
+            "chunk-0000"
+          ],
+          [
+            "gold-final-v1-077",
+            6,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-077",
+            6,
+            "table-part-149-0"
+          ],
+          [
+            "gold-final-v1-078",
+            7,
+            "chunk-0006"
+          ],
+          [
+            "gold-final-v1-079",
+            8,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-080",
+            9,
+            "chunk-0003"
+          ],
+          [
+            "gold-final-v1-081",
+            11,
+            "chunk-0002"
+          ],
+          [
+            "gold-final-v1-010",
+            3,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-010",
+            3,
+            "table-part-65-0"
+          ],
+          [
+            "gold-final-v1-029",
+            7,
+            "table-part-184-0"
+          ],
+          [
+            "gold-final-v1-030",
+            7,
+            "chunk-0001"
+          ],
+          [
+            "gold-final-v1-030",
+            7,
+            "table-part-195-0"
+          ],
+          [
+            "gold-final-v1-033",
+            8,
+            "chunk-0003"
+          ],
+          [
+            "gold-final-v1-033",
+            8,
+            "table-part-212-0"
+          ],
+          [
+            "gold-final-v1-036",
+            9,
+            "table-part-243-0"
+          ],
+          [
+            "gold-final-v1-052",
+            13,
+            "table-part-354-0"
+          ],
+          [
+            "gold-final-v1-062",
+            1,
+            "table-part-28-0"
+          ],
+          [
+            "gold-final-v1-067",
+            6,
+            "table-part-149-0"
+          ],
+          [
+            "gold-final-v1-068",
+            6,
+            "table-part-153-0"
+          ]
+        ]
+      },
+      "precision": {
+        "displayed": 116,
+        "matched": 110,
+        "per_record": [
+          {
+            "item_id": "gold-final-v1-059",
+            "matched": 3
+          },
+          {
+            "item_id": "gold-final-v1-060",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-084",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-085",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-087",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-089",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-090",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-013",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-017",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-020",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-042",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-043",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-001",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-003",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-004",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-005",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-006",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-007",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-008",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-009",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-012",
+            "matched": 4
+          },
+          {
+            "item_id": "gold-final-v1-015",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-016",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-018",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-021",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-022",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-023",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-027",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-028",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-031",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-034",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-039",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-040",
+            "matched": 3
+          },
+          {
+            "item_id": "gold-final-v1-045",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-046",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-047",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-048",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-051",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-061",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-019",
+            "matched": 0
+          },
+          {
+            "item_id": "gold-final-v1-024",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-072",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-073",
+            "matched": 3
+          },
+          {
+            "item_id": "gold-final-v1-074",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-075",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-076",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-077",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-078",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-079",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-080",
+            "matched": 3
+          },
+          {
+            "item_id": "gold-final-v1-081",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-082",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-041",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-010",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-011",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-029",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-030",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-032",
+            "matched": 3
+          },
+          {
+            "item_id": "gold-final-v1-033",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-036",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-052",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-062",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-065",
+            "matched": 2
+          },
+          {
+            "item_id": "gold-final-v1-066",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-067",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-068",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-014",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-025",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-026",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-035",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-037",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-044",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-049",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-063",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-069",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-070",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-071",
+            "matched": 1
+          },
+          {
+            "item_id": "gold-final-v1-056",
+            "matched": 0
+          },
+          {
+            "item_id": "gold-final-v1-098",
+            "matched": 0
+          }
+        ],
+        "precision": 0.9482758620689655
+      },
+      "recall": {
+        "cited_claims": 113,
+        "claims": 113,
+        "per_record": [
+          {
+            "cited": 3,
+            "claims": 3,
+            "item_id": "gold-final-v1-059"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-060"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-084"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-085"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-087"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-089"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-090"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-013"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-017"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-020"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-042"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-043"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-001"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-003"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-004"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-005"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-006"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-007"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-008"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-009"
+          },
+          {
+            "cited": 4,
+            "claims": 4,
+            "item_id": "gold-final-v1-012"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-015"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-016"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-018"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-021"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-022"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-023"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-027"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-028"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-031"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-034"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-039"
+          },
+          {
+            "cited": 3,
+            "claims": 3,
+            "item_id": "gold-final-v1-040"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-045"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-046"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-047"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-048"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-051"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-061"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-019"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-024"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-072"
+          },
+          {
+            "cited": 4,
+            "claims": 4,
+            "item_id": "gold-final-v1-073"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-074"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-075"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-076"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-077"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-078"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-079"
+          },
+          {
+            "cited": 3,
+            "claims": 3,
+            "item_id": "gold-final-v1-080"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-081"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-082"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-041"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-010"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-011"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-029"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-030"
+          },
+          {
+            "cited": 3,
+            "claims": 3,
+            "item_id": "gold-final-v1-032"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-033"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-036"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-052"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-062"
+          },
+          {
+            "cited": 2,
+            "claims": 2,
+            "item_id": "gold-final-v1-065"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-066"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-067"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-068"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-014"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-025"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-026"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-035"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-037"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-044"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-049"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-063"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-069"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-070"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-071"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-056"
+          },
+          {
+            "cited": 1,
+            "claims": 1,
+            "item_id": "gold-final-v1-098"
+          }
+        ],
+        "recall": 1.0
+      },
+      "unsupported": {
+        "claims": 128,
+        "rate": 0.015625,
+        "unavailable": 10,
+        "unsupported": 2
+      }
+    },
+    "correctness": {
+      "correctness": null,
+      "judged": 0,
+      "missing_items": [
+        "gold-final-v1-059",
+        "gold-final-v1-060",
+        "gold-final-v1-084",
+        "gold-final-v1-085",
+        "gold-final-v1-087",
+        "gold-final-v1-089",
+        "gold-final-v1-090",
+        "gold-final-v1-013",
+        "gold-final-v1-017",
+        "gold-final-v1-020",
+        "gold-final-v1-042",
+        "gold-final-v1-043",
+        "gold-final-v1-001",
+        "gold-final-v1-003",
+        "gold-final-v1-004",
+        "gold-final-v1-005",
+        "gold-final-v1-006",
+        "gold-final-v1-007",
+        "gold-final-v1-008",
+        "gold-final-v1-009",
+        "gold-final-v1-012",
+        "gold-final-v1-015",
+        "gold-final-v1-016",
+        "gold-final-v1-018",
+        "gold-final-v1-021",
+        "gold-final-v1-022",
+        "gold-final-v1-023",
+        "gold-final-v1-027",
+        "gold-final-v1-028",
+        "gold-final-v1-031",
+        "gold-final-v1-034",
+        "gold-final-v1-039",
+        "gold-final-v1-040",
+        "gold-final-v1-045",
+        "gold-final-v1-046",
+        "gold-final-v1-047",
+        "gold-final-v1-048",
+        "gold-final-v1-051",
+        "gold-final-v1-061",
+        "gold-final-v1-019",
+        "gold-final-v1-024",
+        "gold-final-v1-072",
+        "gold-final-v1-073",
+        "gold-final-v1-074",
+        "gold-final-v1-075",
+        "gold-final-v1-076",
+        "gold-final-v1-077",
+        "gold-final-v1-078",
+        "gold-final-v1-079",
+        "gold-final-v1-080",
+        "gold-final-v1-081",
+        "gold-final-v1-082",
+        "gold-final-v1-041",
+        "gold-final-v1-010",
+        "gold-final-v1-011",
+        "gold-final-v1-029",
+        "gold-final-v1-030",
+        "gold-final-v1-032",
+        "gold-final-v1-033",
+        "gold-final-v1-036",
+        "gold-final-v1-052",
+        "gold-final-v1-062",
+        "gold-final-v1-065",
+        "gold-final-v1-066",
+        "gold-final-v1-067",
+        "gold-final-v1-068",
+        "gold-final-v1-014",
+        "gold-final-v1-025",
+        "gold-final-v1-026",
+        "gold-final-v1-035",
+        "gold-final-v1-037",
+        "gold-final-v1-044",
+        "gold-final-v1-049",
+        "gold-final-v1-063",
+        "gold-final-v1-069",
+        "gold-final-v1-070",
+        "gold-final-v1-071",
+        "gold-final-v1-056",
+        "gold-final-v1-098"
+      ],
+      "status": "not_judged",
+      "total_answered": 79
+    },
+    "counts": {
+      "answers": 79,
+      "failures": 3,
+      "records": 100,
+      "refusals": 18
+    },
+    "gold_unanswerable": [
+      "gold-final-v1-053",
+      "gold-final-v1-055",
+      "gold-final-v1-056",
+      "gold-final-v1-057",
+      "gold-final-v1-091",
+      "gold-final-v1-092",
+      "gold-final-v1-093",
+      "gold-final-v1-094",
+      "gold-final-v1-095",
+      "gold-final-v1-096",
+      "gold-final-v1-097",
+      "gold-final-v1-098",
+      "gold-final-v1-099",
+      "gold-final-v1-100",
+      "gold-final-v1-101"
+    ],
+    "k": 8,
+    "latency": {
+      "answer": {
+        "n": 79,
+        "stages": {
+          "answering": {
+            "n": 79,
+            "p50": 1493.514,
+            "p95": 4873.293
+          },
+          "reranking": {
+            "n": 79,
+            "p50": 1056.187,
+            "p95": 1205.999
+          },
+          "retrieving": {
+            "n": 79,
+            "p50": 144.589,
+            "p95": 464.899
+          },
+          "rewriting": {
+            "n": 79,
+            "p50": 26.582,
+            "p95": 928.667
+          },
+          "total": {
+            "n": 79,
+            "p50": 4648.994,
+            "p95": 11322.268
+          },
+          "verifying": {
+            "n": 79,
+            "p50": 1097.569,
+            "p95": 2854.076
+          }
+        }
+      },
+      "by_language": {
+        "en": {
+          "answer": {
+            "n": 68,
+            "stages": {
+              "answering": {
+                "n": 68,
+                "p50": 1477.036,
+                "p95": 4873.293
+              },
+              "reranking": {
+                "n": 68,
+                "p50": 1056.187,
+                "p95": 1205.999
+              },
+              "retrieving": {
+                "n": 68,
+                "p50": 144.589,
+                "p95": 363.154
+              },
+              "rewriting": {
+                "n": 68,
+                "p50": 27.059,
+                "p95": 782.902
+              },
+              "total": {
+                "n": 68,
+                "p50": 4628.883,
+                "p95": 11322.268
+              },
+              "verifying": {
+                "n": 68,
+                "p50": 1084.991,
+                "p95": 2854.076
+              }
+            }
+          },
+          "refusal": {
+            "n": 17,
+            "stages": {
+              "answering": {
+                "n": 17,
+                "p50": 809.523,
+                "p95": 1649.177
+              },
+              "reranking": {
+                "n": 17,
+                "p50": 1044.144,
+                "p95": 1159.791
+              },
+              "retrieving": {
+                "n": 17,
+                "p50": 149.142,
+                "p95": 288.198
+              },
+              "rewriting": {
+                "n": 17,
+                "p50": 26.761,
+                "p95": 133.238
+              },
+              "total": {
+                "n": 17,
+                "p50": 2376.85,
+                "p95": 3612.89
+              },
+              "verifying": {
+                "n": 17,
+                "p50": 5.457,
+                "p95": 267.685
+              }
+            }
+          }
+        },
+        "hi": {
+          "answer": {
+            "n": 6,
+            "stages": {
+              "answering": {
+                "n": 6,
+                "p50": 1347.561,
+                "p95": 1793.532
+              },
+              "reranking": {
+                "n": 6,
+                "p50": 942.809,
+                "p95": 1078.291
+              },
+              "retrieving": {
+                "n": 6,
+                "p50": 132.583,
+                "p95": 464.899
+              },
+              "rewriting": {
+                "n": 6,
+                "p50": 26.401,
+                "p95": 1131.929
+              },
+              "total": {
+                "n": 6,
+                "p50": 4129.458,
+                "p95": 5653.98
+              },
+              "verifying": {
+                "n": 6,
+                "p50": 1061.254,
+                "p95": 1372.493
+              }
+            }
+          },
+          "refusal": {
+            "n": 1,
+            "stages": {
+              "answering": {
+                "n": 1,
+                "p50": 1023.034,
+                "p95": 1023.034
+              },
+              "reranking": {
+                "n": 1,
+                "p50": 947.992,
+                "p95": 947.992
+              },
+              "retrieving": {
+                "n": 1,
+                "p50": 164.434,
+                "p95": 164.434
+              },
+              "rewriting": {
+                "n": 1,
+                "p50": 40.648,
+                "p95": 40.648
+              },
+              "total": {
+                "n": 1,
+                "p50": 2618.02,
+                "p95": 2618.02
+              },
+              "verifying": {
+                "n": 1,
+                "p50": 5.151,
+                "p95": 5.151
+              }
+            }
+          }
+        },
+        "mr": {
+          "answer": {
+            "n": 5,
+            "stages": {
+              "answering": {
+                "n": 5,
+                "p50": 1982.461,
+                "p95": 2219.0
+              },
+              "reranking": {
+                "n": 5,
+                "p50": 1169.996,
+                "p95": 1179.918
+              },
+              "retrieving": {
+                "n": 5,
+                "p50": 133.975,
+                "p95": 206.714
+              },
+              "rewriting": {
+                "n": 5,
+                "p50": 26.552,
+                "p95": 134.424
+              },
+              "total": {
+                "n": 5,
+                "p50": 5382.969,
+                "p95": 5936.153
+              },
+              "verifying": {
+                "n": 5,
+                "p50": 1258.923,
+                "p95": 1742.812
+              }
+            }
+          },
+          "refusal": {
+            "n": 0,
+            "stages": {
+              "answering": {
+                "n": 0,
+                "p50": null,
+                "p95": null
+              },
+              "reranking": {
+                "n": 0,
+                "p50": null,
+                "p95": null
+              },
+              "retrieving": {
+                "n": 0,
+                "p50": null,
+                "p95": null
+              },
+              "rewriting": {
+                "n": 0,
+                "p50": null,
+                "p95": null
+              },
+              "total": {
+                "n": 0,
+                "p50": null,
+                "p95": null
+              },
+              "verifying": {
+                "n": 0,
+                "p50": null,
+                "p95": null
+              }
+            }
+          }
+        }
+      },
+      "failures": 3,
+      "refusal": {
+        "n": 18,
+        "stages": {
+          "answering": {
+            "n": 18,
+            "p50": 809.523,
+            "p95": 1649.177
+          },
+          "reranking": {
+            "n": 18,
+            "p50": 1031.785,
+            "p95": 1159.791
+          },
+          "retrieving": {
+            "n": 18,
+            "p50": 149.142,
+            "p95": 288.198
+          },
+          "rewriting": {
+            "n": 18,
+            "p50": 26.761,
+            "p95": 133.238
+          },
+          "total": {
+            "n": 18,
+            "p50": 2376.85,
+            "p95": 3612.89
+          },
+          "verifying": {
+            "n": 18,
+            "p50": 5.303,
+            "p95": 267.685
+          }
+        }
+      }
+    },
+    "per_item": [
+      {
+        "chips": 3,
+        "chips_matched": 3,
+        "cited_claims": 3,
+        "claims": 3,
+        "item_id": "gold-final-v1-059",
+        "latency_total": 12194.997,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-060",
+        "latency_total": 5422.95,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-083",
+        "latency_total": 8588.771,
+        "outcome": "failure"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-084",
+        "latency_total": 11019.739,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-085",
+        "latency_total": 4947.86,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-086",
+        "latency_total": 4895.815,
+        "outcome": "failure"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-087",
+        "latency_total": 5273.716,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-088",
+        "latency_total": 7176.811,
+        "outcome": "failure"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-089",
+        "latency_total": 5382.969,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-090",
+        "latency_total": 6271.817,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-002",
+        "latency_total": 2631.274,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-013",
+        "latency_total": 4767.962,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-017",
+        "latency_total": 4364.362,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-020",
+        "latency_total": 4478.4,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-042",
+        "latency_total": 4684.87,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-043",
+        "latency_total": 4095.597,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-001",
+        "latency_total": 3749.622,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-003",
+        "latency_total": 4473.913,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-004",
+        "latency_total": 4374.632,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-005",
+        "latency_total": 3823.081,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-006",
+        "latency_total": 5359.662,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-007",
+        "latency_total": 4917.646,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-008",
+        "latency_total": 5668.606,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-009",
+        "latency_total": 4773.346,
+        "outcome": "answer"
+      },
+      {
+        "chips": 4,
+        "chips_matched": 4,
+        "cited_claims": 4,
+        "claims": 4,
+        "item_id": "gold-final-v1-012",
+        "latency_total": 7424.715,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-015",
+        "latency_total": 5739.471,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-016",
+        "latency_total": 4320.593,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-018",
+        "latency_total": 4005.765,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-021",
+        "latency_total": 4169.663,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-022",
+        "latency_total": 4127.365,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-023",
+        "latency_total": 5971.144,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-027",
+        "latency_total": 6043.016,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-028",
+        "latency_total": 11469.901,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-031",
+        "latency_total": 4591.121,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-034",
+        "latency_total": 8355.779,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-038",
+        "latency_total": 3612.89,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-039",
+        "latency_total": 3899.483,
+        "outcome": "answer"
+      },
+      {
+        "chips": 3,
+        "chips_matched": 3,
+        "cited_claims": 3,
+        "claims": 3,
+        "item_id": "gold-final-v1-040",
+        "latency_total": 11322.268,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-045",
+        "latency_total": 4283.382,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-046",
+        "latency_total": 3627.315,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-047",
+        "latency_total": 4829.226,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-048",
+        "latency_total": 4555.055,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-051",
+        "latency_total": 4477.715,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-061",
+        "latency_total": 3973.104,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 0,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-019",
+        "latency_total": 3722.852,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-024",
+        "latency_total": 5259.518,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-054",
+        "latency_total": 2827.058,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-072",
+        "latency_total": 5252.675,
+        "outcome": "answer"
+      },
+      {
+        "chips": 5,
+        "chips_matched": 3,
+        "cited_claims": 4,
+        "claims": 4,
+        "item_id": "gold-final-v1-073",
+        "latency_total": 6982.124,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-074",
+        "latency_total": 5569.076,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-075",
+        "latency_total": 4784.334,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-076",
+        "latency_total": 10526.858,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-077",
+        "latency_total": 5257.427,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-078",
+        "latency_total": 4648.994,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-079",
+        "latency_total": 5936.153,
+        "outcome": "answer"
+      },
+      {
+        "chips": 3,
+        "chips_matched": 3,
+        "cited_claims": 3,
+        "claims": 3,
+        "item_id": "gold-final-v1-080",
+        "latency_total": 5183.001,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-081",
+        "latency_total": 4620.271,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-082",
+        "latency_total": 5760.665,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-041",
+        "latency_total": 3978.262,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-010",
+        "latency_total": 4588.078,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-011",
+        "latency_total": 4631.334,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-029",
+        "latency_total": 5317.363,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-030",
+        "latency_total": 3870.702,
+        "outcome": "answer"
+      },
+      {
+        "chips": 3,
+        "chips_matched": 3,
+        "cited_claims": 3,
+        "claims": 3,
+        "item_id": "gold-final-v1-032",
+        "latency_total": 5670.065,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-033",
+        "latency_total": 3883.7,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-036",
+        "latency_total": 4199.497,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-052",
+        "latency_total": 5042.107,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-058",
+        "latency_total": 2376.85,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-062",
+        "latency_total": 4129.458,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 2,
+        "cited_claims": 2,
+        "claims": 2,
+        "item_id": "gold-final-v1-065",
+        "latency_total": 4670.012,
+        "outcome": "answer"
+      },
+      {
+        "chips": 2,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-066",
+        "latency_total": 5936.336,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-067",
+        "latency_total": 5653.98,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-068",
+        "latency_total": 18463.024,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-014",
+        "latency_total": 4628.883,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-025",
+        "latency_total": 4022.682,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-026",
+        "latency_total": 3909.127,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-035",
+        "latency_total": 3735.486,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-037",
+        "latency_total": 3663.126,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-044",
+        "latency_total": 4155.38,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-049",
+        "latency_total": 4400.088,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-063",
+        "latency_total": 3887.994,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-064",
+        "latency_total": 2913.532,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-069",
+        "latency_total": 3727.159,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-070",
+        "latency_total": 4917.406,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 1,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-071",
+        "latency_total": 3878.265,
+        "outcome": "answer"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 0,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-056",
+        "latency_total": 4486.214,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-100",
+        "latency_total": 2263.696,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-053",
+        "latency_total": 2470.023,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-055",
+        "latency_total": 2211.857,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-057",
+        "latency_total": 2256.791,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-091",
+        "latency_total": 2421.483,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-092",
+        "latency_total": 2674.92,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-093",
+        "latency_total": 2217.179,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-094",
+        "latency_total": 2294.613,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-095",
+        "latency_total": 2115.333,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-096",
+        "latency_total": 2618.02,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-097",
+        "latency_total": 2344.822,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 1,
+        "chips_matched": 0,
+        "cited_claims": 1,
+        "claims": 1,
+        "item_id": "gold-final-v1-098",
+        "latency_total": 3746.228,
+        "outcome": "answer"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-099",
+        "latency_total": 2285.883,
+        "outcome": "refusal"
+      },
+      {
+        "chips": 0,
+        "chips_matched": 0,
+        "cited_claims": 0,
+        "claims": 0,
+        "item_id": "gold-final-v1-101",
+        "latency_total": 2670.277,
+        "outcome": "refusal"
+      }
+    ],
+    "refusal": {
+      "accuracy": 0.8666666666666667,
+      "correctly_refused": 13,
+      "incorrectly_answered": [
+        "gold-final-v1-056",
+        "gold-final-v1-098"
+      ],
+      "no_record": [],
+      "over_refusals": [
+        "gold-final-v1-002",
+        "gold-final-v1-038",
+        "gold-final-v1-054",
+        "gold-final-v1-058",
+        "gold-final-v1-064"
+      ],
+      "unanswerable_total": 15
+    },
+    "retrieval": {
+      "dataset": "final_v1",
+      "items_evaluated_chunk": 85,
+      "items_evaluated_page": 85,
+      "items_total": 100,
+      "k": 8,
+      "missing_trace_total": 0,
+      "mrr": 0.9568627450980391,
+      "per_item": [
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-001",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-002",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-003",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-004",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-005",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-006",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-007",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-008",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-009",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            3
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-010",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            3
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-011",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            3
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-012",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            3
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-013",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-014",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-015",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-016",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-017",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            5
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-018",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 0.0,
+          "document_ids": [
+            5
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-019",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 0.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            5
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-020",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-021",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-022",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-023",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-024",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-025",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 0.5,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-026",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            7
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-027",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            7
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-028",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            7
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-029",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            7
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-030",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            7
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-031",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            8
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-032",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            8
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-033",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            8
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-034",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            9
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-035",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            9
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-036",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            9
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-037",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            9
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-038",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-039",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-040",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-041",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-042",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-043",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-044",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-045",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-046",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            12
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-047",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            12
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-048",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            12
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-049",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            13
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-051",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            13
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-052",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-053",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            9
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-054",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-055",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-056",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-057",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-058",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 0.16666666666666666,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1,
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-059",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4,
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-060",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "factoid",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-061",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-062",
+          "language": "hi",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            3
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-063",
+          "language": "hi",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-064",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            5
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-065",
+          "language": "mr",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            5
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-066",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-067",
+          "language": "hi",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-068",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-069",
+          "language": "mr",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-070",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "table",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            12
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-071",
+          "language": "hi",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-072",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-073",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            3
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-074",
+          "language": "mr",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-075",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            5
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-076",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-077",
+          "language": "hi",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            7
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-078",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            8
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-079",
+          "language": "mr",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            9
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-080",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-081",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "multi_passage",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            3
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-082",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1,
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-083",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            1,
+            8
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-084",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2,
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-085",
+          "language": "hi",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            6,
+            13
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-086",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4,
+            10
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-087",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2,
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-088",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            4,
+            5
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-089",
+          "language": "mr",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "cross_document",
+          "chunk_hit": 1.0,
+          "document_ids": [
+            2,
+            11
+          ],
+          "final_count": 8,
+          "item_id": "gold-final-v1-090",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": 1.0,
+          "reciprocal_rank": 1.0,
+          "unanswerable": false
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-091",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-092",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-093",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-094",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-095",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-096",
+          "language": "hi",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-097",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-098",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-099",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-100",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        },
+        {
+          "category": "unanswerable",
+          "chunk_hit": null,
+          "document_ids": [],
+          "final_count": 8,
+          "item_id": "gold-final-v1-101",
+          "language": "en",
+          "missing_trace": false,
+          "page_hit": null,
+          "reciprocal_rank": null,
+          "unanswerable": true
+        }
+      ],
+      "recall_at_k_chunk": 0.9882352941176471,
+      "recall_at_k_page": 1.0,
+      "slices": {
+        "category": {
+          "cross_document": {
+            "mrr": 1.0,
+            "n": 10,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "factoid": {
+            "mrr": 1.0,
+            "n": 34,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "multi_passage": {
+            "mrr": 0.9333333333333333,
+            "n": 15,
+            "recall_at_k_chunk": 0.9333333333333333,
+            "recall_at_k_page": 1.0
+          },
+          "table": {
+            "mrr": 0.8974358974358974,
+            "n": 26,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          }
+        },
+        "document": {
+          "1": {
+            "mrr": 1.0,
+            "n": 10,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "10": {
+            "mrr": 1.0,
+            "n": 9,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "11": {
+            "mrr": 0.9166666666666666,
+            "n": 10,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "12": {
+            "mrr": 1.0,
+            "n": 4,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "13": {
+            "mrr": 1.0,
+            "n": 3,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "2": {
+            "mrr": 0.9545454545454546,
+            "n": 11,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "3": {
+            "mrr": 1.0,
+            "n": 7,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "4": {
+            "mrr": 0.925925925925926,
+            "n": 9,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "5": {
+            "mrr": 0.7619047619047619,
+            "n": 7,
+            "recall_at_k_chunk": 0.8571428571428571,
+            "recall_at_k_page": 1.0
+          },
+          "6": {
+            "mrr": 1.0,
+            "n": 8,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "7": {
+            "mrr": 1.0,
+            "n": 6,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "8": {
+            "mrr": 1.0,
+            "n": 5,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "9": {
+            "mrr": 1.0,
+            "n": 6,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          }
+        },
+        "language": {
+          "en": {
+            "mrr": 0.9594594594594594,
+            "n": 74,
+            "recall_at_k_chunk": 0.9864864864864865,
+            "recall_at_k_page": 1.0
+          },
+          "hi": {
+            "mrr": 1.0,
+            "n": 6,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          },
+          "mr": {
+            "mrr": 0.8666666666666666,
+            "n": 5,
+            "recall_at_k_chunk": 1.0,
+            "recall_at_k_page": 1.0
+          }
+        }
+      },
+      "unanswerable_total": 15
+    }
+  },
+  "provenance": {
+    "config_hash": "26b68d167157b054a91a9a7a39f6e28106df95f45e089b7ab2fb89747b275deb",
+    "corpus_path": "C:/Users/manda/.claude/jobs/89cb3d8f/tmp/corpus_copy.jsonl",
+    "corpus_sha256": "ccafee1edf5807b5155d2d984e9121ddcb758b52aa9448c333b5671f23c14794",
+    "git_sha": "02cf1bc97016970838352217dcf111f00820e53a",
+    "gold_path": "packages/eval/gold/final_v1.jsonl",
+    "gold_sha256": "ff67d68b8094c29d1653c29f434d22f44b13bb83af35905c91218084d668489d",
+    "models": {
+      "answer": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "embed": "nemotron-3.5-embed-8b-local",
+      "rerank": "nvidia/nemotron-3.5-rerank-8b",
+      "rewrite": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "verify": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    "prompt_versions": [
+      "p3-t01-rewrite-v1"
+    ]
+  }
+}

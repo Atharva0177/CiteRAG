@@ -73,7 +73,15 @@ def build_app(*, allow_live: bool):
         # independent of settings.yaml or environment overrides.
         settings = replace(settings, fixtures_only=True, allow_live_nim=False)
 
-    return create_app(settings, PsycopgRepository(dsn), chat_services=default_chat_services(settings))
+    from apps.api.repositories.vector_store import QdrantStore
+
+    qdrant_url = os.environ.get("CITERAG_QDRANT_URL", "http://127.0.0.1:6333")
+    return create_app(
+        settings,
+        PsycopgRepository(dsn),
+        chat_services=default_chat_services(settings),
+        vector_store=QdrantStore(qdrant_url),
+    )
 
 
 def main() -> int:

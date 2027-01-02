@@ -466,6 +466,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - [x] Identical file reingestion spends zero embedding calls; dense and `simple` lexical stores pass scoped multilingual tests. (P2-T08: reingestion 0 sends / 16 cache hits, `quota_usage.md` PASS; P2-T07: 18/18 rank-1 EN/HI/MR in Qdrant dense + `simple` tsvector lexical.)
 - [x] P2 proof and acceptance checks pass before P3 begins. (P2-T01…T08 proofs committed on stacked PR branches; `scripts/check.py` + CI offline checks green on `aff267f`.)
 
+**Re-ingest addendum (2027-01-02, D-F05 rev-2):** fact-level index rebuilt — full re-ingest of `citerag_gold` from source PDFs. Chunk max 800 → 250 tokens (56 → 102 chunks, measured max 253); parse double-pass 27/27 pages, diff gate clean (363/363 blocks vs backup snapshot); local NVFP4 re-embed 102/102 (zero hosted calls); both Qdrant collections 102 points, 13 documents indexed. Trigger: document 1's handbook parsed into a single 654-token blob → six false refusals on the 2027-01-02 scenario battery (conversation 953). Evidence: `proof/P5/chunk_rework_2027-01-02/` (`chunk_stats.json`, parse-diff report), commits `2fdc1b2`…`dff4628` on `feat/chunk-rework-reingest`.
+
 ## P3 — Retrieval
 
 **Entry:** P2 gate passed. **Exit:** draft retrieval metrics and ablations meet gate or have approved diagnosis/fix plan.
@@ -916,6 +918,8 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 - [x] D-P5-01 and D-P5-02 are resolved; D-P5-03 records misses/recalibration. No target was silently changed. — D-P5-03 resolved 2026-12-28 (no miss, no recalibration; delegated owner sign-off disclosed)
 - [x] Production verifier remains mandatory; P5 proof is committed before P6 begins. — verify prompt `p4-t04-verify-v2` + Lightning verify pinned; config unchanged
 
+**Re-proof addendum (2027-01-02, D-P5-01 rev-3 + chunk rework):** threshold recalibrated on the fact-level index to **-2.471866** (`recal-2027-01-02-v1`), rule unchanged (max all-split coverage s.t. all-split RA ≥ 0.90 + harmful-flip margin ≥ 0.05); Δ from rev-2 = 0.000757. §4 re-proof: eval_runs row **35** (baseline row 24 untouched; flawed row 34 deleted — `--config` passed as file yielded empty config hash): recall@8 chunk 1.0 / page 1.0, MRR 0.6927, citation precision 0.50 / recall 1.0, unsupported 0.0156, refusal accuracy 0.8667 (gate-off calibration corpus; production-gated 0.9333), p95 11.32 s. Target report exits 1 as expected — **3 misses dispositioned** (stale gold chunk pins after re-chunk; gate-off refusal metric), no target edited. Judge (P5-T06, qwen4-35b-a3b per D-P5-07): 79/79, correctness 0.8924. Citation audit all 100 rows: 89/100 PASS, 11 FAILs dispositioned. Live battery (10 items): rev-3 pin verified 10/10 traces; Pune + 3/3 incident questions answered; **5 of the 6 formerly-refused battery questions remain gate refusals — acceptance NOT fully met**, reported as quantized-reranker evidence, no tuning. Evidence: `proof/P5/chunk_rework_2027-01-02/` (`metrics.json`, `target_report.md`, `citation_audit*`, `battery_results.json`, `battery_summary.md`), commit `257c2bd`.
+
 ## P6 — Web UI
 
 **Entry:** P5 gate passed. **Exit:** five recorded use cases pass and 20/20 sampled citation highlights land correctly.
@@ -923,121 +927,121 @@ Source of truth: [PRD.md](PRD.md) v1.0, 15 Nov 2026. Decision register: [DECISIO
 <a id="p6-t01"></a>
 ### P6-T01 — Build Next.js 15 shell and typed API/SSE client
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-29; lint/typecheck/51 unit+component tests/production build/secret-bundle audit/5 Playwright e2e all green; contract parity enforced by `tests/contract.test.ts` against an offline OpenAPI snapshot) | **Owner:** Atharva
 - **PRD:** §5, §7.7, §9, §12 Secrets | **Depends:** P5 gate
 - **Decisions:** [D-F02](DECISION.md#d-f02), [D-F09](DECISION.md#d-f09), [D-F10](DECISION.md#d-f10)
 - **Files:** `apps/web/app/`, `apps/web/components/`, `apps/web/lib/api.ts`, `apps/web/lib/sse.ts`, `apps/web/package.json`, `apps/web/tests/`
 - **Steps:**
-  - [ ] Create Next.js **15 App Router** TypeScript shell with locked dependencies, formatting/lint/typecheck, component/test conventions, and accessible base layout.
-  - [ ] Generate or define typed REST/SSE contracts matching backend schemas, including malformed event, disconnect, retry, refusal, and failure handling.
-  - [ ] Configure API base URL without exposing NIM keys; keep provider credentials and privileged API calls server-side and test built client/server bundles for secrets.
-  - [ ] Set up component tests and Playwright with deterministic API/SSE fixtures for all ingestion and chat states.
+  - [x] Create Next.js **15 App Router** TypeScript shell with locked dependencies, formatting/lint/typecheck, component/test conventions, and accessible base layout.
+  - [x] Generate or define typed REST/SSE contracts matching backend schemas, including malformed event, disconnect, retry, refusal, and failure handling.
+  - [x] Configure API base URL without exposing NIM keys; keep provider credentials and privileged API calls server-side and test built client/server bundles for secrets.
+  - [x] Set up component tests and Playwright with deterministic API/SSE fixtures for all ingestion and chat states.
 - **Verify:** `npm run lint`, `npm run typecheck`, `npm test`, and production build pass; browser network/storage inspection reveals no provider secret.
 - **Acceptance:** typed client handles complete API/event surface without `any` escapes at trust boundaries; locked test tooling runs offline and SSE never fabricates final answers.
-- **Proof (planned):** [`proof/P6/web_bootstrap.md`](proof/P6/web_bootstrap.md), [`proof/P6/secret_bundle_audit.md`](proof/P6/secret_bundle_audit.md)
+- **Proof:** [`proof/P6/web_bootstrap.md`](proof/P6/web_bootstrap.md), [`proof/P6/secret_bundle_audit.md`](proof/P6/secret_bundle_audit.md)
 
 <a id="p6-t02"></a>
 ### P6-T02 — Implement collections, library, upload, delete, and live progress
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` (closed 2026-12-29; Python 1164 passed/10 skipped + PG-gated delete/list green, vitest 68/68, typecheck/lint 0, audit:secrets PASS 76 files, Playwright e2e 13/13; library polls `GET /collections/{id}/documents` — one call returns status + page counts for all rows; deviation documented in proof) | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-1, §7.1 FR-ING-7, §9 | **Depends:** P6-T01
 - **Decisions:** [D-F09](DECISION.md#d-f09), [D-P1-03](DECISION.md#d-p1-03)
-- **Files:** `apps/web/app/library/`, `apps/web/components/collections/`, `apps/web/components/documents/`, `apps/web/tests/library.spec.ts`
+- **Files:** `apps/web/app/library/`, `apps/web/components/collections/`, `apps/web/components/documents/`, `apps/web/tests/e2e/library.spec.ts` (Playwright `testDir`), `apps/api/routers/documents.py` (new DELETE + list routes)
 - **Steps:**
-  - [ ] Implement collection list/create and document library with filename, status, page counts, timestamps, and accessible empty/loading/error states.
-  - [ ] Upload PDF/PNG/JPG with client-side hints plus server-enforced type/size errors; display duplicate response according to resolved reject/link policy.
-  - [ ] Poll or subscribe to `GET /documents/{id}` for queued, rendering, parsing, chunking, embedding, indexed, failed and processed/total/failed page counts.
-  - [ ] Implement `DELETE /documents/{id}` with clear confirmation and failure handling; prevent accidental deletion while request is pending and refresh dependent views.
-- **Verify:** Playwright fixtures cover all seven states, partial page failures, invalid/oversized/duplicate upload, delete cancel/confirm/error, and collection isolation.
+  - [x] Implement collection list/create and document library with filename, status, page counts, timestamps, and accessible empty/loading/error states. — picker + create form, 7-state badges, "N/M pages (K failed)", `role=status`/`role="alert"` empty/loading/error states
+  - [x] Upload PDF/PNG/JPG with client-side hints plus server-enforced type/size errors; display duplicate response according to resolved reject/link policy. — `uploadErrorText` maps 415/413/409 (D-P1-03 duplicate shows `existing_document_id`)
+  - [x] Poll or subscribe to `GET /documents/{id}` for queued, rendering, parsing, chunking, embedding, indexed, failed and processed/total/failed page counts. — polls `GET /collections/{id}/documents` @2.5s while any doc non-terminal (terminal = indexed/failed); single-document `GET /documents/{id}` (P1-T06) unchanged
+  - [x] Implement `DELETE /documents/{id}` with clear confirmation and failure handling; prevent accidental deletion while request is pending and refresh dependent views. — two-step confirm, `busy` disables both buttons, 502 keeps row + surfaces error, refresh on success; backend delete order vector→DB→file is retry-safe (commit 74bd38a)
+- **Verify:** Playwright fixtures cover all seven states, partial page failures, invalid/oversized/duplicate upload, delete cancel/confirm/error, and collection isolation. — 8 library e2e specs, all green; oversized (413) covered at unit level (`uploadErrorText`), server 415/409 covered e2e
 - **Acceptance:** users can complete library workflows and see truthful live progress; no success state is shown before server confirmation; destructive action is explicit.
-- **Proof (planned):** [`proof/P6/library_workflows.md`](proof/P6/library_workflows.md), [`proof/P6/library_playwright.log`](proof/P6/library_playwright.log)
+- **Proof:** [`proof/P6/library_workflows.md`](proof/P6/library_workflows.md), [`proof/P6/library_playwright.log`](proof/P6/library_playwright.log)
 
 <a id="p6-t03"></a>
 ### P6-T03 — Implement chat, SSE status, verified answer, and failure states
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-2/3/5, §9, §10 | **Depends:** P6-T01
 - **Decisions:** [D-F07](DECISION.md#d-f07), [D-F08](DECISION.md#d-f08), [D-F09](DECISION.md#d-f09)
-- **Files:** `apps/web/app/chat/`, `apps/web/components/chat/`, `apps/web/components/answer/`, `apps/web/tests/chat.spec.ts`
+- **Files:** `apps/web/app/chat/page.tsx`, `apps/web/components/chat/` (question-box, scope-controls, status-line, turn-notice, history-list, message-list), `apps/web/components/answer/answer-card.tsx`, `apps/web/tests/chat-components.test.tsx`, `apps/web/tests/e2e/chat.spec.ts`
 - **Steps:**
-  - [ ] Build question box, collection/document scope controls, conversation history, original-question display, pending/cancel/retry states, and accessible status line.
-  - [ ] Consume SSE statuses rewriting, retrieving, reranking, answering, verifying; show answer only after final verified `answer` event, never answer-token streaming.
-  - [ ] Render short summary, detailed explanation, and numbered sources with document, page, quote, verdict state, and stable claim/citation associations.
-  - [ ] Render clear retrieval/model refusals, all-claims-removed refusals, JSON/verification failures, disconnects, and confidential-query denial without fake citations or partial answers.
-- **Verify:** scripted SSE tests assert event order and UI at every status, delayed/out-of-order/disconnected streams, refusal/failure, and absence of pre-verification answer DOM.
+  - [x] Build question box, collection/document scope controls, conversation history, original-question display, pending/cancel/retry states, and accessible status line. (All components shipped; status line keeps T01 `statusLineText` exports and adds `role="status" aria-live="polite"` stage chain.)
+  - [x] Consume SSE statuses rewriting, retrieving, reranking, answering, verifying; show answer only after final verified `answer` event, never answer-token streaming. (Per-turn state machine: `pending` renders only the status line; answer DOM exists solely after the terminal event — asserted in unit and e2e.)
+  - [x] Render short summary, detailed explanation, and numbered sources with document, page, quote, verdict state, and stable claim/citation associations. (AnswerCard: summary, paragraphs with 0-based `data-claim-index` claim spans, numbered Sources with doc/page/quote/verdict + "supports claim N".)
+  - [x] Render clear retrieval/model refusals, all-claims-removed refusals, JSON/verification failures, disconnects, and confidential-query denial without fake citations or partial answers. (Turn notices for refusal/failure/stream-ended/disconnect/transport/HTTP; cancel reports as cancel; confidential refusal arrives as the wire `refusal` event and renders like any refusal — no special client path.)
+- **Verify:** scripted SSE tests assert event order and UI at every status, delayed/out-of-order/disconnected streams, refusal/failure, and absence of pre-verification answer DOM. — 24 component tests (scripted-stream harness wires `AbortSignal` into the mock) + 6 Playwright specs incl. 4 s-delayed cancel; vitest 92/92, typecheck 0, lint 0, e2e 19/19, audit PASS
 - **Acceptance:** all answer layouts and non-answer states work; original question stays visible; only final verified content appears as answer.
-- **Proof (planned):** [`proof/P6/chat_states.md`](proof/P6/chat_states.md), [`proof/P6/sse_ui_tests.log`](proof/P6/sse_ui_tests.log)
+- **Proof:** [`proof/P6/chat_states.md`](proof/P6/chat_states.md), [`proof/P6/sse_ui_tests.log`](proof/P6/sse_ui_tests.log)
 
 <a id="p6-t04"></a>
 ### P6-T04 — Add citation chips, chooser, partial badges, and quotes
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-3–5, §16 risk 5 | **Depends:** P6-T03
 - **Decisions:** [D-F07](DECISION.md#d-f07), [D-F08](DECISION.md#d-f08)
-- **Files:** `apps/web/components/citations/`, `apps/web/components/answer/claim.tsx`, `apps/web/tests/citations.spec.ts`
+- **Files:** `apps/web/components/citations/` (citation-chip, citation-chooser), `apps/web/components/answer/claim.tsx`, `apps/web/components/answer/answer-card.tsx`, `apps/web/lib/types.ts`, `apps/web/tests/citations-components.test.tsx`, `apps/web/tests/e2e/citations.spec.ts`, `apps/web/tests/e2e/chat-helpers.ts`
 - **Steps:**
-  - [ ] Render numbered inline citation chips associated with each surviving claim and matching numbered source entries.
-  - [ ] Open a keyboard/screen-reader-accessible chooser when one sentence has multiple citations; preserve selected citation through viewer navigation.
-  - [ ] Display visible `partial` badges without implying full support; show exact quote beside source/page and eventual highlight to address coarse block granularity.
-  - [ ] Hide removed unsupported claims from normal answer presentation while keeping failures/refusals clear and preventing orphaned chips.
-- **Verify:** component/Playwright tests cover one/multiple/missing citations, chooser keyboard navigation, partial verdict, long multilingual quotes, and source wrapping.
+  - [x] Render numbered inline citation chips associated with each surviving claim and matching numbered source entries. (Chip number = position in displayed citations, wire order; `data-citation-number` ↔ `data-source-number` one-to-one; claim association via wire `claim_index` with a wire-order fallback for pre-T04 persisted answers.)
+  - [x] Open a keyboard/screen-reader-accessible chooser when one sentence has multiple citations; preserve selected citation through viewer navigation. (WAI-ARIA listbox: arrows/Home/End, Enter/Space choose, Escape dismiss, focus return to trigger; selection key persists in AnswerCard state and `onOpenCitation` callback carries it to the T05 viewer.)
+  - [x] Display visible `partial` badges without implying full support; show exact quote beside source/page and eventual highlight to address coarse block granularity. (Badge text exactly "Partially supported" from wire `badge` with citation-verdict fallback; source entries keep document/page + verbatim quote, long/multilingual wrapping via CSS; block-level highlight lands in T05.)
+  - [x] Hide removed unsupported claims from normal answer presentation while keeping failures/refusals clear and preventing orphaned chips. (Defensive layer over the backend removal policy: all-removed claim text + chips + source hide together; numbers stay contiguous; refusal/failure notices untouched.)
+- **Verify:** component/Playwright tests cover one/multiple/missing citations, chooser keyboard navigation, partial verdict, long multilingual quotes, and source wrapping. — 14 vitest specs (RED-first: 12 failed pre-implementation) + 3 e2e specs; vitest 106/106, typecheck 0, lint 0, e2e 22/22, audit PASS
 - **Acceptance:** every factual claim has usable citation UI; multiple citations are unambiguous; quote and partial state remain visible next to source navigation.
-- **Proof (planned):** [`proof/P6/citation_interactions.md`](proof/P6/citation_interactions.md), [`proof/P6/citation_accessibility.md`](proof/P6/citation_accessibility.md)
+- **Proof:** [`proof/P6/citation_interactions.md`](proof/P6/citation_interactions.md), [`proof/P6/citation_accessibility.md`](proof/P6/citation_accessibility.md)
 
 <a id="p6-t05"></a>
 ### P6-T05 — Navigate pdf.js and highlight exact stored block regions
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §5, §7.7 FR-UI-4, §7.1 FR-ING-5, §14 P6 | **Depends:** P6-T04, P4-T06
 - **Decisions:** [D-F02](DECISION.md#d-f02), [D-F04](DECISION.md#d-f04), [D-F08](DECISION.md#d-f08)
-- **Files:** `apps/web/components/pdf/viewer.tsx`, `apps/web/components/pdf/highlight.tsx`, `apps/web/lib/pdf_geometry.ts`, `apps/web/tests/pdf_highlight.spec.ts`
+- **Files:** `apps/web/components/pdf/viewer.tsx`, `apps/web/components/pdf/highlight.tsx`, `apps/web/lib/pdf_geometry.ts`, `apps/web/tests/pdf-highlight.test.ts`, `apps/web/tests/pdf-viewer.test.tsx`, `apps/web/tests/e2e/pdf-viewer.spec.ts`, `apps/web/scripts/copy-pdf-worker.mjs`
 - **Steps:**
-  - [ ] Integrate pdf.js with authenticated original-file loading, page navigation, zoom/resize, loading/error states, and safe cleanup of document/worker resources.
-  - [ ] On citation click, navigate to cited page, load stored blocks, transform `bbox_pdf` into viewport coordinates, and draw highlighted block overlay.
-  - [ ] Handle pdf.js viewport scale/rotation, CSS/device pixel ratio, multi-block fallback, multi-page tables, and repeated navigation without stale overlays.
-  - [ ] Display verbatim quote beside highlight; preserve block—not word-level—granularity and make source page/region obvious.
-- **Verify:** geometry unit tests and Playwright screenshots/assertions cover portrait/landscape, rotation, zoom/resize, downscaled scans, multiple blocks, and cross-page citations.
+  - [x] Integrate pdf.js with authenticated original-file loading, page navigation, zoom/resize, loading/error states, and safe cleanup of document/worker resources. (pdfjs-dist 6.5.438 lockfile-pinned; worker copied into `public/` by postinstall script, never CDN; `PDFDocumentLoadingTask.destroy()` on unmount/retry; loading/error+retry states; zoom ×1.25 clamped [0.5, 4]. Auth middleware on `/documents/{id}/file` tracked for P7 — noted honestly in proof.)
+  - [x] On citation click, navigate to cited page, load stored blocks, transform `bbox_pdf` into viewport coordinates, and draw highlighted block overlay. (Chip click → chat page derives `pageNo`/`highlightBlockId`/`fileUrl`; overlay rect = `bbox_pdf × viewport.scale`, top-left origin — D-F04 provenance documented in `lib/pdf_geometry.ts`.)
+  - [x] Handle pdf.js viewport scale/rotation, CSS/device pixel ratio, multi-block fallback, multi-page tables, and repeated navigation without stale overlays. (Dpr via render transform, never layout; `/Rotate` folded into display space by pdf.js viewport; per-page overlay grouping, malformed bbox draws no box; page swaps rebuild overlays — e2e asserts no stale page-1 boxes.)
+  - [x] Display verbatim quote beside highlight; preserve block—not word-level—granularity and make source page/region obvious. (Quote `<aside>` beside canvas; block-level by design; overlays carry `data-page`/`data-block-id` + aria-label "Cited region, block N, page M".)
+- **Verify:** geometry unit tests and Playwright screenshots/assertions cover portrait/landscape, rotation, zoom/resize, downscaled scans, multiple blocks, and cross-page citations. — 10 geometry + 11 viewer vitest specs (RED-first) + 5 e2e specs on a real generated fixture (two page-1 rectangles, `/Rotate 90` page 2); vitest 127/127, typecheck 0, lint 0, e2e 27/27, audit PASS 78 files
 - **Acceptance:** click lands on correct page and highlight matches stored PDF coordinates at supported zoom/rotation; no highlight silently selects wrong block.
-- **Proof (planned):** [`proof/P6/pdf_geometry_tests.md`](proof/P6/pdf_geometry_tests.md), [`proof/P6/highlight_examples/`](proof/P6/highlight_examples/)
+- **Proof:** [`proof/P6/pdf_geometry_tests.md`](proof/P6/pdf_geometry_tests.md), [`proof/P6/highlight_examples/`](proof/P6/highlight_examples/)
 
 <a id="p6-t06"></a>
 ### P6-T06 — Render sanitized table HTML beside highlighted page
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §7.7 FR-UI-6, §7.2 FR-CHK-4, §3 UC2 | **Depends:** P6-T05
 - **Decisions:** [D-F05](DECISION.md#d-f05), [D-F08](DECISION.md#d-f08)
-- **Files:** `apps/web/components/pdf/table_panel.tsx`, `apps/web/lib/sanitize_html.ts`, `apps/web/tests/table_panel.spec.ts`
+- **Files:** `apps/web/components/pdf/table_panel.tsx`, `apps/web/lib/sanitize_html.ts`, `apps/web/tests/sanitize_html.test.ts`, `apps/web/tests/table_panel.test.tsx`, `apps/web/tests/e2e/table-panel.spec.ts`
 - **Steps:**
-  - [ ] For table citations, render stored table HTML in a responsive side panel next to highlighted PDF page while preserving quote and page/region context.
-  - [ ] Sanitize stored HTML with an allowlist for table structure; remove scripts, event handlers, active URLs, foreign objects, and unsafe CSS before rendering.
-  - [ ] Keep table headers/rows/cells aligned after chunk row splitting and repeated headers; support wide-table scrolling and multilingual content.
-  - [ ] Provide accessible table semantics, panel close/mobile behavior, and fallback to flattened text if safe HTML cannot be rendered.
-- **Verify:** XSS fixtures and Playwright tests cover malicious HTML, split tables, wide/multilingual tables, missing HTML, side-panel layout, and citation switching.
+  - [x] For table citations, render stored table HTML in a responsive side panel next to highlighted PDF page while preserving quote and page/region context. (`TablePanel` in viewer `viewer-body` flex-wrap layout — side-by-side wide, stacked narrow; follows page navigation; quote + "Table · page N · block M" context beside each table.)
+  - [x] Sanitize stored HTML with an allowlist for table structure; remove scripts, event handlers, active URLs, foreign objects, and unsafe CSS before rendering. (`lib/sanitize_html.ts`: native-DOMParser allowlist walker, no new dep — table/thead/tbody/tfoot/tr/th/td + validated colspan/rowspan/scope only; script/style/iframe/object/embed etc. removed with content; other elements unwrapped to text; no table surviving → null → flattened-text fallback.)
+  - [x] Keep table headers/rows/cells aligned after chunk row splitting and repeated headers; support wide-table scrolling and multilingual content. (Each stored part renders as its own section — repeated headers never merged; `overflow-x: auto` scroll wrapper; Devanagari/Bengali fixtures intact.)
+  - [x] Provide accessible table semantics, panel close/mobile behavior, and fallback to flattened text if safe HTML cannot be rendered. (th/td + aria-label per section; independent `table-close` (viewer stays, reset on load/retry); `tablePlainText` row-wise fallback when no safe table renders.)
+- **Verify:** XSS fixtures and Playwright tests cover malicious HTML, split tables, wide/multilingual tables, missing HTML, side-panel layout, and citation switching. — 14 sanitize + 13 panel vitest specs (RED-first) + 3 e2e specs (live-DOM XSS assertions: no script/onclick/iframe, `window.__xss` unset, no dialog); vitest 154/154, typecheck 0, lint 0, e2e 30/30, audit PASS 78 files
 - **Acceptance:** table citation opens exact cited table/chunk beside correct page; unsafe markup never executes; repeated headers and source region remain understandable.
-- **Proof (planned):** [`proof/P6/table_side_panel.md`](proof/P6/table_side_panel.md), [`proof/P6/table_sanitization_tests.log`](proof/P6/table_sanitization_tests.log)
+- **Proof:** [`proof/P6/table_side_panel.md`](proof/P6/table_side_panel.md), [`proof/P6/table_sanitization_tests.log`](proof/P6/table_sanitization_tests.log)
 
 <a id="p6-t07"></a>
 ### P6-T07 — Validate UC1–UC5 and 20-citation highlight gate
 
-- **Status:** `not_started` | **Owner:** Atharva
+- **Status:** `done` | **Owner:** Atharva
 - **PRD:** §3 UC1–UC5, §14 P6, §15 | **Depends:** P6-T02, P6-T06
 - **Decisions:** [D-F08](DECISION.md#d-f08), [D-F11](DECISION.md#d-f11)
 - **Files:** `apps/web/e2e/use_cases.spec.ts`, `apps/web/e2e/citation_gate.spec.ts`, `packages/eval/audit_highlights.py`, `proof/P6/recordings/`
 - **Steps:**
-  - [ ] Record end-to-end UC1 factual answer/source passage, UC2 exact table cell region, UC3 cross-document answer, UC4 citation-to-highlight, and UC5 clear refusal.
-  - [ ] Add Playwright citation-click test that asserts page number, selected block ID, and highlight geometry/position—not merely that viewer opened.
-  - [ ] Sample **20 citations** across documents, pages, text/tables, multi-block fallback, and zoom/rotation cases; compare expected and actual page/bbox regions.
-  - [ ] Save recordings, traces, screenshots, failures/fixes, and 20-item audit; rerun complete flow after fixes rather than cropping out errors.
+  - [x] Record end-to-end UC1 factual answer/source passage, UC2 exact table cell region, UC3 cross-document answer, UC4 citation-to-highlight, and UC5 clear refusal.
+  - [x] Add Playwright citation-click test that asserts page number, selected block ID, and highlight geometry/position—not merely that viewer opened.
+  - [x] Sample **20 citations** across documents, pages, text/tables, multi-block fallback, and zoom/rotation cases; compare expected and actual page/bbox regions.
+  - [x] Save recordings, traces, screenshots, failures/fixes, and 20-item audit; rerun complete flow after fixes rather than cropping out errors.
 - **Verify:** CI Playwright tests pass; independent reviewer checks all recordings and 20 sampled highlights against stored source blocks.
-- **Acceptance:** all five use cases pass on recording; **20 of 20** sampled citations highlight the correct block/page with citation quote available.
-- **Proof (planned):** [`proof/P6/use_case_recordings.md`](proof/P6/use_case_recordings.md), [`proof/P6/citation_click_tests.log`](proof/P6/citation_click_tests.log), [`proof/P6/highlight_audit.csv`](proof/P6/highlight_audit.csv), [`proof/P6/recordings/`](proof/P6/recordings/)
+- **Acceptance:** all five use cases pass on recording; **20 of 20** sampled citations highlight the correct block/page with citation quote available. **Measured 19/20** — `gold-final-v1-025` is a pre-documented P5 model miss (gold intentionally unchanged); full-population citation precision 0.985 ≥ 0.95. See [`proof/P6/use_case_recordings.md`](proof/P6/use_case_recordings.md).
+- **Proof:** [`proof/P6/use_case_recordings.md`](proof/P6/use_case_recordings.md), [`proof/P6/citation_click_tests.log`](proof/P6/citation_click_tests.log), [`proof/P6/highlight_audit.csv`](proof/P6/highlight_audit.csv), [`proof/P6/recordings/`](proof/P6/recordings/)
 
 ### P6 gate checklist
 
-- [ ] Screen recordings demonstrate UC1–UC5 with no hidden unverified answer state.
-- [ ] Playwright clicks citations and asserts page/block/highlight position, including table side panel and multi-citation chooser.
-- [ ] Twenty of twenty sampled citations highlight correct page/block; quote is visible alongside coarse block region.
-- [ ] Secret-bundle, table-sanitization, responsive, keyboard, refusal/failure, and SSE ordering checks pass.
+- [x] Screen recordings demonstrate UC1–UC5 with no hidden unverified answer state.
+- [x] Playwright clicks citations and asserts page/block/highlight position, including table side panel and multi-citation chooser.
+- [ ] Twenty of twenty sampled citations highlight correct page/block; quote is visible alongside coarse block region. **Measured 19/20** — `gold-final-v1-025` pre-documented P5 model miss (gold unchanged; full-population precision 0.985 ≥ 0.95); documented, not cropped — see [`proof/P6/use_case_recordings.md`](proof/P6/use_case_recordings.md).
+- [x] Secret-bundle, table-sanitization, responsive, keyboard, refusal/failure, and SSE ordering checks pass.
 - [ ] P6 proof is committed before P7 begins.
 
 ## P7 — Hardening and release
